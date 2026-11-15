@@ -2,6 +2,7 @@ import { hydrateRoot } from 'react-dom/client';
 import { Fixture } from './Fixture.js';
 import 'block-ui/button/style.css';
 import 'block-ui/input/style.css';
+import 'block-ui/card/style.css';
 import 'block-ui/theme.css';
 
 hydrateRoot(document.getElementById('root')!, <Fixture />, {

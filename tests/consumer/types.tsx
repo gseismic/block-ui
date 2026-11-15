@@ -1,6 +1,7 @@
 import { createRef } from 'react';
 import { Button, type ButtonProps } from 'block-ui/button';
 import { Input } from 'block-ui/input';
+import { Card, type CardProps } from 'block-ui/card';
 
 export const normal = <Button ref={createRef<HTMLButtonElement>()} type="submit" form="report" aria-label="保存" onClick={event => event.currentTarget.focus()}>保存</Button>;
 export const appearance: ButtonProps = { variant: 'outline', style: { '--bu-button-radius': '14px', color: 'purple' } };
@@ -25,3 +26,12 @@ export const missingHandler = <Input value="甲" />;
 export const wrongSize = <Input size="sm" />;
 // @ts-expect-error Checkbox 是另一组件，Input 不伪装成 checkbox。
 export const wrongType = <Input type="checkbox" />;
+
+export const cardProps: CardProps = { title: '摘要', headingLevel: 2, partStyles: { body: { color: 'purple' } }, style: { '--bu-card-padding': '8px' } };
+export const card = <Card {...cardProps} ref={createRef<HTMLElement>()} footer={0}>正文</Card>;
+// @ts-expect-error 只公开明确部位，不接受内部 DOM 路径。
+export const unknownPart = <Card partStyles={{ title: { color: 'red' } }} />;
+// @ts-expect-error 标题层级必须是有效原生 heading。
+export const wrongHeading = <Card headingLevel={7} />;
+// @ts-expect-error 内部内容不能与原生 HTML 注入混用。
+export const cardHtml = <Card dangerouslySetInnerHTML={{ __html: '内容' }} />;

@@ -1,0 +1,10 @@
+{
+  "id": "C011",
+  "name": "Card",
+  "layer": 2,
+  "domain": "content",
+  "entry": "block-ui/card",
+  "css": "block-ui/card/style.css",
+  "dependencies": [],
+  "budgetGzipBytes": 3072
+}

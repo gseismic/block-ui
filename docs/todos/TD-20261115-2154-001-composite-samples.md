@@ -21,3 +21,11 @@
 - 通过原计划剩余完成标准后再判断计划 001 是否整体完成，不能以当前两件样板结果代替。
 
 下一次启动需根据用户选定的扩展任务建立计划；当前先保存完整验收边界供新 Agent 接手。
+
+## 2026-11-15 23:24（Asia/Shanghai）：用户授权持续扩展，Card 已验证
+
+- 模型：Codex，基于 GPT-6，完整模型 ID 未提供。
+- 状态：待评估 → 进行中。依据用户本轮要求持续完成主要组件并逐功能计划、review/test、结果与提交；旧的“两组件止步”范围已被本次授权扩展。
+- 版本：WORKTREE，基准 `776887464203d522b16412c340aa02805fe028a8`；涉及 `packages/core/src/content/card/`、公开 exports、独立 Card 示例及消费/浏览器验证。引入版本在本计划提交后查询，不把基准当实现版本。
+- Card 部分已完成：独立闭包 gzip 1,243 bytes，无 Button/Input；完整 pnpm verify 的 12 项工具与 24 项 Chrome 测试通过，五组代码/UI 对照及离线交互已检查。结果见 `docs/plans/PLAN-20261115-014-model-unknown-card-OUTCOME.md`。
+- SearchField 与专门组合去重、IME 搜索验证尚未实施，本条目保持进行中，不能用 Card 结果代表四件套整体完成。

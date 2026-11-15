@@ -7,6 +7,11 @@
   "files": ["dist"],
   "sideEffects": ["**/*.css"],
   "exports": {
+    "./card": {
+      "types": "./dist/content/card/index.d.ts",
+      "import": "./dist/content/card/index.js"
+    },
+    "./card/style.css": "./dist/content/card/style.css",
     "./input": {
       "types": "./dist/forms/input/index.d.ts",
       "import": "./dist/forms/input/index.js"

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Button } from 'block-ui/button';
 import { Input } from 'block-ui/input';
+import { Card } from 'block-ui/card';
 
 function ControlPair({ id }: { id: string }) {
   return <div data-testid={id}><Button>保存</Button><Input aria-label={id} /></div>;
@@ -13,6 +14,7 @@ export function Fixture() {
   const [busy, setBusy] = useState(false);
   const ref = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const cardRef = useRef<HTMLElement>(null);
   const [query,setQuery] = useState('初始查询');
   const [values,setValues] = useState('');
   const [composition,setComposition] = useState('');
@@ -78,6 +80,26 @@ export function Fixture() {
     <section>
       <Button data-testid="icon-absent">保存</Button>
       {[false, true, null, undefined, '', 0].map((icon, index) => <Button key={index} data-testid={`conditional-icon-${index}`} icon={icon}>保存</Button>)}
+    </section>
+    <section aria-label="卡片测试">
+      <Card ref={cardRef} data-testid="card-detail" title="卡片标题" description="卡片说明" headingLevel={2} tabIndex={-1}
+        actions={<Button onClick={() => setClicks(value => value + 1)}>卡片操作</Button>}
+        footer={<a href="#card-destination">阅读详情</a>}>卡片正文</Card>
+      <button onClick={() => cardRef.current?.focus()}>聚焦卡片</button>
+      <div id="card-destination">详情位置</div>
+      <Card data-testid="card-empty" title=" " description="" actions={false} footer={null}>只有正文</Card>
+      <Card data-testid="card-zero" actions={0} footer={0} />
+      <Card data-testid="card-labelled" title="视觉标题" aria-label="调用方名称" description="视觉说明" aria-describedby="card-extra">正文</Card>
+      <span id="card-extra">调用方说明</span>
+      <Card data-testid="card-parts" title="部位测试" padding={24} footer="底部"
+        partClassNames={{ body: 'consumer-body' }} partStyles={{ body: { color: 'purple' } }}
+        style={{ '--bu-card-radius': '20px', '--bu-card-bg': '#eff6ff' }}>
+        <Card data-testid="card-inner" title="内部卡片">独立样式</Card>
+      </Card>
+      <Card data-testid="card-filled" title="填充测试" variant="filled" />
+      <Card data-testid="card-elevated" title="投影测试" variant="elevated" />
+      <div data-bu-theme="dark"><Card data-testid="card-dark" title="深色测试" variant="filled" /></div>
+      <Card data-testid="card-invalid-padding" padding={-1} />
     </section>
   </main>;
 }

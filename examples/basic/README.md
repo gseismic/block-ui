@@ -4,12 +4,13 @@
 - 模型：Codex，基于 GPT-6，具体模型 ID 未知。
 - 范围：组件代码基准 `106580f3111d0c891d79183a60e4bc8ec5fb833d`；当前样式分组修订为 WORKTREE（基准 `06b3f8c11e28e7c21ca4dd2a2cb2d72a5145528b`，更新于 2026-11-15 23:00）。示例继续遵循 library-examples-zh；根据用户要求在独立页面展示更多样式。
 
-当前只保留两个不同任务的完整例子；不为每种颜色或尺寸复制文件。每页先提供常用交互，再按外观、尺寸、状态、主题等分组比较样式。每组宽屏左侧关键 JSX、右侧实际 UI，窄屏先代码后 UI；长代码可聚焦并在区内横向滚动。代码片段省略页面样式和重复导入，完整可独立运行的入口就是对应 TSX。两份源码互相独立，只导入本库公开入口及 React/ReactDOM，无需先运行另一例。首页只提供组件链接，页面顶部“全部组件”可返回目录。
+当前保留三个不同任务的完整例子；不为每种颜色或尺寸复制文件。每页先提供常用交互，再按外观、尺寸、状态、主题等分组比较样式。每组宽屏左侧关键 JSX、右侧实际 UI，窄屏先代码后 UI；长代码可聚焦并在区内横向滚动。代码片段省略页面样式和重复导入，完整可独立运行的入口就是对应 TSX。各份源码互相独立，只导入本库公开入口及 React/ReactDOM，无需先运行另一例。首页只提供组件链接，页面顶部“全部组件”可返回目录。
 
 | 顺序 | 任务与入口 | 关键用法 | 预期结果 |
 | --- | --- | --- | --- |
 | 1 | [001-button.tsx](001-button.tsx) | 四种外观、五种语义颜色、三档尺寸、加载切换、图标/宽度、主题与局部 style | 可用样式按钮增加刷新计数；加载/禁用阻止激活；局部外观不影响相邻按钮 |
 | 2 | [002-input.tsx](002-input.tsx) | 原生表单及 reset、三种外观/尺寸、只读/禁用/错误、常见输入类型、主题与局部外观 | 合法输入提交后显示报告名称与邮箱；非法邮箱走浏览器校验；展示字段不进入主表单 |
+| 3 | [003-card.tsx](003-card.tsx) | 标题/说明/正文、操作与底部、三种变体、部位与嵌套主题 | 收藏按钮更新状态；普通正文不触发操作；嵌套实例样式独立 |
 
 文件名以三位顺序号表示本 basic 组的阅读顺序；尚无其他组，不提前创建空目录。以后新增场景保持现有文件路径，通过索引调整推荐顺序即可。
 
@@ -17,9 +18,9 @@
 
 ### 方式一：直接打开 HTML
 
-当前工作区已生成 `examples/html/index.html`；在文件管理器中双击即可选例子。也可以分别双击 `examples/html/button.html`、`examples/html/input.html`。每个文件内嵌所需 JS/CSS，不依赖服务器、CDN 或网络，复制单个文件到其他目录也能打开。
+当前工作区已生成 `examples/html/index.html`；在文件管理器中双击即可选例子。也可以分别双击 `examples/html/button.html`、`examples/html/input.html`、`examples/html/card.html`。每个文件内嵌所需 JS/CSS，不依赖服务器、CDN 或网络，复制单个文件到其他目录也能打开。
 
-新检出或修改源码后，在仓库根执行 `pnpm install`、`pnpm examples:build` 重建。HTML 是由本文两份 TSX 自动生成的产物，不要手改 HTML；生成目录已 gitignore。构建实现在 `scripts/verify-consumer.mjs:50`，包含 React 运行时以便独立打开，其文件大小与库单组件增量不是同一口径。
+新检出或修改源码后，在仓库根执行 `pnpm install`、`pnpm examples:build` 重建。HTML 是由本文三份 TSX 自动生成的产物，不要手改 HTML；生成目录已 gitignore。构建实现在 `scripts/verify-consumer.mjs:50`，包含 React 运行时以便独立打开，其文件大小与库单组件增量不是同一口径。
 
 ### 方式二：pnpm 启动本地例子
 
@@ -30,7 +31,7 @@ pnpm install
 pnpm demo
 ```
 
-默认打开 `http://127.0.0.1:4173/`，首页列出“按钮与局部外观”和“输入与原生表单”两个入口；也可以直接打开 `/button` 或 `/input`。端口被占用时自动选择空闲端口，请打开终端打印的“示例入口”实际地址。`/fixture` 是自动化消费测试页，包含边界与状态回归用例，不作为使用例子展示。这个命令构建库、生成 tgz，并在系统临时目录安装该文件，再分别构建例子；没有使用指向库源码的 alias。终端 Ctrl+C 停止本次启动的服务器，已有服务不受影响。业务操作只更新页面状态，不需要账号、后端或密钥。
+默认打开 `http://127.0.0.1:4173/`，首页列出“按钮与局部外观”和“输入与原生表单”三个入口；也可以直接打开 `/button`、`/input` 或 `/card`。端口被占用时自动选择空闲端口，请打开终端打印的“示例入口”实际地址。`/fixture` 是自动化消费测试页，包含边界与状态回归用例，不作为使用例子展示。这个命令构建库、生成 tgz，并在系统临时目录安装该文件，再分别构建例子；没有使用指向库源码的 alias。终端 Ctrl+C 停止本次启动的服务器，已有服务不受影响。业务操作只更新页面状态，不需要账号、后端或密钥。
 
 例子各自在入口检查 `#root` 是否存在，缺失会给出可读错误；没有额外环境变量，不添加空的“环境检查”框架。脚本生成的 HTML 已提供 root。安装与样例构建依据 `scripts/verify-consumer.mjs:19`、`scripts/verify-consumer.mjs:46`；在线与离线索引分别生成，见 `scripts/verify-consumer.mjs:56`。服务器只绑定 127.0.0.1，见 `scripts/serve-fixture.mjs:9`、`scripts/serve-fixture.mjs:41`；示例及测试路由见 `scripts/serve-fixture.mjs:12`，最新入口调整见[实施计划](../../docs/plans/PLAN-20261115-011-model-unknown-demo-home.md)。
 
@@ -40,7 +41,7 @@ pnpm demo
 2. 在你自己的 React/TSX 网页项目中，用 pnpm 安装本仓库 `.artifacts/block-ui-0.1.0.tgz` 的实际路径；安装 React/ReactDOM 19（当前实测 19.3.1）。这里的 block-ui 尚未发布，不直接从公共 registry 猜测安装同名包。
 3. 任选一个 `.tsx` 作为网页入口，HTML 提供 `<div id="root"></div>`，使用你项目现有支持 TSX/CSS 的开发命令。示例所需依赖和样式都在该文件显式导入，不需要其他示例的代码或初始化。
 
-把 Button 或 Input 嵌入已有 React 树时，只保留组件/状态部分，由原应用负责 createRoot；不要在已有 root 内再创建第二个 root。两个示例包含 createRoot 是为了可独立作为页面入口，依据各文件最后三行。
+把 Button 或 Input 嵌入已有 React 树时，只保留组件/状态部分，由原应用负责 createRoot；不要在已有 root 内再创建第二个 root。这些示例包含 createRoot 是为了可独立作为页面入口，依据各文件最后三行。
 
 ## 验证
 
@@ -51,3 +52,5 @@ pnpm demo
 样式分组回归验证宽屏两栏、窄屏一栏与返回目录，覆盖按钮加载/恢复、表单校验/重置及展示字段隔离，见 `tests/browser/grouped-examples.spec.ts:3`、`tests/browser/grouped-examples.spec.ts:30`、`tests/browser/grouped-examples.spec.ts:49`；离线返回目录见 `tests/browser/offline-examples.spec.ts:24`。最新验证结果见[分组示例结果](../../docs/plans/PLAN-20261115-012-model-unknown-grouped-examples-OUTCOME.md)。
 
 示例没有 Markdown JSON 接口，因为适配 runtime 尚未实现。协议中的作者示例可以阅读[Markdown 设计](../../docs/design/markdown-components-20261115-protocol.md)，不能假装它们已可通过当前库直接执行。
+
+Card 的五组代码/UI、原生区域/ref、空区域、嵌套样式、在线与离线交互见 `tests/browser/card.spec.ts:3` 和[Card 结果](../../docs/plans/PLAN-20261115-014-model-unknown-card-OUTCOME.md)。用户最新要求采用组内左代码右 UI，替换此前组面板并排布局。

@@ -10,7 +10,7 @@ for (const route of ['/', '/index.html']) {
     await expect(page).toHaveTitle('block-ui 使用例子');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('block-ui 使用例子');
     const examples = page.getByRole('navigation', { name: '使用例子' });
-    await expect(examples.getByRole('link')).toHaveCount(2);
+    await expect(examples.getByRole('link')).toHaveCount(3);
     await expect(page.getByRole('button')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
@@ -26,6 +26,11 @@ for (const route of ['/', '/index.html']) {
     await page.getByRole('textbox', { name: '收件邮箱' }).fill('reader@example.com');
     await page.getByRole('button', { name: '生成报告' }).click();
     await expect(page.getByRole('status')).toHaveText('已提交：示例报告，收件人 reader@example.com');
+    await page.goBack();
+    await examples.getByRole('link', { name: '卡片与内容分区' }).click();
+    await expect(page).toHaveURL(/\/card$/);
+    await page.getByRole('button', { name: '收藏报告', exact: true }).click();
+    await expect(page.getByRole('status')).toHaveText('报告已收藏');
     expect(errors).toEqual([]);
   });
 }

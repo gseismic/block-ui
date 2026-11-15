@@ -56,8 +56,13 @@ for(const example of examples){
 function exampleIndex(offline=false){
  const links=examples.map(example=>{
   const name=example.replace(/^\d+-/,'').replace(/\.tsx$/,'');
-  const label=name==='button'?'按钮与局部外观':'输入与原生表单';
-  const description=name==='button'?'点击按钮刷新报告，查看操作反馈和局部外观。':'填写报告名称与邮箱，体验输入、校验和提交。';
+  const information={
+   button:['按钮与局部外观','点击按钮刷新报告，查看操作反馈和局部外观。'],
+   input:['输入与原生表单','填写报告名称与邮箱，体验输入、校验和提交。'],
+   card:['卡片与内容分区','阅读分组内容，比较卡片外观、部位样式和主题。'],
+  }[name];
+  if(!information)throw new Error(`示例缺少目录说明：${name}`);
+  const [label,description]=information;
   return `<li style="margin:24px 0"><a href="${offline?`./${name}.html`:`/${name}`}">${label}</a><p>${description}</p></li>`;
  }).join('');
  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>block-ui 使用例子</title></head><body style="font-family:system-ui"><main style="max-width:640px;margin:64px auto;padding:24px"><h1>block-ui 使用例子</h1><p>选择一个常见场景，打开独立的交互例子。</p><nav aria-label="使用例子"><ul>${links}</ul></nav>${offline?'<p>每个例子均可离线打开。重新生成：在仓库根运行 pnpm examples:build。</p>':''}</main></body></html>`;

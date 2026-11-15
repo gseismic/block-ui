@@ -1,0 +1,27 @@
+/* 实例变量在根重置；语义主题仍可继承。 */
+.bu-card {
+  --bu-card-fg: initial; --bu-card-bg: initial; --bu-card-border: initial;
+  --bu-card-radius: initial; --bu-card-shadow: initial; --bu-card-padding: initial;
+  --_card-bg: var(--bu-surface, #ffffff);
+  --_card-border: var(--bu-border, #94a3b8);
+  --_card-shadow: none;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--bu-card-fg, var(--bu-text, #0f172a));
+  background: var(--bu-card-bg, var(--_card-bg));
+  border: 1px solid var(--bu-card-border, var(--_card-border));
+  border-radius: var(--bu-card-radius, var(--bu-radius-md, 8px));
+  box-shadow: var(--bu-card-shadow, var(--_card-shadow));
+  overflow-wrap: anywhere;
+}
+.bu-card[data-variant="filled"] { --_card-bg: var(--bu-filled, #f1f5f9); --_card-border: transparent; }
+.bu-card[data-variant="elevated"] { --_card-border: transparent; --_card-shadow: var(--bu-shadow-md, 0 4px 12px rgb(15 23 42 / 15%)); }
+.bu-card__header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; padding: var(--bu-card-padding, 16px) var(--bu-card-padding, 16px) 0; }
+.bu-card__intro { flex: 1 1 12rem; min-width: 0; }
+.bu-card__actions { display: flex; flex-wrap: wrap; gap: 8px; max-width: 100%; }
+.bu-card__title { margin: 0; font-size: 1.125rem; line-height: 1.4; font-weight: 600; }
+.bu-card__description { margin: 0; color: var(--bu-muted, #475569); font-size: 0.875rem; }
+.bu-card__title + .bu-card__description { margin-block-start: 8px; }
+.bu-card__body { min-width: 0; padding: var(--bu-card-padding, 16px); }
+.bu-card__footer { min-width: 0; padding: 0 var(--bu-card-padding, 16px) var(--bu-card-padding, 16px); }
