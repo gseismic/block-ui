@@ -51,3 +51,5 @@
 | 2026-11-16 04:09 | [Image/v0.0.14](PLAN-20261116-009-model-unknown-image.md)；[结果](PLAN-20261116-009-model-unknown-image-OUTCOME.md)；[设计](../design/image-20261116-api.md) | 已完成并验证 | 四组代码/UI；107浏览器/15工具/真实包版本通过，gzip1,196 bytes，测试选图前提已纠正 |
 | 2026-11-16 04:18 | [Avatar/v0.0.15](PLAN-20261116-010-model-unknown-avatar.md)；[设计](../design/avatar-20261116-api.md) | 实施中 | Image复用、字素缩写/装饰/尺寸主题，版本+1 |
 | 2026-11-16 04:49 | [Avatar/v0.0.15](PLAN-20261116-010-model-unknown-avatar.md)；[结果](PLAN-20261116-010-model-unknown-avatar-OUTCOME.md)；[设计](../design/avatar-20261116-api.md) | 已完成并验证 | 形状绑定已修复，四组示例/真实触屏；114浏览器/15工具/16 SSR通过，含Image gzip1,723 bytes |
+| 2026-11-16 05:00 | [Badge/v0.0.16](PLAN-20261116-011-model-unknown-badge.md)；[设计](../design/badge-20261116-api.md) | 实施中 | 文字/计数、完整可访问值和静态外观，版本+1 |
+| 2026-11-16 05:20 | [Badge/v0.0.16](PLAN-20261116-011-model-unknown-badge.md)；[结果](PLAN-20261116-011-model-unknown-badge-OUTCOME.md)；[设计](../design/badge-20261116-api.md) | 已完成并验证 | 四组代码/UI；122浏览器/15工具/25 SSR和包版本通过，gzip1,376 bytes |

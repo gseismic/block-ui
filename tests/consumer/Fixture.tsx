@@ -14,6 +14,7 @@ import { GridFixture } from './GridFixture.js';
 import { DividerFixture } from './DividerFixture.js';
 import { ImageFixture } from './ImageFixture.js';
 import { AvatarFixture } from './AvatarFixture.js';
+import { BadgeFixture } from './BadgeFixture.js';
 
 function ControlPair({ id }: { id: string }) {
   return <div data-testid={id}><Button>保存</Button><Input aria-label={id} /></div>;
@@ -125,5 +126,6 @@ export function Fixture() {
     <DividerFixture />
     <ImageFixture />
     <AvatarFixture />
+    <BadgeFixture />
   </main>;
 }

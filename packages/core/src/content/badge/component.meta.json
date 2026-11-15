@@ -1,0 +1,10 @@
+{
+  "id": "C014",
+  "name": "Badge",
+  "layer": 2,
+  "domain": "content",
+  "entry": "block-ui/badge",
+  "css": "block-ui/badge/style.css",
+  "dependencies": [],
+  "budgetGzipBytes": 3072
+}

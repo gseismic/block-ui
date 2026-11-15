@@ -1,13 +1,13 @@
 # React 组件体系详细设计：场景、分层、组件契约与主题
 
 - 创建时间：2026-11-15 20:08（Asia/Shanghai）；文档时间统一使用该时区。
-- 更新时间：2026-11-16 04:49（Asia/Shanghai）；同步Avatar/v0.0.15，保留完整设计目录。
+- 更新时间：2026-11-16 05:20（Asia/Shanghai）；同步Badge/v0.0.16，保留完整设计目录。
 - 模型：Codex，环境说明基于 GPT-6；具体模型 ID 未知。
-- 分析版本：当前WORKTREE，基准完整提交 `f507f48f1f6b9c1465d425db39265b62308ab83c`；Avatar与版本/接线在工作区，其余十四件已提交。初次设计时无源码，双入口设计基于 `d831319c1f48224b5945c25495aa495b21653185`。用户AGENTS.md/GOAL.md保持原样。
+- 分析版本：当前WORKTREE，基准完整提交 `87e50cd7569fb595e95bcb822bb71b098525a492`；Badge与版本/接线在工作区，其余十五件已提交。初次设计时无源码，双入口设计基于 `d831319c1f48224b5945c25495aa495b21653185`。用户AGENTS.md/GOAL.md保持原样。
 - 需求依据：`GOAL.md:2`、`GOAL.md:4`；本次用户要求另起详细设计文件，覆盖所有主要场景、逐组件数据/代码职责/绘制偏好，并同时支持统一主题与实例属性覆盖。
 - 对应计划：[初次详细设计](../plans/PLAN-20261115-002-model-unknown-component-system-design.md)、[本次双入口修订与交接](../plans/PLAN-20261115-003-model-unknown-react-markdown-handoff.md)。
 - 配套设计：[分层与依赖设计](component-dependencies-20261115-overview.md)、[Markdown 声明与读写器协议](markdown-components-20261115-protocol.md)。本文定义普通 React 组件；协议文档定义可选声明适配，两者共享 UI 实现。文件中的路径与接口均为拟实施契约。
-- 状态：整体详细设计；C001 Button、C002 IconButton、C003 ButtonGroup、C004 Link、C005 Icon、C006 Text、C007 Heading、C008 Stack、C009 Grid、C010 Divider、C011 Card、C012 Image、C013 Avatar、C016 Input、C034 SearchField 已实现并自动化验证，其余 77 项仍是规格。第 9 节保留参考代码，实际源码和结果见第 14–27 节；不能把目录总数当成实现数量。
+- 状态：整体详细设计；C001 Button、C002 IconButton、C003 ButtonGroup、C004 Link、C005 Icon、C006 Text、C007 Heading、C008 Stack、C009 Grid、C010 Divider、C011 Card、C012 Image、C013 Avatar、C014 Badge、C016 Input、C034 SearchField 已实现并自动化验证，其余 76 项仍是规格。第 9 节保留参考代码，实际源码和结果见第 14–28 节；不能把目录总数当成实现数量。
 
 ## 1. 设计输入与范围
 
@@ -944,3 +944,9 @@ Button 默认忙碌图形使用覆盖定位保持尺寸；显式 loadingLabel �
 本次WORKTREE基准 `f507f48f1f6b9c1465d425db39265b62308ab83c`，包版本v0.0.15。Image复用、完整姓名/装饰模式、字素缩写与字号/尺寸见 `packages/core/src/content/avatar/Avatar.tsx:6`、`:17`、`:21`、`:23`、`:25`、`:26`；类型边界在 `packages/core/src/content/avatar/types.ts:5`。CSS导入/派生优先级和外框形状类见 `packages/core/src/content/avatar/style.css:1`、`:4`、`:14`，取舍见[Avatar设计](avatar-20261116-api.md)。
 
 四组独立例子见 `examples/basic/015-avatar.tsx:34`；字素/SSR、图像恢复/ref、尺寸/主题、真实触屏与宽窄屏见 `tests/browser/avatar.spec.ts:10`、`:27`、`:40`、`:60`、`:78`。114浏览器/15工具与16项SSR边界通过，Avatar含Image的完整gzip1,723 bytes、十五件组合9,178 bytes；形状绑定修复、触屏夹具前提与交付见[结果](../plans/PLAN-20261116-010-model-unknown-avatar-OUTCOME.md)。
+
+## 28. Badge 扩展（2026-11-16 05:20）
+
+本次WORKTREE基准 `87e50cd7569fb595e95bcb822bb71b098525a492`，版本v0.0.16。原生span/ref、text/count互斥、安全整数与零/阈值、视觉截断与完整辅助文本见 `packages/core/src/content/badge/Badge.tsx:6`、`:9`、`:10`、`:18`；联合类型见 `packages/core/src/content/badge/types.ts:6`，五色/三外观/尺寸与变量隔离见 `packages/core/src/content/badge/style.css:1`。接口取舍见[Badge设计](badge-20261116-api.md)。
+
+四组独立例子见 `examples/basic/016-badge.tsx:32`；原生/边界/完整文本、按钮名称/键盘、样式/长词/触屏及宽窄屏在 `tests/browser/badge.spec.ts:8`、`:21`、`:38`、`:47`、`:68`、`:81`。完整122浏览器/15工具/25 SSR及真实版本核验通过，Badge完整gzip1,376 bytes，十六件组合9,815 bytes；类型测试纠正与结果见[实施结果](../plans/PLAN-20261116-011-model-unknown-badge-OUTCOME.md)。

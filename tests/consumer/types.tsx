@@ -219,3 +219,22 @@ export const conflictingAvatarLabelledBy = <Avatar name="Ada" aria-labelledby="m
 export const arbitraryAvatarFallback = <Avatar name="Ada" fallback="其他" />;
 // @ts-expect-error 尺寸单一入口为size。
 export const arbitraryAvatarWidth = <Avatar name="Ada" width={48} />;
+
+
+import { Badge, type BadgeProps } from 'block-ui/badge';
+export const badgeProps: BadgeProps = { count: 123, maxCount: 99, size: 'sm', tone: 'primary', variant: 'outline', style: { '--bu-badge-radius': '4px' } };
+export const badge = <Badge {...badgeProps} ref={createRef<HTMLSpanElement>()} title="完整计数" />;
+export const richBadge = <Badge text={<>测试<strong>版</strong></>} />;
+export const optionalBadge = <Badge count={undefined} />;
+// @ts-expect-error text与count互斥。
+export const conflictingBadge = <Badge text="就绪" count={1} />;
+// @ts-expect-error 内容通过text或count，不增加第三套children入口。
+export const childBadge = <Badge>就绪</Badge>;
+// @ts-expect-error 计数使用数值。
+export const stringBadgeCount = <Badge count="123" />;
+// @ts-expect-error 删除不属于Badge能力。
+export const clickableBadge = <Badge text="就绪" removable />;
+// @ts-expect-error ref指向HTML span，不能是SVG节点。
+export const wrongBadgeRef = <Badge text="就绪" ref={createRef<SVGSVGElement>()} />;
+// @ts-expect-error 不接收原始HTML。
+export const rawBadgeHtml = <Badge dangerouslySetInnerHTML={{ __html: '就绪' }} />;

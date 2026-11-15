@@ -1,0 +1,41 @@
+.bu-badge {
+  --bu-badge-fg: initial;
+  --bu-badge-bg: initial;
+  --bu-badge-border: initial;
+  --bu-badge-radius: initial;
+  --_bu-badge-text: var(--bu-neutral-text, #334155);
+  --_bu-badge-solid: var(--bu-neutral-solid, #334155);
+  --_bu-badge-soft: var(--bu-neutral-soft, #f1f5f9);
+  --_bu-badge-on-solid: var(--bu-neutral-on-solid, #ffffff);
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-width: 20px;
+  min-height: 20px;
+  padding: 0 6px;
+  border: 1px solid var(--bu-badge-border, transparent);
+  border-radius: var(--bu-badge-radius, var(--bu-radius-full, 9999px));
+  background: var(--bu-badge-bg, var(--_bu-badge-soft));
+  color: var(--bu-badge-fg, var(--_bu-badge-text));
+  vertical-align: middle;
+  font-family: inherit;
+  font-size: var(--bu-font-size-caption, 12px);
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.bu-badge[data-tone="primary"] { --_bu-badge-text: var(--bu-primary-text, #1d4ed8); --_bu-badge-solid: var(--bu-primary-solid, #1d4ed8); --_bu-badge-soft: var(--bu-primary-soft, #eff6ff); --_bu-badge-on-solid: var(--bu-primary-on-solid, #ffffff); }
+.bu-badge[data-tone="success"] { --_bu-badge-text: var(--bu-success-text, #15803d); --_bu-badge-solid: var(--bu-success-solid, #15803d); --_bu-badge-soft: var(--bu-success-soft, #f0fdf4); --_bu-badge-on-solid: var(--bu-success-on-solid, #ffffff); }
+.bu-badge[data-tone="warning"] { --_bu-badge-text: var(--bu-warning-text, #92400e); --_bu-badge-solid: var(--bu-warning-solid, #92400e); --_bu-badge-soft: var(--bu-warning-soft, #fffbeb); --_bu-badge-on-solid: var(--bu-warning-on-solid, #ffffff); }
+.bu-badge[data-tone="danger"] { --_bu-badge-text: var(--bu-danger-text, #b91c1c); --_bu-badge-solid: var(--bu-danger-solid, #b91c1c); --_bu-badge-soft: var(--bu-danger-soft, #fef2f2); --_bu-badge-on-solid: var(--bu-danger-on-solid, #ffffff); }
+.bu-badge[data-variant="solid"] { background: var(--bu-badge-bg, var(--_bu-badge-solid)); color: var(--bu-badge-fg, var(--_bu-badge-on-solid)); }
+.bu-badge[data-variant="outline"] { background: var(--bu-badge-bg, transparent); border-color: var(--bu-badge-border, var(--_bu-badge-text)); }
+.bu-badge[data-size="md"] { min-width: 24px; min-height: 24px; padding-inline: 8px; font-size: 14px; }
+.bu-badge[data-size="lg"] { min-width: 28px; min-height: 28px; padding-inline: 10px; font-size: 16px; }
+.bu-badge[data-numeric] { font-variant-numeric: tabular-nums; }
+.bu-badge__content { min-width: 0; }
+.bu-badge__full-count { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }

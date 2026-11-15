@@ -3,6 +3,7 @@ import { Fixture } from './Fixture.js';
 import { Heading, type HeadingProps } from 'block-ui/heading';
 import { Grid, type GridProps } from 'block-ui/grid';
 import { Avatar } from 'block-ui/avatar';
+import { Badge, type BadgeProps } from 'block-ui/badge';
 
 // 真实安装包的 SSR 单元边界：非法 JS 输入不能变成 h7 或静默猜测层级。
 for (const invalid of [undefined, null, 0, 7, -1, 1.5, NaN, Infinity, '2']) {
@@ -22,5 +23,14 @@ for (const name of [undefined, null, '', '  ']) {
   try { renderToString(<Avatar name={name as unknown as string} />); }
   catch (error) { if (!(error instanceof TypeError) || !error.message.includes('Avatar.name')) throw error; rejected = true; }
   if (!rejected) throw new Error('Avatar未拒绝缺失或空白姓名。');
+}
+for (const props of [{ text: '就绪', count: 1 }, { text: 0, count: 0 }, { text: null, count: 1 }]) {
+  let rejected = false;
+  try { renderToString(<Badge {...props as unknown as BadgeProps} />); }
+  catch (error) { if (!(error instanceof TypeError) || !error.message.includes('Badge.text')) throw error; rejected = true; }
+  if (!rejected) throw new Error('Badge未拒绝同时指定两种内容。');
+}
+for (const count of [-1, 1.5, NaN, Infinity, Number.MAX_SAFE_INTEGER + 1, 0]) {
+  if (renderToString(<Badge count={count} />) !== '') throw new Error('Badge未省略无效或默认零计数。');
 }
 export const markup = renderToString(<Fixture />);
