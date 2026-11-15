@@ -12,6 +12,7 @@ import { HeadingFixture } from './HeadingFixture.js';
 import { StackFixture } from './StackFixture.js';
 import { GridFixture } from './GridFixture.js';
 import { DividerFixture } from './DividerFixture.js';
+import { ImageFixture } from './ImageFixture.js';
 
 function ControlPair({ id }: { id: string }) {
   return <div data-testid={id}><Button>保存</Button><Input aria-label={id} /></div>;
@@ -121,5 +122,6 @@ export function Fixture() {
     <StackFixture />
     <GridFixture />
     <DividerFixture />
+    <ImageFixture />
   </main>;
 }

@@ -181,3 +181,21 @@ export const childDivider = <Divider>内容</Divider>;
 export const physicalDividerPosition = <Divider labelPosition="left" />;
 // @ts-expect-error 不接受原始HTML内容。
 export const rawDividerHtml = <Divider dangerouslySetInnerHTML={{ __html: '内容' }} />;
+
+
+import { Image, type ImageProps } from 'block-ui/image';
+export const imageProps: ImageProps = { src: '/report.png', alt: '报告插图', width: 320, aspectRatio: 2, fit: 'contain', fallback: 0, style: { '--bu-image-radius': '12px' }, imageStyle: { objectPosition: 'left' } };
+export const image = <Image {...imageProps} ref={createRef<HTMLImageElement>()} loading="eager" srcSet="/small.png 1x, /large.png 2x" onLoad={event => event.currentTarget.decode()} />;
+export const decorativeImage = <Image src="/line.png" alt="" />;
+// @ts-expect-error 替代文本必须显式提供，装饰图使用空串。
+export const missingImageAlt = <Image src="/report.png" />;
+// @ts-expect-error 必须提供主图片地址。
+export const missingImageSource = <Image alt="报告" />;
+// @ts-expect-error 宽高为px数值，百分比由框架style传入。
+export const stringImageWidth = <Image src="/report.png" alt="报告" width="100%" />;
+// @ts-expect-error ref指向原生img而不是框架。
+export const frameImageRef = <Image src="/report.png" alt="报告" ref={createRef<HTMLSpanElement>()} />;
+// @ts-expect-error 裁切使用标准object-fit枚举。
+export const unknownImageFit = <Image src="/report.png" alt="报告" fit="stretch" />;
+// @ts-expect-error 不接收原始HTML内容。
+export const rawImageHtml = <Image src="/report.png" alt="报告" dangerouslySetInnerHTML={{ __html: '内容' }} />;

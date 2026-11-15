@@ -13,6 +13,7 @@ import 'block-ui/heading/style.css';
 import 'block-ui/stack/style.css';
 import 'block-ui/grid/style.css';
 import 'block-ui/divider/style.css';
+import 'block-ui/image/style.css';
 import 'block-ui/theme.css';
 
 hydrateRoot(document.getElementById('root')!, <Fixture />, {

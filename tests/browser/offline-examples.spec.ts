@@ -2,17 +2,17 @@ import { test, expect } from '@playwright/test';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-for(const name of ['button','input','card','search-field','icon-button','button-group','link','icon','text','heading','stack','grid','divider'] as const){
+for(const name of ['button','input','card','search-field','icon-button','button-group','link','icon','text','heading','stack','grid','divider','image'] as const){
   test(`${name} HTML 可直接离线打开和交互`,async({page,context})=>{
     const errors:string[]=[],network:string[]=[];
     page.on('pageerror',error=>errors.push(error.message));
     page.on('request',request=>{if(/^https?:/.test(request.url()))network.push(request.url());});
     await context.setOffline(true);
     await page.goto(pathToFileURL(resolve('examples/html/index.html')).href);
-    const label={button:'按钮与局部外观',input:'输入与原生表单',card:'卡片与内容分区','search-field':'搜索与表单组合','icon-button':'图标按钮与原生操作','button-group':'按钮组与动作集合',link:'链接与原生导航',icon:'图形与可访问名称',text:'正文与文本显示',heading:'标题语义与视觉层次',stack:'分组布局与响应式排列',grid:'网格列数与自动布局',divider:'分隔线与内容分组'}[name];
+    const label={button:'按钮与局部外观',input:'输入与原生表单',card:'卡片与内容分区','search-field':'搜索与表单组合','icon-button':'图标按钮与原生操作','button-group':'按钮组与动作集合',link:'链接与原生导航',icon:'图形与可访问名称',text:'正文与文本显示',heading:'标题语义与视觉层次',stack:'分组布局与响应式排列',grid:'网格列数与自动布局',divider:'分隔线与内容分组',image:'图片与失败恢复'}[name];
     await page.getByRole('link',{name:label}).click();
     expect(page.url()).toBe(pathToFileURL(resolve(`examples/html/${name}.html`)).href);
-    const groups={button:7,input:7,card:5,'search-field':6,'icon-button':5,'button-group':5,link:5,icon:5,text:5,heading:4,stack:5,grid:4,divider:4}[name];
+    const groups={button:7,input:7,card:5,'search-field':6,'icon-button':5,'button-group':5,link:5,icon:5,text:5,heading:4,stack:5,grid:4,divider:4,image:4}[name];
     await expect(page.locator('.example-comparison')).toHaveCount(groups);
     for (const code of await page.locator('.example-source code').all()) {
       await expect(code).not.toBeEmpty();
@@ -65,6 +65,11 @@ for(const name of ['button','input','card','search-field','icon-button','button-
       await expect(page.getByRole('heading',{name:'复核结论',level:3})).toHaveCSS('font-size','20px');
       await page.getByRole('button',{name:'展开标题'}).click();
       await expect(page.getByRole('button',{name:'收起标题'})).toHaveAttribute('aria-expanded','true');
+    }else if(name==='image'){
+      await page.getByRole('button',{name:'恢复图片',exact:true}).click();
+      await expect(page.getByRole('img',{name:'可恢复插图',exact:true})).toHaveJSProperty('naturalWidth',320);
+      await page.getByRole('button',{name:'阅读图注',exact:true}).click();
+      await expect(page.getByRole('status')).toHaveText('已阅读报告插图说明');
     }else if(name==='divider'){
       await page.getByRole('button',{name:'阅读下一段',exact:true}).click();
       await expect(page.getByRole('status')).toHaveText('已阅读下一段');

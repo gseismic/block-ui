@@ -1,0 +1,10 @@
+{
+  "id": "C012",
+  "name": "Image",
+  "layer": 2,
+  "domain": "content",
+  "entry": "block-ui/image",
+  "css": "block-ui/image/style.css",
+  "dependencies": [],
+  "budgetGzipBytes": 3072
+}

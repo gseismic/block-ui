@@ -71,6 +71,7 @@ function exampleIndex(offline=false){
    stack:['分组布局与响应式排列','组织内容和筛选行，体验断点、换行、语义及嵌套。'],
    grid:['网格列数与自动布局','按列数或最小项宽组织报告，体验响应式及嵌套。'],
    divider:['分隔线与内容分组','阅读分段报告，比较带字、垂直、装饰和主题。'],
+   image:['图片与失败恢复','查看报告插图，比较比例裁切、错误占位及原生加载。'],
   }[name];
   if(!information)throw new Error(`示例缺少目录说明：${name}`);
   const [label,description]=information;
@@ -135,6 +136,7 @@ const samples={
  Stack:'<Stack gap={8}><span>报告</span><span>摘要</span></Stack>',
  Grid:'<Grid columns={2}><span>收入</span><span>支出</span></Grid>',
  Divider:'<Divider label="报告分段" />',
+ Image:'<Image src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E" alt="报告插图" width={160} height={80} />',
 };
 function sample(component){
  const element=samples[component.name];
