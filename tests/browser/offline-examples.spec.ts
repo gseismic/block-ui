@@ -21,6 +21,9 @@ for(const name of ['button','input'] as const){
       await page.getByRole('button',{name:'生成报告'}).click();
       await expect(page.getByRole('status')).toHaveText('已提交：离线报告，收件人 offline@example.com');
     }
+    await page.getByRole('link',{name:'← 全部组件'}).click();
+    expect(page.url()).toBe(pathToFileURL(resolve('examples/html/index.html')).href);
+    await expect(page.getByRole('navigation',{name:'使用例子'})).toBeVisible();
     expect(errors).toEqual([]);
     expect(network).toEqual([]);
   });

@@ -1,15 +1,15 @@
-# basic：最少代码完成常见网页任务
+# basic：独立运行的组件使用与样式示例
 
 - 创建时间：2026-11-15 21:50（Asia/Shanghai）。
 - 模型：Codex，基于 GPT-6，具体模型 ID 未知。
-- 范围：组件代码基准 `106580f3111d0c891d79183a60e4bc8ec5fb833d`；当前示例入口修订为 WORKTREE（基准 `585d0a8736b41d592b64d4129d98ce7f11d903ca`，更新于 2026-11-15 22:41）。示例继续遵循 library-examples-zh。
+- 范围：组件代码基准 `106580f3111d0c891d79183a60e4bc8ec5fb833d`；当前样式分组修订为 WORKTREE（基准 `06b3f8c11e28e7c21ca4dd2a2cb2d72a5145528b`，更新于 2026-11-15 23:00）。示例继续遵循 library-examples-zh；根据用户要求在独立页面展示更多样式。
 
-当前只保留两个不同任务的完整例子；不为每种颜色或尺寸复制示例。两份源码互相独立，只导入本库公开入口及 React/ReactDOM，无需先运行另一例。
+当前只保留两个不同任务的完整例子；不为每种颜色或尺寸复制文件。每页先提供常用交互，再按外观、尺寸、状态、主题等分组比较样式，宽屏两栏、窄屏单栏。两份源码互相独立，只导入本库公开入口及 React/ReactDOM，无需先运行另一例。首页只提供组件链接，页面顶部“全部组件”可返回目录。
 
 | 顺序 | 任务与入口 | 关键用法 | 预期结果 |
 | --- | --- | --- | --- |
-| 1 | [001-button.tsx](001-button.tsx) | 默认 Button、原生 onClick、当前实例 style | 两个按钮均增加刷新次数；紫色/14px 圆角只影响指定按钮 |
-| 2 | [002-input.tsx](002-input.tsx) | 受控报告名称、非受控邮箱、label/required/email、原生 FormData、Button submit | 合法输入提交后显示报告名称与邮箱；非法邮箱走浏览器校验 |
+| 1 | [001-button.tsx](001-button.tsx) | 四种外观、五种语义颜色、三档尺寸、加载切换、图标/宽度、主题与局部 style | 可用样式按钮增加刷新计数；加载/禁用阻止激活；局部外观不影响相邻按钮 |
+| 2 | [002-input.tsx](002-input.tsx) | 原生表单及 reset、三种外观/尺寸、只读/禁用/错误、常见输入类型、主题与局部外观 | 合法输入提交后显示报告名称与邮箱；非法邮箱走浏览器校验；展示字段不进入主表单 |
 
 文件名以三位顺序号表示本 basic 组的阅读顺序；尚无其他组，不提前创建空目录。以后新增场景保持现有文件路径，通过索引调整推荐顺序即可。
 
@@ -47,5 +47,7 @@ pnpm demo
 `pnpm verify` 已对安装包完成类型和浏览器验证，并分别打开 `/button`、`/input` 执行操作；依据 `tests/browser/button.spec.ts:28`、`tests/browser/input.spec.ts:50`。当前 Playwright 配置使用系统 Google Chrome，运行自动浏览器测试需要已安装该浏览器；手工打开例子不依赖 Playwright。
 
 新增两个离线测试通过 file:// 读取本地索引和例子，在 offline context 中实际点击/填写/提交，并确认无 HTTP(S) 请求或页面错误，依据 `tests/browser/offline-examples.spec.ts:5`。两种运行方式共用原始 TSX 和真实安装库，避免维护第二套 HTML 组件逻辑。
+
+样式分组回归验证宽屏两栏、窄屏一栏与返回目录，覆盖按钮加载/恢复、表单校验/重置及展示字段隔离，见 `tests/browser/grouped-examples.spec.ts:3`、`tests/browser/grouped-examples.spec.ts:30`、`tests/browser/grouped-examples.spec.ts:49`；离线返回目录见 `tests/browser/offline-examples.spec.ts:24`。最新验证结果见[分组示例结果](../../docs/plans/PLAN-20261115-012-model-unknown-grouped-examples-OUTCOME.md)。
 
 示例没有 Markdown JSON 接口，因为适配 runtime 尚未实现。协议中的作者示例可以阅读[Markdown 设计](../../docs/design/markdown-components-20261115-protocol.md)，不能假装它们已可通过当前库直接执行。

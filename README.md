@@ -1,6 +1,6 @@
 # block-ui
 
-文档更新：2026-11-15 22:47（Asia/Shanghai）；Codex（基于 GPT-6，具体模型 ID 未知）。本次示例首页与测试页分离属 WORKTREE，基准 `585d0a8736b41d592b64d4129d98ce7f11d903ca`，范围与验证见[修复结果](docs/plans/PLAN-20261115-011-model-unknown-demo-home-OUTCOME.md)。
+文档更新：2026-11-15 23:00（Asia/Shanghai）；Codex（基于 GPT-6，具体模型 ID 未知）。本次独立示例样式分组属 WORKTREE，基准 `06b3f8c11e28e7c21ca4dd2a2cb2d72a5145528b`，范围与验证见[分组示例结果](docs/plans/PLAN-20261115-012-model-unknown-grouped-examples-OUTCOME.md)。
 
 独立导入的 React 组件库样板。普通网页使用传统 React API；Markdown 声明适配有独立设计，尚未实现。完整设计覆盖 92 项组件，当前已交付 Button、Input 两件样板和可扩展工程结构。
 
@@ -34,6 +34,8 @@ function QueryField() {
 ```
 
 完整例子按常见任务排列，源文件互不依赖，均有准备/运行/预期说明：
+
+首页作为组件目录提供链接；每个独立示例先展示常用交互，再按外观、尺寸、状态和主题等分为六组，宽屏两栏、窄屏单栏。页面顶部可返回目录。
 
 | 使用任务 | 源文件 | 仓库演示地址 |
 | --- | --- | --- |
@@ -74,6 +76,6 @@ pnpm check
 
 ## 当前验证与扩展入口
 
-当前验证通过：12 项工具测试、15 项 Chrome 浏览器测试、真实 tgz 安装、消费类型、SSR/hydration、目录与源码依赖检查；`pnpm verify` 可重跑完整链路。完整单入口 JS+CSS gzip：Button **1,727 bytes**、Input **1,103 bytes**；组合 **2,276 bytes**。React peer 外置，gzip level 9；测量与隔离检查见 `scripts/verify-consumer.mjs:75`，组件结果见[阶段 009](docs/plans/PLAN-20261115-009-model-unknown-review-fixes-OUTCOME.md)，服务启动结果见[阶段 010](docs/plans/PLAN-20261115-010-model-unknown-demo-port-conflict-OUTCOME.md)，示例入口与最新回归见[阶段 011](docs/plans/PLAN-20261115-011-model-unknown-demo-home-OUTCOME.md)。
+当前验证通过：12 项工具测试、19 项 Chrome 浏览器测试、真实 tgz 安装、消费类型、SSR/hydration、目录与源码依赖检查；`pnpm verify` 可重跑完整链路。完整单入口 JS+CSS gzip：Button **1,727 bytes**、Input **1,103 bytes**；组合 **2,276 bytes**。React peer 外置，gzip level 9；测量与隔离检查见 `scripts/verify-consumer.mjs:75`，组件结果见[阶段 009](docs/plans/PLAN-20261115-009-model-unknown-review-fixes-OUTCOME.md)，示例入口见[阶段 011](docs/plans/PLAN-20261115-011-model-unknown-demo-home-OUTCOME.md)，分组示例与最新回归见[阶段 012](docs/plans/PLAN-20261115-012-model-unknown-grouped-examples-OUTCOME.md)。
 
 当前仅验证 React 19.3.1/TypeScript 5.9.3/Chrome 150；peer 范围为 React 19，其他版本及浏览器尚无测试矩阵。未实现 Card/SearchField、Markdown runtime、图表或高层区块。新增组件请从[扩展指南](CONTRIBUTING.md)和两件样板开始，不要求为未用的层创建框架。

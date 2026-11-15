@@ -20,3 +20,5 @@
 | 2026-11-15 22:34 | [示例端口冲突修复](PLAN-20261115-010-model-unknown-demo-port-conflict.md)；[结果](PLAN-20261115-010-model-unknown-demo-port-conflict-OUTCOME.md) | 已完成 | 12 项工具测试通过；实际 demo 遇占用后自动启动，两个示例及资源正常，原服务保留 |
 | 2026-11-15 22:40 | [示例首页与测试页分离](PLAN-20261115-011-model-unknown-demo-home.md) | 进行中 | 已确认根地址误展示消费测试夹具；沿用已有索引结构提供清楚的例子入口，测试迁至独立路径 |
 | 2026-11-15 22:47 | [示例首页与测试页分离](PLAN-20261115-011-model-unknown-demo-home.md)；[结果](PLAN-20261115-011-model-unknown-demo-home-OUTCOME.md) | 已完成 | 首页保留独立使用例子导航，测试迁至 /fixture；12 项工具、15 项浏览器与真实消费验证通过，桌面/窄屏入口已检查 |
+| 2026-11-15 22:50 | [独立示例样式分组](PLAN-20261115-012-model-unknown-grouped-examples.md)；[设计](../design/examples-20261115-grouped-styles.md) | 进行中 | 用户确认首页保留目录职责；两个独立示例页增加外观、尺寸、状态及主题分组，宽屏分栏 |
+| 2026-11-15 23:00 | [独立示例样式分组](PLAN-20261115-012-model-unknown-grouped-examples.md)；[结果](PLAN-20261115-012-model-unknown-grouped-examples-OUTCOME.md) | 已完成 | 两页各六组样式，宽屏两栏/窄屏单栏，首页保留导航；12 项工具、19 项浏览器、真实消费与断网 HTML 验证通过 |

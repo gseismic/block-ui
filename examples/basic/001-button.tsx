@@ -1,5 +1,5 @@
-// 用途：普通网页的刷新操作，默认主题与局部外观共存。
-// 仓库运行：pnpm demo，然后打开 http://127.0.0.1:4173/button。
+// 用途：分组比较按钮的外观、尺寸、状态和主题，保留可操作的刷新场景。
+// 仓库运行：在仓库根执行 pnpm install、pnpm demo，打开终端打印地址下的 /button。
 // 离线 HTML：pnpm examples:build 后双击 examples/html/button.html。
 // 独立运行：安装本库打包文件、React/ReactDOM，在 TSX 项目提供 #root 并以此文件为入口。
 // 预期：点击增加刷新次数；紫色例外不改变旁边的默认按钮；无需后端或 Provider。
@@ -7,18 +7,141 @@ import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Button } from 'block-ui/button';
 import 'block-ui/button/style.css';
+import 'block-ui/theme.css';
+
+// 页面样式留在本文件，使本例无需读取其他例子或共享展示框架。
+const pageStyles = `
+  body { margin: 0; background: #f8fafc; }
+  .example-page { box-sizing: border-box; max-width: 1120px; margin: auto; padding: 40px 24px 64px; font: 16px/1.5 system-ui, sans-serif; background: transparent; }
+  .example-back { display: inline-flex; align-items: center; min-height: 44px; color: #475569; font-size: 14px; text-underline-offset: 4px; }
+  .example-header { margin: 24px 0 32px; }
+  .example-header h1 { margin: 8px 0; font-size: 32px; line-height: 1.25; }
+  .example-kicker { margin: 0; color: #475569; font-size: 12px; }
+  .example-description { margin: 8px 0 24px; color: #475569; font-size: 14px; }
+  .example-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+  .example-panel { min-width: 0; padding: 24px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; }
+  .example-panel h2 { margin: 0; font-size: 24px; }
+  .example-feature { margin-bottom: 24px; border-color: #cbd5e1; }
+  .example-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .example-samples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .example-label { display: block; margin-bottom: 8px; color: var(--bu-muted, #475569); font-size: 14px; }
+  .example-result { margin: 16px 0 0; padding: 12px 16px; color: #334155; background: #f1f5f9; border-radius: 8px; font-size: 14px; }
+  .example-toggle { display: flex; align-items: center; gap: 8px; width: fit-content; min-height: 44px; margin-top: 16px; font-size: 14px; }
+  .example-stack { display: grid; gap: 24px; }
+  .example-theme { padding: 16px; border: 1px solid #cbd5e1; border-radius: 8px; }
+  @media (max-width: 760px) {
+    .example-page { padding: 24px 16px 40px; }
+    .example-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+`;
+
+const variants = [
+  ['solid', '实心按钮'], ['soft', '柔和按钮'], ['outline', '描边按钮'], ['ghost', '文字按钮'],
+] as const;
+const tones = [
+  ['primary', '主要操作'], ['neutral', '次要操作'], ['success', '成功操作'],
+  ['warning', '警告操作'], ['danger', '危险操作'],
+] as const;
+const arrowIcon = <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 8h10M9 4l4 4-4 4" /></svg>;
 
 function Example() {
   const [count, setCount] = useState(0);
+  const [busy, setBusy] = useState(false);
   const refreshReport = () => setCount(value => value + 1);
-  return <main style={{ maxWidth: 560, margin: '64px auto', padding: 24, fontFamily: 'system-ui' }}>
-    <h1>报告操作</h1>
-    <p>两个按钮共享默认样式，也允许单独指定外观。</p>
-    <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-      <Button onClick={refreshReport}>刷新报告</Button>
-      <Button variant="outline" style={{ color: '#6d28d9', borderRadius: 14 }} onClick={refreshReport}>自定义外观</Button>
+  return <main className="example-page" data-bu-theme="light">
+    <style>{pageStyles}</style>
+    <a className="example-back" href="./index.html">← 全部组件</a>
+    <header className="example-header">
+      <p className="example-kicker">Button · 操作</p>
+      <h1>按钮与局部外观</h1>
+      <p className="example-description">从常用操作开始，按组比较外观、颜色与交互状态。</p>
+    </header>
+
+    <section className="example-panel example-feature" aria-labelledby="button-try">
+      <h2 id="button-try">快速试用</h2>
+      <p className="example-description">点击“刷新报告”或下方可用的样式按钮，查看计数变化。</p>
+      <div className="example-row">
+        <Button onClick={refreshReport}>刷新报告</Button>
+        <Button variant="outline" tone="neutral" onClick={() => setCount(0)}>清零计数</Button>
+      </div>
+      <p className="example-result" role="status">已请求刷新 {count} 次</p>
+    </section>
+
+    <div className="example-grid">
+      <section className="example-panel" aria-labelledby="button-variants">
+        <h2 id="button-variants">外观</h2>
+        <p className="example-description">同一主色的四种表达，按操作的重要程度选择。</p>
+        <div className="example-samples">
+          {variants.map(([variant, label]) => <div key={variant}>
+            <span className="example-label">{variant}</span>
+            <Button variant={variant} onClick={refreshReport}>{label}</Button>
+          </div>)}
+        </div>
+      </section>
+
+      <section className="example-panel" aria-labelledby="button-tones">
+        <h2 id="button-tones">语义颜色</h2>
+        <p className="example-description">主要、次要与结果提示，颜色和文字共同表达含义。</p>
+        <div className="example-row">
+          {tones.map(([tone, label]) => <Button key={tone} tone={tone} onClick={refreshReport}>{label}</Button>)}
+        </div>
+      </section>
+
+      <section className="example-panel" aria-labelledby="button-sizes">
+        <h2 id="button-sizes">尺寸</h2>
+        <p className="example-description">小、中、大三档，适配紧凑工具栏到主要行动。</p>
+        <div className="example-row">
+          <Button size="sm" onClick={refreshReport}>小尺寸</Button>
+          <Button size="md" onClick={refreshReport}>默认尺寸</Button>
+          <Button size="lg" onClick={refreshReport}>大尺寸</Button>
+        </div>
+      </section>
+
+      <section className="example-panel" aria-labelledby="button-states">
+        <h2 id="button-states">交互状态</h2>
+        <p className="example-description">加载时阻止重复操作，可以保留原文案或显示提示。</p>
+        <div className="example-row">
+          <Button loading={busy} onClick={refreshReport}>加载示例</Button>
+          <Button disabled>禁用按钮</Button>
+          <Button loading loadingLabel="正在保存">保存</Button>
+        </div>
+        <label className="example-toggle"><input type="checkbox" checked={busy} onChange={event => setBusy(event.currentTarget.checked)} />显示加载状态</label>
+      </section>
+
+      <section className="example-panel" aria-labelledby="button-icons">
+        <h2 id="button-icons">图标与宽度</h2>
+        <p className="example-description">图标可放在文字前后；整行按钮适合空间明确的区域。</p>
+        <div className="example-stack">
+          <div className="example-row">
+            <Button icon={arrowIcon} onClick={refreshReport}>前置图标</Button>
+            <Button icon={arrowIcon} iconPosition="end" variant="outline" onClick={refreshReport}>后置图标</Button>
+          </div>
+          <Button fullWidth onClick={refreshReport}>整行按钮</Button>
+        </div>
+      </section>
+
+      <section className="example-panel" aria-labelledby="button-themes">
+        <h2 id="button-themes">主题与局部外观</h2>
+        <p className="example-description">主题协调一片区域，局部外观只改变指定的按钮。</p>
+        <div className="example-stack">
+          <div className="example-theme" data-bu-theme="light">
+            <span className="example-label">浅色主题</span>
+            <div className="example-row"><Button variant="outline" onClick={refreshReport}>浅色描边</Button><Button variant="soft" onClick={refreshReport}>浅色柔和</Button></div>
+          </div>
+          <div className="example-theme" data-bu-theme="dark">
+            <span className="example-label">深色主题</span>
+            <div className="example-row"><Button variant="outline" onClick={refreshReport}>深色描边</Button><Button variant="soft" onClick={refreshReport}>深色柔和</Button></div>
+          </div>
+          <div>
+            <span className="example-label">局部颜色与圆角</span>
+            <div className="example-row">
+              <Button variant="outline" style={{ color: '#6d28d9', borderRadius: 14 }} onClick={refreshReport}>自定义外观</Button>
+              <Button tone="neutral" style={{ borderRadius: 999 }} onClick={refreshReport}>胶囊按钮</Button>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
-    <p role="status">已请求刷新 {count} 次</p>
   </main>;
 }
 const container = document.getElementById('root');
