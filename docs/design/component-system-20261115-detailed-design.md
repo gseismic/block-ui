@@ -1,21 +1,23 @@
 # React 组件体系详细设计：场景、分层、组件契约与主题
 
 - 创建时间：2026-11-15 20:08（Asia/Shanghai）；文档时间统一使用该时区。
-- 更新时间：2026-11-15 20:26（Asia/Shanghai）。
+- 更新时间：2026-11-15 21:16（Asia/Shanghai）。
 - 模型：Codex，环境说明基于 GPT-6；具体模型 ID 未知。
-- 分析版本：`WORKTREE`。建立时仓库无提交、无源码、无基准 commit hash。相关未跟踪内容：`AGENTS.md`、`GOAL.md`、`docs/plans/`、`docs/design/`。
+- 分析版本：`WORKTREE`；本次基准提交 `d831319c1f48224b5945c25495aa495b21653185`。建立时尚无提交；本次修改本文、依赖设计和待实施计划，新增 Markdown 协议设计及交接。用户未跟踪的 `AGENTS.md`、`GOAL.md` 保持原样。仍无源码。
 - 需求依据：`GOAL.md:2`、`GOAL.md:4`；本次用户要求另起详细设计文件，覆盖所有主要场景、逐组件数据/代码职责/绘制偏好，并同时支持统一主题与实例属性覆盖。
-- 对应计划：[详细设计计划](../plans/PLAN-20261115-002-model-unknown-component-system-design.md)。
-- 前置设计：[分层与依赖设计](component-dependencies-20261115-overview.md)。本文细化其五层和包边界；公共接口以本文为后续实现依据，尤其明确 data/ui 的划分和原生属性适配。两份文档均不是已实现功能说明。
+- 对应计划：[初次详细设计](../plans/PLAN-20261115-002-model-unknown-component-system-design.md)、[本次双入口修订与交接](../plans/PLAN-20261115-003-model-unknown-react-markdown-handoff.md)。
+- 配套设计：[分层与依赖设计](component-dependencies-20261115-overview.md)、[Markdown 声明与读写器协议](markdown-components-20261115-protocol.md)。本文定义普通 React 组件；协议文档定义可选声明适配，两者共享 UI 实现。文件中的路径与接口均为拟实施契约。
 - 状态：详细设计；组件代码目录、接口及预算均为拟实施契约。文中少量 React 代码用于表达实现方式，不表示完整组件库已存在。
 
 ## 1. 设计输入与范围
 
-已确认的需求：独立自包含 React 组件；尽量少依赖和小体积导入；未来支持数百至数千组件；覆盖后台、一般 Web、金融业务、消费与移动场景；本次逐组件设计接口和实现职责，附代表性代码；统一主题，同时允许某个实例单独覆盖颜色、圆角等属性。
+已确认的需求：独立自包含 React 组件；尽量少依赖和小体积导入；未来支持数百至数千组件；覆盖后台、一般 Web、金融业务、消费与移动场景；逐组件设计接口和实现职责，附代表性代码；统一主题，同时允许某个实例单独覆盖颜色、圆角等属性。普通网页直接使用传统 React API；同时用于 LLM 生成的 Markdown，通过用户自控的 `plugin-xxx` 代码围栏解析与 React 渲染接入基于 live-markdown 的读写器。简单组件默认写法短，复杂需求逐步展开。
 
 本文所有未由用户直接指定的具体选择均为 **[设计假设]**，供后续产品验证：采用 Web/响应式 React，移动场景指移动浏览器而非 React Native；中文文案为例，接口允许本地化；组件不内置请求、交易或支付服务；首版使用普通 DOM/SVG，重绘制引擎独立交付。覆盖场景不代表第一阶段实现整个目录。
 
-“一个定义好的组件”由三项主体构成：**Data 数据契约 + View UI 代码 + UIOptions 绘制偏好**。另需明确事件、受控状态、无障碍、依赖与样式入口，才能在工程中安全组合。主题和实例覆盖都作用于 UIOptions 及其 tokens，不篡改 Data。
+“一个定义好的组件”仍包括 **内容/值模型 + View UI 代码 + 绘制偏好**，另有状态、事件、无障碍、依赖和样式入口。这是设计分类，不意味着所有 React props 都必须包进 `data` 与 `ui`。Button 用 children/onClick/variant，Input 用 value/onChange，Table 用 rows/columns；复杂图表可用有实际含义的 data/encoding。Markdown 作者接口才以可序列化字段表达其中一个受约束的子集，适配器负责映射到正常 React props。
+
+核心定位是可独立使用的 React UI 库。声明协议是额外入口；普通网页不需要安装或了解解析器、schema、动作 registry 和 live-markdown。本文取代早期强制 data/ui 包装的设计，尚无已发布 API 或存量组件需要迁移。
 
 ## 2. 从真实任务推导组件
 
@@ -71,26 +73,34 @@ L0/L1 不是必须给使用者增加的包装组件。以下能力按真实需�
 
 ## 4. 统一的组件定义
 
-### 4.1 数据、绘制偏好与行为分开
+### 4.1 按受众区分接口，按语义区分内容
 
 | 部分 | 装什么 | 不装什么 |
 | --- | --- | --- |
-| `data: XData` | 文本、记录、选项、当前业务值、稳定 key、格式所需币种/时区 | React 代码、回调、颜色、网络客户端 |
-| `ui?: XUIOptions` | 变体、尺寸、密度、排列、对齐、绘制格式、局部颜色/圆角覆盖 | 请求地址、权限判断、删除逻辑、受控状态 |
+| 内容/值 props | children、label、rows、items、value、币种/时区；根据组件语义选名 | 不为追求形式一致而强制包进 data |
+| 配置/绘制 props | variant、size、density、columns、encoding 等各有明确含义的配置 | 不把业务行为、权限与运行时状态放进视觉配置 |
 | `View` | 语义 DOM、状态映射、事件处理、样式类与可访问性 | 自动联网、全库注册、隐式业务状态 |
 | 顶层状态/行为 props | disabled、loading、open/defaultOpen、selectionMode、事件回调 | 同一个值的第二份来源 |
-| `slots` | ReactNode 内容或有明确签名的局部 renderer | 可序列化 data 内的函数、任意执行脚本 |
+| 内容与局部 renderer | children、icon、header、footer、renderItem、renderCell 等具名 ReactNode/函数 | 不为了可序列化限制普通网页使用 React 能力 |
 | `className/style/ref` | 根节点扩展、普通 CSS 最后覆盖、原生节点引用 | 不受约束的任意内部 DOM 选择器承诺 |
 
-例如 Button 的标签属于 data，外观为 ui.variant，禁用和加载为顶层状态，点击为 onClick；DataTable 的行与列描述属于 data，选中 key 是受控值，紧凑行距属于 ui.density，是否允许多选是 selectionMode。不能通过改变 ui 来改变数据、授权或业务操作。
+Button 内容用 children，外观用 variant/tone/size，状态用 disabled/loading，激活用原生 onClick。DataTable 的 rows 是业务记录，columns 是字段到单元格的映射，sort/selectedKeys 是运行时状态，density 是绘制偏好，selectionMode 是交互能力。这些字段可以同处 props 顶层，语义上仍分开；无需通过嵌套才能表达边界。
 
-默认 Data 是可序列化结构，便于保存与生成；JSX、函数和文件对象放在 slots/回调/明确的运行时参数。FileUpload 的持久数据是文件元信息，用户选择产生的 `File[]` 通过事件交给宿主，不假装 File 是 JSON。
+React API 允许 ReactNode、回调、泛型 Row、renderCell 和 File 对象。只有 Markdown 作者格式必须是可序列化数据：label 映射到 children，action 映射为宿主处理器，单元格 renderer 只允许已注册的格式名。协议不能从 JSX 的任意 props 自动生成可靠 schema，必须为每类组件设计精选子集。
 
-可序列化不等于应该持久化：密码、一次性验证码等仅在必要的内存状态中存在，不因采用 Data 模型而进入组件目录、日志或持久配置。
+| 接口 | 受众 | 最短 Button | 复杂度和兼容边界 |
+| --- | --- | --- | --- |
+| React 公开 API | 普通网页开发者 | `<Button onClick={refreshReport}>刷新报告</Button>` | 传统 props、函数、children、ref、原生属性；库版本管理 |
+| Markdown 作者 API | 人和 LLM | `{"label":"刷新报告","action":"refreshReport"}` | 围栏已选类型；ui/action 对象等按需增加；声明协议版本管理 |
+| 适配内部 API | 解析、校验、渲染模块 | 已校验的 descriptor + 宿主上下文 | 内部携带类型、稳定身份、版本、来源、状态和动作绑定；不要求作者照抄 |
+
+图表的借鉴价值在于区分数据、字段映射和绘制选择。[ECharts dataset](https://echarts.apache.org/handbook/en/concepts/dataset/) 与 [Vega-Lite specification](https://vega.github.io/vega-lite/docs/spec.html) 可用于理解这类分离；本项目不把任何图表库的整份 option 作为所有 UI 的共同 API。Button、表单、导航、图表各有不同的领域模型；共同统一的是主题、依赖、状态约定和适配生命周期。
+
+可序列化不等于应该持久化：密码、一次性验证码等仅在必要的内存状态中存在，不因适配支持 JSON 而进入文档、日志或持久配置。
 
 ### 4.2 基础类型与统一约定
 
-下列是设计类型，不是运行时对象注册机制。`ui` 类型按组件明确列出字段，禁止任意字符串索引吞掉拼写错误。
+下列是共享语义的设计类型，不是强制公共包装或运行时注册机制。各组件 Props 和声明 UI 类型分别列出支持字段；禁止通用 any 或任意字符串索引吞掉拼写错误。
 
 ```ts
 type Key = string;
@@ -108,29 +118,29 @@ type SurfaceOverride = {
   color?: string; background?: string; borderColor?: string;
   radius?: Radius; shadow?: "none" | "sm" | "md" | "lg";
 };
-type InstanceOverrides = SurfaceOverride & {
-  hover?: SurfaceOverride; active?: SurfaceOverride;
-  disabled?: SurfaceOverride; focusRingColor?: string;
+type ComponentAppearance = SurfaceOverride & {
+  states?: { hover?: SurfaceOverride; active?: SurfaceOverride; disabled?: SurfaceOverride };
+  focusRingColor?: string;
 };
-type CommonUI = { overrides?: InstanceOverrides };
-// 每个 XUIOptions 按需增加 size、variant 等，并声明真正支持的字段。
+// 这是语义词汇；React 接口以 props/style、必要的具名部位提供能力。
+// 作者 ButtonUI 在自己的适配模块定义，不进入核心 ButtonProps。
 ```
 
 - 列表 key 使用稳定业务 ID，禁止以数组下标维持跨排序选择。数字字段注明单位，百分比统一以 ratio 表示 0–1；缺失值为 null，零是有效值。
 - 金融精确值使用 DecimalString，不在绘制组件内把字符串强制转成浮点数做结算；整数计数可使用 number。绘制格式不修改提交值。
 - value 与 defaultValue 互斥；checked 与 defaultChecked、open 与 defaultOpen、selectedKeys 与 defaultSelectedKeys 同理。首版受控/非受控模式在生命周期内固定；只读受控值需显式 readOnly，交互受控值需回调。
-- 原生 Input/Checkbox 等保留原生事件语义和原生约束，模型值集中在 data；对应原生顶层 value/defaultValue 等从 props 类型中排除，避免双来源。`onChange` 接原生 React 事件，组合组件的 `onValueChange` 接业务值。React 对受控输入的约束见 [官方 input 文档](https://react.dev/reference/react-dom/components/input)。
+- 原生 Input/Checkbox 等保留顶层 value/defaultValue、checked/defaultChecked、原生事件和约束；不另设 data.value。`onChange` 接原生 React 事件，组合组件的 `onValueChange` 接业务值。视觉尺寸命名 `controlSize` 以避开原生 Input/Select 的数字 size；Button 无该原生冲突，可用 size。React 对受控输入的约束见 [官方 input 文档](https://react.dev/reference/react-dom/components/input)。
 - 回调描述用户意图，不自动等待 Promise 或默认发请求；宿主管理 loading、错误与结果。涉及提交或删除的区块必须显式回调才能执行。
 - 集合异步状态由 loadState 管理，空态由 ready 且 items 为空派生；已有数据刷新时保留内容，用 isRefreshing 标记；失败但有旧数据时保留旧内容并展示错误/过期提示。
 - `undefined` 表示采用默认/继承值；覆盖对象中的 null 无特殊“清空”语义。数组整体替换；明确嵌套字段逐字段合并，不递归合并任意用户对象。
 
 ### 4.3 文件和发布单元
 
-每个目录条目对应 `{Name}Data`、`{Name}UIOptions`、`{Name}Props` 和 `{Name}`。拟定文件结构：
+每项必须导出 `{Name}` 和 `{Name}Props`。复杂数据模型按业务语义命名，如 TableColumn、Metric、QuoteSnapshot；只有独立复用有价值时才导出模型类型，不为 Button 人为制造 ButtonData。目录中 XData 的缩写只是模型说明，交叉引用在实现时改成已命名的数据类型。作者 schema/type 属于可选适配包，不能成为核心组件的类型依赖。拟定结构：
 
 ```text
 packages/<package>/src/<domain>/<kebab-name>/
-  types.ts          # data、ui、props、事件及插槽契约
+  types.ts          # 正常 React props、必要模型、事件与具名内容接口
   <Name>.tsx        # UI 实现，只有本组件需要的 import
   style.css         # 自身样式及必要子组件样式引用
   index.ts          # 明确的公共导出
@@ -138,21 +148,21 @@ packages/<package>/src/<domain>/<kebab-name>/
   <Name>.test.tsx   # 有价值的行为验证
 ```
 
-下文每项的“代码”指定该文件渲染什么和负责什么；完整路径按此规则生成，所有路径均是拟建路径。简单组件不会为了统一结构额外执行通用 `defineComponent()` 工厂。全目录元数据仅用于文档、依赖分析与构建，不提供隐式加载全部组件的运行时 registry。
+下文每项的“代码”指定该文件渲染什么和负责什么；完整路径按此规则生成，所有路径均是拟建路径。简单组件不经过通用 defineComponent 工厂。全目录元数据仅用于文档、依赖分析与构建；Markdown 可建立宿主显式挑选的小 registry，不能自动导入全目录。具体适配包文件结构与 schema 版本见协议设计。
 
 ## 5. 主题与实例覆盖：统一但不僵硬
 
 ### 5.1 四级设计变量与覆盖顺序
 
-采用原始 tokens → 语义 tokens → 组件样式规则 → 实例覆盖。正常样式优先级为：库默认值 < 当前主题/嵌套主题 < 显式 ui 偏好 < ui.overrides（含具体部位）< 根元素 style。className 按正常 CSS 层叠参与；库不使用 `!important`，不承诺外部任意 `!important` 能被普通配置覆盖。
+采用原始 tokens → 语义 tokens → 组件样式规则 → 实例覆盖。有限绘制 props 选择组件规则；CSS 变量以“组件默认值 < 当前主题/嵌套主题 < 实例变量”解析；普通 style 的具体 CSS 属性遵循行内样式优先级。className 按正常 CSS 层叠参与，不能与 style/CSS 变量简单写成任意情况下都成立的全序。库不使用 `!important`。Markdown ui 映射到相同 props 和实例变量，不另外运行一套主题系统。
 
 | 级别 | 内容 | 作用范围 |
 | --- | --- | --- |
 | 原始 tokens | 调色板、字阶、间距、圆角等级 | 主题编译输入 |
 | 语义 tokens | surface、text、border、primary、danger、focus、market-up/down | 当前主题区域及其子树 |
 | 组件规则 | Button 各变体、Input 边框、Card 面板、Table 选中行 | 某类组件 |
-| 实例 ui | 当前组件的 variant、size、density 等 | 当前实例 |
-| 实例 overrides | 当前颜色、背景、边框、圆角、各状态覆盖 | 当前实例的指定部位 |
+| 实例绘制 props | 当前组件的 variant、size/controlSize、density 等 | 当前实例 |
+| 实例样式 | style/className、公开的组件变量、必要的部位样式 | 当前实例的指定部位；作者侧入口为 ui |
 
 主题以 CSS 自定义属性为主，根容器用 class/data 属性选择主题，可嵌套局部主题。基础组件 CSS 自带同一套 token 默认值，无主题文件仍可用；主题样式是可选入口，所有组件不依赖运行时 ThemeProvider。需要 Portal 的组件必须复制主题上下文标记/变量或使用指定容器，不能让弹层逃出当前主题后变色。
 
@@ -185,9 +195,9 @@ packages/<package>/src/<domain>/<kebab-name>/
 | variant | solid / soft / outline / ghost | 默认 solid；同页主行动通常 solid，次级 outline/ghost |
 | tone | neutral / primary / success / warning / danger | 默认 primary；danger 表达风险意图的视觉反馈，不执行危险行为 |
 | size | sm / md / lg | 未给定时采用主题控件尺寸；同一表单 Button 与 Input 同高 |
-| radius | 通过 overrides.radius 使用 token 或 number | 继承主题，允许当前实例改成 14、full 等 |
+| radius | React style/CSS 变量；声明 ui.radius 使用 token 或 number | 继承主题，允许当前实例改成 14、full 等 |
 | fullWidth | false / true | 默认 false；移动提交区可 true |
-| iconPosition | start / end | 默认 start；图标内容由 slots.icon 提供 |
+| iconPosition | start / end | 默认 start；React icon 为 ReactNode，声明 icon 为已注册名称 |
 | 局部颜色 | color / background / borderColor | 仅覆盖当前实例；未指定项继续按 theme + variant + tone 解析 |
 | 状态颜色 | hover / active / disabled / focusRingColor | 逐状态显式覆盖；未配置状态保留既有状态规则，不假设任意自定义基色都能推导合格颜色 |
 
@@ -195,17 +205,23 @@ packages/<package>/src/<domain>/<kebab-name>/
 
 ### 5.4 实例覆盖的精确语义
 
-`ui.overrides.background` 覆盖当前组件默认状态背景；不会自动覆盖它的子组件、hover、disabled 或其他实例。`ui.overrides.radius` 影响当前组件公开定义的主体部位；Button 是 button 根，Input 是输入框，Dialog 是面板而非遮罩。改变主题仍会更新未覆盖属性。
+声明侧直接写 `ui.background`、`ui.color`、`ui.radius`，不再增加 overrides 层。color 明确表示文字/图标前景，不表示同时自动换背景、边框或语义 tone。radius 为 token 或非负有限 px 数值。适配器将这些字段映射为组件 CSS 变量，作用于组件公开主体：Button 是 button 根，Input 是输入框，Dialog 是面板而非遮罩；未覆盖属性继续跟随主题。
 
-多部位组件使用明确类型的 `ui.parts`，例如 Dialog 只开放 panel/header/body/footer/overlay，DataTable 只开放 header/body/row/cell；每个部位的支持字段逐组件定义。`ui.parts.panel.radius` 优先于 Dialog 的主体 radius。禁止任意嵌套键映射到未承诺的内部 DOM。
+基础前景/背景/边框变量覆盖默认状态，hover/active 未指定时继承这些实例值，仍可用阴影/轮廓给交互反馈；disabled 默认采用专门禁用色，避免颜色例外抹掉禁用提示。`ui.states.hover/active/disabled` 只覆盖该状态；radius 默认在所有状态继承基础值。focusRingColor 独立控制焦点环，不能移除焦点表示。第 9 节 CSS 明确实现这一顺序。状态覆盖不能让 disabled 按钮重新可点击。
 
-`style={{ color: "...", borderRadius: 14 }}` 保留为根节点的直接出口；对子部位使用 ui.parts 或约定的 slot class。实例覆盖使用组件私有 CSS 变量，避免设置通用 `--bu-primary` 后意外改变嵌套组件。想改变整片区域的配色时才使用主题作用域。
+多部位组件的 React API 使用严格类型的 `partStyles`/`partClassNames`，例如 Dialog 为 panel/header/body/footer/overlay，DataTable 为 header/body/row/cell。简单 Button 不暴露此结构。声明侧对应 `ui.parts`，字段白名单逐部位定义；`ui.parts.panel.radius` 优先于 Dialog 主体 radius。禁止将任意嵌套键当 DOM 路径。交互元素替换 renderer 另有语义/ref/事件传递契约，不与外观部位混同。
+
+`style={{ color: "...", borderRadius: 14 }}` 是普通 React 根节点的直接出口；它会按正常 CSS 优先级覆盖状态规则对应属性，使用者须自行维护状态色。需要“默认颜色 + 单独 hover/disabled”时，React 改用公开组件变量，例如 `--bu-button-fg`、`--bu-button-hover-fg`；声明 ui 正是映射到此路径。这是两种明确的覆盖能力，不声称普通行内 color 与 ui.color 在禁用状态完全相同。
+
+实例 CSS 变量按组件命名并在每个组件根重置为 initial，防止同类型嵌套时继承上一个实例的例外；状态变量同样重置。主题变量继续继承。想改变整片区域时设置主题作用域，不用单实例私有变量代替。某个组件开放的变量名属于公开样式契约，内部 `--_` 变量不属于稳定 API。
 
 variant/tone、布局等有限值由组件 CSS 实现；局部任意颜色/圆角写入少量实例 CSS 变量，不引入运行时 CSS-in-JS 引擎。组件只携带自身规则，不把所有主题和所有组件样式捆在一起。
 
 ## 6. 组件目录阅读约定
 
-每项均给出 **Data / UI 代码 / UIOptions / 状态与事件 / 直接依赖**。字段后的 `?` 为可选；默认值写在 ui 部分。所有视觉组件支持 CommonUI，具体不适用的状态/属性在类型中排除；纯布局没有 disabled 状态。布局类的 data 为 `{}`，内容用 slots.children，仍具有明确的三项定义。
+每项均给出 **内容/值模型 / UI 代码 / 绘制偏好 / 状态与事件 / 直接依赖**。字段后的 `?` 为可选；默认值写在绘制部分。这些是完整语义分类，模型中的字段通常直接成为同名 React props；不要求传 `data={...}` 或 `ui={...}`。第 7.12 节逐项固定真实入口及例外，实施时两节一起读。布局类 `{}` 表示无独立业务数据，内容直接用 children。目录中的 slots.x 是“具名内容区域”的概念写法，实际 prop 名称以 7.12 为准；纯布局没有 disabled 状态。
+
+各组件只支持真正有意义的样式变量和部位，不强加 CommonUI 全集。列宽、编码等属于映射配置；值、选择和展开状态保持顶层。目录中旧的 XData 引用是模型简称，最终导出名称按 7.12 及实现类型定义，不依赖声明协议类型。
 
 包记号：core=轻量主包，charts=图表扩展，commerce=消费区块扩展，finance=金融区块扩展，mobile=移动交互扩展。每项的功能域随小节指定。领域包不得让 core 反向引用它。后续具体包名发布前再核实。
 
@@ -213,13 +229,13 @@ variant/tone、布局等有限值由组件 CSS 实现；局部任意颜色/圆�
 
 ## 7. 逐组件详细目录
 
-表中“依赖”仅列直接视觉组件依赖；所需 L0/L1 能力在代码职责中注明，React peer 不重复列出。“无”指无其他视觉组件依赖，不代表没有 React。静态依赖必须真实计入体积；通过 slots 提供的内容由调用方负责导入。默认支持的实例 overrides 按第 5 节处理，不在每行重复。
+表中“依赖”仅列直接视觉组件依赖；所需 L0/L1 能力在代码职责中注明，React peer 不重复列出。“无”指无其他视觉组件依赖，不代表没有 React。静态依赖必须真实计入体积；通过 slots 提供的内容由调用方负责导入。实例样式与声明 ui 映射按第 5 节处理，不在每行重复。
 
 ### 7.1 动作与文字（core/actions、core/typography；S01–S10）
 
-| ID / 组件 / 层级·频率·波次 | Data 接口 | UI 组件代码与职责 | UIOptions：选项与默认 | 状态、事件与直接依赖 |
+| ID / 组件 / 层级·频率·波次 | 内容/值模型 | UI 组件代码与职责 | 绘制偏好：选项与默认 | 状态、事件与直接依赖 |
 | --- | --- | --- | --- | --- |
-| C001 Button / L2·G·W0 | `{label:string; loadingLabel?:string}` | `Button.tsx` 渲染原生 button、label、可选 icon；保留 type/form/ref，默认 type=button；loading 保留可访问名称 | variant=solid，tone=primary；size 继承主题；fullWidth=false；iconPosition=start；overrides 控制按钮自身 | disabled/loading 默认 false；onClick 为原生事件；loading 时抑制激活；依赖：无，忙碌图形用本地 CSS |
+| C001 Button / L2·G·W0 | `{label:string; loadingLabel?:string}` | `Button.tsx` 渲染原生 button、label、可选 icon；保留 type/form/ref，默认 type=button；loading 保留可访问名称 | variant=solid，tone=primary；size 继承主题；fullWidth=false；iconPosition=start；实例样式控制按钮自身 | disabled/loading 默认 false；onClick 为原生事件；loading 时抑制激活；依赖：无，忙碌图形用本地 CSS |
 | C002 IconButton / L2·G·W1 | `{label:string}`，label 是必需的可访问名称 | `IconButton.tsx` 使用 Button，图形由 slots.icon 提供；视觉上不显示 label，提供 aria-label | variant=ghost，tone=neutral；size 继承；shape=square/circle 默认 square | 同 Button；Tooltip 不自动引入；依赖：Button |
 | C003 ButtonGroup / L3·G·W1 | `{actions:Action[]; label:string}` | `ButtonGroup.tsx` 渲染有名称的 group 和 Button；普通按钮组不冒充 toolbar；保持每项禁用状态 | orientation=horizontal；gap=8；attached=false；size 继承；wrap=true | onAction(key,event)；某项 loading 由 pendingKey 指定；依赖：Button |
 | C004 Link / L2·G·W1 | `{label:string; href:string; target?:"_self"/"_blank"}` | `Link.tsx` 渲染 a；由浏览器导航，路由适配在外部；新窗口补安全 rel，保留原生键盘行为 | underline=hover/always/none 默认 hover；tone=primary；外链标记 showExternal=false | onClick 原生事件，可 preventDefault；没有伪 disabled 链接；依赖：无 |
@@ -229,7 +245,7 @@ variant/tone、布局等有限值由组件 CSS 实现；局部任意颜色/圆�
 
 ### 7.2 布局与内容基础（core/layout、core/content；S01–S10）
 
-| ID / 组件 / 层级·频率·波次 | Data 接口 | UI 组件代码与职责 | UIOptions：选项与默认 | 状态、事件与直接依赖 |
+| ID / 组件 / 层级·频率·波次 | 内容/值模型 | UI 组件代码与职责 | 绘制偏好：选项与默认 | 状态、事件与直接依赖 |
 | --- | --- | --- | --- | --- |
 | C008 Stack / L2·G·W1 | `{}`；slots.children 为内容 | `Stack.tsx` 使用 flex 容器；as 限定 div/section/nav 等原生语义，不包装业务卡片 | direction=column；gap=16；align=stretch；justify=start；wrap=false；响应式值按命名断点 | 无交互状态；依赖：无；min-width:0 防止长内容撑破 |
 | C009 Grid / L2·G·W1 | `{}`；slots.children | `Grid.tsx` 使用 CSS Grid，列变化由 CSS 断点完成，不监听窗口逐帧设状态 | columns=1；gap=16；可指定 `{base:1,md:2,lg:3}`；minItemWidth 可选且与 columns 模式互斥 | 无事件；依赖：无；不以屏幕缩小为由隐藏关键数据 |
@@ -244,7 +260,7 @@ variant/tone、布局等有限值由组件 CSS 实现；局部任意颜色/圆�
 
 表单域的 `value?` 与 `defaultValue?` 遵守互斥规则。label 由 FormField 或 aria-label 提供，placeholder 不替代 label。约束如 min、max、required、readOnly 属于数据校验/行为 props，不放 ui。
 
-| ID / 组件 / 层级·频率·波次 | Data 接口 | UI 组件代码与职责 | UIOptions：选项与默认 | 状态、事件与直接依赖 |
+| ID / 组件 / 层级·频率·波次 | 内容/值模型 | UI 组件代码与职责 | 绘制偏好：选项与默认 | 状态、事件与直接依赖 |
 | --- | --- | --- | --- | --- |
 | C016 Input / L2·G·W0 | `{value?:string; defaultValue?:string; name?:string; placeholder?:string}` | `Input.tsx` 渲染 input，受支持 type=text/email/tel/url/search/password；透传 id、ref、aria、原生约束；不得在输入时格式化并移动光标 | variant=outlined/filled/unstyled 默认 outlined；size 继承；width=full；textAlign=start | disabled/readOnly/invalid；onChange 原生事件；焦点与输入法状态内部处理；依赖：无 |
 | C017 Textarea / L2·G·W1 | 同 Input 的字符串模型 | `Textarea.tsx` 渲染 textarea；支持原生长度限制，必要 autosize 在布局阶段测量并清理监听 | rows=3；resize=vertical/none/both 默认 vertical；autosize=false，启用时 minRows=3、maxRows=8 | onChange、onBlur 原生事件；保留换行；依赖：无 |
@@ -263,12 +279,12 @@ variant/tone、布局等有限值由组件 CSS 实现；局部任意颜色/圆�
 | C030 TimeInput / L2·D·W2 | `{value?:string; defaultValue?:string; name?:string}`，HH:mm 或启用秒时 HH:mm:ss | `TimeInput.tsx` 使用原生 time；表示一天内时间，不独立推断日期和时区 | size 继承；variant=outlined；显示制式遵循 locale/浏览器 | stepSeconds 默认 60，min/max；onChange；依赖：无；跨午夜范围需业务明确 |
 | C031 FileUpload / L3·G·W2 | `{files:{key:Key;name:string;sizeBytes:number;status:"queued"/"uploading"/"done"/"error";progress?:number;error?:string}[]}` | `FileUpload.tsx` 原生 file input、Button、文件列表与 Progress；提供选择和拖放入口，不发上传请求 | variant=button/dropzone 默认 button；showSize=true；listLayout=rows | accept/multiple/maxSizeBytes 为约束；onFilesSelect(File[])、onRemove(key)、onRetry(key)；依赖：Button、Progress |
 | C032 FormField / L3·G·W1 | `{label:string;description?:string;error?:string;required?:boolean;controlId:string}` | `FormField.tsx` 组织 label、control 插槽、说明、错误；给 control 传 id/aria-describedby/aria-invalid，不依赖运行时克隆未知节点 | labelPosition=top/start 默认 top；labelWidth=auto；gap=8；errorPlacement=below | invalid 由 error/显式状态表达；fieldset 模式支持组；依赖：无；slot 必须接收并应用关联属性 |
-| C033 Form / L3·G·W1 | `{name?:string; errorSummary?:{fieldId:string;message:string}[]}` | `Form.tsx` 渲染 form 和可选错误摘要，字段由 children 组合；不自建 schema 引擎；每个 field 管值，submit 提供 FormData | layout=vertical；gap=16；labelWidth 只作为显式传入约定，不注入全局状态 | onSubmit(FormData,event)、onReset；submitting 状态由宿主提供；禁嵌套 form；依赖：无；文件值不被 JSON 化 |
+| C033 Form / L3·G·W1 | `{name?:string; errorSummary?:{fieldId:string;message:string}[]}` | `Form.tsx` 渲染 form 和可选错误摘要，字段由 children 组合；不自建 schema 引擎；每个 field 管值，onValuesSubmit 提供 FormData | layout=vertical；gap=16；labelWidth 只作为显式传入约定，不注入全局状态 | onSubmit(event)、onValuesSubmit(FormData,event)、onReset；submitting 状态由宿主提供；禁嵌套 form；依赖：无；文件值不被 JSON 化 |
 | C034 SearchField / L3·G·W0 | `{value?:string;defaultValue?:string;placeholder?:string;submitLabel?:string}`，submitLabel 默认“搜索” | `SearchField.tsx` 使用 Input、Button；内部不渲染 form，以便嵌入表单；按钮/Enter 发搜索意图，过滤输入法组合回车 | size 继承；variant=outlined；buttonVariant=solid；fullWidth=true | onValueChange、onSearch(query)；disabled/loading；清空能力为 allowClear prop；依赖：Input、Button |
 
 ### 7.4 导航与页面骨架（core/navigation；S01、S03、S04、S06、S08）
 
-| ID / 组件 / 层级·频率·波次 | Data 接口 | UI 组件代码与职责 | UIOptions：选项与默认 | 状态、事件与直接依赖 |
+| ID / 组件 / 层级·频率·波次 | 内容/值模型 | UI 组件代码与职责 | 绘制偏好：选项与默认 | 状态、事件与直接依赖 |
 | --- | --- | --- | --- | --- |
 | C035 Breadcrumb / L3·G·W1 | `{items:{key:Key;label:string;href?:string}[]}` | `Breadcrumb.tsx` 使用 nav/ol/Link，末项 aria-current=page；截断保留完整可访问路径 | separator="/"；collapseAfter 未设；size=sm | onNavigate(key,event) 可拦截；依赖：Link；不要把最后项渲染成无意义链接 |
 | C036 Tabs / L3·G·W1 | `{items:Item[];value?:Key;defaultValue?:Key}`；slots.panel(key) | `Tabs.tsx` 使用 tablist/tab/tabpanel 与 L1 roving-focus；隐藏非当前面板，保留关联 ID | variant=line/pill 默认 line；orientation=horizontal；size 继承；overflow=scroll | onValueChange；activationMode=manual 默认，自动模式需无明显加载延迟；mountPolicy=keepMounted 默认；依赖：无 |
@@ -282,12 +298,12 @@ variant/tone、布局等有限值由组件 CSS 实现；局部任意颜色/圆�
 
 ### 7.5 反馈与浮层（core/feedback、core/overlay；S01–S10）
 
-| ID / 组件 / 层级·频率·波次 | Data 接口 | UI 组件代码与职责 | UIOptions：选项与默认 | 状态、事件与直接依赖 |
+| ID / 组件 / 层级·频率·波次 | 内容/值模型 | UI 组件代码与职责 | 绘制偏好：选项与默认 | 状态、事件与直接依赖 |
 | --- | --- | --- | --- | --- |
 | C044 Spinner / L2·G·W1 | `{label:string}`，可见文字可选 | `Spinner.tsx` 本地 CSS/SVG，提供 status 名称；父级已有状态播报时允许装饰模式 | size=16；tone=primary；showLabel=false；motion 遵循系统 | 无业务状态；依赖：无；禁用动效时保留静态忙碌符号 |
 | C045 Skeleton / L2·G·W1 | `{lines?:number}` 默认 1 | `Skeleton.tsx` 保留占位布局，aria-hidden；父区域负责 aria-busy | shape=text/rect/circle 默认 text；width=full；height=按行；animated=true 但尊重减少动效 | 无事件；依赖：无；不随机生成 SSR 不同宽度 |
 | C046 Progress / L2·G·W1 | `{value:number\|null;max?:number;label:string}`，max 默认 100 | `Progress.tsx` 原生 progress 或等效语义，null 表示不确定；超范围输入按错误契约处理而不错误播报 | variant=linear/circular 默认 linear；size=md；showValue=false；tone=primary | 无回调；依赖：无；value=0 有效、max 必须正数 |
-| C047 Alert / L2·G·W1 | `{title?:string;message:string;severity:"info"/"success"/"warning"/"error"}` | `Alert.tsx` 信息区与可选关闭按钮；紧急内容才 role=alert，普通提示 status/region；icon 为可选插槽 | variant=soft/outlined 默认 soft；showIcon=true（未提供图形时用本地语义标记） | closable=false；onClose；severity 决定默认色，ui.overrides 可局部改色但不改含义；依赖：无 |
+| C047 Alert / L2·G·W1 | `{title?:string;message:string;severity:"info"/"success"/"warning"/"error"}` | `Alert.tsx` 信息区与可选关闭按钮；紧急内容才 role=alert，普通提示 status/region；icon 为可选插槽 | variant=soft/outlined 默认 soft；showIcon=true（未提供图形时用本地语义标记） | closable=false；onClose；severity 决定默认色，实例样式可局部改色但不改含义；依赖：无 |
 | C048 ToastRegion / L3·G·W2 | `{items:{key:Key;message:string;severity:string;durationMs?:number}[]}`，severity 限 Alert 四值 | `ToastRegion.tsx` 使用 Alert 和局部 live region；由宿主持有队列，不提供全局单例 toast() | placement=bottom-end；maxVisible=3；gap=8 | onDismiss(key,reason)；计时在失焦/悬停策略下暂停；重要内容可 duration=0；依赖：Alert；不能替代持续错误信息 |
 | C049 Tooltip / L3·G·W2 | `{text:string}`；slots.trigger 接关联属性/ref | `Tooltip.tsx` L1 定位、描述关联和显隐；仅非交互文本；焦点及 hover 均能触发 | placement=top；maxWidth=240 | delayMs=300；open/defaultOpen、onOpenChange；Esc 关闭，移动不作为唯一信息源；依赖：无；不使用模态 Dialog |
 | C050 Popover / L3·G·W2 | `{label?:string}`；slots.trigger/content | `Popover.tsx` L1 定位、dismiss-layer 与 Portal，默认非模态；公开 trigger/content 关联约定 | placement=bottom-start；offset=8；maxWidth=360；parts=panel/arrow；arrow=false | open/defaultOpen、onOpenChange；closeOnOutside=true；焦点处理按内容语义；依赖：无；继承主题并清理订阅 |
@@ -299,13 +315,13 @@ variant/tone、布局等有限值由组件 CSS 实现；局部任意颜色/圆�
 
 ### 7.6 数据与数值展示（core/data；S01、S03、S05、S06、S09、S10）
 
-通用记录 `Row={key:Key;[field:string]:JsonValue}`；JsonValue 是 JSON 基础值、数组或对象。`Column={key:Key;title:string;field?:string}`，字段访问首版仅支持直接字段名；宽度、对齐、换行全部放在以 columnKey 索引的 ui.columns。列 formatter、图形及行操作放 slots，不放 Data。树节点使用 `children`，禁止循环结构。
+普通 React 的 Row 为泛型记录，要求稳定 key；不限制业务字段必须 JSON。声明适配中的行才限制为 JsonValue。React TableColumn 包含 key/title/field/renderCell/width/align/wrap，直接字段或 renderer 不存在第二份 ui.columns；声明列的格式器为注册格式名，详见协议设计。树节点使用 children，禁止循环结构。
 
-| ID / 组件 / 层级·频率·波次 | Data 接口 | UI 组件代码与职责 | UIOptions：选项与默认 | 状态、事件与直接依赖 |
+| ID / 组件 / 层级·频率·波次 | 内容/值模型 | UI 组件代码与职责 | 绘制偏好：选项与默认 | 状态、事件与直接依赖 |
 | --- | --- | --- | --- | --- |
 | C056 List / L2·G·W1 | `{items:Row[];label?:string}`；slots.item(row,index) | `List.tsx` 语义 ul/ol，默认显示 row.label 或 key；item renderer 可组合任意卡片 | variant=plain/divided 默认 plain；orientation=vertical；gap=8；density 继承 | onItemAction 仅在调用方提供对应可操作内容时使用；依赖：无；不自动把 li 变按钮 |
 | C057 DescriptionList / L2·G·W1 | `{items:{key:Key;label:string;value:string/number/null}[]}` | `DescriptionList.tsx` 使用 dl/dt/dd；特殊值由 slots.value(item) 渲染 | columns=1（响应式可设）；labelPlacement=start；labelWidth=120；emptyText="—"；bordered=false | 无默认交互；依赖：无；0 与空值区分，长值换行 |
-| C058 Table / L2·G·W1 | `{rows:Row[];columns:Column[];caption?:string}` | `Table.tsx` 原生 table/thead/tbody/th/td；默认仅绘制基本值，复杂单元格走 slots.cell；支持列头插槽供 DataTable 扩展 | density 继承；striped=false；border=horizontal；stickyHeader=false；ui.columns 设置 width/align/wrap | 无内置排序、选择和请求；依赖：无；语义表格不自动标 role=grid；空体由调用方提供说明 |
+| C058 Table / L2·G·W1 | `{rows:Row[];columns:Column[];caption?:string}` | `Table.tsx` 原生 table/thead/tbody/th/td；默认仅绘制基本值，复杂单元格走 slots.cell；支持列头插槽供 DataTable 扩展 | density 继承；striped=false；border=horizontal；stickyHeader=false；columns 各项设置 width/align/wrap | 无内置排序、选择和请求；依赖：无；语义表格不自动标 role=grid；空体由调用方提供说明 |
 | C059 DataTable / L3·G·W2 | TableData 加 `{sort?:{columnKey:Key;direction:"asc"/"desc"}[];selectedKeys?:Key[]}` | `DataTable.tsx` Table、Checkbox、Button；维护表头排序意图和选中状态，默认排序/分页交给宿主；不默认虚拟化 | density 继承；striped=false；stickyHeader=false；parts=header/body/row/cell；selectedRowTone=primary | selectionMode=none/single/multiple，sortMode=manual 默认；onSortChange、onSelectionChange；loadState；依赖：Table、Checkbox、Button；跨页选择按 key 保留且策略显式 |
 | C060 Tree / L3·D·W2 | `{nodes:{key:Key;label:string;children?:同结构[];isLeaf?:boolean}[];selectedKeys?:Key[];expandedKeys?:Key[]}` | `Tree.tsx` L1 tree 键盘能力、节点级展开；懒加载由宿主回填，不通过 children 为空猜测加载结束；多选使用 Checkbox | indent=16；showLines=false；density 继承 | selectionMode=none/single/multiple 默认 none；onExpandChange、onSelectionChange、onLoadRequest(key)；依赖：Checkbox；避免海量全树同步渲染 |
 | C061 Timeline / L3·D·W2 | `{items:{key:Key;title:string;description?:string;time?:Instant;status?:string}[]}` | `Timeline.tsx` ol 与时间节点；按输入顺序展示，时间使用明确 locale/timeZone，正文可 slot | orientation=vertical；align=start；showConnector=true；markerVariant=dot | onItemAction 由插槽具体动作触发；依赖：无；缺失时间显示占位，不擅自重新排序 |
@@ -317,29 +333,29 @@ variant/tone、布局等有限值由组件 CSS 实现；局部任意颜色/圆�
 
 ### 7.7 通用场景区块（core/blocks；S01–S05）
 
-| ID / 组件 / 层级·频率·波次 | Data 接口 | UI 组件代码与职责 | UIOptions：选项与默认 | 状态、事件与直接依赖 |
+| ID / 组件 / 层级·频率·波次 | 内容/值模型 | UI 组件代码与职责 | 绘制偏好：选项与默认 | 状态、事件与直接依赖 |
 | --- | --- | --- | --- | --- |
 | C067 FilterBar / L4·G·W2 | `{query:string;activeFilters:{key:Key;label:string;displayValue:string}[]}`；slots.filters | `FilterBar.tsx` SearchField、Tag、Button；表达搜索、已生效条件、清空意图，具体筛选控件由调用方组合 | layout=inline/wrap 默认 wrap；density 继承；showActiveTags=true；clearVariant=ghost | onQueryChange、onSearch、onRemoveFilter、onClear；loading；依赖：SearchField、Tag、Button；不动态加载所有字段控件 |
 | C068 DataListPanel / L4·G·W2 | `{title:string;rows:Row[];columns:Column[];page:number;pageSize:number;total:number}`；slots.filters/actions | `DataListPanel.tsx` PageHeader、DataTable、Pagination、EmptyState、ErrorState；协调区域布局，不获取数据 | density 继承；bordered=true；toolbarPosition=top；paginationPosition=bottom | onPageChange、onSortChange、onSelectionChange、onRetry；loadState/isRefreshing；依赖：PageHeader、DataTable、Pagination、EmptyState、ErrorState |
 | C069 DetailPanel / L4·G·W2 | `{title:string;sections:{key:Key;title:string;items:DescriptionListData["items"]}[]}`；slots.section/actions | `DetailPanel.tsx` PageHeader、Card、DescriptionList；空节策略明确，复杂节由渲染插槽替换 | columns=1，桌面可 2；sectionGap=24；labelPlacement=start；sectionVariant=outlined | loadState、onRetry、onAction(key) 仅经已提供动作；依赖：PageHeader、Card、DescriptionList、ErrorState |
-| C070 EditFormPanel / L4·G·W2 | `{title:string;submitLabel?:string;cancelLabel?:string;errorSummary?:FormModel["errorSummary"]}`；slots.fields | `EditFormPanel.tsx` PageHeader、Form、Button；只做编辑工作流容器，字段类型和值由调用者管理 | contentWidth=640；actionsAlign=end；stickyActions=false；submitVariant=solid | onSubmit(FormData,event)、onCancel；submitting；依赖：PageHeader、Form、Button；不含动态表单 schema 运行时 |
+| C070 EditFormPanel / L4·G·W2 | `{title:string;submitLabel?:string;cancelLabel?:string;errorSummary?:FormModel["errorSummary"]}`；slots.fields | `EditFormPanel.tsx` PageHeader、Form、Button；只做编辑工作流容器，字段类型和值由调用者管理 | contentWidth=640；actionsAlign=end；stickyActions=false；submitVariant=solid | onValuesSubmit(FormData,event)、onCancel；submitting；依赖：PageHeader、Form、Button；不含动态表单 schema 运行时 |
 | C071 MetricGrid / L4·D·W2 | `{items:(StatisticData & {key:Key})[]}` | `MetricGrid.tsx` Grid + Statistic；不把每个指标变成固定高度的大卡片 | columns={base:1,md:2,lg:4}；gap=16；density 继承；divider=false | loadState；依赖：Grid、Statistic；数据差异通过指标文案和单位表达 |
 | C072 ChartPanel / L4·D·W2 | ChartFrameData 加 `{rangeLabel?:string;updatedAt?:Instant}`；slots.chart/controls | `ChartPanel.tsx` ChartFrame、Button 刷新入口；范围选择由 controls 提供；不根据字符串注册图表种类 | height=320；toolbarAlign=end；showUpdatedAt=true | onRefresh；loadState/isRefreshing；依赖：ChartFrame、Button；图表 engine/日期控件由调用方独立导入 |
 | C073 LoginPanel / L4·G·W2 | `{account:string;password:string;title?:string;error?:string}` | `LoginPanel.tsx` Form、FormField、Input、PasswordInput、Button；处理输入和提交展示，不保存凭据、不请求认证 | width=400；density=comfortable；submitFullWidth=true；slots.brand/footer | onAccountChange、onPasswordChange、onSubmit；submitting；依赖：Form、FormField、Input、PasswordInput、Button；多因素和第三方登录由独立区块扩展 |
 
 ### 7.8 消费与商品（commerce/product、commerce/checkout；S06–S08）
 
-| ID / 组件 / 层级·频率·波次 | Data 接口 | UI 组件代码与职责 | UIOptions：选项与默认 | 状态、事件与直接依赖 |
+| ID / 组件 / 层级·频率·波次 | 内容/值模型 | UI 组件代码与职责 | 绘制偏好：选项与默认 | 状态、事件与直接依赖 |
 | --- | --- | --- | --- | --- |
 | C074 ProductCard / L4·D·W2 | `{key:Key;title:string;href:string;image?:ImageData;price:PriceTextData;badge?:string;available:boolean}` | `ProductCard.tsx` Card、Image、Link、PriceText、Badge、Button；商品链接与加购按钮分开，禁止嵌套交互目标 | imageRatio=1；titleLines=2；layout=vertical；showAction=true；actionVariant=solid | onAdd(key)、onNavigate；pending；依赖：Card、Image、Link、PriceText、Badge、Button；不可售说明可见 |
 | C075 ShoppingCart / L4·D·W2 | `{lines:{key:Key;title:string;unitPrice:PriceTextData;quantity:DecimalString;lineTotal:PriceTextData;available:boolean}[];total:PriceTextData}` | `ShoppingCart.tsx` List、NumberInput、PriceText、Button；显示业务计算的行价与总价，不自行结算折扣/税费 | layout=rows；density 继承；summaryPosition=end/bottom 默认响应式；showUnitPrice=true | onQuantityChange(key,value)、onRemove(key)、onCheckout；pendingKeys；依赖：List、NumberInput、PriceText、Button |
-| C076 CheckoutPanel / L4·D·W2 | `{summary:{key:Key;label:string;amount:PriceTextData}[];total:PriceTextData;submitLabel:string;error?:string}`；slots.address/payment | `CheckoutPanel.tsx` Form、DescriptionList、PriceText、Button、Alert；收集提交意图，支付和地址控件通过显式插槽接入 | layout=split/stacked 默认响应式；summarySticky=false；primaryFullWidth=true | onSubmit、submitting；依赖：Form、DescriptionList、PriceText、Button、Alert；不存银行卡数据，不内置支付 SDK |
+| C076 CheckoutPanel / L4·D·W2 | `{summary:{key:Key;label:string;amount:PriceTextData}[];total:PriceTextData;submitLabel:string;error?:string}`；slots.address/payment | `CheckoutPanel.tsx` Form、DescriptionList、PriceText、Button、Alert；收集提交意图，支付和地址控件通过显式插槽接入 | layout=split/stacked 默认响应式；summarySticky=false；primaryFullWidth=true | onSubmitIntent、submitting；依赖：Form、DescriptionList、PriceText、Button、Alert；不存银行卡数据，不内置支付 SDK |
 | C091 ProductGallery / L3·D·W2 | `{images:(ImageData & {key:Key})[];value?:Key;defaultValue?:Key}` | `ProductGallery.tsx` Image、Button 与缩略图选择；原图放大为独立能力，不默认加载弹层和手势引擎 | thumbnails=bottom/start 默认 bottom；aspectRatio=1；fit=contain | onValueChange；方向键及缩略图按钮；依赖：Image、Button；图加载失败可切换，保持 alt |
 | C092 Rating / L2·D·W2 | `{value:number;max?:number;count?:number;label:string}`，max 默认 5 | `Rating.tsx` 绘制只读评分图形与文本；不是可编辑星级输入；图形为本地 SVG | size=16；showCount=true；precision=1；tone=warning；symbol=star/dot 默认 star | 无选值事件；依赖：无；value 缺失由调用方用明确占位，不显示成 0 分 |
 
 ### 7.9 移动交互（mobile/navigation、mobile/content；S06–S08）
 
-| ID / 组件 / 层级·频率·波次 | Data 接口 | UI 组件代码与职责 | UIOptions：选项与默认 | 状态、事件与直接依赖 |
+| ID / 组件 / 层级·频率·波次 | 内容/值模型 | UI 组件代码与职责 | 绘制偏好：选项与默认 | 状态、事件与直接依赖 |
 | --- | --- | --- | --- | --- |
 | C077 BottomNav / L3·D·W2 | `{items:{key:Key;label:string;href:string;badge?:string}[];currentKey:Key}`；slots.icon(key) | `BottomNav.tsx` nav、Link、Badge；当前页可识别；内容区由宿主预留底部高度 | labelVisibility=always；safeArea=true；position=fixed/sticky 默认 fixed；itemWidth=equal | onNavigate；依赖：Link、Badge；建议 3–5 项是布局假设，超出用其他导航而非缩小命中区 |
 | C078 ActionSheet / L3·D·W2 | `{title?:string;actions:Action[];cancelLabel?:string}` | `ActionSheet.tsx` Drawer + Button，动作纵向排列；共享模态焦点与关闭逻辑 | placement=bottom；groupSpacing=8；radius=lg；safeArea=true | open/defaultOpen、onOpenChange、onAction；依赖：Drawer、Button；破坏性动作仍由宿主决定是否确认 |
@@ -351,7 +367,7 @@ variant/tone、布局等有限值由组件 CSS 实现；局部任意颜色/圆�
 
 `Point={x:number|string;y:number|null}`；序列 key 稳定，x 的含义由 xType=category/time/number 显式指定，时间点使用 epoch 毫秒。图表数据先由宿主聚合；大样本预算和降采样属于能力边界，不藏进视觉选项。各图表共用薄引擎适配模块，不从全图表聚合入口引用；具体引擎在实施时按体积与功能选择。
 
-| ID / 组件 / 层级·频率·波次 | Data 接口 | UI 组件代码与职责 | UIOptions：选项与默认 | 状态、事件与直接依赖 |
+| ID / 组件 / 层级·频率·波次 | 内容/值模型 | UI 组件代码与职责 | 绘制偏好：选项与默认 | 状态、事件与直接依赖 |
 | --- | --- | --- | --- | --- |
 | C088 LineChart / L3·D·W3 | `{series:{key:Key;label:string;points:Point[]}[];xType:"category"/"time"/"number";xUnit?:string;yUnit?:string;summary:string}` | `LineChart.tsx` ChartFrame + 按需折线模块；空点表示缺失，可选择连接但默认保留断点；清理引擎实例和 resize 观察 | curve=linear；showPoints=false；showLegend=true；palette=theme；grid=horizontal；connectNulls=false | onPointSelect(seriesKey,index)；loadState；依赖：ChartFrame；引擎为 charts 依赖，不进入 core |
 | C089 BarChart / L3·D·W3 | 与 LineChart 同序列结构，类别顺序由 data 决定 | `BarChart.tsx` ChartFrame + 柱状模块；分组/堆叠一致处理正负数，标签避免遮挡 | orientation=vertical；mode=grouped/stacked 默认 grouped；barRadius=sm；showValues=false；palette=theme | onBarSelect；loadState；依赖：ChartFrame；堆叠零和缺失分别处理 |
@@ -362,7 +378,7 @@ variant/tone、布局等有限值由组件 CSS 实现；局部任意颜色/圆�
 
 行情快照统一携带 `asOf:Instant`、币种/单位、可选 stale 标记；不凭动画颜色推断最新性。实时连接和增量合并在宿主/适配包，组件消费已整理的快照。交易类仅表达订单意图，实际校验、授权和执行属于业务服务。
 
-| ID / 组件 / 层级·频率·波次 | Data 接口 | UI 组件代码与职责 | UIOptions：选项与默认 | 状态、事件与直接依赖 |
+| ID / 组件 / 层级·频率·波次 | 内容/值模型 | UI 组件代码与职责 | 绘制偏好：选项与默认 | 状态、事件与直接依赖 |
 | --- | --- | --- | --- | --- |
 | C082 QuoteCard / L4·D·W3 | `{symbol:string;name:string;last:DecimalString\|null;currency:string;changeRatio:number\|null;direction:TrendIndicatorData["direction"];asOf:Instant;stale?:boolean}` | `QuoteCard.tsx` Card、PriceText、TrendIndicator；标的名称、现价、变化、数据时间按层级展示 | density 继承；showTimestamp=true；showCurrency=true；flashOnChange=false | onSelect(symbol) 仅有显式动作时；loadState；依赖：Card、PriceText、TrendIndicator；过期状态不能只靠变灰 |
 | C083 QuoteList / L4·D·W3 | `{items:(QuoteCardData & {key:Key})[];selectedKey?:Key}` | `QuoteList.tsx` Table + PriceText/TrendIndicator 单元格；按宿主顺序，不自动按每次 tick 重排 | density=compact；columns=symbol/last/change 默认三列；showTimestamp=false；marketColors=theme | onSelect、onSortRequest；loadState；依赖：Table、PriceText、TrendIndicator；批量快照更新避免全列表闪烁 |
@@ -373,6 +389,109 @@ variant/tone、布局等有限值由组件 CSS 实现；局部任意颜色/圆�
 目录合计 92 项（C001–C092）；ID 用于文档和元数据追踪，展示顺序按功能域排列，不代表运行时编号。未覆盖的富文本、代码编辑、流程编排、地图、视频剪辑等专用能力需要各自领域设计，不能以一个无边界的“万能组件”填补。金融及图表的外部 API、市场规则和引擎版本尚未选定，不作为本设计已验证结论。
 
 命名例外：Form 的数据类型用 `FormModel`，避免与浏览器原生 `FormData` 重名；事件中的 FormData 始终指浏览器类型。所有表格中的 `/` 表示类型/枚举备选的简写，实施时应写成合法 TypeScript 联合类型。
+
+### 7.12 逐组件普通 React API 映射
+
+本表补全 7.1–7.11 的语义规格，不替代或删减其渲染职责、默认值、状态和依赖。每行给出普通网页直接使用的内容/值 props，以及需要特别命名的扩展入口。**未列出的绘制字段按前表同名顶层 props 提供**；仅以下例外按本表转换：原生输入/选择的视觉 size → controlSize；overrides → 第 5 节公开组件变量；parts → partStyles/partClassNames；slots → 此表具名 props。数据字段与绘制字段同名时不能机械展开，须按下表或组件专用类型消歧。
+
+事件和受控状态保持前表约定的顶层位置；普通 DOM 属性在对应原生根上保留。复杂组件须列出 root ref 指向；不把 wrapper ref 与 input/table ref 混为一谈。React 的 key/ref 是框架接口，业务 ID 使用 itemKey/productKey 或集合项 key，不能指望组件从 props.key 读取业务值。集合项内容可以使用 ReactNode，但行为、label 可访问名称必须有明确语义。所有回调都来自宿主代码，普通网页不必注册 action 字符串。
+
+| ID / 组件 | 内容、值和配置的实际 props | 具名内容、状态或接口例外 |
+| --- | --- | --- |
+| C001 Button | children、loadingLabel；variant/tone/size | icon、iconPosition；onClick；原生 type/form/ref；无 label/data/ui 包装 |
+| C002 IconButton | 必填 aria-label；variant/tone/size/shape | icon；复用 Button；作者 label 映射 aria-label，不新增重复 label prop |
+| C003 ButtonGroup | actions、label、pendingKey | onAction(key,event)；items 中的 Action 为普通动作描述，无宿主 registry 依赖 |
+| C004 Link | children、href、target、rel | onClick/ref；路由封装由应用提供 |
+| C005 Icon | children 为 SVG/图形；label 可选 | label 缺省为装饰性；size/color 为视觉 props |
+| C006 Text | children、as | size/tone/weight/wrap/lineClamp；允许富文本子节点 |
+| C007 Heading | children、level | scale/weight/truncate/align；不将 level 塞进视觉 size |
+| C008 Stack | children、as | direction/gap/align/justify/wrap；响应式值属于绘制配置 |
+| C009 Grid | children | columns 或 minItemWidth 互斥；gap |
+| C010 Divider | label | orientation/tone/inset/labelPosition；标签可为 ReactNode |
+| C011 Card | title、description、children | footer、actions；partStyles/partClassNames；root ref 指外容器 |
+| C012 Image | src、alt、srcSet、sizes、width、height | fallback；原生 loading/onLoad/onError；ref 指 img |
+| C013 Avatar | name、src | decorative；size/shape；图像替代规则保持前表 |
+| C014 Badge | text 或 count 互斥 | maxCount/showZero；正文 text 可 ReactNode，count 为数值 |
+| C015 Tag | children、itemKey | removable、selected、disabled；onRemove(itemKey)；不从 props.key 取值 |
+| C016 Input | value/defaultValue、name、placeholder、type | 原生 onChange/ref；视觉 controlSize，原生 size 保留数字含义 |
+| C017 Textarea | value/defaultValue、name、placeholder | 原生 rows/onChange/ref；resize/autosize/minRows/maxRows |
+| C018 NumberInput | value/defaultValue、name、min/max/step | onValueChange/onInvalidDraft；controlSize；inputRef 指实际输入 |
+| C019 PasswordInput | value/defaultValue、name、placeholder | onChange、visible/defaultVisible/onVisibleChange；controlSize、inputRef |
+| C020 Checkbox | checked/defaultChecked、label、value、name | 原生 onChange；indeterminate；controlSize；ref 指 input |
+| C021 RadioGroup | items、value/defaultValue、name、label | onValueChange；orientation/variant；ref 指 fieldset |
+| C022 Switch | checked/defaultChecked、label、name | 原生 onChange；controlSize；ref 指 input |
+| C023 Select | items、value/defaultValue、placeholder、name | 原生 onChange/ref；视觉 controlSize；原生 size 为可见选项数 |
+| C024 Combobox | items、value/defaultValue、query/defaultQuery、placeholder | onValueChange/onQueryChange；controlSize；renderOption；inputRef |
+| C025 MultiSelect | items、selectedKeys/defaultSelectedKeys、query/defaultQuery | onSelectionChange/onQueryChange；controlSize；renderOption；inputRef |
+| C026 Slider | value/defaultValue、min/max/step、label | onValueChange/onValueCommit；原生 range ref |
+| C027 DateInput | value/defaultValue、name、min/max | 原生 onChange/ref；controlSize；YYYY-MM-DD |
+| C028 DatePicker | value/defaultValue、locale、min/max、disabledDates | onValueChange；disabledDates 为日期集合或谓词的明确联合；controlSize |
+| C029 DateRangePicker | value/defaultValue、locale、min/max | onValueChange/onCommit；controlSize；完整与未完成范围分开 |
+| C030 TimeInput | value/defaultValue、name、min/max、stepSeconds | onChange/ref；controlSize；组件将 stepSeconds 映射原生 step |
+| C031 FileUpload | files、accept、multiple、maxSizeBytes | onFilesSelect(File[])/onRemove/onRetry；文件元信息不包含浏览器 File |
+| C032 FormField | label、description、error、required、controlId | children 为 `(controlProps) => ReactNode`；必须应用 id/aria 关联 |
+| C033 Form | name、errorSummary、children、submitting | 原生 onSubmit(event) 保留；可选 onValuesSubmit(FormData,event) 为便利回调，二者同时存在时先 onSubmit，未 preventDefault 才自动阻止默认并调用 onValuesSubmit；onReset 原生 |
+| C034 SearchField | value/defaultValue、placeholder、submitLabel | onValueChange/onSearch；controlSize、buttonVariant、allowClear；root 非 form，inputRef 指 input |
+| C035 Breadcrumb | items | onNavigate；separator 可 ReactNode |
+| C036 Tabs | items、value/defaultValue | renderPanel(key)、onValueChange、activationMode、mountPolicy |
+| C037 Pagination | page、pageSize、total | onPageChange/onPageSizeChange；size；不自动请求数据 |
+| C038 Menu | items、label | trigger、open/defaultOpen/onOpenChange/onAction；trigger 采用定义好的 render prop 以接收交互属性/ref |
+| C039 NavList | items、currentKey、expandedKeys/defaultExpandedKeys | onExpandedChange/onNavigate；嵌套项仍为链接列表 |
+| C040 Stepper | steps、currentKey | onStepRequest、allowNavigation；步骤状态由应用提供 |
+| C041 Accordion | items、expandedKeys/defaultExpandedKeys | renderContent(key)、mode、mountPolicy、onExpandedChange |
+| C042 AppShell | title、children 为 main | header、navigation、footer、mobileNavigationContent；navigationOpen/defaultNavigationOpen/onNavigationChange |
+| C043 PageHeader | title、subtitle、breadcrumbs | actions；Heading 语义层级显式 titleLevel，默认 1 |
+| C044 Spinner | label | decorative；showLabel/size/tone |
+| C045 Skeleton | lines | shape/width/height/animated；非业务数据 |
+| C046 Progress | value、max、label | value=null 为不确定进度；状态保持前表 |
+| C047 Alert | title、children、severity | icon、actions；variant；closable/onClose；children 对应模型 message，支持 ReactNode |
+| C048 ToastRegion | items | onDismiss；每个 item 为消息模型；无全局 toast 单例 |
+| C049 Tooltip | content | children 为触发 render prop；open/defaultOpen/onOpenChange；不得把不可聚焦 div 当默认触发 |
+| C050 Popover | children 为浮层内容 | trigger 为 render prop；open/defaultOpen/onOpenChange；portalContainer |
+| C051 Dialog | title、description、children | footer；open/defaultOpen/onOpenChange；initialFocusRef/portalContainer；ref 指 panel |
+| C052 Drawer | title、description、children | footer；复用 Dialog 状态/焦点契约；placement/size 为面板绘制含义 |
+| C053 EmptyState | title、description、action | illustration；onAction(key)，未提供时不出现可执行动作 |
+| C054 ErrorState | title、message、retryLabel、referenceId | details；onRetry、retrying；可恢复错误由宿主决定 |
+| C055 ConfirmDialog | title、message、confirmLabel、cancelLabel、intent | open/onOpenChange/onConfirm/onCancel；pending/error；不自执行业务 |
+| C056 List | items | renderItem(item,index)；getKey(item) 或已包含 item.key 的明确契约；不隐式 JSON.stringify |
+| C057 DescriptionList | items | item.value 可 ReactNode；columns/labelWidth/emptyText 等为绘制配置 |
+| C058 Table | rows、columns、caption | TableColumn<Row> 的 title/renderCell 可 ReactNode/函数；ref 指 table |
+| C059 DataTable | rows、columns、caption、sort/defaultSort、selectedKeys/defaultSelectedKeys | onSortChange/onSelectionChange；selectionMode；详见 9.3 |
+| C060 Tree | nodes、expandedKeys/defaultExpandedKeys、selectedKeys/defaultSelectedKeys | renderLabel、onExpandChange/onSelectionChange/onLoadRequest；selectionMode |
+| C061 Timeline | items | renderContent；时间是 Instant，格式由 locale/timeZone 控制 |
+| C062 Statistic | label、value、unit、deltaRatio、locale | prefix/suffix；value 精确模型与 NumberText 一致；loading |
+| C063 NumberText | value、unit、locale | notation/grouping/fractionDigits/signDisplay；缺失为 null，0 保持有效 |
+| C064 PriceText | amount、currency、locale | currencyDisplay/fractionDigits/signDisplay；精度不用于结算 |
+| C065 TrendIndicator | direction、ratio、label | showArrow/showSign/colorConvention；不从正负色推断业务方向 |
+| C066 ChartFrame | title、description、summary、children | legend、toolbar；loadState/error；partStyles/partClassNames；不选择图表引擎 |
+| C067 FilterBar | query、activeFilters | filters、actions；onQueryChange/onSearch/onRemoveFilter/onClear |
+| C068 DataListPanel | title、rows、columns、page、pageSize、total | filters、actions；sort/selectedKeys 及对应事件明确透传 DataTable，不藏内部第二份状态 |
+| C069 DetailPanel | title、sections | renderSection、actions；onRetry/onAction；只读默认 |
+| C070 EditFormPanel | title、submitLabel、cancelLabel、errorSummary、children 为字段 | onValuesSubmit(FormData,event)、onCancel；submitting；可用 formProps.onSubmit 接原生事件 |
+| C071 MetricGrid | items | 每项为 Metric 模型；columns/gap/density/divider；loadState |
+| C072 ChartPanel | title、description、summary、rangeLabel、updatedAt、children 为图表 | controls、onRefresh；不接一个隐式加载所有引擎的 type prop |
+| C073 LoginPanel | account、password、title、error | brand、footer；onAccountChange/onPasswordChange/onSubmit；仅内存状态 |
+| C074 ProductCard | productKey、title、href、image、price、badge、available | onAdd(productKey)/onNavigate；pending；业务 key 不是 React key |
+| C075 ShoppingCart | lines、total | onQuantityChange/onRemove/onCheckout；pendingKeys |
+| C076 CheckoutPanel | summary、total、submitLabel、error | address、payment；onSubmitIntent、submitting；不承担支付处理 |
+| C077 BottomNav | items、currentKey | renderIcon(key)；onNavigate；安全区留白由布局共同负责 |
+| C078 ActionSheet | title、actions、cancelLabel | open/defaultOpen/onOpenChange/onAction；动作名属于应用语义 |
+| C079 PullToRefresh | label、refreshingLabel、children | refreshing/onRefresh/thresholdPx；清理手势监听 |
+| C080 InfiniteList | items、hasMore、total、loadMoreLabel、endLabel | renderItem；loading/error/onLoadMore；首版不虚拟化 |
+| C081 Carousel | items、index/defaultIndex | renderSlide；onIndexChange/autoplay；启用自动播放须暂停控制 |
+| C082 QuoteCard | symbol、name、last、currency、changeRatio、direction、asOf、stale | onSelect；不在组件内订阅行情 |
+| C083 QuoteList | items、selectedKey | onSelect/onSortRequest；columns 为金融列选择，与 TableColumn 类型分开命名 |
+| C084 OrderBook | symbol、asks、bids、asOf、stale、priceTick | onPricePick；levels/layout/depthShading；展示整合后的快照 |
+| C085 TradeForm | symbol、side、orderType、quantity、price、available、currency、priceTick、quantityStep | onDraftChange/onSubmitIntent；submitting/error；不自行下单 |
+| C086 PositionTable | rows、asOf、sort/defaultSort | onRowAction/onSortChange；columns 为领域列配置；不自动估值 |
+| C087 CandlestickChart | symbol、interval、bars、timeZone、summary | onRangeChange/onCrosshairChange；图表包单独导入 |
+| C088 LineChart | series、xType、xUnit、yUnit、summary | onPointSelect；当前规范化点模型无需额外 encoding；未来原始 records 模式另行设计互斥输入 |
+| C089 BarChart | series、xType、xUnit、yUnit、summary | onBarSelect；orientation/mode；与 LineChart 共用点模型 |
+| C090 DonutChart | items、summary | onSegmentSelect；innerRadiusRatio/legendPosition/showPercent |
+| C091 ProductGallery | images、value/defaultValue | onValueChange；thumbnails/aspectRatio/fit |
+| C092 Rating | value、max、count、label | 只读；size/showCount/precision/tone/symbol |
+
+这张表也划定声明适配边界：ReactNode、函数、DOM ref、File、Portal 容器都不能直接写入 JSON。可序列化 adapter 只为具体用例开放可表达的替代形式；未设计适配的组件仍可在普通网页正常使用，不能因此修改它的核心 API。表单事件的显式命名覆盖早期目录中 `Form.onSubmit(FormData,event)` 的简称，实际原生 onSubmit 不能偷偷改签名；CheckoutPanel 使用 onSubmitIntent 避免与内层 Form 原生事件混淆。
 
 ## 8. 依赖图与大规模组织
 
@@ -412,66 +531,37 @@ flowchart TD
 
 ## 9. 代表性接口与实现样本
 
-### 9.1 Button：原生语义、有限变体与任意局部覆盖
+### 9.1 Button：普通 React API，原生语义和局部扩展
 
-组件 UI 类型只描述绘制选择；原生 disabled/type/onClick/ref 等保持原生位置。下面使用 React 18/19 均可表达的 forwardRef 形式；具体支持版本仍需实现阶段的测试矩阵。例子不依赖其他组件。
+以下为参考实现，重点演示接口和样式边界；使用 forwardRef 形式，实际 React 支持矩阵在开发时确定。代码不依赖 Markdown、schema 或全局 Provider，也不为了统一结构增加 data/ui prop。所有公开变量会在组件根重置，主题 tokens 保持继承。
 
 ```tsx
-// 用途：展示 data + UI 实现 + ui 绘制偏好及实例覆盖。
-// 准备：React、React 类型和支持 TSX 的构建工具；本片段是设计参考模块。
-// 预期：默认按钮沿用主题，ui.overrides 仅覆盖当前按钮；style 覆盖根节点。
+// 用途：传统 React Button，支持 children、原生事件、ref、有限绘制 props 与 CSS 变量。
+// 准备：React、React 类型与 TSX 构建环境；代码是参考模块，样式见下段。
+// 预期：最少 <Button onClick={handler}>标签</Button>，实例外观不影响其他组件。
 import { forwardRef, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from "react";
 
-type Radius = "none" | "sm" | "md" | "lg" | "full" | number;
-type Surface = { color?: string; background?: string; borderColor?: string; radius?: Radius; shadow?: "none" | "sm" | "md" | "lg" };
-type Overrides = Surface & {
-  hover?: Surface; active?: Surface; disabled?: Surface; focusRingColor?: string;
-};
-export type ButtonData = { label: string; loadingLabel?: string };
-export type ButtonUIOptions = {
+type StyleProperty = "fg" | "bg" | "border" | "radius" | "shadow";
+type StyleState = "hover-" | "active-" | "disabled-" | "";
+export type ButtonStyle = CSSProperties & Partial<Record<
+  `--bu-button-${StyleState}${StyleProperty}` | "--bu-button-focus", string
+>>;
+export type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "style"> & {
   variant?: "solid" | "soft" | "outline" | "ghost";
   tone?: "neutral" | "primary" | "success" | "warning" | "danger";
   size?: "sm" | "md" | "lg";
   fullWidth?: boolean;
   iconPosition?: "start" | "end";
-  overrides?: Overrides;
-};
-export type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "color"> & {
-  data: ButtonData;
-  ui?: ButtonUIOptions;
+  icon?: ReactNode;
   loading?: boolean;
-  slots?: { icon?: ReactNode };
+  loadingLabel?: string;
+  style?: ButtonStyle;
 };
-type Vars = CSSProperties & Record<`--bu-button-${string}`, string | number | undefined>;
-
-function radiusValue(value: Radius): string {
-  if (typeof value === "number") {
-    if (!Number.isFinite(value) || value < 0) throw new RangeError("radius 必须是非负有限数");
-    return `${value}px`;
-  }
-  const fallback = { none: "0px", sm: "4px", md: "8px", lg: "12px", full: "9999px" };
-  return `var(--bu-radius-${value}, ${fallback[value]})`;
-}
-function instanceVars(overrides?: Overrides): Vars {
-  const vars: Vars = {};
-  if (!overrides) return vars;
-  const states = ["base", "hover", "active", "disabled"] as const;
-  for (const state of states) {
-    const source = state === "base" ? overrides : overrides[state];
-    if (!source) continue;
-    const prefix = state === "base" ? "" : `${state}-`;
-    if (source.color !== undefined) vars[`--bu-button-${prefix}fg`] = source.color;
-    if (source.background !== undefined) vars[`--bu-button-${prefix}bg`] = source.background;
-    if (source.borderColor !== undefined) vars[`--bu-button-${prefix}border`] = source.borderColor;
-    if (source.radius !== undefined) vars[`--bu-button-${prefix}radius`] = radiusValue(source.radius);
-    if (source.shadow !== undefined) vars[`--bu-button-${prefix}shadow`] = source.shadow === "none" ? "none" : `var(--bu-shadow-${source.shadow}, none)`;
-  }
-  if (overrides.focusRingColor !== undefined) vars["--bu-button-focus"] = overrides.focusRingColor;
-  return vars;
-}
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { data, ui, loading = false, disabled = false, slots, className, style, type = "button", ...native }, ref,
+  { children, variant = "solid", tone = "primary", size, fullWidth = false,
+    iconPosition = "start", icon, loading = false, loadingLabel,
+    disabled = false, className, style, type = "button", ...native }, ref,
 ) {
   return (
     <button
@@ -481,16 +571,16 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       disabled={disabled || loading}
       aria-busy={loading || native["aria-busy"]}
       className={["bu-button", className].filter(Boolean).join(" ")}
-      data-variant={ui?.variant}
-      data-tone={ui?.tone}
-      data-size={ui?.size}
-      data-full-width={ui?.fullWidth || undefined}
-      data-icon-position={ui?.iconPosition}
-      style={{ ...instanceVars(ui?.overrides), ...style }}
+      data-variant={variant}
+      data-tone={tone}
+      data-size={size}
+      data-full-width={fullWidth || undefined}
+      data-icon-position={iconPosition}
+      style={style}
     >
       {loading ? <span className="bu-button__busy" aria-hidden="true">…</span> : null}
-      {slots?.icon ? <span className="bu-button__icon" aria-hidden="true">{slots.icon}</span> : null}
-      <span>{loading ? data.loadingLabel ?? data.label : data.label}</span>
+      {icon ? <span className="bu-button__icon" aria-hidden="true">{icon}</span> : null}
+      <span>{loading ? loadingLabel ?? children : children}</span>
     </button>
   );
 });
@@ -500,6 +590,27 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 
 ```css
 .bu-button {
+  --bu-button-fg: initial;
+  --bu-button-bg: initial;
+  --bu-button-border: initial;
+  --bu-button-radius: initial;
+  --bu-button-shadow: initial;
+  --bu-button-hover-fg: initial;
+  --bu-button-hover-bg: initial;
+  --bu-button-hover-border: initial;
+  --bu-button-hover-radius: initial;
+  --bu-button-hover-shadow: initial;
+  --bu-button-active-fg: initial;
+  --bu-button-active-bg: initial;
+  --bu-button-active-border: initial;
+  --bu-button-active-radius: initial;
+  --bu-button-active-shadow: initial;
+  --bu-button-disabled-fg: initial;
+  --bu-button-disabled-bg: initial;
+  --bu-button-disabled-border: initial;
+  --bu-button-disabled-radius: initial;
+  --bu-button-disabled-shadow: initial;
+  --bu-button-focus: initial;
   --_solid: var(--bu-primary-solid, #1d4ed8);
   --_on-solid: var(--bu-primary-on-solid, #fff);
   --_text: var(--bu-primary-text, #1d4ed8);
@@ -556,16 +667,16 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 .bu-button[data-full-width] { width: 100%; }
 .bu-button[data-icon-position="end"] .bu-button__icon { order: 1; }
 .bu-button:hover:not(:disabled) {
-  background: var(--bu-button-hover-bg, var(--_bg));
-  color: var(--bu-button-hover-fg, var(--_fg));
-  border-color: var(--bu-button-hover-border, var(--_border));
+  background: var(--bu-button-hover-bg, var(--bu-button-bg, var(--_bg)));
+  color: var(--bu-button-hover-fg, var(--bu-button-fg, var(--_fg)));
+  border-color: var(--bu-button-hover-border, var(--bu-button-border, var(--_border)));
   border-radius: var(--bu-button-hover-radius, var(--bu-button-radius, var(--_radius)));
   box-shadow: var(--bu-button-hover-shadow, inset 0 0 0 1px currentColor);
 }
 .bu-button:active:not(:disabled) {
-  background: var(--bu-button-active-bg, var(--_bg));
-  color: var(--bu-button-active-fg, var(--_fg));
-  border-color: var(--bu-button-active-border, var(--_border));
+  background: var(--bu-button-active-bg, var(--bu-button-bg, var(--_bg)));
+  color: var(--bu-button-active-fg, var(--bu-button-fg, var(--_fg)));
+  border-color: var(--bu-button-active-border, var(--bu-button-border, var(--_border)));
   border-radius: var(--bu-button-active-radius, var(--bu-button-radius, var(--_radius)));
   box-shadow: var(--bu-button-active-shadow, inset 0 0 0 1px currentColor);
 }
@@ -583,19 +694,20 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 
 ### 9.2 协调与例外可以共存
 
-以下例子只依赖上面的 Button 模块和同目录 CSS，无需业务后端。放到已有 React/TSX 演示项目中，入口渲染 `Example` 即可观察两个按钮共用主题，而第二个按钮具有局部颜色和圆角；它们不互相影响。此例对应 library-examples-zh 的少量独立场景原则，不额外生成一套示例工程。
+下面是可独立放入已有 React/TSX 演示项目的使用例子。主按钮跟随主题；第二个按钮使用用户熟悉的普通 style；第三个展示需要精确状态控制时的组件变量。不依赖业务后端或其他示例初始化。
 
 ```tsx
-// 用途：同一主题下保留一个实例的特殊外观。
-// 准备：将上一节保存为 Button.tsx，CSS 保存为 button.css；已有 React TSX 演示项目。
-// 运行：在该演示项目入口渲染 Example，并执行其 pnpm dev 命令。
-// 预期：普通按钮跟随主题，特殊按钮仅覆盖指定颜色、圆角与 hover，点击正常触发。
+// 用途：同一主题下普通样式覆盖和状态覆盖。
+// 准备：将上一节保存为 Button.tsx、button.css，安装 React 与 TSX 构建工具。
+// 运行：在已有演示项目入口渲染 Example，再执行该项目的 pnpm dev。
+// 预期：三个按钮分别显示主题样式、局部例外、状态例外；点击更新文字。
 import { useState, type CSSProperties } from "react";
 import { Button } from "./Button";
 import "./button.css";
 
 export function Example() {
   const [message, setMessage] = useState("");
+  const refreshReport = () => setMessage("已请求刷新报告");
   const theme = {
     "--bu-primary-solid": "#1d4ed8",
     "--bu-primary-on-solid": "#ffffff",
@@ -605,67 +717,63 @@ export function Example() {
   } as CSSProperties;
   return (
     <section style={theme} aria-label="操作示例">
-      <Button data={{ label: "保存" }} onClick={() => setMessage("已请求保存")} />
-      <Button
-        data={{ label: "特殊操作" }}
-        ui={{
-          variant: "solid",
-          overrides: {
-            background: "#6d28d9", color: "#ffffff", radius: 14,
-            hover: { background: "#5b21b6", color: "#ffffff" },
-          },
-        }}
-        onClick={() => setMessage("已请求特殊操作")}
-      />
+      <Button onClick={refreshReport}>刷新报告</Button>
+      <Button variant="outline" style={{ color: "#6d28d9", borderRadius: 14 }}
+        onClick={refreshReport}>局部样式</Button>
+      <Button variant="outline" style={{
+        "--bu-button-fg": "#6d28d9", "--bu-button-radius": "14px",
+        "--bu-button-hover-fg": "#5b21b6",
+      }} onClick={refreshReport}>状态样式</Button>
       <p role="status">{message}</p>
     </section>
   );
 }
 ```
 
-实际发布后示例改为组件公开子路径导入；这里使用本地 Button 仅因为组件库尚未实现，不是鼓励消费项目导入库私有源码。预期运行环境和未验证部分需随实现补齐，当前不声称 pnpm dev 已运行。
+普通 style 的 color 会持续覆盖该 CSS 属性；组件变量保留 disabled 的默认语义，适合声明 ui 的映射。color 不自动改 outline 边框，需同时改边框时明确设置 borderColor 或对应变量。实际发布后示例使用公开组件子路径与 CSS 子路径；这里采用本地模块只为验证未实施的设计样本，不鼓励消费项目引用私有源码。当前未实际运行 pnpm dev 或浏览器视觉检查。
 
-### 9.3 DataTable：业务数据、行为与绘制完全分开
+### 9.3 DataTable：业务记录、列映射、交互状态与绘制偏好
 
-以下类型用于固定复杂组件接口边界，不是表格实现。静态 Table 与 DataTable 共享 Row/Column 的数据契约，DataTable 才增加排序和选择；虚拟化、列拖动、导出分别使用独立增强入口。
+以下是复杂组件公开接口样本，不是已实现表格。静态 Table 复用 TableColumn；DataTable 增加排序与选择，虚拟化、列拖动、导出独立增强。columns 可含函数，这是普通网页的合理能力；Markdown 适配另有可序列化列格式，不序列化函数。
 
 ```ts
+import type { ReactNode, CSSProperties, Ref } from "react";
 type RowKey = string;
-type ColumnKey = string;
-type Sort = { columnKey: ColumnKey; direction: "asc" | "desc" };
-interface DataTableData<Row> {
+type Sort = { columnKey: string; direction: "asc" | "desc" };
+export type TableColumn<Row> = {
+  key: string;
+  title: ReactNode;
+  field?: keyof Row;
+  renderCell?: (row: Row) => ReactNode;
+  width?: number | string;
+  align?: "start" | "center" | "end";
+  wrap?: boolean;
+};
+export interface DataTableProps<Row extends { key: RowKey }> {
   rows: readonly Row[];
-  columns: readonly { key: ColumnKey; title: string; field?: keyof Row }[];
-  caption?: string;
+  columns: readonly TableColumn<Row>[];
+  caption?: ReactNode;
   sort?: readonly Sort[];
+  defaultSort?: readonly Sort[];
   selectedKeys?: readonly RowKey[];
-}
-interface DataTableUIOptions {
+  defaultSelectedKeys?: readonly RowKey[];
+  selectionMode?: "none" | "single" | "multiple";
   density?: "compact" | "comfortable";
   striped?: boolean;
   stickyHeader?: boolean;
   selectedRowTone?: "neutral" | "primary";
-  columns?: Record<ColumnKey, { width?: number | string; align?: "start" | "center" | "end"; wrap?: boolean }>;
-  overrides?: { color?: string; background?: string; borderColor?: string; radius?: number };
-  parts?: {
-    header?: { color?: string; background?: string };
-    body?: { color?: string; background?: string };
-    row?: { selectedBackground?: string; color?: string; background?: string };
-    cell?: { padding?: number; borderColor?: string };
-  };
-}
-interface DataTableProps<Row extends { key: RowKey }> {
-  data: DataTableData<Row>;
-  ui?: DataTableUIOptions;
-  selectionMode?: "none" | "single" | "multiple";
   loadState?: "idle" | "loading" | "ready" | "error";
   onSortChange?: (next: readonly Sort[]) => void;
   onSelectionChange?: (next: readonly RowKey[]) => void;
-  // 实际实现的 cell/header 插槽返回 ReactNode；此片段只固定值和列的关联。
+  className?: string;
+  style?: CSSProperties;
+  partStyles?: Partial<Record<"header" | "body" | "row" | "cell", CSSProperties>>;
+  partClassNames?: Partial<Record<"header" | "body" | "row" | "cell", string>>;
+  ref?: Ref<HTMLTableElement>;
 }
 ```
 
-改变 ui.columns 的宽度或对齐不改变 row 内容；排序按钮只发出新 sort，宿主决定本地排序还是请求服务；selectedKeys 只引用 key，不复制完整行对象。选择列使用 Checkbox，普通单元格不因存在选择功能就自动获得 spreadsheet 键盘模型。
+columns 的宽度或对齐不改变 rows；sort 改变只通知宿主，组件不默默改变传入的记录顺序。宿主决定本地排序还是请求服务。selectedKeys 引用稳定 row.key，不复制行对象。field 与 renderCell 同时存在时 renderCell 决定展示，field 仍可用于排序元信息；两者都没有则允许空白/操作列，但不能擅自 stringify 整行。选择列使用 Checkbox，普通单元格不自动获得 spreadsheet 键盘模型。value/defaultValue 类互斥规则同样适用于 sort/defaultSort 等成对配置，实施类型应表达并运行时检查该契约。
 
 ## 10. 统一状态、交互与错误边界
 
@@ -693,7 +801,7 @@ L1 Portal 在使用指定容器时继承该容器作用域；默认挂到 body �
 ## 11. 体积、性能与依赖控制
 
 - 继续采用原设计的首阶段预算：Button、Input、Card 各自完整闭包 JS+CSS gzip ≤3 KiB；SearchField ≤8 KiB，React peer 外置。预算是工程目标，当前没有实测。
-- 图表、金融、电商、移动区块有各自入口和依赖闭包；消费某个扩展不自动加载其他扩展。配置 ui 关闭某能力不等于静态 import 已被裁剪，重能力需独立入口。
+- 图表、金融、电商、移动区块有各自入口和依赖闭包；消费某个扩展不自动加载其他扩展。配置某个 prop 关闭某能力不等于静态 import 已被裁剪，重能力需独立入口。
 - 多种颜色/圆角由 tokens 和实例 CSS 变量表达；不会为每种颜色生成一个组件，也不为覆盖一处属性引入通用主题运行时。
 - 组件样式引用实际依赖，组合入口提供完整 CSS。共同使用 Input 和 SearchField 时检查 CSS/JS 共享，禁止按每个入口复制整套基础样式。
 - 普通列表、表格默认不虚拟化，避免把复杂滚动机制传给所有使用者；达到实施时约定的数据规模预算后使用独立虚拟化入口，并明确高度、焦点和屏幕阅读器边界。
@@ -709,11 +817,11 @@ L1 Portal 在使用指定容器时继承该容器作用域；默认挂到 body �
 | W2 | 复杂交互、数据区块、消费/移动组件 | 表单、筛选列表、商品结算和移动操作完整；焦点与触控专项验证 |
 | W3 | 图表与金融扩展 | 引擎/业务适配隔离，高精度、时区、实时状态及数据异常处理明确 |
 
-W0 仍是当前建议的首项开发任务；本文的 92 项是整体设计目录，不将所有组件同时列为立即实施任务。具体版本号、工期和负责人在实际开发计划中确定。
+用户最新要求完成设计后实施一两个常用组件作为样板。当前选择 W0 的 Button、Input 先实现，连同真实需要的底层模块、工程结构、样式和验证；Card、SearchField 是后续补齐项，不能把两件样板完成当作整个 W0 四件套已完成。Markdown 的 M0/M1 优先级见协议设计，首批不自动引入读写器运行时。每个实施阶段验证后独立提交。
 
 每个组件的完成定义：
 
-1. data/ui/props/事件/slots 的实际类型与目录一致；必填字段、默认值和受控规则可查。
+1. 普通 React props、模型、绘制配置、事件和具名内容接口与目录及 7.12 映射一致；声明适配另有 schema，不反向约束核心。必填字段、默认值和受控规则可查。
 2. 单独安装发布包后，组件及 CSS 入口可用；无需全局 Provider 或隐式初始化。
 3. 默认样式协调；实例颜色、圆角、状态覆盖与 style 的优先级通过验证；兄弟实例不受影响。
 4. 相应状态矩阵、键盘/触摸/辅助技术语义、极端内容和资源清理通过测试。
@@ -722,7 +830,7 @@ W0 仍是当前建议的首项开发任务；本文的 92 项是整体设计目�
 
 ## 13. 本次设计复核与未决边界
 
-已据设计自查修正：MultiSelect 复用 L1 多选能力而非把单选 Combobox 强制转为多选；AppShell 不默认引入移动 Drawer；Table 列的宽度/对齐移入 ui；SearchField 的按钮文案保留在 data；Form 模型命名避开浏览器 FormData；实例 radius 和颜色覆盖不会通过全局 token 泄漏给其他组件。
+已据设计自查修正：MultiSelect 复用 L1 多选能力而非把单选 Combobox 强制转为多选；AppShell 不默认引入移动 Drawer；Table 列的宽度/对齐属于列配置；SearchField 的按钮文案为 submitLabel 内容 prop；Form 模型命名避开浏览器 FormData；实例 radius 和颜色覆盖不会通过全局 token 泄漏给其他组件。
 
 仍需实施时验证：真实消费体积、所有主题色对、复杂控件完整键盘交互、Portal 的动态主题跟随、React/TypeScript/浏览器版本矩阵、图表引擎选择及大数据性能。当前不把这些写成已解决问题，也不声称存在运行中的组件。
 
@@ -730,7 +838,7 @@ W0 仍是当前建议的首项开发任务；本文的 92 项是整体设计目�
 
 本文的外部资料分别用于任务对照、React 行为和可访问性规则，架构、目录、接口、默认值与预算为本项目设计选择；未从外部来源推断任何用户使用统计。
 
-### 本次验证记录
+### 历史验证记录（20:26 版本）
 
 2026-11-15 20:26，Codex（具体模型 ID 未知）完成文档与接口自查：
 
@@ -740,3 +848,9 @@ W0 仍是当前建议的首项开发任务；本文的 92 项是整体设计目�
 - 文档本地链接、表格列、代码围栏、目录字段和行尾格式已校验。
 - 从本文提取的类型契约、Button.tsx、Example.tsx 在隔离临时目录通过 TypeScript 7.0.2 严格类型检查，使用 @types/react 19.3.0、@types/react-dom 19.3.0；没有向项目添加依赖。
 - 未执行浏览器视觉/交互测试，也未测试 React 18 或真实打包体积；代码示例的运行与整体组件完成状态保持上述边界。
+
+### 当前修订验证（21:16 版本）
+
+92 项详细目录与原依赖边保留，新增 92 项普通 React API 映射；自动检查确认 ID/名称对应完整、117 边无向上依赖和环。主设计与协议里的代表 TS/TSX 严格类型检查通过，6 个作者 JSON 可解析，所有文档的本地链接、表格、围栏和 diff 格式检查通过。检查方法和具体环境见计划 003 的结果，未执行浏览器或真实包体积验证。
+
+用户最新授权下一阶段实施 Button、Input 两件常用样板及核心底层，并按阶段多次提交。本次完整设计仍覆盖 92 项，不因首批范围小而压缩目录；当前没有用文档类型检查冒充实现完成。

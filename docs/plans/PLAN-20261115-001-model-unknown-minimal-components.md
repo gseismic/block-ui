@@ -1,19 +1,19 @@
 # 独立 React 组件库：下一步工作计划
 
 - 创建时间：2026-11-15 19:34（Asia/Shanghai）
-- 更新时间：2026-11-15 19:55（Asia/Shanghai）；依据用户关于大规模分层及灵活性与体积折中的要求，明确依赖设计并扩展验证样本。
+- 更新时间：2026-11-15 21:12（Asia/Shanghai）；新增双入口设计，按用户最新要求先实施 Button、Input 两件样板，其余四件套目标保留。
 - 模型信息：Codex（环境说明基于 GPT-6）；未提供可核实的具体模型 ID，文件名使用 `model-unknown`。
-- 分析范围：`WORKTREE`，项目根目录；仓库尚无提交，无基准 commit hash。
-- 当前相关未跟踪文件：`AGENTS.md`、`GOAL.md`、本计划、`docs/plans/INDEX.md`、`docs/design/component-dependencies-20261115-overview.md`；内容尚未固定为提交。
+- 分析范围：`WORKTREE`，项目根目录；本次基准提交 `d831319c1f48224b5945c25495aa495b21653185`。建立时无提交，当前已有设计提交。
+- 本次修改本计划、设计与索引，新增协议、交接及修订计划；`AGENTS.md`、`GOAL.md` 为用户未跟踪文件，保持原样。
 - 状态：规划与依赖设计阶段；组件开发未实施。架构约束见 `docs/design/component-dependencies-20261115-overview.md`，尚无构建产物证明这些约束已落实。
 
 ## 目标与现状
 
 项目目标是“独立自包含 React 组件集合”，可考虑分层，尽可能减少依赖，实现极小包导入。依据：`GOAL.md:2`、`GOAL.md:4`。
 
-初次检查时，仓库只有目标和工作规范。当前已有本计划与索引，正在补充依赖设计；仍没有源码、包配置、README、测试、KNOWN-ISSUES 或 TODOS 索引，也没有历史提交。因此最高优先级是用最小可用组件验证交付方式，建立后续组件必须遵守的依赖和体积边界。
+初次检查时，仓库只有目标和工作规范。当前已有本计划与索引，正在补充依赖设计；仍没有源码、包配置、README、测试、KNOWN-ISSUES 或 TODOS 索引，已经存在设计提交，但尚无实现。因此最高优先级是用最小可用组件验证交付方式，建立后续组件必须遵守的依赖和体积边界。
 
-本次交付规划与依赖设计文档。以下开发工作留待后续实施任务；`GOAL.md` 保持原样。
+本文保留完整 P0 四件套规划。用户最新已授权设计完成后实施一两个常用组件作为样板；本轮先完成 Button、Input 与底层结构，按后续阶段计划执行，多次提交。Card、SearchField 和实际 Markdown 适配继续留待后续，本文不能因两件样板完成而标记 P0 全部完成。`GOAL.md` 保持原样。
 
 ## 工作假设与范围
 
@@ -37,7 +37,7 @@
 | P1 | 在一个实际使用场景中接入 | 根据真实页面需求选择下一批组件，验证 API 是否方便 | 完成实际接入，并记录使用成本和组件缺口 |
 | P2 | 完善发布与持续回归 | 明确版本兼容、发布流程、持续检查和必要示例 | 发布包复验通过，支持范围与变更约定明确 |
 
-建议下一项开发任务只完成 P0。P1、P2 是推进方向，在场景明确后另建具体计划，当前不预排完整组件数量或工期。
+当前实施切片只覆盖 P0-2、P0-3 中的 Button/Input 及相应工程能力；完整 P0 仍含 Card/SearchField。P1、P2 是推进方向，在场景明确后另建具体计划，当前不预排完整组件数量或工期。
 
 ## P0 的设计建议
 
@@ -87,7 +87,7 @@ React 支持版本、TypeScript 最低版本、浏览器范围在 P0-1 明确并
 ## P0 实施步骤与涉及文件
 
 1. **确定接入契约。** 维护 `docs/design/component-dependencies-20261115-overview.md`，落实五层职责、首批依赖图、属性约定、样式入口、体积门槛和必要取舍；编码前补齐支持版本与组件具体 API，自查状态语义及依赖方向。
-2. **建立最小工程。** 使用 pnpm workspace 放置一个可发布主包 `packages/block-ui/` 和消费验证项目，新增包配置、锁文件、TypeScript 与构建配置、`.gitignore`；先为 `packages/block-ui/src/actions/button/` 产出可安装的 JS、CSS、类型声明和显式导出。仅创建实际需要的目录与包。
+2. **建立最小工程。** 使用 pnpm workspace 放置一个可发布主包 `packages/core/` 和消费验证项目，新增包配置、锁文件、TypeScript 与构建配置、`.gitignore`；先为 `packages/core/src/actions/button/` 产出可安装的 JS、CSS、类型声明和显式导出。仅创建实际需要的目录与包。
 3. **完成首个外部消费闭环。** 使用 `pnpm pack`，让隔离消费项目安装生成的压缩包，验证组件入口、CSS 路径、类型解析、浏览器行为与 SSR；不使用指向源码的路径别名代替安装验证。
 4. **增加其余样本。** 在主包内建立 `src/forms/input/`、`src/layout/card/`、`src/forms/search-field/`；SearchField 使用 Input 与 Button，Card 保持独立。验证受控输入、默认值、禁用、事件、ref、键盘使用和样式覆盖，以及组合组件的依赖样式是否完整。
 5. **固化验收与使用说明。** 在 `tests/`、`scripts/` 和隔离消费样例中保留有价值的回归检查，增加依赖方向、同层白名单及循环检查；写 `README.md`，覆盖安装、独立导入、样式接入、组合和支持范围。脚本统一通过 pnpm 执行。
@@ -138,3 +138,11 @@ P0 完成的判断是“组件能够独立接入，体积可复现、依赖可�
 - 当前仅完成规划，无源码可测试；尚未实施，不生成实施结果文件或声称开发完成。
 
 2026-11-15 19:55（Asia/Shanghai），Codex（具体模型 ID 未知）补充复核：明确五层职责及同层有向复用，保留按功能域拆包的演进空间；增加 SearchField 验证真实依赖闭包；将样式传递、构建期目录元数据和工程体积预算纳入首阶段。依赖设计的具体复核记录见对应设计文档。P0 整体尚未完成。
+
+## 双入口与当前授权补充（2026-11-15 21:12）
+
+- 当前 React API 以 [主设计](../design/component-system-20261115-detailed-design.md) 第 4、5、7.12、9 节为准。Button 使用 children/onClick/variant；Input 保留原生 value/onChange/ref，视觉尺寸为 controlSize，避免占用原生数字 size。
+- Markdown 作者接口是 [独立协议设计](../design/markdown-components-20261115-protocol.md)，最短 Button 为 label/action，ui 直接承载实例偏好；不把内部 id/version/type/props envelope 强加给作者。
+- 普通网页无需适配包或 Provider；首批工程必须测核心闭包，不为未来 adapter 把 parser/schema 引入核心。
+- 用户要求先做一两个常用组件供其他 Agent 模仿，高层可以暂缓；选择 Button、Input。真实需要的底层类型、样式 token 与构建元数据先建立，复杂 L1 能力按需后加。
+- 本次设计交接计划 003 完成后，另建具体实施阶段计划；每阶段验证后独立 commit。当前四件套规划不生成虚假的完成结果。
