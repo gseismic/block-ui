@@ -1,0 +1,70 @@
+/* 可选主题：只作用于显式标记的区域，组件自身仍有相同的默认 fallback。 */
+[data-bu-theme] {
+  --bu-surface: #ffffff;
+  --bu-text: #0f172a;
+  --bu-muted: #475569;
+  --bu-border: #94a3b8;
+  --bu-filled: #f1f5f9;
+  --bu-primary-solid: #1d4ed8;
+  --bu-primary-on-solid: #ffffff;
+  --bu-primary-text: #1d4ed8;
+  --bu-primary-soft: #eff6ff;
+  --bu-neutral-solid: #334155;
+  --bu-neutral-on-solid: #ffffff;
+  --bu-neutral-text: #334155;
+  --bu-neutral-soft: #f1f5f9;
+  --bu-success-solid: #15803d;
+  --bu-success-on-solid: #ffffff;
+  --bu-success-text: #15803d;
+  --bu-success-soft: #f0fdf4;
+  --bu-warning-solid: #92400e;
+  --bu-warning-on-solid: #ffffff;
+  --bu-warning-text: #92400e;
+  --bu-warning-soft: #fffbeb;
+  --bu-danger-solid: #b91c1c;
+  --bu-danger-on-solid: #ffffff;
+  --bu-danger-text: #b91c1c;
+  --bu-danger-soft: #fef2f2;
+  --bu-focus: #2563eb;
+  --bu-disabled-bg: #e2e8f0;
+  --bu-disabled-fg: #64748b;
+  --bu-radius-none: 0px;
+  --bu-radius-sm: 4px;
+  --bu-radius-md: 8px;
+  --bu-radius-lg: 12px;
+  --bu-radius-full: 9999px;
+  --bu-control-height: 40px;
+  --bu-control-padding: 16px;
+  --bu-space-2: 8px;
+  --bu-shadow-sm: 0 1px 2px rgb(15 23 42 / 12%);
+  --bu-shadow-md: 0 4px 12px rgb(15 23 42 / 15%);
+  --bu-shadow-lg: 0 12px 28px rgb(15 23 42 / 18%);
+  color-scheme: light;
+  color: var(--bu-text);
+  background-color: var(--bu-surface);
+}
+[data-bu-theme="dark"] {
+  --bu-surface: #1e293b;
+  --bu-text: #f8fafc;
+  --bu-muted: #cbd5e1;
+  --bu-border: #94a3b8;
+  --bu-filled: #334155;
+  --bu-primary-text: #93c5fd;
+  --bu-primary-soft: #172554;
+  --bu-neutral-solid: #475569;
+  --bu-neutral-text: #e2e8f0;
+  --bu-neutral-soft: #334155;
+  --bu-success-text: #86efac;
+  --bu-success-soft: #14532d;
+  --bu-warning-text: #fde68a;
+  --bu-warning-soft: #451a03;
+  --bu-danger-text: #fca5a5;
+  --bu-danger-soft: #450a0a;
+  --bu-focus: #93c5fd;
+  --bu-disabled-bg: #334155;
+  --bu-disabled-fg: #94a3b8;
+  color-scheme: dark;
+}
+[data-bu-density="compact"] { --bu-control-height: 32px; --bu-control-padding: 12px; --bu-radius-md: 4px; }
+[data-bu-density="comfortable"] { --bu-control-height: 40px; --bu-control-padding: 16px; --bu-radius-md: 8px; }
+[data-bu-style="soft"] { --bu-control-height: 48px; --bu-radius-md: 12px; }
