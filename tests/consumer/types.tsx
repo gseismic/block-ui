@@ -163,3 +163,21 @@ export const arbitraryGridTag = <Grid as="section" />;
 export const invalidGridRef = <Grid ref={createRef<HTMLButtonElement>()} />;
 // @ts-expect-error 内容只使用children。
 export const rawGridHtml = <Grid dangerouslySetInnerHTML={{ __html: '内容' }} />;
+
+
+import { Divider, type DividerProps } from 'block-ui/divider';
+export const dividerProps: DividerProps = { label: <>报告<strong>分段</strong></>, labelPosition: 'start', orientation: 'horizontal', inset: 12, style: { '--bu-divider-color': 'purple' } };
+export const divider = <Divider {...dividerProps} ref={createRef<HTMLElement>()} aria-label="报告分段" />;
+export const verticalDivider = <Divider orientation="vertical" style={{ height: 48 }} aria-hidden />;
+// @ts-expect-error 静态分隔不提供Tab焦点。
+export const focusedDivider = <Divider tabIndex={0} />;
+// @ts-expect-error 不能改写静态角色。
+export const buttonDivider = <Divider role="button" />;
+// @ts-expect-error 方向由orientation单一入口确定。
+export const conflictingDividerOrientation = <Divider orientation="vertical" aria-orientation="horizontal" />;
+// @ts-expect-error 分隔文字通过label提供。
+export const childDivider = <Divider>内容</Divider>;
+// @ts-expect-error 位置使用逻辑方向，支持RTL。
+export const physicalDividerPosition = <Divider labelPosition="left" />;
+// @ts-expect-error 不接受原始HTML内容。
+export const rawDividerHtml = <Divider dangerouslySetInnerHTML={{ __html: '内容' }} />;

@@ -1,6 +1,6 @@
 # 组件样板与扩展指南
 
-最新补充：2026-11-16 03:30（Asia/Shanghai）；Codex（基于GPT-6，完整模型ID未提供）。Grid为WORKTREE，基准 `0bb934aa456b102772beefa79bd32aace22b98d4`；两种列模式互斥与原生根见 `packages/core/src/layout/grid/Grid.tsx:10`，静态CSS及窄容器保护见 `packages/core/src/layout/grid/style.css:1`。复用L0响应式工具，不依赖Stack；四组独立例子、15项工具与91项浏览器验证见[Grid结果](docs/plans/PLAN-20261116-007-model-unknown-grid-OUTCOME.md)。自动回归与手工预览串行；以下较早补充保留历史依据。
+最新补充：2026-11-16 03:42（Asia/Shanghai）；Codex（基于GPT-6，完整模型ID未提供）。当前v0.0.13，Divider为WORKTREE，基准 `88f8a67f74ceee75e81da2b2658984d9c4c7b8c5`。原生根/自动命名见 `packages/core/src/layout/divider/Divider.tsx:6`、`:17`，CSS方向/实例隔离见 `packages/core/src/layout/divider/style.css:1`。四组例子与98浏览器/15工具验收见[结果](docs/plans/PLAN-20261116-008-model-unknown-divider-OUTCOME.md)。版本从本feature起逐项+1，详见下节；以下旧记录保留来源。
 
 当前补充：2026-11-15 23:42（Asia/Shanghai）；Codex（基于 GPT-6，模型 ID 未提供）。Card 已在 `d33c3ba30fe1e577b5454718a435cd6aa4185681` 提交，SearchField 扩展处 WORKTREE，基准为该提交；以下保留原创建背景，实际扩展状态以本补充和代码为准。
 
@@ -8,6 +8,12 @@
 - 模型：Codex，基于 GPT-6，具体模型 ID 未知。
 - 代码依据：组件实现为完整提交 `106580f3111d0c891d79183a60e4bc8ec5fb833d`；离线示例脚本更新属本阶段 WORKTREE，基准 `d3efc08f69b233bec4e5c9c4137f11c9b42344e8`。行号针对当前实际文件；后续改代码时同步核对。
 - 目标：其他 Agent 能从两件样板学习接口、目录、样式、依赖、验证和交付，不必重新推演全库架构。
+
+## 功能版本号
+
+按用户2026-11-16的新要求，从v0.0.13起每完成一个feature递增一次patch序号：v0.0.13、v0.0.14……。起点按当时实际交付的12组件计数（C001–C009、C011、C016、C034）；Divider为第13件。不重写过去0.1.0的历史提交。后续新增或更新feature均基于当前package版本+1，不把设计目录ID或计划序号当发布序号，同一feature内review修复不重复递增。
+
+功能提交同时更新 `packages/core/package.json:3`、计划/结果/索引中的版本和当前安装说明，commit标题包含版本。pack路径必须读取包版本，真实consumer需校验安装版本一致，见 `scripts/verify-consumer.mjs:22`、`:38`。仅修改文档与同一feature的补充记录不另算feature。
 
 ## 1. 从已有样板分别学什么
 
@@ -43,7 +49,7 @@ examples/basic/                         # 公开、独立、少量的真实用�
 
 源码相对 TS import 写 `.js` 扩展，TypeScript NodeNext 输出可直接解析的 ESM；类型用 `import type`。跨组件引用对方 index.js 或 style.css，不读对方实现文件；跨包只走公开导出。禁止从整个库根入口回引造成隐式聚合。
 
-公开路径在 [packages/core/package.json](packages/core/package.json) 第 9 行声明，目前 button/input/card/search-field/icon-button/button-group/link/icon/text/heading/stack/grid/theme.css。没有全库根入口，也不把内部工具变成公开 API。types 声明中的相对内部类型引用随 dist 一并交付；消费方不应直接导入私有路径。
+公开路径在 [packages/core/package.json](packages/core/package.json) 第 9 行声明，目前 button/input/card/search-field/icon-button/button-group/link/icon/text/heading/stack/grid/divider/theme.css。没有全库根入口，也不把内部工具变成公开 API。types 声明中的相对内部类型引用随 dist 一并交付；消费方不应直接导入私有路径。
 
 构建流程在 [scripts/build.mjs](scripts/build.mjs) 第 10 行：先查架构，清理固定生成目录，调用 tsc，复制 CSS，再确认 exports 目标存在。构建不 bundle React，也不复制元数据、源码测试或示例到发布包。
 
@@ -54,7 +60,7 @@ examples/basic/                         # 公开、独立、少量的真实用�
 3. 在 component.meta.json 声明 ID/name/layer/domain/entry/css/dependencies/budgetGzipBytes；依赖数组只列直接视觉依赖，L0/L1 import 由实际图检查。依赖和预算不凭关闭 prop 假装消失。
 4. 在包 exports 增加 JS/types/CSS 子路径；JS 无副作用，CSS 在 sideEffects 中保留。组合 CSS 静态引用实际子组件 CSS，不能让使用者手工猜依赖。
 5. 增加消费类型与真实行为验证：重点是原生语义、受控边界、键盘、主题/覆盖和资源清理；只有新增真实用例时增加公开例子，颜色枚举放参数文档或测试。
-6. 在独立 consumer 中加入能够满足新组件必要 props 的消费样例。`scripts/verify-consumer.mjs:124` 的 samples 为每件组件提供真实最小消费；新增组件须补该映射，缺失时失败，不假设全部组件都有 children。完整闭包测量从元数据自动取入口，见第 80 行。
+6. 在独立 consumer 中加入能够满足新组件必要 props 的消费样例。`scripts/verify-consumer.mjs:126` 的 samples 为每件组件提供真实最小消费；新增组件须补该映射，缺失时失败，不假设全部组件都有 children。完整闭包测量从元数据自动取入口，见第 80 行。
 7. 运行 `pnpm verify`，核对 `.artifacts/consumer-result.json` 中模块/CSS 和体积，再更新设计/结果/交接，按阶段提交。增加目录之外的第 93 个条目时同步设计检查器的目录总数约束，不能只绕过检查。
 
 SearchField 已声明 Input/Button 两条直接边，单一值源和非 form 根见 `packages/core/src/forms/search-field/SearchField.tsx:8`；reset 监听及待执行任务清理见第 23 行，Enter/composition 过滤见第 58 行。Card 内容区域/命名与部位见 `packages/core/src/content/card/Card.tsx:10`。分别阅读[Card 结果](docs/plans/PLAN-20261115-014-model-unknown-card-OUTCOME.md)与[SearchField 结果](docs/plans/PLAN-20261115-015-model-unknown-search-field-OUTCOME.md)。

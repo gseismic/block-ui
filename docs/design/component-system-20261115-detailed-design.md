@@ -1,13 +1,13 @@
 # React 组件体系详细设计：场景、分层、组件契约与主题
 
 - 创建时间：2026-11-15 20:08（Asia/Shanghai）；文档时间统一使用该时区。
-- 更新时间：2026-11-16 03:30（Asia/Shanghai）；同步Grid实现，保留完整设计目录。
+- 更新时间：2026-11-16 03:42（Asia/Shanghai）；同步Divider/v0.0.13，保留完整设计目录。
 - 模型：Codex，环境说明基于 GPT-6；具体模型 ID 未知。
-- 分析版本：本文当前修订为 `WORKTREE`，代码基准 `0bb934aa456b102772beefa79bd32aace22b98d4`；Grid及接线在WORKTREE，其余十一件已提交。初次设计时无源码，双入口设计基于 `d831319c1f48224b5945c25495aa495b21653185`。用户AGENTS.md/GOAL.md保持原样。
+- 分析版本：当前WORKTREE，基准完整提交 `88f8a67f74ceee75e81da2b2658984d9c4c7b8c5`；Divider/版本与接线在工作区，其余十二件已提交。初次设计时无源码，双入口设计基于 `d831319c1f48224b5945c25495aa495b21653185`。用户AGENTS.md/GOAL.md保持原样。
 - 需求依据：`GOAL.md:2`、`GOAL.md:4`；本次用户要求另起详细设计文件，覆盖所有主要场景、逐组件数据/代码职责/绘制偏好，并同时支持统一主题与实例属性覆盖。
 - 对应计划：[初次详细设计](../plans/PLAN-20261115-002-model-unknown-component-system-design.md)、[本次双入口修订与交接](../plans/PLAN-20261115-003-model-unknown-react-markdown-handoff.md)。
 - 配套设计：[分层与依赖设计](component-dependencies-20261115-overview.md)、[Markdown 声明与读写器协议](markdown-components-20261115-protocol.md)。本文定义普通 React 组件；协议文档定义可选声明适配，两者共享 UI 实现。文件中的路径与接口均为拟实施契约。
-- 状态：整体详细设计；C001 Button、C002 IconButton、C003 ButtonGroup、C004 Link、C005 Icon、C006 Text、C007 Heading、C008 Stack、C009 Grid、C011 Card、C016 Input、C034 SearchField 已实现并自动化验证，其余 80 项仍是规格。第 9 节保留参考代码，实际源码和结果见第 14–24 节；不能把目录总数当成实现数量。
+- 状态：整体详细设计；C001 Button、C002 IconButton、C003 ButtonGroup、C004 Link、C005 Icon、C006 Text、C007 Heading、C008 Stack、C009 Grid、C010 Divider、C011 Card、C016 Input、C034 SearchField 已实现并自动化验证，其余 79 项仍是规格。第 9 节保留参考代码，实际源码和结果见第 14–25 节；不能把目录总数当成实现数量。
 
 ## 1. 设计输入与范围
 
@@ -926,3 +926,9 @@ Button 默认忙碌图形使用覆盖定位保持尺寸；显式 loadingLabel �
 本次WORKTREE基准 `0bb934aa456b102772beefa79bd32aace22b98d4`。两种列模式互斥、数值验证与原生div/ref见 `packages/core/src/layout/grid/Grid.tsx:10`、`:13`、`:16`，公开联合类型在 `packages/core/src/layout/grid/types.ts:10`。静态断点、实例重置与auto-fit窄容器上限见 `packages/core/src/layout/grid/style.css:1`；无窗口监听或子状态镜像。取舍见[Grid设计](grid-20261116-api.md)。
 
 四组独立例子在 `examples/basic/012-grid.tsx:36`，行为与宽窄屏验证见 `tests/browser/grid.spec.ts:13`、`:28`、`:45`、`:80`、`:111`。91项浏览器和15项工具、3种模式冲突SSR单元通过，完整gzip994 bytes，十二件组合7,646 bytes；具体复审和验收见[结果](../plans/PLAN-20261116-007-model-unknown-grid-OUTCOME.md)。
+
+## 25. Divider 扩展与版本序列（2026-11-16 03:42）
+
+本次WORKTREE基准 `88f8a67f74ceee75e81da2b2658984d9c4c7b8c5`，包版本v0.0.13。默认hr、带字/竖向separator与自动名称见 `packages/core/src/layout/divider/Divider.tsx:6`、`:17`、`:22`；非交互类型边界在 `packages/core/src/layout/divider/types.ts:6`，CSS样式/方向/隔离见 `packages/core/src/layout/divider/style.css:1`。取舍见[Divider设计](divider-20261116-api.md)。
+
+四组独立例子见 `examples/basic/013-divider.tsx:34`，语义/Tab/名称、几何/RTL、长标签/主题和宽窄屏见 `tests/browser/divider.spec.ts:9`、`:31`、`:61`、`:69`、`:87`；完整98浏览器/15工具和真实安装版本核验通过。Divider完整gzip1,068 bytes，十三件组合8,126 bytes。新增用户规则按已交付12组件计数，从本功能v0.0.13起每feature+1，未重写旧版本；详见[实施结果](../plans/PLAN-20261116-008-model-unknown-divider-OUTCOME.md)。

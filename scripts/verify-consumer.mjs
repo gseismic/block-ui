@@ -35,6 +35,7 @@ run('pnpm',['exec','tsc','-p',path.join(consumer,'tsconfig.json')]);
 const installed=path.join(consumer,'node_modules/block-ui');
 for(const target of Object.values(pkg.exports).flatMap(value=>typeof value==='string'?[value]:Object.values(value))) await access(path.resolve(installed,target));
 const dependencies=JSON.parse(await readFile(path.join(installed,'package.json'),'utf8'));
+if(dependencies.version!==pkg.version)throw new Error(`真实消费包版本不一致：${dependencies.version} / ${pkg.version}`);
 if(Object.keys(dependencies.dependencies??{}).length)throw new Error('核心引入了第三方运行时依赖');
 const common={bundle:true,format:'esm',target:'es2022',absWorkingDir:consumer,define:{'process.env.NODE_ENV':'"production"'},logLevel:'warning'};
 const ssr=path.join(consumer,'server.mjs');
@@ -69,6 +70,7 @@ function exampleIndex(offline=false){
    heading:['标题语义与视觉层次','选择原生标题层级，比较独立字号、长标题和主题。'],
    stack:['分组布局与响应式排列','组织内容和筛选行，体验断点、换行、语义及嵌套。'],
    grid:['网格列数与自动布局','按列数或最小项宽组织报告，体验响应式及嵌套。'],
+   divider:['分隔线与内容分组','阅读分段报告，比较带字、垂直、装饰和主题。'],
   }[name];
   if(!information)throw new Error(`示例缺少目录说明：${name}`);
   const [label,description]=information;
@@ -132,6 +134,7 @@ const samples={
  Heading:'<Heading level={2}>报告章节</Heading>',
  Stack:'<Stack gap={8}><span>报告</span><span>摘要</span></Stack>',
  Grid:'<Grid columns={2}><span>收入</span><span>支出</span></Grid>',
+ Divider:'<Divider label="报告分段" />',
 };
 function sample(component){
  const element=samples[component.name];
@@ -150,5 +153,5 @@ for(const [name,imports,element] of [
 }
 const baseline=results.find(result=>result.application==='baseline').gzipBytes;
 for(const result of results.filter(result=>result.application))result.incrementGzipBytes=result.gzipBytes-baseline;
-await writeFile(path.join(artifacts,'consumer-result.json'),JSON.stringify({consumer,archive,archiveBytes:(await stat(archive)).size,versions:dev,results},null,2));
+await writeFile(path.join(artifacts,'consumer-result.json'),JSON.stringify({version:pkg.version,consumer,archive,archiveBytes:(await stat(archive)).size,versions:dev,results},null,2));
 console.log(JSON.stringify({consumer,components:results.filter(row=>row.name).map(({name,gzipBytes,budget})=>({name,gzipBytes,budget}))},null,2));

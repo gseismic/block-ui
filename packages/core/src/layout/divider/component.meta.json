@@ -1,0 +1,10 @@
+{
+  "id": "C010",
+  "name": "Divider",
+  "layer": 2,
+  "domain": "layout",
+  "entry": "block-ui/divider",
+  "css": "block-ui/divider/style.css",
+  "dependencies": [],
+  "budgetGzipBytes": 3072
+}

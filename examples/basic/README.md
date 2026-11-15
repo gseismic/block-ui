@@ -2,9 +2,9 @@
 
 - 创建时间：2026-11-15 21:50（Asia/Shanghai）。
 - 模型：Codex，基于 GPT-6，具体模型 ID 未知。
-- 范围：十二个组件的独立示例；本次Grid为WORKTREE，基准 `0bb934aa456b102772beefa79bd32aace22b98d4`，更新于2026-11-16 03:30（Asia/Shanghai）。示例遵循library-examples-zh，只使用公开入口。
+- 范围：十三个组件、67组代码/UI；当前v0.0.13，本次Divider为WORKTREE，基准 `88f8a67f74ceee75e81da2b2658984d9c4c7b8c5`，更新于2026-11-16 03:42（Asia/Shanghai）。仅使用公开入口。
 
-当前保留十二个不同任务的完整例子；不为每种颜色或尺寸复制文件。每页先提供常用交互，再按外观、尺寸、状态、主题等分组比较样式。每组宽屏左侧关键 JSX、右侧实际 UI，窄屏先代码后 UI；长代码可聚焦并在区内横向滚动。代码片段省略页面样式和重复导入，完整可独立运行的入口就是对应 TSX。各份源码互相独立，只导入本库公开入口及 React/ReactDOM，无需先运行另一例。首页只提供组件链接，页面顶部“全部组件”可返回目录。
+当前保留十三个不同任务的完整例子；不为每种颜色或尺寸复制文件。每页先提供常用交互，再按外观、尺寸、状态、主题等分组比较样式。每组宽屏左侧关键 JSX、右侧实际 UI，窄屏先代码后 UI；长代码可聚焦并在区内横向滚动。代码片段省略页面样式和重复导入，完整可独立运行的入口就是对应 TSX。各份源码互相独立，只导入本库公开入口及 React/ReactDOM，无需先运行另一例。首页只提供组件链接，页面顶部“全部组件”可返回目录。
 
 | 顺序 | 任务与入口 | 关键用法 | 预期结果 |
 | --- | --- | --- | --- |
@@ -20,6 +20,7 @@
 | 10 | [010-heading.tsx](010-heading.tsx) | 原生 level、独立 scale、truncate、字重/逻辑对齐/主题 | 四组代码/UI；字号切换保持 h3，长标题由外部按钮完整展开 |
 | 11 | [011-stack.tsx](011-stack.tsx) | 默认纵排、响应式参数、换行对齐、原生nav、嵌套与style | 五组代码/UI；缩放保留输入，按钮保持自然宽，反馈在第一组 |
 | 12 | [012-grid.tsx](012-grid.tsx) | 固定/响应式列、auto-fit最小项宽、嵌套与style | 四组代码/UI；收窄目录保留全部项，操作反馈在第一组 |
+| 13 | [013-divider.tsx](013-divider.tsx) | 原生hr、带字/位置、垂直/装饰、主题与覆盖 | 四组代码/UI；分隔不进入Tab，宿主操作反馈在第一组 |
 
 文件名以三位顺序号表示本 basic 组的阅读顺序；尚无其他组，不提前创建空目录。以后新增场景保持现有文件路径，通过索引调整推荐顺序即可。
 
@@ -27,9 +28,9 @@
 
 ### 方式一：直接打开 HTML
 
-当前工作区已生成 `examples/html/index.html`；在文件管理器中双击即可选例子。也可以分别双击 `examples/html/button.html`、`examples/html/input.html`、`examples/html/card.html`、`examples/html/search-field.html`、`examples/html/icon-button.html`、`examples/html/button-group.html`、`examples/html/link.html`、`examples/html/icon.html`、`examples/html/text.html`、`examples/html/heading.html`、`examples/html/stack.html`、`examples/html/grid.html`。每个文件内嵌所需 JS/CSS，不依赖服务器、CDN 或网络，复制单个文件到其他目录也能打开。
+当前工作区已生成 `examples/html/index.html`；在文件管理器中双击即可选例子。也可以分别双击 `examples/html/button.html`、`examples/html/input.html`、`examples/html/card.html`、`examples/html/search-field.html`、`examples/html/icon-button.html`、`examples/html/button-group.html`、`examples/html/link.html`、`examples/html/icon.html`、`examples/html/text.html`、`examples/html/heading.html`、`examples/html/stack.html`、`examples/html/grid.html`、`examples/html/divider.html`。每个文件内嵌所需 JS/CSS，不依赖服务器、CDN 或网络，复制单个文件到其他目录也能打开。
 
-新检出或修改源码后，在仓库根执行 `pnpm install`、`pnpm examples:build` 重建。HTML 是由本文十二份 TSX 自动生成的产物，不要手改 HTML；生成目录已 gitignore。构建实现在 `scripts/verify-consumer.mjs:50`，包含 React 运行时以便独立打开，其文件大小与库单组件增量不是同一口径。
+新检出或修改源码后，在仓库根执行 `pnpm install`、`pnpm examples:build` 重建。HTML 是由本文十三份 TSX 自动生成的产物，不要手改 HTML；生成目录已 gitignore。构建实现在 `scripts/verify-consumer.mjs:51`，包含 React 运行时以便独立打开，其文件大小与库单组件增量不是同一口径。
 
 ### 方式二：pnpm 启动本地例子
 
@@ -40,14 +41,14 @@ pnpm install
 pnpm demo
 ```
 
-默认打开 `http://127.0.0.1:4173/`，首页列出十二个组件入口；也可以直接打开 `/button`、`/input`、`/card`、`/search-field`、`/icon-button`、`/button-group`、`/link`、`/icon`、`/text`、`/heading`、`/stack` 或 `/grid`。端口被占用时自动选择空闲端口，请打开终端打印的“示例入口”实际地址。`/fixture` 是自动化消费测试页，包含边界与状态回归用例，不作为使用例子展示。这个命令构建库、生成 tgz，并在系统临时目录安装该文件，再分别构建例子；没有使用指向库源码的 alias。终端 Ctrl+C 停止本次启动的服务器，已有服务不受影响。业务操作只使用本地内容，不需要账号、后端或密钥。
+默认打开 `http://127.0.0.1:4173/`，首页列出十三个组件入口；也可以直接打开 `/button`、`/input`、`/card`、`/search-field`、`/icon-button`、`/button-group`、`/link`、`/icon`、`/text`、`/heading`、`/stack`、`/grid` 或 `/divider`。端口被占用时自动选择空闲端口，请打开终端打印的“示例入口”实际地址。`/fixture` 是自动化消费测试页，包含边界与状态回归用例，不作为使用例子展示。这个命令构建库、生成 tgz，并在系统临时目录安装该文件，再分别构建例子；没有使用指向库源码的 alias。终端 Ctrl+C 停止本次启动的服务器，已有服务不受影响。业务操作只使用本地内容，不需要账号、后端或密钥。
 
 例子各自在入口检查 `#root` 是否存在，缺失会给出可读错误；没有额外环境变量，不添加空的“环境检查”框架。脚本生成的 HTML 已提供 root。安装与样例构建依据 `scripts/verify-consumer.mjs:19`、`scripts/verify-consumer.mjs:46`；在线与离线索引分别生成，见 `scripts/verify-consumer.mjs:56`。服务器只绑定 127.0.0.1，见 `scripts/serve-fixture.mjs:9`、`scripts/serve-fixture.mjs:41`；示例及测试路由见 `scripts/serve-fixture.mjs:12`，最新入口调整见[实施计划](../../docs/plans/PLAN-20261115-011-model-unknown-demo-home.md)。
 
 ## 独立接入普通网页
 
 1. 在本仓库构建和打包：`pnpm build`，再执行 `pnpm --dir packages/core pack --pack-destination ../../.artifacts`。
-2. 在你自己的 React/TSX 网页项目中，用 pnpm 安装本仓库 `.artifacts/block-ui-0.1.0.tgz` 的实际路径；安装 React/ReactDOM 19（当前实测 19.3.1）。这里的 block-ui 尚未发布，不直接从公共 registry 猜测安装同名包。
+2. 在你自己的 React/TSX 网页项目中，用 pnpm 安装本仓库 `.artifacts/block-ui-<版本>.tgz`（以打包输出及 `packages/core/package.json:3` 为准） 的实际路径；安装 React/ReactDOM 19（当前实测 19.3.1）。这里的 block-ui 尚未发布，不直接从公共 registry 猜测安装同名包。
 3. 任选一个 `.tsx` 作为网页入口，HTML 提供 `<div id="root"></div>`，使用你项目现有支持 TSX/CSS 的开发命令。示例所需依赖和样式都在该文件显式导入，不需要其他示例的代码或初始化。
 
 把组件嵌入已有 React 树时，只保留组件/状态部分，由原应用负责 createRoot；不要在已有 root 内再创建第二个 root。这些示例包含 createRoot 是为了可独立作为页面入口，依据各文件最后三行。
@@ -81,3 +82,5 @@ Heading 四组代码/UI、六级语义/独立字号、ref、逻辑对齐/RTL和�
 Stack 五组代码/UI、原生语义、逐断点/焦点、嵌套和按钮约束见 `tests/browser/stack.spec.ts:9`、`:34`、`:79`、`:111`；十一个离线入口在 `tests/browser/offline-examples.spec.ts:5`。82项浏览器和15项工具通过，详情见[Stack结果](../../docs/plans/PLAN-20261116-006-model-unknown-stack-OUTCOME.md)。
 
 Grid四组代码/UI、真实断点/焦点、自动列与极窄容器、模式切换、RTL和控件尺寸见 `tests/browser/grid.spec.ts:13`、`:28`、`:45`、`:80`、`:94`、`:111`。十二个离线入口已验证；91项浏览器和15项工具通过，详情见[Grid结果](../../docs/plans/PLAN-20261116-007-model-unknown-grid-OUTCOME.md)。
+
+Divider语义/命名/ref/Tab、label/inset/竖线/RTL、长标签与样式隔离见 `tests/browser/divider.spec.ts:9`、`:31`、`:61`、`:69`，四组宽窄屏在第87行；十三个离线入口通过。v0.0.13完整98项浏览器/15工具及版本一致性验收见[结果](../../docs/plans/PLAN-20261116-008-model-unknown-divider-OUTCOME.md)。
