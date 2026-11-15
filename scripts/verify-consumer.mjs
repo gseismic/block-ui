@@ -74,6 +74,7 @@ function exampleIndex(offline=false){
    image:['图片与失败恢复','查看报告插图，比较比例裁切、错误占位及原生加载。'],
    avatar:['头像与姓名缩写','展示成员照片和姓名缩写，体验失败恢复、装饰和主题。'],
    badge:['状态徽章与完整计数','标记报告状态，体验未读清零、完整计数和主题。'],
+   tag:['标签选择与移除','管理筛选条件，体验受控选择、独立删除和主题。'],
   }[name];
   if(!information)throw new Error(`示例缺少目录说明：${name}`);
   const [label,description]=information;
@@ -141,6 +142,7 @@ const samples={
  Image:'<Image src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E" alt="报告插图" width={160} height={80} />',
  Avatar:'<Avatar name="Ada Lovelace" />',
  Badge:'<Badge count={123} />',
+ Tag:'<Tag removable onRemove={()=>{}}>已选条件</Tag>',
 };
 function sample(component){
  const element=samples[component.name];

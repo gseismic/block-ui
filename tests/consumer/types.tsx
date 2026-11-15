@@ -238,3 +238,23 @@ export const clickableBadge = <Badge text="就绪" removable />;
 export const wrongBadgeRef = <Badge text="就绪" ref={createRef<SVGSVGElement>()} />;
 // @ts-expect-error 不接收原始HTML。
 export const rawBadgeHtml = <Badge dangerouslySetInnerHTML={{ __html: '就绪' }} />;
+
+
+import { Tag, type TagProps } from 'block-ui/tag';
+export const tagProps: TagProps = { children: '已发布', itemKey: 0, selected: false, onClick: event => event.currentTarget.focus(), removable: true, onRemove: (key, event) => { void key; event.currentTarget.focus(); }, style: { '--bu-tag-radius': '4px' } };
+export const tag = <Tag {...tagProps} ref={createRef<HTMLSpanElement>()} />;
+export const readonlyTag = <Tag disabled selected removable>已发布</Tag>;
+// @ts-expect-error 可编辑选中状态必须有onClick。
+export const missingTagClick = <Tag selected>已发布</Tag>;
+// @ts-expect-error 可移除标签必须有onRemove。
+export const missingTagRemove = <Tag removable>已发布</Tag>;
+// @ts-expect-error 不从私有React key取得回调身份。
+export const objectTagKey = <Tag itemKey={{ id: 1 }}>已发布</Tag>;
+// @ts-expect-error 选中语义由selected控制。
+export const duplicateTagPressed = <Tag aria-pressed>已发布</Tag>;
+// @ts-expect-error 禁用由disabled控制，不能仅改ARIA。
+export const duplicateTagDisabled = <Tag aria-disabled>已发布</Tag>;
+// @ts-expect-error 框架不额外进入Tab顺序。
+export const focusableTagRoot = <Tag tabIndex={0}>已发布</Tag>;
+// @ts-expect-error 框架ref不能是SVG。
+export const svgTagRef = <Tag ref={createRef<SVGSVGElement>()}>已发布</Tag>;

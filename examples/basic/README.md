@@ -2,9 +2,9 @@
 
 - 创建时间：2026-11-15 21:50（Asia/Shanghai）。
 - 模型：Codex，基于 GPT-6，具体模型 ID 未知。
-- 范围：十六个组件、79组代码/UI；当前v0.0.16，本次Badge为WORKTREE，基准 `87e50cd7569fb595e95bcb822bb71b098525a492`，更新于2026-11-16 05:20（Asia/Shanghai）。仅使用公开入口。
+- 范围：十七个组件、83组代码/UI；当前v0.0.17，本次Tag为WORKTREE，基准 `ccaf7814d4786e9427622daa703a44738ff4ca11`，更新于2026-11-16 05:49（Asia/Shanghai）。仅使用公开入口。
 
-当前保留十六个不同任务的完整例子；不为每种颜色或尺寸复制文件。每页先提供常用交互，再按外观、尺寸、状态、主题等分组比较样式。每组宽屏左侧关键 JSX、右侧实际 UI，窄屏先代码后 UI；长代码可聚焦并在区内横向滚动。代码片段省略页面样式和重复导入，完整可独立运行的入口就是对应 TSX。各份源码互相独立，只导入本库公开入口及 React/ReactDOM，无需先运行另一例。首页只提供组件链接，页面顶部“全部组件”可返回目录。
+当前保留十七个不同任务的完整例子；不为每种颜色或尺寸复制文件。每页先提供常用交互，再按外观、尺寸、状态、主题等分组比较样式。每组宽屏左侧关键 JSX、右侧实际 UI，窄屏先代码后 UI；长代码可聚焦并在区内横向滚动。代码片段省略页面样式和重复导入，完整可独立运行的入口就是对应 TSX。各份源码互相独立，只导入本库公开入口及 React/ReactDOM，无需先运行另一例。首页只提供组件链接，页面顶部“全部组件”可返回目录。
 
 | 顺序 | 任务与入口 | 关键用法 | 预期结果 |
 | --- | --- | --- | --- |
@@ -24,6 +24,7 @@
 | 14 | [014-image.tsx](014-image.tsx) | img/alt、尺寸/比例/fit、失败占位/恢复、装饰与主题 | 四组代码/UI；SVG数据本地离线，替换src恢复图像，反馈在第一组 |
 | 15 | [015-avatar.tsx](015-avatar.tsx) | 完整name、字素缩写、Image恢复、尺寸/形状/主题与装饰 | 四组代码/UI；照片恢复、宿主资料/团队按钮可操作，只导入Avatar CSS |
 | 16 | [016-badge.tsx](016-badge.tsx) | text/count互斥、0/阈值、完整计数、富文本、尺寸/主题 | 四组代码/UI；复核/未读清零、宿主按钮完整数值名称与触屏操作 |
+| 17 | [017-tag.tsx](017-tag.tsx) | children/itemKey、选择/移除/禁用、原生按钮与主题 | 四组代码/UI；真正删除筛选条件并恢复焦点，两能力同级/隔离 |
 
 文件名以三位顺序号表示本 basic 组的阅读顺序；尚无其他组，不提前创建空目录。以后新增场景保持现有文件路径，通过索引调整推荐顺序即可。
 
@@ -31,9 +32,9 @@
 
 ### 方式一：直接打开 HTML
 
-当前工作区已生成 `examples/html/index.html`；在文件管理器中双击即可选例子。也可以分别双击 `examples/html/button.html`、`examples/html/input.html`、`examples/html/card.html`、`examples/html/search-field.html`、`examples/html/icon-button.html`、`examples/html/button-group.html`、`examples/html/link.html`、`examples/html/icon.html`、`examples/html/text.html`、`examples/html/heading.html`、`examples/html/stack.html`、`examples/html/grid.html`、`examples/html/divider.html`、`examples/html/image.html`、`examples/html/avatar.html`、`examples/html/badge.html`。每个文件内嵌所需 JS/CSS，不依赖服务器、CDN 或网络，复制单个文件到其他目录也能打开。
+当前工作区已生成 `examples/html/index.html`；在文件管理器中双击即可选例子。也可以分别双击 `examples/html/button.html`、`examples/html/input.html`、`examples/html/card.html`、`examples/html/search-field.html`、`examples/html/icon-button.html`、`examples/html/button-group.html`、`examples/html/link.html`、`examples/html/icon.html`、`examples/html/text.html`、`examples/html/heading.html`、`examples/html/stack.html`、`examples/html/grid.html`、`examples/html/divider.html`、`examples/html/image.html`、`examples/html/avatar.html`、`examples/html/badge.html`、`examples/html/tag.html`。每个文件内嵌所需 JS/CSS，不依赖服务器、CDN 或网络，复制单个文件到其他目录也能打开。
 
-新检出或修改源码后，在仓库根执行 `pnpm install`、`pnpm examples:build` 重建。HTML 是由本文十六份 TSX 自动生成的产物，不要手改 HTML；生成目录已 gitignore。构建实现在 `scripts/verify-consumer.mjs:51`，包含 React 运行时以便独立打开，其文件大小与库单组件增量不是同一口径。
+新检出或修改源码后，在仓库根执行 `pnpm install`、`pnpm examples:build` 重建。HTML 是由本文十七份 TSX 自动生成的产物，不要手改 HTML；生成目录已 gitignore。构建实现在 `scripts/verify-consumer.mjs:51`，包含 React 运行时以便独立打开，其文件大小与库单组件增量不是同一口径。
 
 ### 方式二：pnpm 启动本地例子
 
@@ -44,7 +45,7 @@ pnpm install
 pnpm demo
 ```
 
-默认打开 `http://127.0.0.1:4173/`，首页列出十六个组件入口；也可以直接打开 `/button`、`/input`、`/card`、`/search-field`、`/icon-button`、`/button-group`、`/link`、`/icon`、`/text`、`/heading`、`/stack`、`/grid`、`/divider`、`/image`、`/avatar` 或 `/badge`。端口被占用时自动选择空闲端口，请打开终端打印的“示例入口”实际地址。`/fixture` 是自动化消费测试页，包含边界与状态回归用例，不作为使用例子展示。这个命令构建库、生成 tgz，并在系统临时目录安装该文件，再分别构建例子；没有使用指向库源码的 alias。终端 Ctrl+C 停止本次启动的服务器，已有服务不受影响。业务操作只使用本地内容，不需要账号、后端或密钥。
+默认打开 `http://127.0.0.1:4173/`，首页列出十七个组件入口；也可以直接打开 `/button`、`/input`、`/card`、`/search-field`、`/icon-button`、`/button-group`、`/link`、`/icon`、`/text`、`/heading`、`/stack`、`/grid`、`/divider`、`/image`、`/avatar`、`/badge` 或 `/tag`。端口被占用时自动选择空闲端口，请打开终端打印的“示例入口”实际地址。`/fixture` 是自动化消费测试页，包含边界与状态回归用例，不作为使用例子展示。这个命令构建库、生成 tgz，并在系统临时目录安装该文件，再分别构建例子；没有使用指向库源码的 alias。终端 Ctrl+C 停止本次启动的服务器，已有服务不受影响。业务操作只使用本地内容，不需要账号、后端或密钥。
 
 例子各自在入口检查 `#root` 是否存在，缺失会给出可读错误；没有额外环境变量，不添加空的“环境检查”框架。脚本生成的 HTML 已提供 root。安装与样例构建依据 `scripts/verify-consumer.mjs:19`、`scripts/verify-consumer.mjs:46`；在线与离线索引分别生成，见 `scripts/verify-consumer.mjs:56`。服务器只绑定 127.0.0.1，见 `scripts/serve-fixture.mjs:9`、`scripts/serve-fixture.mjs:41`；示例及测试路由见 `scripts/serve-fixture.mjs:12`，最新入口调整见[实施计划](../../docs/plans/PLAN-20261115-011-model-unknown-demo-home.md)。
 
@@ -93,3 +94,5 @@ Image四组代码/UI入口 `examples/basic/014-image.tsx:34`；className/style�
 Avatar四组入口 `examples/basic/015-avatar.tsx:34`，字素/SSR、恢复/ref、尺寸/形状/主题、宿主键盘与真实触屏、宽窄屏在 `tests/browser/avatar.spec.ts:10`、`:27`、`:40`、`:60`、`:78`。触屏tap在独立例子中验证，避免综合fixture刻意固定宽容器造成的视口平移。十五个离线入口通过；v0.0.15完整114浏览器/15工具验收见[结果](../../docs/plans/PLAN-20261116-010-model-unknown-avatar-OUTCOME.md)。
 
 Badge入口 `examples/basic/016-badge.tsx:32`；原生属性/静态语义、计数边界/完整辅助文本、宿主键盘、外观/主题、长文本与触屏、四组宽窄屏见 `tests/browser/badge.spec.ts:8`、`:21`、`:38`、`:47`、`:68`、`:81`。十六个离线入口通过，v0.0.16完整122浏览器/15工具/25 SSR验收见[结果](../../docs/plans/PLAN-20261116-011-model-unknown-badge-OUTCOME.md)。
+
+Tag入口 `examples/basic/017-tag.tsx:33`，静态/自动名称、键值/事件隔离、取消/禁用/表单、Tab/RTL、样式、真实触屏/焦点和四组宽窄屏见 `tests/browser/tag.spec.ts:6`、`:17`、`:28`、`:44`、`:52`、`:66`、`:81`。十七个离线入口通过；v0.0.17完整131浏览器/15工具/29 SSR验收见[结果](../../docs/plans/PLAN-20261116-012-model-unknown-tag-OUTCOME.md)。

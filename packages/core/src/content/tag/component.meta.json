@@ -1,0 +1,10 @@
+{
+  "id": "C015",
+  "name": "Tag",
+  "layer": 2,
+  "domain": "content",
+  "entry": "block-ui/tag",
+  "css": "block-ui/tag/style.css",
+  "dependencies": [],
+  "budgetGzipBytes": 3072
+}

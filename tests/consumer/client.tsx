@@ -16,6 +16,7 @@ import 'block-ui/divider/style.css';
 import 'block-ui/image/style.css';
 import 'block-ui/avatar/style.css';
 import 'block-ui/badge/style.css';
+import 'block-ui/tag/style.css';
 import 'block-ui/theme.css';
 
 hydrateRoot(document.getElementById('root')!, <Fixture />, {
