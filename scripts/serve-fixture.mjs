@@ -9,7 +9,7 @@ if(!/^\d+$/.test(requestedPort)||Number(requestedPort)>65535){
 const port=Number(requestedPort),host='127.0.0.1';
 let allowPortFallback=process.argv.includes('--fallback-port');
 const directory=new URL('../.artifacts/site/',import.meta.url);
-const allowed=new Map([['/','index.html'],['/index.html','index.html'],['/client.js','client.js'],['/client.css','client.css']]);
+const allowed=new Map([['/','index.html'],['/index.html','index.html'],['/fixture','fixture.html'],['/client.js','client.js'],['/client.css','client.css']]);
 for(const name of ['button','input']){
   allowed.set(`/${name}`,`${name}.html`);
   allowed.set(`/${name}-demo.js`,`${name}-demo.js`);
@@ -36,7 +36,7 @@ server.on('error',error=>{
 });
 server.on('listening',()=>{
   const address=`http://${host}:${server.address().port}`;
-  console.log(`消费验证：${address}\n按钮示例：${address}/button\n表单示例：${address}/input`);
+  console.log(`示例入口：${address}\n按钮示例：${address}/button\n表单示例：${address}/input\n消费验证（自动化测试页）：${address}/fixture`);
 });
 server.listen(port,host);
 for(const signal of ['SIGTERM','SIGINT'])process.on(signal,()=>server.close(()=>process.exit(0)));

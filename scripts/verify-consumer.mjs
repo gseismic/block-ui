@@ -42,7 +42,7 @@ await build({...common,entryPoints:['server.tsx'],outfile:ssr,platform:'node',pa
 const {markup}=await import(pathToFileURL(ssr).href);
 if(!markup.includes('bu-button'))throw new Error('SSR 未生成 Button');
 await build({...common,entryPoints:['client.tsx'],outfile:path.join(site,'client.js'),minify:true});
-await writeFile(path.join(site,'index.html'),`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>组件消费验证</title><link rel="stylesheet" href="/client.css"><body><div id="root">${markup}</div><script type="module" src="/client.js"></script></body></html>`);
+await writeFile(path.join(site,'fixture.html'),`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>组件消费验证</title><link rel="stylesheet" href="/client.css"><body><div id="root">${markup}</div><script type="module" src="/client.js"></script></body></html>`);
 for(const example of examples){
  const name=example.replace(/^\d+-/,'').replace(/\.tsx$/,'');
  await build({...common,entryPoints:[example],outfile:path.join(site,`${name}-demo.js`),minify:true});
@@ -53,7 +53,17 @@ for(const example of examples){
  const css=standalone.outputFiles.find(file=>file.path.endsWith('.css'))?.text.replace(/<\/style/gi,'<\\/style')??'';
  await writeFile(path.join(offlineDirectory,`${name}.html`),`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${name} 独立示例</title><style>${css}</style></head><body><div id="root"></div><script>${js}</script></body></html>`);
 }
-await writeFile(path.join(offlineDirectory,'index.html'),`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>block-ui 使用例子</title></head><body style="font-family:system-ui;max-width:640px;margin:64px auto;padding:24"><h1>block-ui 使用例子</h1><p>每个例子都是独立 HTML，可以离线打开；由对应 TSX 源文件生成。</p><ul>${examples.map(example=>{const name=example.replace(/^\d+-/,'').replace(/\.tsx$/,'');return `<li><a href="./${name}.html">${name==='button'?'按钮与局部外观':'输入与原生表单'}</a></li>`;}).join('')}</ul><p>重新生成：在仓库根运行 pnpm examples:build。</p></body></html>`);
+function exampleIndex(offline=false){
+ const links=examples.map(example=>{
+  const name=example.replace(/^\d+-/,'').replace(/\.tsx$/,'');
+  const label=name==='button'?'按钮与局部外观':'输入与原生表单';
+  const description=name==='button'?'点击按钮刷新报告，查看操作反馈和局部外观。':'填写报告名称与邮箱，体验输入、校验和提交。';
+  return `<li style="margin:24px 0"><a href="${offline?`./${name}.html`:`/${name}`}">${label}</a><p>${description}</p></li>`;
+ }).join('');
+ return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>block-ui 使用例子</title></head><body style="font-family:system-ui"><main style="max-width:640px;margin:64px auto;padding:24px"><h1>block-ui 使用例子</h1><p>选择一个常见场景，打开独立的交互例子。</p><nav aria-label="使用例子"><ul>${links}</ul></nav>${offline?'<p>每个例子均可离线打开。重新生成：在仓库根运行 pnpm examples:build。</p>':''}</main></body></html>`;
+}
+await writeFile(path.join(site,'index.html'),exampleIndex());
+await writeFile(path.join(offlineDirectory,'index.html'),exampleIndex(true));
 const graph=await inspectSource(path.join(root,'packages/core/src'));
 const results=[];
 function componentClosure(name, seen=new Set()) {

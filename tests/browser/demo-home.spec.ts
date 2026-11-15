@@ -1,0 +1,31 @@
+import { test, expect } from '@playwright/test';
+
+for (const route of ['/', '/index.html']) {
+  test(`${route} 提供独立使用例子，测试夹具不再作为首页`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+    if (route === '/index.html') await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(route);
+    await expect(page).toHaveTitle('block-ui 使用例子');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('block-ui 使用例子');
+    const examples = page.getByRole('navigation', { name: '使用例子' });
+    await expect(examples.getByRole('link')).toHaveCount(2);
+    await expect(page.getByRole('button')).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+    await examples.getByRole('link', { name: '按钮与局部外观' }).click();
+    await expect(page).toHaveURL(/\/button$/);
+    await page.getByRole('button', { name: '刷新报告', exact: true }).click();
+    await expect(page.getByRole('status')).toHaveText('已请求刷新 1 次');
+
+    await page.goBack();
+    await examples.getByRole('link', { name: '输入与原生表单' }).click();
+    await expect(page).toHaveURL(/\/input$/);
+    await page.getByRole('textbox', { name: '报告名称' }).fill('示例报告');
+    await page.getByRole('textbox', { name: '收件邮箱' }).fill('reader@example.com');
+    await page.getByRole('button', { name: '生成报告' }).click();
+    await expect(page.getByRole('status')).toHaveText('已提交：示例报告，收件人 reader@example.com');
+    expect(errors).toEqual([]);
+  });
+}

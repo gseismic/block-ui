@@ -2,7 +2,7 @@
 
 - 创建时间：2026-11-15 21:50（Asia/Shanghai）。
 - 模型：Codex，基于 GPT-6，具体模型 ID 未知。
-- 范围：组件代码基准 `106580f3111d0c891d79183a60e4bc8ec5fb833d`；离线生成与当前说明修订为 WORKTREE（基准 `d3efc08f69b233bec4e5c9c4137f11c9b42344e8`，更新于 22:06）。按用户明确指定的 library-examples-zh 整理。
+- 范围：组件代码基准 `106580f3111d0c891d79183a60e4bc8ec5fb833d`；当前示例入口修订为 WORKTREE（基准 `585d0a8736b41d592b64d4129d98ce7f11d903ca`，更新于 2026-11-15 22:41）。示例继续遵循 library-examples-zh。
 
 当前只保留两个不同任务的完整例子；不为每种颜色或尺寸复制示例。两份源码互相独立，只导入本库公开入口及 React/ReactDOM，无需先运行另一例。
 
@@ -30,9 +30,9 @@ pnpm install
 pnpm demo
 ```
 
-默认打开 `http://127.0.0.1:4173/button` 或 `http://127.0.0.1:4173/input`；端口被占用时自动选择空闲端口，请打开终端打印的实际地址。这个命令构建库、生成 tgz，并在系统临时目录安装该文件，再分别构建例子；没有使用指向库源码的 alias。终端 Ctrl+C 停止本次启动的服务器，已有服务不受影响。业务操作只更新页面状态，不需要账号、后端或密钥。
+默认打开 `http://127.0.0.1:4173/`，首页列出“按钮与局部外观”和“输入与原生表单”两个入口；也可以直接打开 `/button` 或 `/input`。端口被占用时自动选择空闲端口，请打开终端打印的“示例入口”实际地址。`/fixture` 是自动化消费测试页，包含边界与状态回归用例，不作为使用例子展示。这个命令构建库、生成 tgz，并在系统临时目录安装该文件，再分别构建例子；没有使用指向库源码的 alias。终端 Ctrl+C 停止本次启动的服务器，已有服务不受影响。业务操作只更新页面状态，不需要账号、后端或密钥。
 
-例子各自在入口检查 `#root` 是否存在，缺失会给出可读错误；没有额外环境变量，不添加空的“环境检查”框架。脚本生成的 HTML 已提供 root。安装与样例构建依据 `scripts/verify-consumer.mjs:19`、`scripts/verify-consumer.mjs:46`；服务器只绑定 127.0.0.1，见 `scripts/serve-fixture.mjs:9`、`scripts/serve-fixture.mjs:41`。端口行为更新于 2026-11-15 22:33（Asia/Shanghai），Codex（基于 GPT-6，具体模型 ID 未知）；WORKTREE 基准 `082e104cf82ab20ae35e6ffcd605d0b1a697f4f6`，见[修复结果](../../docs/plans/PLAN-20261115-010-model-unknown-demo-port-conflict-OUTCOME.md)。
+例子各自在入口检查 `#root` 是否存在，缺失会给出可读错误；没有额外环境变量，不添加空的“环境检查”框架。脚本生成的 HTML 已提供 root。安装与样例构建依据 `scripts/verify-consumer.mjs:19`、`scripts/verify-consumer.mjs:46`；在线与离线索引分别生成，见 `scripts/verify-consumer.mjs:56`。服务器只绑定 127.0.0.1，见 `scripts/serve-fixture.mjs:9`、`scripts/serve-fixture.mjs:41`；示例及测试路由见 `scripts/serve-fixture.mjs:12`，最新入口调整见[实施计划](../../docs/plans/PLAN-20261115-011-model-unknown-demo-home.md)。
 
 ## 独立接入普通网页
 

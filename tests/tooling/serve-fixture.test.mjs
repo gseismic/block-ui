@@ -17,7 +17,7 @@ function launch(t,args){
   const ready=new Promise((resolve,reject)=>{
     child.stdout.on('data',chunk=>{
       stdout+=chunk;
-      const match=stdout.match(/消费验证：(http:\/\/127\.0\.0\.1:\d+)/);
+      const match=stdout.match(/示例入口：(http:\/\/127\.0\.0\.1:\d+)/);
       if(match)resolve(match[1]);
     });
     child.once('error',reject);
@@ -47,6 +47,7 @@ test('服务输出真实地址，正常响应并可通过 SIGTERM 关闭',{timeo
   assert.equal((await fetch(`${address}/missing`)).status,404);
   assert.ok(process.output().stdout.includes(`${address}/button`));
   assert.ok(process.output().stdout.includes(`${address}/input`));
+  assert.ok(process.output().stdout.includes(`消费验证（自动化测试页）：${address}/fixture`));
   process.child.kill('SIGTERM');
   assert.deepEqual(await process.exited,{code:0,signal:null});
 });

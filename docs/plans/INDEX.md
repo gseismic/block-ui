@@ -18,3 +18,5 @@
 | 2026-11-15 22:25 | [示例截图与审查修复](PLAN-20261115-009-model-unknown-review-fixes.md)；[结果](PLAN-20261115-009-model-unknown-review-fixes-OUTCOME.md) | 已完成 | 五项问题修复；8 项工具、13 项浏览器、类型/构建/真实消费全部通过；重拍桌面/模拟触屏/修复前后对照，复审无待修复逻辑问题 |
 | 2026-11-15 22:31 | [示例端口冲突修复](PLAN-20261115-010-model-unknown-demo-port-conflict.md) | 进行中 | 默认端口占用时 demo 自动选空闲端口；测试保持严格模式，保留现有服务 |
 | 2026-11-15 22:34 | [示例端口冲突修复](PLAN-20261115-010-model-unknown-demo-port-conflict.md)；[结果](PLAN-20261115-010-model-unknown-demo-port-conflict-OUTCOME.md) | 已完成 | 12 项工具测试通过；实际 demo 遇占用后自动启动，两个示例及资源正常，原服务保留 |
+| 2026-11-15 22:40 | [示例首页与测试页分离](PLAN-20261115-011-model-unknown-demo-home.md) | 进行中 | 已确认根地址误展示消费测试夹具；沿用已有索引结构提供清楚的例子入口，测试迁至独立路径 |
+| 2026-11-15 22:47 | [示例首页与测试页分离](PLAN-20261115-011-model-unknown-demo-home.md)；[结果](PLAN-20261115-011-model-unknown-demo-home-OUTCOME.md) | 已完成 | 首页保留独立使用例子导航，测试迁至 /fixture；12 项工具、15 项浏览器与真实消费验证通过，桌面/窄屏入口已检查 |

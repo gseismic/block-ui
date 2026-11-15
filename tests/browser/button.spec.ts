@@ -4,7 +4,7 @@ test.beforeEach(async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => { if(message.type()==='error') errors.push(message.text()); });
-  await page.goto('/');
+  await page.goto('/fixture');
   await expect(page.locator('main')).toHaveAttribute('data-ready','true');
   expect(errors).toEqual([]);
 });
