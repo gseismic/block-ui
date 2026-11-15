@@ -1,6 +1,7 @@
 @import '../button/style.css';
 
-.bu-icon-button {
+/* 扩展规则须高于 Button 基础规则，避免组合 CSS 的导入排序改变内边距。 */
+button.bu-icon-button {
   --bu-icon-button-size: initial;
   --_icon-button-size: var(--bu-control-height, 40px);
   inline-size: var(--bu-icon-button-size, var(--_icon-button-size));
@@ -15,7 +16,7 @@
 .bu-icon-button[data-size="md"] { --_icon-button-size: 40px; }
 .bu-icon-button[data-size="lg"] { --_icon-button-size: 48px; }
 @media (pointer: coarse) {
-  .bu-icon-button {
+  button.bu-icon-button {
     min-inline-size: max(44px, var(--bu-icon-button-size, var(--_icon-button-size)));
     min-block-size: max(44px, var(--bu-icon-button-size, var(--_icon-button-size)));
   }

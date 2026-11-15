@@ -1,0 +1,32 @@
+@import '../button/style.css';
+
+.bu-button-group {
+  --bu-button-group-gap: initial; --bu-button-group-radius: initial;
+  --_button-group-radius: var(--bu-button-group-radius, var(--bu-radius-md, 8px));
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bu-button-group-gap, 8px);
+  max-width: 100%;
+  min-width: 0;
+  padding: 4px;
+  scroll-padding: 4px;
+  vertical-align: middle;
+}
+.bu-button-group > .bu-button { flex: none; max-width: 100%; overflow-wrap: anywhere; scroll-margin: 4px; }
+.bu-button-group[data-orientation="vertical"] { flex-direction: column; align-items: stretch; }
+.bu-button-group[data-wrap="false"] { flex-wrap: nowrap; overflow: auto; }
+.bu-button-group[data-attached] { gap: 0; align-items: stretch; }
+.bu-button-group[data-attached] > .bu-button { --bu-button-radius: 0px; }
+.bu-button-group[data-attached][data-orientation="horizontal"] > .bu-button + .bu-button { margin-inline-start: -1px; }
+.bu-button-group[data-attached][data-orientation="vertical"] > .bu-button + .bu-button { margin-block-start: -1px; }
+.bu-button-group[data-attached][data-orientation="horizontal"] > .bu-button:first-child:not(:only-child) { --bu-button-radius: var(--_button-group-radius) 0 0 var(--_button-group-radius); }
+.bu-button-group[data-attached][data-orientation="horizontal"] > .bu-button:last-child:not(:only-child) { --bu-button-radius: 0 var(--_button-group-radius) var(--_button-group-radius) 0; }
+.bu-button-group[data-attached][data-orientation="horizontal"]:dir(rtl) > .bu-button:first-child:not(:only-child) { --bu-button-radius: 0 var(--_button-group-radius) var(--_button-group-radius) 0; }
+.bu-button-group[data-attached][data-orientation="horizontal"]:dir(rtl) > .bu-button:last-child:not(:only-child) { --bu-button-radius: var(--_button-group-radius) 0 0 var(--_button-group-radius); }
+.bu-button-group[data-attached][data-orientation="vertical"] > .bu-button:first-child:not(:only-child) { --bu-button-radius: var(--_button-group-radius) var(--_button-group-radius) 0 0; }
+.bu-button-group[data-attached][data-orientation="vertical"] > .bu-button:last-child:not(:only-child) { --bu-button-radius: 0 0 var(--_button-group-radius) var(--_button-group-radius); }
+.bu-button-group[data-attached] > .bu-button:only-child { --bu-button-radius: var(--_button-group-radius); }
+.bu-button-group[data-attached] > .bu-button:hover { z-index: 1; }
+.bu-button-group[data-attached] > .bu-button:focus-visible { z-index: 2; }

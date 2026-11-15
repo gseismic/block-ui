@@ -1,0 +1,10 @@
+{
+  "id": "C003",
+  "name": "ButtonGroup",
+  "layer": 3,
+  "domain": "actions",
+  "entry": "block-ui/button-group",
+  "css": "block-ui/button-group/style.css",
+  "dependencies": ["Button"],
+  "budgetGzipBytes": 3072
+}

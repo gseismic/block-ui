@@ -31,3 +31,5 @@
 | 2026-11-15 23:46 | [P0 四件套总计划](PLAN-20261115-001-model-unknown-minimal-components.md)；[结果](PLAN-20261115-001-model-unknown-minimal-components-OUTCOME.md) | P0 完成，持续扩展目标未完成 | 逐项核对四件公开交付、34 项浏览器与七场景测量；更新交接，真实平台 IME 继续跟踪 |
 | 2026-11-15 23:53 | [IconButton](PLAN-20261115-016-model-unknown-icon-button.md)；[设计](../design/icon-button-20261115-api.md) | 进行中 | 以必填 aria-label 与 Button 复用实现图形动作，验证形状/触屏/状态及独立示例 |
 | 2026-11-16 00:01 | [IconButton](PLAN-20261115-016-model-unknown-icon-button.md)；[结果](PLAN-20261115-016-model-unknown-icon-button-OUTCOME.md) | 已完成 | 五组代码/UI、40 项浏览器/12 项工具通过，使用独立端口保留原服务；完整 gzip 1,961 bytes |
+| 2026-11-16 00:08 | [ButtonGroup](PLAN-20261116-001-model-unknown-button-group.md)；[设计](../design/button-group-20261116-api.md) | 进行中 | 普通动作集合，验证键/事件、原生焦点与表单、连体/RTL/窄屏及五组独立示例 |
+| 2026-11-16 00:28 | [ButtonGroup](PLAN-20261116-001-model-unknown-button-group.md)；[结果](PLAN-20261116-001-model-unknown-button-group-OUTCOME.md) | 已完成；提交后按用户指令暂停 | 修复 IconButton CSS 顺序和窄区焦点显示；48 项浏览器/12 项工具通过，五组例子，完整 gzip 2,489 bytes |

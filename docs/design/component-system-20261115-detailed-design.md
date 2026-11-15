@@ -1,13 +1,13 @@
 # React 组件体系详细设计：场景、分层、组件契约与主题
 
 - 创建时间：2026-11-15 20:08（Asia/Shanghai）；文档时间统一使用该时区。
-- 更新时间：2026-11-16 00:01（Asia/Shanghai）；同步 IconButton 扩展实现状态，保留完整设计目录。
+- 更新时间：2026-11-16 00:29（Asia/Shanghai）；同步 ButtonGroup 及必要样式修复状态，保留完整设计目录。
 - 模型：Codex，环境说明基于 GPT-6；具体模型 ID 未知。
-- 分析版本：本文当前修订为 `WORKTREE`，代码基准 `e19ac5247643cc43dd20bdefebb93cafb356e600`；IconButton 扩展在 WORKTREE，其余四件已提交。初次设计时无源码，21:16 双入口设计基于 `d831319c1f48224b5945c25495aa495b21653185`。最终文档更新与代码事实分开；用户 AGENTS.md/GOAL.md 保持原样。
+- 分析版本：本文当前修订为 `WORKTREE`，代码基准 `ba8f8685285d3e97563718477dffbc8335428ca2`；ButtonGroup 与 IconButton 样式修复在 WORKTREE，其余实现已提交。初次设计时无源码，21:16 双入口设计基于 `d831319c1f48224b5945c25495aa495b21653185`。最终文档更新与代码事实分开；用户 AGENTS.md/GOAL.md 保持原样。
 - 需求依据：`GOAL.md:2`、`GOAL.md:4`；本次用户要求另起详细设计文件，覆盖所有主要场景、逐组件数据/代码职责/绘制偏好，并同时支持统一主题与实例属性覆盖。
 - 对应计划：[初次详细设计](../plans/PLAN-20261115-002-model-unknown-component-system-design.md)、[本次双入口修订与交接](../plans/PLAN-20261115-003-model-unknown-react-markdown-handoff.md)。
 - 配套设计：[分层与依赖设计](component-dependencies-20261115-overview.md)、[Markdown 声明与读写器协议](markdown-components-20261115-protocol.md)。本文定义普通 React 组件；协议文档定义可选声明适配，两者共享 UI 实现。文件中的路径与接口均为拟实施契约。
-- 状态：整体详细设计；C001 Button、C002 IconButton、C011 Card、C016 Input、C034 SearchField 已实现并自动化验证，其余 87 项仍是规格。第 9 节保留参考代码，实际源码和结果见第 14–17 节；不能把目录总数当成实现数量。
+- 状态：整体详细设计；C001 Button、C002 IconButton、C003 ButtonGroup、C011 Card、C016 Input、C034 SearchField 已实现并自动化验证，其余 86 项仍是规格。第 9 节保留参考代码，实际源码和结果见第 14–18 节；不能把目录总数当成实现数量。
 
 ## 1. 设计输入与范围
 
@@ -400,7 +400,7 @@ variant/tone、布局等有限值由组件 CSS 实现；局部任意颜色/圆�
 | --- | --- | --- |
 | C001 Button | children、loadingLabel；variant/tone/size | icon、iconPosition；onClick；原生 type/form/ref；无 label/data/ui 包装 |
 | C002 IconButton | 必填 aria-label；variant/tone/size/shape | icon；复用 Button；作者 label 映射 aria-label，不新增重复 label prop |
-| C003 ButtonGroup | actions、label、pendingKey | onAction(key,event)；items 中的 Action 为普通动作描述，无宿主 registry 依赖 |
+| C003 ButtonGroup | actions、label、pendingKey | onAction(key,event)；actions 中的 ButtonGroupAction 为普通动作描述，无宿主 registry 依赖 |
 | C004 Link | children、href、target、rel | onClick/ref；路由封装由应用提供 |
 | C005 Icon | children 为 SVG/图形；label 可选 | label 缺省为装饰性；size/color 为视觉 props |
 | C006 Text | children、as | size/tone/weight/wrap/lineClamp；允许富文本子节点 |
@@ -884,3 +884,9 @@ Button 默认忙碌图形使用覆盖定位保持尺寸；显式 loadingLabel �
 本次为 WORKTREE，基准 `e19ac5247643cc43dd20bdefebb93cafb356e600`。IconButton 复用 Button、原生属性/ref 与方圆形映射见 `packages/core/src/actions/icon-button/IconButton.tsx:7`；必填 aria-label/icon 及样式类型见 `packages/core/src/actions/icon-button/types.ts:7`，不新增重复 label。样式静态复用、尺寸与粗指针规则在 `packages/core/src/actions/icon-button/style.css:1`；接口取舍见 [IconButton 设计](icon-button-20261115-api.md)。
 
 五组独立例子见 `examples/basic/005-icon-button.tsx:49`，宽屏左代码右 UI、窄屏上下，离线正常。40 项 Chrome 测试通过，IconButton 含 Button 完整 JS+CSS gzip 1,961 bytes，其余单入口体积不变；独立端口验证与具体边界见[结果](../plans/PLAN-20261115-016-model-unknown-icon-button-OUTCOME.md)。
+
+## 18. ButtonGroup 扩展（2026-11-16 00:29）
+
+本次 WORKTREE 基准 `ba8f8685285d3e97563718477dffbc8335428ca2`。命名普通 group、原始键/事件、pending/禁用与 ref 见 `packages/core/src/actions/button-group/ButtonGroup.tsx:7`；窄区聚焦完整显示在第 17 行。公开类型见 `packages/core/src/actions/button-group/types.ts:14`，横纵/RTL/单项连体规则及静态依赖见 `packages/core/src/actions/button-group/style.css:1`，不引入 toolbar。连体固定一行并局部滚动，wrap 只用于松散组，取舍见 [ButtonGroup 设计](button-group-20261116-api.md)。
+
+五组例子见 `examples/basic/006-button-group.tsx:56`；48 项 Chrome 与 12 项工具通过。ButtonGroup 完整 gzip 2,489 bytes；因共享 CSS 排序修复 IconButton 选择器，IconButton 当前 gzip 1,963 bytes，其余四件体积不变，六件组合 4,936 bytes。详见[结果](../plans/PLAN-20261116-001-model-unknown-button-group-OUTCOME.md)。用户要求完成本功能后暂停讨论，后续主要组件暂不开始。

@@ -4,6 +4,7 @@ import { Input } from 'block-ui/input';
 import { Card } from 'block-ui/card';
 import { SearchFixture } from './SearchFixture.js';
 import { IconButtonFixture } from './IconButtonFixture.js';
+import { ButtonGroupFixture } from './ButtonGroupFixture.js';
 
 function ControlPair({ id }: { id: string }) {
   return <div data-testid={id}><Button>保存</Button><Input aria-label={id} /></div>;
@@ -24,6 +25,7 @@ export function Fixture() {
   return <main data-ready={ready} style={{ padding: 24, fontFamily: 'sans-serif' }}>
     <SearchFixture />
     <IconButtonFixture />
+    <ButtonGroupFixture />
     <form id="sample-form" onSubmit={event => { event.preventDefault(); setSubmits(value => value + 1); }}>
       <Button ref={ref} onClick={() => setClicks(value => value + 1)}>普通操作</Button>
       <Button disabled onClick={() => setClicks(value => value + 100)}>禁用操作</Button>

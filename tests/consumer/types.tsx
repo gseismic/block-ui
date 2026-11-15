@@ -4,6 +4,7 @@ import { Input } from 'block-ui/input';
 import { Card, type CardProps } from 'block-ui/card';
 import { SearchField, type SearchFieldProps } from 'block-ui/search-field';
 import { IconButton, type IconButtonProps } from 'block-ui/icon-button';
+import { ButtonGroup, type ButtonGroupProps, type ButtonGroupAction } from 'block-ui/button-group';
 
 export const normal = <Button ref={createRef<HTMLButtonElement>()} type="submit" form="report" aria-label="保存" onClick={event => event.currentTarget.focus()}>保存</Button>;
 export const appearance: ButtonProps = { variant: 'outline', style: { '--bu-button-radius': '14px', color: 'purple' } };
@@ -62,3 +63,15 @@ export const duplicateIconLabel = <IconButton aria-label="操作" label="操作"
 export const iconText = <IconButton aria-label="操作" icon={<svg />}>文字</IconButton>;
 // @ts-expect-error shape 是有限取值。
 export const badIconShape = <IconButton aria-label="操作" icon={<svg />} shape="round" />;
+
+export const groupActions: readonly ButtonGroupAction[] = [{ key: 0, label: '保存', type: 'submit', variant: 'outline' }];
+export const groupProps: ButtonGroupProps = { label: '报告操作', actions: groupActions, pendingKey: 0, attached: true };
+export const group = <ButtonGroup {...groupProps} ref={createRef<HTMLDivElement>()} onAction={(key, event) => { String(key); event.currentTarget.focus(); }} />;
+// @ts-expect-error 普通组必须有名称。
+export const unnamedGroup = <ButtonGroup actions={groupActions} />;
+// @ts-expect-error 用 actions 而非 children 定义组内动作。
+export const groupChildren = <ButtonGroup label="操作" actions={[]}>文字</ButtonGroup>;
+// @ts-expect-error pending 必须使用相同键模型。
+export const badPending = <ButtonGroup label="操作" actions={groupActions} pendingKey={false} />;
+// @ts-expect-error 尺寸由组统一，单项不再增加一套尺寸。
+export const itemSize: ButtonGroupAction = { key: 'a', label: '保存', size: 'sm' };

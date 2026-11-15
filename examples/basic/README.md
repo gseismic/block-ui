@@ -2,9 +2,9 @@
 
 - 创建时间：2026-11-15 21:50（Asia/Shanghai）。
 - 模型：Codex，基于 GPT-6，具体模型 ID 未知。
-- 范围：组件代码基准 `106580f3111d0c891d79183a60e4bc8ec5fb833d`；当前样式分组修订为 WORKTREE（基准 `06b3f8c11e28e7c21ca4dd2a2cb2d72a5145528b`，更新于 2026-11-15 23:00）。示例继续遵循 library-examples-zh；根据用户要求在独立页面展示更多样式。
+- 范围：六个组件的独立示例；本次 ButtonGroup 修订为 WORKTREE，基准 `ba8f8685285d3e97563718477dffbc8335428ca2`，更新于 2026-11-16 00:29（Asia/Shanghai）。示例遵循 library-examples-zh，只使用公开入口。
 
-当前保留五个不同任务的完整例子；不为每种颜色或尺寸复制文件。每页先提供常用交互，再按外观、尺寸、状态、主题等分组比较样式。每组宽屏左侧关键 JSX、右侧实际 UI，窄屏先代码后 UI；长代码可聚焦并在区内横向滚动。代码片段省略页面样式和重复导入，完整可独立运行的入口就是对应 TSX。各份源码互相独立，只导入本库公开入口及 React/ReactDOM，无需先运行另一例。首页只提供组件链接，页面顶部“全部组件”可返回目录。
+当前保留六个不同任务的完整例子；不为每种颜色或尺寸复制文件。每页先提供常用交互，再按外观、尺寸、状态、主题等分组比较样式。每组宽屏左侧关键 JSX、右侧实际 UI，窄屏先代码后 UI；长代码可聚焦并在区内横向滚动。代码片段省略页面样式和重复导入，完整可独立运行的入口就是对应 TSX。各份源码互相独立，只导入本库公开入口及 React/ReactDOM，无需先运行另一例。首页只提供组件链接，页面顶部“全部组件”可返回目录。
 
 | 顺序 | 任务与入口 | 关键用法 | 预期结果 |
 | --- | --- | --- | --- |
@@ -13,6 +13,7 @@
 | 3 | [003-card.tsx](003-card.tsx) | 标题/说明/正文、操作与底部、三种变体、部位与嵌套主题 | 收藏按钮更新状态；普通正文不触发操作；嵌套实例样式独立 |
 | 4 | [004-search-field.tsx](004-search-field.tsx) | 搜索/空结果、受控清空、加载与禁用、尺寸外观、表单重置、主题/部位 | Enter 过滤本地报告；清空保持焦点且不搜索；搜索不提交外层 form |
 | 5 | [005-icon-button.tsx](005-icon-button.tsx) | aria-label、收藏开关、形状尺寸、忙碌禁用、主题与局部变量 | 图形按钮保持原生交互；方圆形跨状态稳定；五组代码/UI 独立运行 |
+| 6 | [006-button-group.tsx](006-button-group.tsx) | actions/label、普通 Tab、连体/换行、pending=0、原生 submit/reset、主题 | 回传动作键；局部滚动完整显示焦点；保留每项禁用和原生表单行为 |
 
 文件名以三位顺序号表示本 basic 组的阅读顺序；尚无其他组，不提前创建空目录。以后新增场景保持现有文件路径，通过索引调整推荐顺序即可。
 
@@ -20,9 +21,9 @@
 
 ### 方式一：直接打开 HTML
 
-当前工作区已生成 `examples/html/index.html`；在文件管理器中双击即可选例子。也可以分别双击 `examples/html/button.html`、`examples/html/input.html`、`examples/html/card.html`、`examples/html/search-field.html`、`examples/html/icon-button.html`。每个文件内嵌所需 JS/CSS，不依赖服务器、CDN 或网络，复制单个文件到其他目录也能打开。
+当前工作区已生成 `examples/html/index.html`；在文件管理器中双击即可选例子。也可以分别双击 `examples/html/button.html`、`examples/html/input.html`、`examples/html/card.html`、`examples/html/search-field.html`、`examples/html/icon-button.html`、`examples/html/button-group.html`。每个文件内嵌所需 JS/CSS，不依赖服务器、CDN 或网络，复制单个文件到其他目录也能打开。
 
-新检出或修改源码后，在仓库根执行 `pnpm install`、`pnpm examples:build` 重建。HTML 是由本文五份 TSX 自动生成的产物，不要手改 HTML；生成目录已 gitignore。构建实现在 `scripts/verify-consumer.mjs:50`，包含 React 运行时以便独立打开，其文件大小与库单组件增量不是同一口径。
+新检出或修改源码后，在仓库根执行 `pnpm install`、`pnpm examples:build` 重建。HTML 是由本文六份 TSX 自动生成的产物，不要手改 HTML；生成目录已 gitignore。构建实现在 `scripts/verify-consumer.mjs:50`，包含 React 运行时以便独立打开，其文件大小与库单组件增量不是同一口径。
 
 ### 方式二：pnpm 启动本地例子
 
@@ -33,7 +34,7 @@ pnpm install
 pnpm demo
 ```
 
-默认打开 `http://127.0.0.1:4173/`，首页列出五个组件入口；也可以直接打开 `/button`、`/input`、`/card`、`/search-field` 或 `/icon-button`。端口被占用时自动选择空闲端口，请打开终端打印的“示例入口”实际地址。`/fixture` 是自动化消费测试页，包含边界与状态回归用例，不作为使用例子展示。这个命令构建库、生成 tgz，并在系统临时目录安装该文件，再分别构建例子；没有使用指向库源码的 alias。终端 Ctrl+C 停止本次启动的服务器，已有服务不受影响。业务操作只更新页面状态，不需要账号、后端或密钥。
+默认打开 `http://127.0.0.1:4173/`，首页列出六个组件入口；也可以直接打开 `/button`、`/input`、`/card`、`/search-field`、`/icon-button` 或 `/button-group`。端口被占用时自动选择空闲端口，请打开终端打印的“示例入口”实际地址。`/fixture` 是自动化消费测试页，包含边界与状态回归用例，不作为使用例子展示。这个命令构建库、生成 tgz，并在系统临时目录安装该文件，再分别构建例子；没有使用指向库源码的 alias。终端 Ctrl+C 停止本次启动的服务器，已有服务不受影响。业务操作只更新页面状态，不需要账号、后端或密钥。
 
 例子各自在入口检查 `#root` 是否存在，缺失会给出可读错误；没有额外环境变量，不添加空的“环境检查”框架。脚本生成的 HTML 已提供 root。安装与样例构建依据 `scripts/verify-consumer.mjs:19`、`scripts/verify-consumer.mjs:46`；在线与离线索引分别生成，见 `scripts/verify-consumer.mjs:56`。服务器只绑定 127.0.0.1，见 `scripts/serve-fixture.mjs:9`、`scripts/serve-fixture.mjs:41`；示例及测试路由见 `scripts/serve-fixture.mjs:12`，最新入口调整见[实施计划](../../docs/plans/PLAN-20261115-011-model-unknown-demo-home.md)。
 
@@ -60,3 +61,5 @@ Card 的五组代码/UI、原生区域/ref、空区域、嵌套样式、在线�
 SearchField 的六组代码/UI 和行为验证见 `tests/browser/search-field.spec.ts:149`、四件离线入口见 `tests/browser/offline-examples.spec.ts:5`；只导入 SearchField CSS 也会交付内部 Input/Button 样式。实际输入法全过程仍待平台验收，合成事件不替代真实操作。最新记录见[SearchField 结果](../../docs/plans/PLAN-20261115-015-model-unknown-search-field-OUTCOME.md)。
 
 IconButton 五组宽窄屏、原生属性/名称/ref、忙碌/形状/粗指针验证见 `tests/browser/icon-button.spec.ts:12`，最新结果见[IconButton 结果](../../docs/plans/PLAN-20261115-016-model-unknown-icon-button-OUTCOME.md)。
+
+ButtonGroup 的五组代码/UI、原生焦点/表单、RTL 边角、pending=0、滚动与粗指针验证见 `tests/browser/button-group.spec.ts:12`、最新[ButtonGroup 结果](../../docs/plans/PLAN-20261116-001-model-unknown-button-group-OUTCOME.md)。

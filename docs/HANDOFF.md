@@ -1,6 +1,6 @@
 # block-ui：持续开发的最新交接
 
-最新增量（2026-11-16 00:02，Asia/Shanghai；Codex，基于 GPT-6，完整模型 ID 未提供）：C002 IconButton 已按计划 016 完成五组代码/UI、真实安装/类型/SSR、40 项全量 Chrome 测试（独立 53999 端口，保留被占用的 4173 服务），gzip 1,961 bytes。该实现处 WORKTREE，基准 `e19ac5247643cc43dd20bdefebb93cafb356e600`，本交接随功能提交；实际 commit 用 Git 查询。当前共五件组件、30 组演示，其余 87 项仍是规格。下文四件 W0 数字为上一轮基线；接续从 C003 ButtonGroup 开始，不重复实现 IconButton。计划/结果见[计划索引](plans/INDEX.md)。
+最新增量与暂停要求（2026-11-16 00:29，Asia/Shanghai；Codex，基于 GPT-6，完整模型 ID 未提供）：用户明确要求完成当前 ButtonGroup 后先暂停讨论，本功能完整提交后暂停目标，恢复前不开发后续组件。IconButton 已在 `ba8f8685285d3e97563718477dffbc8335428ca2` 提交；ButtonGroup 与必要 IconButton CSS 顺序修复处 WORKTREE，基准为该提交，随计划 20261116-001 及 OUTCOME 单独提交，最终 hash 用 Git 查询。当前六件组件、35 组演示，其余 86 项规格仍未完成。48 项全量浏览器与 12 项工具通过，ButtonGroup/IconButton gzip 2,489/1,963 bytes；六件组合 4,936 bytes。下面四件 W0 数字为上一轮基线；不要重复实现 ButtonGroup，也不要因旧的持续开发说明忽略本次用户暂停要求。预览服务暂留 `http://127.0.0.1:53999/button-group`（暂停前核验，后续先检查活性），4173 的既有服务保持运行。计划/结果见[计划索引](plans/INDEX.md)。
 
 - 更新时间：2026-11-15 23:46（Asia/Shanghai）。
 - 模型：Codex，基于 GPT-6；完整模型 ID 未提供，继续使用 model-unknown 文档文件名。
