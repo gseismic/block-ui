@@ -2,6 +2,7 @@ import { createRef } from 'react';
 import { Link, type LinkProps } from 'block-ui/link';
 import { Icon, type IconProps } from 'block-ui/icon';
 import { Text, type TextProps } from 'block-ui/text';
+import { Heading, type HeadingProps } from 'block-ui/heading';
 import { Button, type ButtonProps } from 'block-ui/button';
 import { Input } from 'block-ui/input';
 import { Card, type CardProps } from 'block-ui/card';
@@ -119,3 +120,14 @@ export const invalidTextSize = <Text size="large">正文</Text>;
 export const invalidTextClamp = <Text lineClamp="2">正文</Text>;
 // @ts-expect-error 不增加另一套 HTML 字符串入口。
 export const rawTextHtml = <Text dangerouslySetInnerHTML={{ __html: '正文' }} />;
+
+export const headingProps: HeadingProps = { level: 3, scale: 'page', children: <>收入<strong>概览</strong></>, align: 'end', style: { '--bu-heading-fg': 'purple' } };
+export const heading = <Heading {...headingProps} ref={createRef<HTMLHeadingElement>()} />;
+// @ts-expect-error 标题语义层级必须显式提供。
+export const missingHeadingLevel = <Heading>标题</Heading>;
+// @ts-expect-error HTML 只有六级原生标题。
+export const invalidHeadingLevel = <Heading level={7}>标题</Heading>;
+// @ts-expect-error 视觉大小不接受语义层级作为枚举。
+export const invalidHeadingScale = <Heading level={2} scale="h1">标题</Heading>;
+// @ts-expect-error 不提供重复的 as 语义入口。
+export const headingAs = <Heading level={2} as="h1">标题</Heading>;

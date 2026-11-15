@@ -8,6 +8,7 @@ import { ButtonGroupFixture } from './ButtonGroupFixture.js';
 import { LinkFixture } from './LinkFixture.js';
 import { IconFixture } from './IconFixture.js';
 import { TextFixture } from './TextFixture.js';
+import { HeadingFixture } from './HeadingFixture.js';
 
 function ControlPair({ id }: { id: string }) {
   return <div data-testid={id}><Button>保存</Button><Input aria-label={id} /></div>;
@@ -113,5 +114,6 @@ export function Fixture() {
     <LinkFixture />
     <IconFixture />
     <TextFixture />
+    <HeadingFixture />
   </main>;
 }

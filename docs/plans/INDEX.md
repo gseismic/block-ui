@@ -39,3 +39,5 @@
 | 2026-11-16 02:00 | [Icon](PLAN-20261116-003-model-unknown-icon.md)；[结果](PLAN-20261116-003-model-unknown-icon-OUTCOME.md) | 已完成，继续核心工作 | 修正名称类型约束和测试夹具；61 项浏览器/12 项工具及真实消费通过，五组例子，完整 gzip 683 bytes |
 | 2026-11-16 02:04 | [Text](PLAN-20261116-004-model-unknown-text.md)；[设计](../design/text-20261116-api.md) | 进行中 | 保留原生/富文本内容，验证语义、换行、截行和五组独立示例 |
 | 2026-11-16 02:22 | [Text](PLAN-20261116-004-model-unknown-text.md)；[结果](PLAN-20261116-004-model-unknown-text-OUTCOME.md) | 已完成，继续核心工作 | 字阶/密度对齐既有设计；68项浏览器/12项工具和真实消费通过，五组例子，完整gzip 741 bytes |
+| 2026-11-16 02:35 | [Heading](PLAN-20261116-005-model-unknown-heading.md)；[设计](../design/heading-20261116-api.md) | 进行中 | 原生标题层级与视觉分离，验证无效输入、截断和四组独立示例 |
+| 2026-11-16 02:45 | [Heading](PLAN-20261116-005-model-unknown-heading.md)；[结果](PLAN-20261116-005-model-unknown-heading-OUTCOME.md) | 已完成，继续核心工作 | 原生层级与字号独立；74项浏览器/12项工具/9种SSR输入断言通过，四组例子，完整gzip701 bytes |

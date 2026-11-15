@@ -1,0 +1,10 @@
+{
+  "id": "C007",
+  "name": "Heading",
+  "layer": 2,
+  "domain": "typography",
+  "entry": "block-ui/heading",
+  "css": "block-ui/heading/style.css",
+  "dependencies": [],
+  "budgetGzipBytes": 3072
+}
