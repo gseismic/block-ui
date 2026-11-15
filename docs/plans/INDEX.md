@@ -49,3 +49,5 @@
 | 2026-11-16 03:42 | [Divider/v0.0.13](PLAN-20261116-008-model-unknown-divider.md)；[结果](PLAN-20261116-008-model-unknown-divider-OUTCOME.md)；[设计](../design/divider-20261116-api.md) | 已完成并验证 | 十三件/67组；98浏览器/15工具和包版本核验通过，gzip1,068 bytes；今后feature版本+1 |
 | 2026-11-16 03:46 | [Image/v0.0.14](PLAN-20261116-009-model-unknown-image.md)；[设计](../design/image-20261116-api.md) | 实施中 | 原生图片、比例/失败占位与资源恢复，版本+1 |
 | 2026-11-16 04:09 | [Image/v0.0.14](PLAN-20261116-009-model-unknown-image.md)；[结果](PLAN-20261116-009-model-unknown-image-OUTCOME.md)；[设计](../design/image-20261116-api.md) | 已完成并验证 | 四组代码/UI；107浏览器/15工具/真实包版本通过，gzip1,196 bytes，测试选图前提已纠正 |
+| 2026-11-16 04:18 | [Avatar/v0.0.15](PLAN-20261116-010-model-unknown-avatar.md)；[设计](../design/avatar-20261116-api.md) | 实施中 | Image复用、字素缩写/装饰/尺寸主题，版本+1 |
+| 2026-11-16 04:49 | [Avatar/v0.0.15](PLAN-20261116-010-model-unknown-avatar.md)；[结果](PLAN-20261116-010-model-unknown-avatar-OUTCOME.md)；[设计](../design/avatar-20261116-api.md) | 已完成并验证 | 形状绑定已修复，四组示例/真实触屏；114浏览器/15工具/16 SSR通过，含Image gzip1,723 bytes |

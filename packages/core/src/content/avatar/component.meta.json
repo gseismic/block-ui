@@ -1,0 +1,10 @@
+{
+  "id": "C013",
+  "name": "Avatar",
+  "layer": 2,
+  "domain": "content",
+  "entry": "block-ui/avatar",
+  "css": "block-ui/avatar/style.css",
+  "dependencies": ["Image"],
+  "budgetGzipBytes": 3072
+}

@@ -10,7 +10,7 @@ for (const route of ['/', '/index.html']) {
     await expect(page).toHaveTitle('block-ui 使用例子');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('block-ui 使用例子');
     const examples = page.getByRole('navigation', { name: '使用例子' });
-    await expect(examples.getByRole('link')).toHaveCount(14);
+    await expect(examples.getByRole('link')).toHaveCount(15);
     await expect(page.getByRole('button')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
@@ -76,6 +76,10 @@ for (const route of ['/', '/index.html']) {
     await examples.getByRole('link', { name: '图片与失败恢复' }).click();
     await page.getByRole('button', { name: '阅读图注', exact: true }).click();
     await expect(page.getByRole('status')).toHaveText('已阅读报告插图说明');
+    await page.goBack();
+    await examples.getByRole('link', { name: '头像与姓名缩写' }).click();
+    await page.getByRole('button', { name: '查看成员资料', exact: true }).click();
+    await expect(page.getByRole('status')).toHaveText('已查看 Ada Lovelace');
     expect(errors).toEqual([]);
   });
 }

@@ -199,3 +199,23 @@ export const frameImageRef = <Image src="/report.png" alt="报告" ref={createRe
 export const unknownImageFit = <Image src="/report.png" alt="报告" fit="stretch" />;
 // @ts-expect-error 不接收原始HTML内容。
 export const rawImageHtml = <Image src="/report.png" alt="报告" dangerouslySetInnerHTML={{ __html: '内容' }} />;
+
+
+import { Avatar, type AvatarProps } from 'block-ui/avatar';
+export const avatarProps: AvatarProps = { name: 'Ada Lovelace', size: 48, shape: 'square', style: { '--bu-avatar-bg': 'purple' }, imageStyle: { objectPosition: 'top' } };
+export const avatar = <Avatar {...avatarProps} ref={createRef<HTMLImageElement>()} onLoad={event => event.currentTarget.decode()} />;
+export const decorativeAvatar = <Avatar name="Ada Lovelace" decorative />;
+// @ts-expect-error 完整姓名必填。
+export const missingAvatarName = <Avatar src="/person.png" />;
+// @ts-expect-error alt由name/decorative确定。
+export const duplicateAvatarAlt = <Avatar name="Ada" alt="其他人" />;
+// @ts-expect-error 可访问名称只有name入口。
+export const duplicateAvatarName = <Avatar name="Ada" aria-label="其他人" />;
+// @ts-expect-error 装饰模式使用decorative，不另改隐藏语义。
+export const conflictingAvatarHidden = <Avatar name="Ada" aria-hidden />;
+// @ts-expect-error 不增加另一套引用名称。
+export const conflictingAvatarLabelledBy = <Avatar name="Ada" aria-labelledby="member" />;
+// @ts-expect-error 姓名缩写是固定回退能力，不提供另一套fallback。
+export const arbitraryAvatarFallback = <Avatar name="Ada" fallback="其他" />;
+// @ts-expect-error 尺寸单一入口为size。
+export const arbitraryAvatarWidth = <Avatar name="Ada" width={48} />;
