@@ -1,0 +1,10 @@
+# 计划索引
+
+路径均相对于本索引所在目录 `docs/plans/`；按更新时间追加记录。
+
+| 更新时间（Asia/Shanghai） | 计划 | 状态 | 简要结果 |
+| --- | --- | --- | --- |
+| 2026-11-15 19:34 | [独立 React 组件库：下一步工作计划](PLAN-20261115-001-model-unknown-minimal-components.md) | 规划已形成，开发未实施 | 建议优先验证单组件独立接入、按需样式与体积，再扩展组件；尚无实施结果文件 |
+| 2026-11-15 19:35 | [独立 React 组件库：下一步工作计划](PLAN-20261115-001-model-unknown-minimal-components.md) | 方向已确认，开发未实施 | 用户选择先验证架构和导入体积，用少量组件跑通；已更新计划，具体组件仍为建议 |
+| 2026-11-15 19:55 | [独立 React 组件库：下一步工作计划](PLAN-20261115-001-model-unknown-minimal-components.md)；[依赖设计](../design/component-dependencies-20261115-overview.md) | 分层与依赖设计已明确，组件开发未实施 | 确定五层职责、同层有向复用和领域拆包规则；新增 SearchField 验证跨层依赖，并设置初始体积预算；P0 整体尚未完成 |
+| 2026-11-15 20:26 | [详细设计计划](PLAN-20261115-002-model-unknown-component-system-design.md)；[结果](PLAN-20261115-002-model-unknown-component-system-design-OUTCOME.md)；[详细设计](../design/component-system-20261115-detailed-design.md) | 设计已完成，组件开发未实施 | 10 类场景、92 项组件、117 条直接依赖；统一 data/View/ui 契约、主题和实例覆盖；目录依赖检查与代表性 TS/TSX 类型检查通过 |
