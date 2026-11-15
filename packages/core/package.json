@@ -7,6 +7,11 @@
   "files": ["dist"],
   "sideEffects": ["**/*.css"],
   "exports": {
+    "./grid": {
+      "types": "./dist/layout/grid/index.d.ts",
+      "import": "./dist/layout/grid/index.js"
+    },
+    "./grid/style.css": "./dist/layout/grid/style.css",
     "./stack": {
       "types": "./dist/layout/stack/index.d.ts",
       "import": "./dist/layout/stack/index.js"

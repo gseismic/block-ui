@@ -1,0 +1,41 @@
+.bu-grid {
+  --_bu-grid-columns-base: initial;
+  --_bu-grid-columns-sm: initial;
+  --_bu-grid-columns-md: initial;
+  --_bu-grid-columns-lg: initial;
+  --_bu-grid-gap-base: initial;
+  --_bu-grid-gap-sm: initial;
+  --_bu-grid-gap-md: initial;
+  --_bu-grid-gap-lg: initial;
+  --_bu-grid-min-item-width: initial;
+  box-sizing: border-box;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  overflow-wrap: anywhere;
+  grid-template-columns: repeat(var(--_bu-grid-columns-base, 1), minmax(0, 1fr));
+  gap: var(--_bu-grid-gap-base, var(--bu-space-4, 16px));
+}
+/* 低优先级允许子组件继续定义自己的最小尺寸。 */
+:where(.bu-grid > :not(button, input, select, textarea)) { min-width: 0; }
+@media (min-width: 640px) {
+  .bu-grid {
+    grid-template-columns: repeat(var(--_bu-grid-columns-sm, var(--_bu-grid-columns-base, 1)), minmax(0, 1fr));
+    gap: var(--_bu-grid-gap-sm, var(--_bu-grid-gap-base, var(--bu-space-4, 16px)));
+  }
+}
+@media (min-width: 768px) {
+  .bu-grid {
+    grid-template-columns: repeat(var(--_bu-grid-columns-md, var(--_bu-grid-columns-sm, var(--_bu-grid-columns-base, 1))), minmax(0, 1fr));
+    gap: var(--_bu-grid-gap-md, var(--_bu-grid-gap-sm, var(--_bu-grid-gap-base, var(--bu-space-4, 16px))));
+  }
+}
+@media (min-width: 1024px) {
+  .bu-grid {
+    grid-template-columns: repeat(var(--_bu-grid-columns-lg, var(--_bu-grid-columns-md, var(--_bu-grid-columns-sm, var(--_bu-grid-columns-base, 1)))), minmax(0, 1fr));
+    gap: var(--_bu-grid-gap-lg, var(--_bu-grid-gap-md, var(--_bu-grid-gap-sm, var(--_bu-grid-gap-base, var(--bu-space-4, 16px)))));
+  }
+}
+.bu-grid[data-auto-fit] {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--_bu-grid-min-item-width)), 1fr));
+}

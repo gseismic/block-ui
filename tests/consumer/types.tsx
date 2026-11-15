@@ -144,3 +144,22 @@ export const stringStackGap = <Stack gap="1rem" />;
 export const reversedStack = <Stack direction="row-reverse" />;
 // @ts-expect-error as 仅支持有限非交互原生布局语义。
 export const buttonStack = <Stack as="button" />;
+
+
+import { Grid, type GridProps, type ResponsiveValue as GridResponsiveValue } from 'block-ui/grid';
+export const gridColumns: GridResponsiveValue<number> = { base: 1, md: 2 } as const;
+export const gridProps: GridProps = { columns: gridColumns, gap: { base: 0, lg: 24 }, style: { gridTemplateColumns: '1fr 2fr' } };
+export const grid = <Grid {...gridProps} ref={createRef<HTMLDivElement>()} onClick={event => event.currentTarget.focus()}>内容</Grid>;
+export const automaticGrid = <Grid minItemWidth={180} gap={0}>目录</Grid>;
+// @ts-expect-error 两种列布局必须互斥。
+export const conflictingGrid = <Grid columns={2} minItemWidth={180} />;
+// @ts-expect-error 不接受未约定的断点。
+export const unknownGridBreakpoint = <Grid columns={{ xl: 3 }} />;
+// @ts-expect-error 列数必须是数字，CSS列模板通过style传入。
+export const stringGridColumns = <Grid columns="1fr 2fr" />;
+// @ts-expect-error 不提供任意原生标签接口。
+export const arbitraryGridTag = <Grid as="section" />;
+// @ts-expect-error 根ref是div。
+export const invalidGridRef = <Grid ref={createRef<HTMLButtonElement>()} />;
+// @ts-expect-error 内容只使用children。
+export const rawGridHtml = <Grid dangerouslySetInnerHTML={{ __html: '内容' }} />;

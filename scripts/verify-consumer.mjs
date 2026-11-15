@@ -68,6 +68,7 @@ function exampleIndex(offline=false){
    text:['正文与文本显示','阅读富文本，比较文字层次、换行、摘要截行和主题。'],
    heading:['标题语义与视觉层次','选择原生标题层级，比较独立字号、长标题和主题。'],
    stack:['分组布局与响应式排列','组织内容和筛选行，体验断点、换行、语义及嵌套。'],
+   grid:['网格列数与自动布局','按列数或最小项宽组织报告，体验响应式及嵌套。'],
   }[name];
   if(!information)throw new Error(`示例缺少目录说明：${name}`);
   const [label,description]=information;
@@ -130,6 +131,7 @@ const samples={
  Text:'<Text as="p">报告正文<strong>重点</strong></Text>',
  Heading:'<Heading level={2}>报告章节</Heading>',
  Stack:'<Stack gap={8}><span>报告</span><span>摘要</span></Stack>',
+ Grid:'<Grid columns={2}><span>收入</span><span>支出</span></Grid>',
 };
 function sample(component){
  const element=samples[component.name];

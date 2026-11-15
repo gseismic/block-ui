@@ -1,0 +1,10 @@
+{
+  "id": "C009",
+  "name": "Grid",
+  "layer": 2,
+  "domain": "layout",
+  "entry": "block-ui/grid",
+  "css": "block-ui/grid/style.css",
+  "dependencies": [],
+  "budgetGzipBytes": 3072
+}

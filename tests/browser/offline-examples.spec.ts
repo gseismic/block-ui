@@ -2,17 +2,17 @@ import { test, expect } from '@playwright/test';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-for(const name of ['button','input','card','search-field','icon-button','button-group','link','icon','text','heading','stack'] as const){
+for(const name of ['button','input','card','search-field','icon-button','button-group','link','icon','text','heading','stack','grid'] as const){
   test(`${name} HTML 可直接离线打开和交互`,async({page,context})=>{
     const errors:string[]=[],network:string[]=[];
     page.on('pageerror',error=>errors.push(error.message));
     page.on('request',request=>{if(/^https?:/.test(request.url()))network.push(request.url());});
     await context.setOffline(true);
     await page.goto(pathToFileURL(resolve('examples/html/index.html')).href);
-    const label={button:'按钮与局部外观',input:'输入与原生表单',card:'卡片与内容分区','search-field':'搜索与表单组合','icon-button':'图标按钮与原生操作','button-group':'按钮组与动作集合',link:'链接与原生导航',icon:'图形与可访问名称',text:'正文与文本显示',heading:'标题语义与视觉层次',stack:'分组布局与响应式排列'}[name];
+    const label={button:'按钮与局部外观',input:'输入与原生表单',card:'卡片与内容分区','search-field':'搜索与表单组合','icon-button':'图标按钮与原生操作','button-group':'按钮组与动作集合',link:'链接与原生导航',icon:'图形与可访问名称',text:'正文与文本显示',heading:'标题语义与视觉层次',stack:'分组布局与响应式排列',grid:'网格列数与自动布局'}[name];
     await page.getByRole('link',{name:label}).click();
     expect(page.url()).toBe(pathToFileURL(resolve(`examples/html/${name}.html`)).href);
-    const groups={button:7,input:7,card:5,'search-field':6,'icon-button':5,'button-group':5,link:5,icon:5,text:5,heading:4,stack:5}[name];
+    const groups={button:7,input:7,card:5,'search-field':6,'icon-button':5,'button-group':5,link:5,icon:5,text:5,heading:4,stack:5,grid:4}[name];
     await expect(page.locator('.example-comparison')).toHaveCount(groups);
     for (const code of await page.locator('.example-source code').all()) {
       await expect(code).not.toBeEmpty();
@@ -65,6 +65,11 @@ for(const name of ['button','input','card','search-field','icon-button','button-
       await expect(page.getByRole('heading',{name:'复核结论',level:3})).toHaveCSS('font-size','20px');
       await page.getByRole('button',{name:'展开标题'}).click();
       await expect(page.getByRole('button',{name:'收起标题'})).toHaveAttribute('aria-expanded','true');
+    }else if(name==='grid'){
+      await page.getByRole('button',{name:'查看报告',exact:true}).click();
+      await expect(page.getByRole('status')).toHaveText('已打开网格报告');
+      await page.getByRole('checkbox',{name:'收窄目录'}).check();
+      await expect(page.getByTestId('grid-example-auto')).toHaveCSS('width','220px');
     }else{
       await page.getByRole('button',{name:'打开报告',exact:true}).click();
       await expect(page.getByRole('status')).toHaveText('已打开季度报告');
