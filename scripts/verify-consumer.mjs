@@ -9,7 +9,9 @@ import { inspectSource } from './architecture.mjs';
 
 const root = fileURLToPath(new URL('../',import.meta.url));
 const artifacts = path.join(root,'.artifacts'), site = path.join(artifacts,'site');
+const offlineDirectory = path.join(root,'examples/html');
 await mkdir(site,{recursive:true});
+await mkdir(offlineDirectory,{recursive:true});
 function run(command,args,cwd=root) {
   const result=spawnSync(command,args,{cwd,stdio:'inherit'});
   if(result.status!==0) throw new Error(`${command} ${args.join(' ')} 失败，退出码 ${result.status}`);
@@ -45,7 +47,13 @@ for(const example of examples){
  const name=example.replace(/^\d+-/,'').replace(/\.tsx$/,'');
  await build({...common,entryPoints:[example],outfile:path.join(site,`${name}-demo.js`),minify:true});
  await writeFile(path.join(site,`${name}.html`),`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${name} 示例</title><link rel="stylesheet" href="/${name}-demo.css"><body><div id="root"></div><script type="module" src="/${name}-demo.js"></script></body></html>`);
+ // 独立 HTML 内嵌 IIFE/CSS，file:// 下无需跨文件模块请求或网络资源。
+ const standalone=await build({...common,entryPoints:[example],format:'iife',outfile:path.join(consumer,`${name}-standalone.js`),write:false,minify:true});
+ const js=standalone.outputFiles.find(file=>file.path.endsWith('.js')).text.replace(/<\/script/gi,'<\\/script');
+ const css=standalone.outputFiles.find(file=>file.path.endsWith('.css'))?.text.replace(/<\/style/gi,'<\\/style')??'';
+ await writeFile(path.join(offlineDirectory,`${name}.html`),`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${name} 独立示例</title><style>${css}</style></head><body><div id="root"></div><script>${js}</script></body></html>`);
 }
+await writeFile(path.join(offlineDirectory,'index.html'),`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>block-ui 使用例子</title></head><body style="font-family:system-ui;max-width:640px;margin:64px auto;padding:24"><h1>block-ui 使用例子</h1><p>每个例子都是独立 HTML，可以离线打开；由对应 TSX 源文件生成。</p><ul>${examples.map(example=>{const name=example.replace(/^\d+-/,'').replace(/\.tsx$/,'');return `<li><a href="./${name}.html">${name==='button'?'按钮与局部外观':'输入与原生表单'}</a></li>`;}).join('')}</ul><p>重新生成：在仓库根运行 pnpm examples:build。</p></body></html>`);
 const graph=await inspectSource(path.join(root,'packages/core/src'));
 const results=[];
 function componentClosure(name, seen=new Set()) {

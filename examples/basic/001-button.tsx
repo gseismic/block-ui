@@ -1,5 +1,6 @@
 // 用途：普通网页的刷新操作，默认主题与局部外观共存。
 // 仓库运行：pnpm demo，然后打开 http://127.0.0.1:4173/button。
+// 离线 HTML：pnpm examples:build 后双击 examples/html/button.html。
 // 独立运行：安装本库打包文件、React/ReactDOM，在 TSX 项目提供 #root 并以此文件为入口。
 // 预期：点击增加刷新次数；紫色例外不改变旁边的默认按钮；无需后端或 Provider。
 import { useState } from 'react';

@@ -1,6 +1,7 @@
 node_modules/
 dist/
 .artifacts/
+examples/html/
 playwright-report/
 test-results/
 .playwright-cli/

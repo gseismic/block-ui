@@ -1,5 +1,6 @@
 // 用途：普通网页的原生表单，展示受控与非受控输入。
 // 仓库运行：pnpm demo，打开 http://127.0.0.1:4173/input。
+// 离线 HTML：pnpm examples:build 后双击 examples/html/input.html。
 // 独立运行：安装本库打包文件、React/ReactDOM，TSX 项目以本文件为入口并提供 #root。
 // 预期：输入报告名称与收件邮箱，提交后显示 FormData；没有网络请求或 Markdown 依赖。
 import { useState } from 'react';

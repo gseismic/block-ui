@@ -1,10 +1,10 @@
 # block-ui：给零背景 Agent 的完整交接
 
-- 创建时间：2026-11-15 21:15；更新时间：2026-11-15 21:54（Asia/Shanghai）。
+- 创建时间：2026-11-15 21:15；更新时间：2026-11-15 22:06（Asia/Shanghai）。
 - 模型：Codex，环境说明基于 GPT-6；具体模型 ID 未知。
-- 代码基准：`106580f3111d0c891d79183a60e4bc8ec5fb833d`。本文、README、扩展指南和设计状态更新属于最终文档阶段 WORKTREE；本交接所在提交用 `git log -1 -- docs/HANDOFF.md` 查询，不为写入自己的 hash 反复 amend。
+- 代码基准：`106580f3111d0c891d79183a60e4bc8ec5fb833d`。离线 HTML 脚本、测试与当前交接更新属于阶段 008 WORKTREE，基准为 `d3efc08f69b233bec4e5c9c4137f11c9b42344e8`；本交接所在提交用 `git log -1 -- docs/HANDOFF.md` 查询，不为写入自己的 hash 反复 amend。
 - 结论：完整设计已更新，Button/Input 两件样板与必要核心底层已实现并验证，独立使用例子已运行通过。当前用户授权的这轮任务完成后，不自动开始其他组件。
-- 22:00 追加任务：用户希望例子可用 HTML 直接打开或 pnpm 运行。pnpm demo 已存在；下一阶段继续生成并验证离线单文件 HTML，当前尚未交付离线文件，不能因此结束追加任务。
+- 追加的离线 HTML 要求也已完成：examples/html 下两个单文件 HTML 与索引已生成，断网 file:// 交互通过；源码与生成脚本进入阶段 008，HTML 产物不提交。pnpm demo 继续可用。
 
 ## 1. 用户目标和本轮范围
 
@@ -75,7 +75,7 @@ Button 与 Input 共用 `internal/types/appearance.ts:2` 的纯视觉词汇、`i
 
 每个组件有 types.ts、实现.tsx、index.ts、style.css、component.meta.json。元数据只参与开发期检查，不进入 runtime。实际 TS/TSX 类型/静态动态 import 和 CSS 引用由 `scripts/architecture.mjs:32` 解析；设计与元数据核对在 `scripts/check-design.mjs:23`。当前源码图为 2 组件、11 模块、10 条 import/type 边；设计目录的 117 边是另一种统计，不能混淆。
 
-构建入口 `scripts/build.mjs:10`：先查图，清理固定 dist，tsc 输出 ESM/types，再复制 CSS/确认 exports。真实消费入口 `scripts/verify-consumer.mjs:17`：pack 后在仓库外临时目录安装，避免源码 alias 和仓库依赖掩盖问题；从安装包验证类型、SSR、浏览器 bundle、完整闭包与组合去重。
+构建入口 `scripts/build.mjs:10`：先查图，清理固定 dist，tsc 输出 ESM/types，再复制 CSS/确认 exports。真实消费入口 `scripts/verify-consumer.mjs:19`：pack 后在仓库外临时目录安装，避免源码 alias 和仓库依赖掩盖问题；从安装包验证类型、SSR、浏览器 bundle、完整闭包与组合去重。
 
 ## 5. 立即可用的命令与使用例子
 
@@ -89,9 +89,11 @@ pnpm demo
 
 pnpm demo 保持本地服务器运行；用 Ctrl+C 停止。`http://127.0.0.1:4173/button` 是[独立按钮例子](../examples/basic/001-button.tsx)，`http://127.0.0.1:4173/input` 是[独立表单例子](../examples/basic/002-input.tsx)。它们只使用公开组件和 CSS 路径，互不导入，不需要后端/账号/密钥，源文件开头写了用途/准备/运行/预期，并检查 root 容器。
 
-`pnpm check` 运行本库类型、架构、设计/链接/JSON、工具测试、构建；`pnpm verify:consumer` 假定当前 dist 已构建；`pnpm test:browser` 假定 consumer 已产出。完整 pnpm verify 按正确顺序执行，推荐接手时直接用它。生成物在 `.artifacts` 与 packages/core/dist，已 gitignore，不提交。
+`pnpm check` 运行本库类型、架构、设计/链接/JSON、工具测试、构建；`pnpm verify:consumer` 假定当前 dist 已构建；`pnpm test:browser` 假定 consumer 已产出。完整 pnpm verify 按正确顺序执行，推荐接手时直接用它。生成物在 `.artifacts`、packages/core/dist 与 examples/html，已 gitignore，不提交。
 
 普通外部网页可 `pnpm build`，再 `pnpm --dir packages/core pack --pack-destination ../../.artifacts`，在网页项目用 pnpm 安装 tgz 的实际路径。不要从公共 registry 猜安装同名 block-ui 包。详细独立接入步骤见示例索引。
+
+离线方式：当前工作区直接双击 examples/html/index.html，或直接打开 button.html/input.html。新检出或更新源码后运行 `pnpm install`、`pnpm examples:build`。HTML 内嵌脚本/样式，不需要服务或网络；源码仍是上面两份 TSX，生成逻辑位于 `scripts/verify-consumer.mjs:50`。
 
 ## 6. 已通过的验证与明确边界
 
@@ -113,7 +115,7 @@ pnpm demo 保持本地服务器运行；用 Ctrl+C 停止。`http://127.0.0.1:41
 
 实际环境：Node 24.14.1、pnpm 12.3.4、React/ReactDOM 19.3.1、TS 5.9.3、React 类型 19.3.0、esbuild 0.28.2、Playwright 1.65.1、macOS 12 上已安装 Chrome 150.0.7871.125。Playwright 自带 Chromium 不支持当前 macOS 安装，所以配置使用系统 Chrome；新机器运行自动测试需安装 Chrome或明确调整并验证测试环境。
 
-未验证其他浏览器、React 18、整个 React 19 次版本矩阵、RSC、全部主题 WCAG 对比度与真实平台中文输入法全过程（composition 测试是事件透传）。当前没有确认的遗留代码缺陷，不创建空 KNOWN-ISSUES。
+未验证其他浏览器、React 18、整个 React 19 次版本矩阵、RSC、全部主题 WCAG 对比度与真实平台中文输入法全过程（composition 测试是事件透传）。阶段 008 新增两个离线 HTML 测试，现共 10 项浏览器测试通过，确认断网打开仍能交互且无 HTTP 请求/页面错误；详见[阶段 008 结果](plans/PLAN-20261115-008-model-unknown-offline-examples-OUTCOME.md)。当前没有确认的遗留代码缺陷，不创建空 KNOWN-ISSUES。
 
 ## 7. 下一步怎么做
 
@@ -139,8 +141,9 @@ Markdown 接入必须取得：实际读写器路径、live-markdown 精确包/�
 | 核心工程 | 32056397d10d456bc05e3d7de0213fa6277c0b67 | pnpm/ESM/types/CSS、主题、L0、架构检查 |
 | Button | cfd1c060f3bff200a8eafd54cc992bdff7eac1af | 组件、公开例子、pack/SSR/browser/体积 |
 | Input 与最终代码验证 | 106580f3111d0c891d79183a60e4bc8ec5fb833d | 第二样板、表单例子、完整回归与隔离 |
+| 扩展指南与交接 | d3efc08f69b233bec4e5c9c4137f11c9b42344e8 | 完整背景、例子索引、扩展方法、后续记录 |
 
-最终文档阶段为[计划 007](plans/PLAN-20261115-007-model-unknown-final-handoff.md)，其结果/提交从索引与 git log 查询。上述都为本地提交，未推送/未发布。分支 main；接手先 git status，不覆盖其他人的新改动。
+文档阶段为计划 007，最新追加的离线 HTML 为[计划 008](plans/PLAN-20261115-008-model-unknown-offline-examples.md)，其最终提交从索引与 git log 查询。上述都为本地提交，未推送/未发布。分支 main；接手先 git status，不覆盖其他人的新改动。
 
 用户原有 AGENTS.md/GOAL.md 保持未跟踪、未修改，别顺手 git add . 把它们混入实现提交。本轮没有目标文件更新授权。校验用 SHA256：AGENTS.md 为 `4294d492b3c38acc01303d32935906a1855ff4e0ac8796616363dfc7cecd1fca`，GOAL.md 为 `00ba5725e67c7cd58f902b8e0ff7c874543baab3a26da9d89ebb2f655fd03a16`。
 

@@ -2,7 +2,7 @@
 
 - 创建时间：2026-11-15 21:50（Asia/Shanghai）。
 - 模型：Codex，基于 GPT-6，具体模型 ID 未知。
-- 代码依据：完整提交 `106580f3111d0c891d79183a60e4bc8ec5fb833d`；本文新增于 WORKTREE。行号针对该实现版本；后续改代码时同步核对。
+- 代码依据：组件实现为完整提交 `106580f3111d0c891d79183a60e4bc8ec5fb833d`；离线示例脚本更新属本阶段 WORKTREE，基准 `d3efc08f69b233bec4e5c9c4137f11c9b42344e8`。行号针对当前实际文件；后续改代码时同步核对。
 - 目标：其他 Agent 能从两件样板学习接口、目录、样式、依赖、验证和交付，不必重新推演全库架构。
 
 ## 1. 从两个样板分别学什么
@@ -50,7 +50,7 @@ examples/basic/                         # 公开、独立、少量的真实用�
 3. 在 component.meta.json 声明 ID/name/layer/domain/entry/css/dependencies/budgetGzipBytes；依赖数组只列直接视觉依赖，L0/L1 import 由实际图检查。依赖和预算不凭关闭 prop 假装消失。
 4. 在包 exports 增加 JS/types/CSS 子路径；JS 无副作用，CSS 在 sideEffects 中保留。组合 CSS 静态引用实际子组件 CSS，不能让使用者手工猜依赖。
 5. 增加消费类型与真实行为验证：重点是原生语义、受控边界、键盘、主题/覆盖和资源清理；只有新增真实用例时增加公开例子，颜色枚举放参数文档或测试。
-6. 在独立 consumer 中加入能够满足新组件必要 props 的消费样例。`scripts/verify-consumer.mjs:81` 的应用增量样本目前只为 Button/Input 编写，新增复杂组件时改成该组件的真实最小使用，而不是假设全部组件都有 children。完整闭包测量从元数据自动取入口，见第 57 行。
+6. 在独立 consumer 中加入能够满足新组件必要 props 的消费样例。`scripts/verify-consumer.mjs:89` 的应用增量样本目前只为 Button/Input 编写，新增复杂组件时改成该组件的真实最小使用，而不是假设全部组件都有 children。完整闭包测量从元数据自动取入口，见第 65 行。
 7. 运行 `pnpm verify`，核对 `.artifacts/consumer-result.json` 中模块/CSS 和体积，再更新设计/结果/交接，按阶段提交。增加目录之外的第 93 个条目时同步设计检查器的目录总数约束，不能只绕过检查。
 
 例如下一步 SearchField 应声明 Input、Button 两条直接边，输入只在一个位置持有，Enter 需处理 composition，根不能嵌套 form；这些是[原 P0 计划](docs/plans/PLAN-20261115-001-model-unknown-minimal-components.md)的后续范围，当前尚未实现。
@@ -72,13 +72,13 @@ examples/basic/                         # 公开、独立、少量的真实用�
 | pnpm check:design | 92 目录/92 映射/117 设计边、实现元数据一致、文档链接/JSON | `scripts/check-design.mjs:8` |
 | pnpm test:tools | 检查器能检出错误，而非只通过正确图 | `tests/tooling/architecture.test.mjs:10` |
 | pnpm build | ESM/types/CSS 与导出存在性 | `scripts/build.mjs:10` |
-| pnpm verify:consumer | tgz 外部安装、公开类型、SSR、生产 bundle、隔离与体积 | `scripts/verify-consumer.mjs:17` |
+| pnpm verify:consumer | tgz 外部安装、公开类型、SSR、生产 bundle、隔离与体积 | `scripts/verify-consumer.mjs:19` |
 | pnpm test:browser | 真实浏览器行为、hydration 与独立例子 | `playwright.config.ts:2`、tests/browser |
 | pnpm verify | 上述完整交付链路 | 根 package.json |
 
 consumer 在系统临时目录安装真实 tgz，避免仓库 node_modules 掩盖未声明依赖；生成报告写入仓库 `.artifacts`，不提交产物。`verify:consumer` 假定已有当前 build，完整命令 `pnpm verify` 会先构建。示例浏览器服务器不会自动构建，也不读取库源码。
 
-基础预算为完整 JS+CSS 分别 minify/gzip level 9 后求和 ≤3,072 bytes；React peer 排除，其他必要依赖计入。组合图检查共享模块/样式只出现一次（`scripts/verify-consumer.mjs:72`）；真实应用的 React 基线和增量另算。未来高层/图表需要独立预算，不能强套基础组件门槛。
+基础预算为完整 JS+CSS 分别 minify/gzip level 9 后求和 ≤3,072 bytes；React peer 排除，其他必要依赖计入。组合图检查共享模块/样式只出现一次（`scripts/verify-consumer.mjs:80`）；真实应用的 React 基线和增量另算。未来高层/图表需要独立预算，不能强套基础组件门槛。
 
 不要以合成 composition 事件测试宣称验证所有真实中文输入法，不以 Chrome 单浏览器结果宣称所有浏览器，不以类型通过宣称可访问性认证。当前实测环境与数字见[阶段 006 结果](docs/plans/PLAN-20261115-006-model-unknown-input-and-delivery-OUTCOME.md)。
 
@@ -87,3 +87,9 @@ consumer 在系统临时目录安装真实 tgz，避免仓库 node_modules 掩�
 先读[独立协议](docs/design/markdown-components-20261115-protocol.md)。作者字段、runtime schema、归一化、动作绑定和来源/状态/编辑事务进入可选适配包；核心继续普通 React。不要为支持 JSON 在 Button 加 data/label/action prop，或在 Input 嵌入文档存储。
 
 第一件 adapter 可以用 Button 验证最短 label/action/ui、未知动作诊断和局部外观映射，再用 Input 验证草稿与写回；需要用户实际读写器路径/版本/API 才做 live-markdown 接入。目前这两项未实现，跟踪于[后续索引](docs/TODOS.md)。
+
+## 7. HTML 与 TSX 示例同源
+
+用户要求例子可以直接点开。`pnpm examples:build` 从相同 TSX 生成 examples/html/index.html、button.html、input.html；IIFE 和 CSS 内嵌，无跨文件 module/CDN 请求。生成逻辑在 `scripts/verify-consumer.mjs:50`，结果为可忽略的构建产物；维护源文件而不是手改 HTML。pnpm demo 仍提供本地服务，两种方式均已验证。
+
+新增例子时同步入口命名/索引和服务器白名单，不假设所有组件都能用 children 的同一模板。只为不同使用任务增加例子，避免参数变化导致示例数量膨胀。离线测试在 `tests/browser/offline-examples.spec.ts:5`，目前两件例子以断网 file:// 实际交互通过。

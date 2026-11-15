@@ -2,7 +2,7 @@
 
 - 创建时间：2026-11-15 21:50（Asia/Shanghai）。
 - 模型：Codex，基于 GPT-6，具体模型 ID 未知。
-- 范围：代码基准 `106580f3111d0c891d79183a60e4bc8ec5fb833d`；本文新增于 WORKTREE。按用户明确指定的 library-examples-zh 整理。
+- 范围：组件代码基准 `106580f3111d0c891d79183a60e4bc8ec5fb833d`；离线生成与当前说明修订为 WORKTREE（基准 `d3efc08f69b233bec4e5c9c4137f11c9b42344e8`，更新于 22:06）。按用户明确指定的 library-examples-zh 整理。
 
 当前只保留两个不同任务的完整例子；不为每种颜色或尺寸复制示例。两份源码互相独立，只导入本库公开入口及 React/ReactDOM，无需先运行另一例。
 
@@ -15,6 +15,14 @@
 
 ## 在仓库运行
 
+### 方式一：直接打开 HTML
+
+当前工作区已生成 `examples/html/index.html`；在文件管理器中双击即可选例子。也可以分别双击 `examples/html/button.html`、`examples/html/input.html`。每个文件内嵌所需 JS/CSS，不依赖服务器、CDN 或网络，复制单个文件到其他目录也能打开。
+
+新检出或修改源码后，在仓库根执行 `pnpm install`、`pnpm examples:build` 重建。HTML 是由本文两份 TSX 自动生成的产物，不要手改 HTML；生成目录已 gitignore。构建实现在 `scripts/verify-consumer.mjs:50`，包含 React 运行时以便独立打开，其文件大小与库单组件增量不是同一口径。
+
+### 方式二：pnpm 启动本地例子
+
 前提：Node.js 22+、pnpm 12.3.4，开发依赖已经安装；实测 Node 24.14.1。首次在仓库根执行：
 
 ```sh
@@ -24,7 +32,7 @@ pnpm demo
 
 打开 `http://127.0.0.1:4173/button` 或 `http://127.0.0.1:4173/input`。这个命令构建库、生成 tgz，并在系统临时目录安装该文件，再分别构建例子；没有使用指向库源码的 alias。终端 Ctrl+C 停止服务器。业务操作只更新页面状态，不需要账号、后端或密钥。
 
-例子各自在入口检查 `#root` 是否存在，缺失会给出可读错误；没有额外环境变量，不添加空的“环境检查”框架。脚本生成的 HTML 已提供 root。安装与样例构建依据 `scripts/verify-consumer.mjs:17`、`scripts/verify-consumer.mjs:44`；服务器只绑定 127.0.0.1，见 `scripts/serve-fixture.mjs:18`。
+例子各自在入口检查 `#root` 是否存在，缺失会给出可读错误；没有额外环境变量，不添加空的“环境检查”框架。脚本生成的 HTML 已提供 root。安装与样例构建依据 `scripts/verify-consumer.mjs:19`、`scripts/verify-consumer.mjs:46`；服务器只绑定 127.0.0.1，见 `scripts/serve-fixture.mjs:18`。
 
 ## 独立接入普通网页
 
@@ -37,5 +45,7 @@ pnpm demo
 ## 验证
 
 `pnpm verify` 已对安装包完成类型和浏览器验证，并分别打开 `/button`、`/input` 执行操作；依据 `tests/browser/button.spec.ts:28`、`tests/browser/input.spec.ts:50`。当前 Playwright 配置使用系统 Google Chrome，运行自动浏览器测试需要已安装该浏览器；手工打开例子不依赖 Playwright。
+
+新增两个离线测试通过 file:// 读取本地索引和例子，在 offline context 中实际点击/填写/提交，并确认无 HTTP(S) 请求或页面错误，依据 `tests/browser/offline-examples.spec.ts:5`。两种运行方式共用原始 TSX 和真实安装库，避免维护第二套 HTML 组件逻辑。
 
 示例没有 Markdown JSON 接口，因为适配 runtime 尚未实现。协议中的作者示例可以阅读[Markdown 设计](../../docs/design/markdown-components-20261115-protocol.md)，不能假装它们已可通过当前库直接执行。
