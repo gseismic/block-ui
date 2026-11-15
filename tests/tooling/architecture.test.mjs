@@ -34,3 +34,53 @@ test('扫描真实类型导入与无引号 CSS url，不能绕过分层', async 
     assert.equal(result.errors.filter(error=>error.includes('向上依赖')).length, 2);
   } finally { await rm(root,{recursive:true,force:true}); }
 });
+
+async function withComponents(names, dependencies, sources, check) {
+  const root = await mkdtemp(path.join(tmpdir(), 'block-ui-component-graph-'));
+  try {
+    for (const name of names) {
+      const directory = path.join(root, 'actions', name);
+      await mkdir(directory, { recursive: true });
+      await writeFile(path.join(directory, 'component.meta.json'), JSON.stringify({
+        id: name, name, layer: 2, domain: 'actions', entry: `block-ui/${name}`, css: `block-ui/${name}/style.css`,
+        budgetGzipBytes: 3072, dependencies: dependencies[name] ?? [],
+      }));
+      await writeFile(path.join(directory, 'index.ts'), sources[`${name}/index.ts`] ?? 'export {};');
+      await writeFile(path.join(directory, 'style.css'), sources[`${name}/style.css`] ?? '');
+    }
+    await check(await inspectSource(root));
+  } finally { await rm(root, { recursive: true, force: true }); }
+}
+
+test('拒绝跨 TS 与 CSS 文件形成的组件环', async () => {
+  await withComponents(['A', 'B'], { A: ['B'], B: ['A'] }, {
+    'A/index.ts': 'export * from "../B/index.js";',
+    'B/style.css': '@import "../A/style.css";',
+  }, result => {
+    assert.equal(result.edges, 2);
+    assert.ok(result.errors.some(error => error.includes('组件图') && error.includes('依赖环')));
+  });
+});
+
+test('拒绝三个组件跨不同文件形成的环', async () => {
+  await withComponents(['A', 'B', 'C'], { A: ['B'], B: ['C'], C: ['A'] }, {
+    'A/index.ts': 'export * from "../B/index.js";',
+    'B/style.css': '@import url(../C/style.css);',
+    'C/index.ts': 'export * from "../A/index.js";',
+  }, result => assert.ok(result.errors.some(error => error.includes('组件图') && error.includes('依赖环'))));
+});
+
+test('允许跨文件的无环组件图和同组件内部引用', async () => {
+  await withComponents(['A', 'B', 'C'], { A: ['B', 'C'], B: ['C'] }, {
+    'A/index.ts': 'import "./style.css"; export * from "../B/index.js";',
+    'A/style.css': '@import "../C/style.css";',
+    'B/style.css': '@import "../C/style.css";',
+  }, result => assert.deepEqual(result.errors, []));
+});
+
+test('仍拒绝单个组件内部的文件环', async () => {
+  await withComponents(['A'], {}, { 'A/style.css': '@import "./style.css";' }, result => {
+    assert.ok(result.errors.some(error => error.includes('依赖环')));
+    assert.ok(result.errors.every(error => !error.includes('组件图')));
+  });
+});

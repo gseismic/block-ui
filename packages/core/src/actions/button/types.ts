@@ -4,7 +4,7 @@ import type { ControlSize, SurfaceVariables, Tone } from '../../internal/types/a
 export type ButtonStyle = CSSProperties & SurfaceVariables<'button'>;
 
 /** 保留原生 button 行为；内容使用 children，业务执行交给 onClick。 */
-export type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'style'> & {
+export type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'style' | 'dangerouslySetInnerHTML'> & {
   variant?: 'solid' | 'soft' | 'outline' | 'ghost' | undefined;
   tone?: Tone | undefined;
   size?: ControlSize | undefined;

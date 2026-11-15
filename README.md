@@ -1,6 +1,6 @@
 # block-ui
 
-文档更新：2026-11-15 22:06（Asia/Shanghai）；Codex（基于 GPT-6，具体模型 ID 未知）。组件代码基准 `106580f3111d0c891d79183a60e4bc8ec5fb833d`，离线示例及本文更新属 WORKTREE，基准 `d3efc08f69b233bec4e5c9c4137f11c9b42344e8`。
+文档更新：2026-11-15 22:24（Asia/Shanghai）；Codex（基于 GPT-6，具体模型 ID 未知）。本次审查修复、测试与本文更新属 WORKTREE，基准 `37e87b7eced15180517d7f3a43c315e44f6aed81`，涉及文件与验证见[修复结果](docs/plans/PLAN-20261115-009-model-unknown-review-fixes-OUTCOME.md)。
 
 独立导入的 React 组件库样板。普通网页使用传统 React API；Markdown 声明适配有独立设计，尚未实现。完整设计覆盖 92 项组件，当前已交付 Button、Input 两件样板和可扩展工程结构。
 
@@ -74,6 +74,6 @@ pnpm check
 
 ## 当前验证与扩展入口
 
-当前验证通过：4 项工具测试、10 项 Chrome 浏览器测试、真实 tgz 安装、消费类型、SSR/hydration、目录与源码依赖检查；`pnpm verify` 可重跑完整链路。完整单入口 JS+CSS gzip：Button **1,711 bytes**、Input **1,103 bytes**；组合 **2,264 bytes**。React peer 外置，gzip level 9；测量与隔离检查见 `scripts/verify-consumer.mjs:65`，核心结果见[阶段 006](docs/plans/PLAN-20261115-006-model-unknown-input-and-delivery-OUTCOME.md)，离线 HTML 结果见[阶段 008](docs/plans/PLAN-20261115-008-model-unknown-offline-examples-OUTCOME.md)。
+当前验证通过：8 项工具测试、13 项 Chrome 浏览器测试、真实 tgz 安装、消费类型、SSR/hydration、目录与源码依赖检查；`pnpm verify` 可重跑完整链路。完整单入口 JS+CSS gzip：Button **1,727 bytes**、Input **1,103 bytes**；组合 **2,276 bytes**。React peer 外置，gzip level 9；测量与隔离检查见 `scripts/verify-consumer.mjs:65`，最新结果见[阶段 009](docs/plans/PLAN-20261115-009-model-unknown-review-fixes-OUTCOME.md)，离线 HTML 结果见[阶段 008](docs/plans/PLAN-20261115-008-model-unknown-offline-examples-OUTCOME.md)。
 
 当前仅验证 React 19.3.1/TypeScript 5.9.3/Chrome 150；peer 范围为 React 19，其他版本及浏览器尚无测试矩阵。未实现 Card/SearchField、Markdown runtime、图表或高层区块。新增组件请从[扩展指南](CONTRIBUTING.md)和两件样板开始，不要求为未用的层创建框架。

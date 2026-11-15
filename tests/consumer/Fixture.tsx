@@ -2,6 +2,10 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Button } from 'block-ui/button';
 import { Input } from 'block-ui/input';
 
+function ControlPair({ id }: { id: string }) {
+  return <div data-testid={id}><Button>保存</Button><Input aria-label={id} /></div>;
+}
+
 export function Fixture() {
   const [ready, setReady] = useState(false);
   const [clicks, setClicks] = useState(0);
@@ -54,5 +58,26 @@ export function Fixture() {
     <Input aria-label="局部输入" style={{'--bu-input-radius':'14px','--bu-input-fg':'#6d28d9'}} />
     <section data-bu-theme="dark"><Input aria-label="深色输入" /></section>
     <form onSubmit={event=>event.preventDefault()}><label htmlFor="email">校验邮箱</label><Input id="email" type="email" required /><Button type="submit">检查邮箱</Button></form>
+    <section data-bu-density="compact">
+      <ControlPair id="compact-base" />
+      <div data-bu-theme="dark">
+        <ControlPair id="compact-dark" />
+        <div data-bu-theme="light"><ControlPair id="compact-light" /></div>
+        <div data-bu-density="comfortable"><ControlPair id="comfortable" /></div>
+      </div>
+    </section>
+    <section data-bu-style="soft"><div data-bu-theme="dark"><ControlPair id="soft-dark" /></div></section>
+    <section style={{ '--bu-control-height': '36px', '--bu-control-padding': '6px', '--bu-radius-md': '10px', '--bu-space-2': '6px' } as CSSProperties}>
+      <div data-bu-theme="dark"><ControlPair id="custom-dark" /></div>
+    </section>
+    <section>
+      <Button data-testid="loading-ltr" loading>保存</Button>
+      <Button data-testid="loading-rtl" dir="rtl" loading>保存</Button>
+      <div dir="rtl"><Button data-testid="loading-inherited-rtl" loading>保存</Button></div>
+    </section>
+    <section>
+      <Button data-testid="icon-absent">保存</Button>
+      {[false, true, null, undefined, '', 0].map((icon, index) => <Button key={index} data-testid={`conditional-icon-${index}`} icon={icon}>保存</Button>)}
+    </section>
   </main>;
 }

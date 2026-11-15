@@ -93,5 +93,14 @@ export async function inspectSource(sourceRoot) {
     }
   }
   errors.push(...validateGraph([...byFile.values()], edges));
+  // 文件图可能无环，但组件通过不同 TS/CSS 文件形成互相依赖；按 owner 再检查一次。
+  const byId = new Map([...byFile.values()].map(module => [module.id, module]));
+  const componentEdges = edges.flatMap(([from, to]) => {
+    const source = byId.get(from), target = byId.get(to);
+    return source.component && target.component && source.owner !== target.owner
+      ? [[source.owner, target.owner]] : [];
+  });
+  const componentNodes = metadata.map(component => ({ ...component, id: component.name, owner: component.name, component: true }));
+  errors.push(...validateGraph(componentNodes, componentEdges).map(error => `组件图：${error}`));
   return { components: metadata, modules: byFile.size, edges: edges.length, errors };
 }

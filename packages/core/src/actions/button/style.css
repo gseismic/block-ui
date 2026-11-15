@@ -108,7 +108,7 @@
 @media (pointer: coarse) { .bu-button { min-height: max(44px, var(--_height)); min-width: 44px; } }
 
 .bu-button__busy {
-  position: absolute; inset-block-start: 50%; inset-inline-start: 50%; translate: -50% -50%;
+  position: absolute; top: 50%; left: 50%; translate: -50% -50%;
   width: 1em; height: 1em; box-sizing: border-box;
   border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%;
   animation: bu-button-spin 800ms linear infinite;

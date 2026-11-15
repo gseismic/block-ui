@@ -10,6 +10,8 @@ export const wrong = <Button data={{ label: '保存' }} />;
 export const badVariant = <Button variant="outlined" />;
 // @ts-expect-error 普通 button 的 ref 不能冒充 div。
 export const badRef = <Button ref={createRef<HTMLDivElement>()} />;
+// @ts-expect-error Button 的内部内容结构只支持 children，不能混用原生 HTML 注入。
+export const badHtml = <Button dangerouslySetInnerHTML={{ __html: '保存' }} />;
 
 export const controlled = <Input value="查询" onChange={event=>event.currentTarget.select()} ref={createRef<HTMLInputElement>()} />;
 export const uncontrolled = <Input defaultValue="查询" size={10} controlSize="sm" />;

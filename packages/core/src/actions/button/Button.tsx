@@ -7,6 +7,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     iconPosition = 'start', icon, loading = false, loadingLabel,
     disabled = false, className, type = 'button', ...native }, ref,
 ) {
+  const hasIcon = icon != null && typeof icon !== 'boolean' && icon !== '';
   return (
     <button
       {...native}
@@ -24,7 +25,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       data-loading-label={loading && loadingLabel !== undefined || undefined}
     >
       {loading ? <span className="bu-button__busy" aria-hidden="true" /> : null}
-      {icon != null ? <span className="bu-button__icon" aria-hidden="true">{icon}</span> : null}
+      {hasIcon ? <span className="bu-button__icon" aria-hidden="true">{icon}</span> : null}
       <span className="bu-button__label">{loading ? loadingLabel ?? children : children}</span>
     </button>
   );
