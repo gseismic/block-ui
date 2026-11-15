@@ -7,6 +7,11 @@
   "files": ["dist"],
   "sideEffects": ["**/*.css"],
   "exports": {
+    "./link": {
+      "types": "./dist/actions/link/index.d.ts",
+      "import": "./dist/actions/link/index.js"
+    },
+    "./link/style.css": "./dist/actions/link/style.css",
     "./button-group": {
       "types": "./dist/actions/button-group/index.d.ts",
       "import": "./dist/actions/button-group/index.js"

@@ -1,0 +1,26 @@
+/* 实例变量在根重置，语义主题仍可继承。 */
+.bu-link {
+  --bu-link-fg: initial;
+  --bu-link-hover-fg: initial;
+  --bu-link-active-fg: initial;
+  --bu-link-focus: initial;
+  --_link-fg: var(--bu-primary-text, #1d4ed8);
+  color: var(--bu-link-fg, var(--_link-fg));
+  font: inherit;
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: from-font;
+  overflow-wrap: anywhere;
+  border-radius: var(--bu-radius-sm, 4px);
+}
+.bu-link[data-tone="neutral"] { --_link-fg: var(--bu-neutral-text, #334155); }
+.bu-link[data-tone="success"] { --_link-fg: var(--bu-success-text, #15803d); }
+.bu-link[data-tone="warning"] { --_link-fg: var(--bu-warning-text, #92400e); }
+.bu-link[data-tone="danger"] { --_link-fg: var(--bu-danger-text, #b91c1c); }
+.bu-link:hover { color: var(--bu-link-hover-fg, var(--bu-link-fg, var(--_link-fg))); }
+.bu-link:active { color: var(--bu-link-active-fg, var(--bu-link-fg, var(--_link-fg))); }
+.bu-link[data-underline="always"],
+.bu-link[data-underline="hover"]:hover,
+.bu-link[data-underline="hover"]:focus-visible { text-decoration-line: underline; }
+.bu-link:focus-visible { outline: 2px solid var(--bu-link-focus, var(--bu-focus, #2563eb)); outline-offset: 2px; }
+.bu-link__external { margin-inline-start: 0.25em; font-size: 0.85em; }

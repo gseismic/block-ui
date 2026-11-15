@@ -1,13 +1,13 @@
 # React 组件体系详细设计：场景、分层、组件契约与主题
 
 - 创建时间：2026-11-15 20:08（Asia/Shanghai）；文档时间统一使用该时区。
-- 更新时间：2026-11-16 00:29（Asia/Shanghai）；同步 ButtonGroup 及必要样式修复状态，保留完整设计目录。
+- 更新时间：2026-11-16 01:42（Asia/Shanghai）；同步 Link 状态，保留完整设计目录。
 - 模型：Codex，环境说明基于 GPT-6；具体模型 ID 未知。
-- 分析版本：本文当前修订为 `WORKTREE`，代码基准 `ba8f8685285d3e97563718477dffbc8335428ca2`；ButtonGroup 与 IconButton 样式修复在 WORKTREE，其余实现已提交。初次设计时无源码，21:16 双入口设计基于 `d831319c1f48224b5945c25495aa495b21653185`。最终文档更新与代码事实分开；用户 AGENTS.md/GOAL.md 保持原样。
+- 分析版本：本文当前修订为 `WORKTREE`，代码基准 `edae7f307aa6e34b7d10728abbb35e8b73d9f262`；Link 在 WORKTREE，其余实现已提交。初次设计时无源码，21:16 双入口设计基于 `d831319c1f48224b5945c25495aa495b21653185`。最终文档更新与代码事实分开；用户 AGENTS.md/GOAL.md 保持原样。
 - 需求依据：`GOAL.md:2`、`GOAL.md:4`；本次用户要求另起详细设计文件，覆盖所有主要场景、逐组件数据/代码职责/绘制偏好，并同时支持统一主题与实例属性覆盖。
 - 对应计划：[初次详细设计](../plans/PLAN-20261115-002-model-unknown-component-system-design.md)、[本次双入口修订与交接](../plans/PLAN-20261115-003-model-unknown-react-markdown-handoff.md)。
 - 配套设计：[分层与依赖设计](component-dependencies-20261115-overview.md)、[Markdown 声明与读写器协议](markdown-components-20261115-protocol.md)。本文定义普通 React 组件；协议文档定义可选声明适配，两者共享 UI 实现。文件中的路径与接口均为拟实施契约。
-- 状态：整体详细设计；C001 Button、C002 IconButton、C003 ButtonGroup、C011 Card、C016 Input、C034 SearchField 已实现并自动化验证，其余 86 项仍是规格。第 9 节保留参考代码，实际源码和结果见第 14–18 节；不能把目录总数当成实现数量。
+- 状态：整体详细设计；C001 Button、C002 IconButton、C003 ButtonGroup、C004 Link、C011 Card、C016 Input、C034 SearchField 已实现并自动化验证，其余 85 项仍是规格。第 9 节保留参考代码，实际源码和结果见第 14–19 节；不能把目录总数当成实现数量。
 
 ## 1. 设计输入与范围
 
@@ -889,4 +889,10 @@ Button 默认忙碌图形使用覆盖定位保持尺寸；显式 loadingLabel �
 
 本次 WORKTREE 基准 `ba8f8685285d3e97563718477dffbc8335428ca2`。命名普通 group、原始键/事件、pending/禁用与 ref 见 `packages/core/src/actions/button-group/ButtonGroup.tsx:7`；窄区聚焦完整显示在第 17 行。公开类型见 `packages/core/src/actions/button-group/types.ts:14`，横纵/RTL/单项连体规则及静态依赖见 `packages/core/src/actions/button-group/style.css:1`，不引入 toolbar。连体固定一行并局部滚动，wrap 只用于松散组，取舍见 [ButtonGroup 设计](button-group-20261116-api.md)。
 
-五组例子见 `examples/basic/006-button-group.tsx:56`；48 项 Chrome 与 12 项工具通过。ButtonGroup 完整 gzip 2,489 bytes；因共享 CSS 排序修复 IconButton 选择器，IconButton 当前 gzip 1,963 bytes，其余四件体积不变，六件组合 4,936 bytes。详见[结果](../plans/PLAN-20261116-001-model-unknown-button-group-OUTCOME.md)。用户要求完成本功能后暂停讨论，后续主要组件暂不开始。
+五组例子见 `examples/basic/006-button-group.tsx:56`；48 项 Chrome 与 12 项工具通过。ButtonGroup 完整 gzip 2,489 bytes；因共享 CSS 排序修复 IconButton 选择器，IconButton 当前 gzip 1,963 bytes，其余四件体积不变，六件组合 4,936 bytes。详见[结果](../plans/PLAN-20261116-001-model-unknown-button-group-OUTCOME.md)。该阶段按用户要求暂停，后续已收到恢复并持续完成核心工作的指令。
+
+## 19. Link 扩展（2026-11-16 01:42）
+
+本次 WORKTREE 基准 `edae7f307aa6e34b7d10728abbb35e8b73d9f262`。原生 a/children/href/onClick/ref 见 `packages/core/src/actions/link/Link.tsx:19`，显式新窗口安全 rel 合并在第 5 行；公开类型见 `packages/core/src/actions/link/types.ts:9`，下划线/主题/状态与实例隔离见 `style.css:2`。不提供伪禁用或路由器，取舍见 [Link 设计](link-20261116-api.md)。
+
+五组独立例子在 `examples/basic/007-link.tsx:45`，原生导航/取消、新窗口、实际下载和宽窄屏验证见 `tests/browser/link.spec.ts:10`、`:105`。完整 pnpm verify 通过 55 项浏览器和 12 项工具，Link JS+CSS gzip 911 bytes，七件组合 5,434 bytes，其余单入口不变；详情见[结果](../plans/PLAN-20261116-002-model-unknown-link-OUTCOME.md)。核心持续目标仍进行中。

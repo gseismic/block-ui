@@ -63,6 +63,7 @@ function exampleIndex(offline=false){
    'search-field':['搜索与表单组合','输入并搜索报告，体验清空、状态与表单嵌入。'],
    'icon-button':['图标按钮与原生操作','切换收藏，比较图形按钮的形状、尺寸、状态与主题。'],
    'button-group':['按钮组与动作集合','组织报告操作，体验布局、单项忙碌和原生表单。'],
+   link:['链接与原生导航','阅读报告、接管导航，体验新窗口、下载和局部样式。'],
   }[name];
   if(!information)throw new Error(`示例缺少目录说明：${name}`);
   const [label,description]=information;
@@ -120,6 +121,7 @@ const samples={
  SearchField:'<SearchField aria-label="搜索" onSearch={()=>{}} />',
  IconButton:'<IconButton aria-label="操作" icon={<svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" /></svg>} />',
  ButtonGroup:'<ButtonGroup label="报告操作" actions={[{key:"save",label:"保存"},{key:"copy",label:"复制"}]} />',
+ Link:'<Link href="#report">报告摘要</Link>',
 };
 function sample(component){
  const element=samples[component.name];

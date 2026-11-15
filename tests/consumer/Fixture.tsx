@@ -5,6 +5,7 @@ import { Card } from 'block-ui/card';
 import { SearchFixture } from './SearchFixture.js';
 import { IconButtonFixture } from './IconButtonFixture.js';
 import { ButtonGroupFixture } from './ButtonGroupFixture.js';
+import { LinkFixture } from './LinkFixture.js';
 
 function ControlPair({ id }: { id: string }) {
   return <div data-testid={id}><Button>保存</Button><Input aria-label={id} /></div>;
@@ -107,5 +108,6 @@ export function Fixture() {
       <div data-bu-theme="dark"><Card data-testid="card-dark" title="深色测试" variant="filled" /></div>
       <Card data-testid="card-invalid-padding" padding={-1} />
     </section>
+    <LinkFixture />
   </main>;
 }

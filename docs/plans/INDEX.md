@@ -33,3 +33,5 @@
 | 2026-11-16 00:01 | [IconButton](PLAN-20261115-016-model-unknown-icon-button.md)；[结果](PLAN-20261115-016-model-unknown-icon-button-OUTCOME.md) | 已完成 | 五组代码/UI、40 项浏览器/12 项工具通过，使用独立端口保留原服务；完整 gzip 1,961 bytes |
 | 2026-11-16 00:08 | [ButtonGroup](PLAN-20261116-001-model-unknown-button-group.md)；[设计](../design/button-group-20261116-api.md) | 进行中 | 普通动作集合，验证键/事件、原生焦点与表单、连体/RTL/窄屏及五组独立示例 |
 | 2026-11-16 00:28 | [ButtonGroup](PLAN-20261116-001-model-unknown-button-group.md)；[结果](PLAN-20261116-001-model-unknown-button-group-OUTCOME.md) | 已完成；提交后按用户指令暂停 | 修复 IconButton CSS 顺序和窄区焦点显示；48 项浏览器/12 项工具通过，五组例子，完整 gzip 2,489 bytes |
+| 2026-11-16 01:34 | [Link](PLAN-20261116-002-model-unknown-link.md)；[设计](../design/link-20261116-api.md) | 进行中 | 用户恢复并要求持续完成核心工作；实施原生链接、安全新窗口和五组独立例子 |
+| 2026-11-16 01:42 | [Link](PLAN-20261116-002-model-unknown-link.md)；[结果](PLAN-20261116-002-model-unknown-link-OUTCOME.md) | 已完成，继续核心工作 | 修复示例深色背景；55 项浏览器/12 项工具及完整 verify 通过，五组例子，完整 gzip 911 bytes |

@@ -1,0 +1,10 @@
+{
+  "id": "C004",
+  "name": "Link",
+  "layer": 2,
+  "domain": "actions",
+  "entry": "block-ui/link",
+  "css": "block-ui/link/style.css",
+  "dependencies": [],
+  "budgetGzipBytes": 3072
+}

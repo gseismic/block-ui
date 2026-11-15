@@ -1,4 +1,5 @@
 import { createRef } from 'react';
+import { Link, type LinkProps } from 'block-ui/link';
 import { Button, type ButtonProps } from 'block-ui/button';
 import { Input } from 'block-ui/input';
 import { Card, type CardProps } from 'block-ui/card';
@@ -75,3 +76,16 @@ export const groupChildren = <ButtonGroup label="操作" actions={[]}>文字</Bu
 export const badPending = <ButtonGroup label="操作" actions={groupActions} pendingKey={false} />;
 // @ts-expect-error 尺寸由组统一，单项不再增加一套尺寸。
 export const itemSize: ButtonGroupAction = { key: 'a', label: '保存', size: 'sm' };
+
+export const linkProps: LinkProps = { href: '#summary', children: '摘要', underline: 'always', style: { '--bu-link-hover-fg': 'purple', fontWeight: 600 } };
+export const link = <Link {...linkProps} ref={createRef<HTMLAnchorElement>()} download="report.txt" aria-current="page" onClick={event => { event.preventDefault(); event.currentTarget.focus(); }} />;
+// @ts-expect-error 必须明确链接目标。
+export const missingLinkHref = <Link>摘要</Link>;
+// @ts-expect-error 不提供伪 disabled 链接。
+export const disabledLink = <Link href="#summary" disabled>摘要</Link>;
+// @ts-expect-error ref 必须指向原生 anchor。
+export const invalidLinkRef = <Link href="#summary" ref={createRef<HTMLButtonElement>()}>摘要</Link>;
+// @ts-expect-error 下划线使用公开枚举。
+export const invalidLinkUnderline = <Link href="#summary" underline="sometimes">摘要</Link>;
+// @ts-expect-error 内容使用 children，不增加第二套 HTML 字符串入口。
+export const unsafeLinkContent = <Link href="#summary" dangerouslySetInnerHTML={{ __html: '摘要' }} />;
