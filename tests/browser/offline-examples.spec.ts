@@ -11,6 +11,10 @@ for(const name of ['button','input'] as const){
     await page.goto(pathToFileURL(resolve('examples/html/index.html')).href);
     await page.getByRole('link',{name:name==='button'?'按钮与局部外观':'输入与原生表单'}).click();
     expect(page.url()).toBe(pathToFileURL(resolve(`examples/html/${name}.html`)).href);
+    await expect(page.locator('.example-comparison')).toHaveCount(7);
+    for (const code of await page.locator('.example-source code').all()) {
+      await expect(code).not.toBeEmpty();
+    }
     if(name==='button'){
       await page.getByRole('button',{name:'刷新报告',exact:true}).click();
       await expect(page.getByRole('status')).toHaveText('已请求刷新 1 次');

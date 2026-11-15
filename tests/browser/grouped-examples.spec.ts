@@ -1,22 +1,32 @@
 import { test, expect } from '@playwright/test';
 
 for (const name of ['button', 'input']) {
-  test(`${name} 样式分组宽屏并排、窄屏纵排且可返回目录`, async ({ page }) => {
+  test(`${name} 每组左代码右 UI，窄屏纵排且可返回目录`, async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
     await page.goto(`/${name}`);
-    const groups = page.locator('.example-grid > section');
+    const comparisons = page.locator('.example-comparison');
+    await expect(comparisons).toHaveCount(7);
     for (const width of [1280, 390]) {
       await page.setViewportSize({ width, height: 900 });
-      const first = (await groups.nth(0).boundingBox())!;
-      const second = (await groups.nth(1).boundingBox())!;
-      if (width === 1280) {
-        expect(second.x).toBeGreaterThanOrEqual(first.x + first.width);
-        expect(Math.abs(first.y - second.y)).toBeLessThan(1);
-      } else {
-        expect(Math.abs(first.x - second.x)).toBeLessThan(1);
-        expect(second.y).toBeGreaterThanOrEqual(first.y + first.height);
+      for (const comparison of await comparisons.all()) {
+        const source = comparison.locator('pre');
+        const preview = comparison.locator('.example-preview');
+        await expect(source.locator('code')).toContainText(name === 'button' ? 'Button' : 'Input');
+        await expect(preview).toBeVisible();
+        const first = (await source.boundingBox())!;
+        const second = (await preview.boundingBox())!;
+        if (width === 1280) {
+          expect(second.x).toBeGreaterThanOrEqual(first.x + first.width);
+          expect(Math.abs(first.y - second.y)).toBeLessThan(1);
+        } else {
+          expect(Math.abs(first.x - second.x)).toBeLessThan(1);
+          expect(second.y).toBeGreaterThanOrEqual(first.y + first.height);
+        }
+        // 长代码在可聚焦的区域内横向滚动，不挤出预览。
+        await source.focus();
+        await expect(source).toBeFocused();
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     }

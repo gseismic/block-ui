@@ -22,3 +22,5 @@
 | 2026-11-15 22:47 | [示例首页与测试页分离](PLAN-20261115-011-model-unknown-demo-home.md)；[结果](PLAN-20261115-011-model-unknown-demo-home-OUTCOME.md) | 已完成 | 首页保留独立使用例子导航，测试迁至 /fixture；12 项工具、15 项浏览器与真实消费验证通过，桌面/窄屏入口已检查 |
 | 2026-11-15 22:50 | [独立示例样式分组](PLAN-20261115-012-model-unknown-grouped-examples.md)；[设计](../design/examples-20261115-grouped-styles.md) | 进行中 | 用户确认首页保留目录职责；两个独立示例页增加外观、尺寸、状态及主题分组，宽屏分栏 |
 | 2026-11-15 23:00 | [独立示例样式分组](PLAN-20261115-012-model-unknown-grouped-examples.md)；[结果](PLAN-20261115-012-model-unknown-grouped-examples-OUTCOME.md) | 已完成 | 两页各六组样式，宽屏两栏/窄屏单栏，首页保留导航；12 项工具、19 项浏览器、真实消费与断网 HTML 验证通过 |
+| 2026-11-15 23:15 | [示例代码与 UI 对照](PLAN-20261115-013-model-unknown-code-preview.md)；[设计](../design/examples-20261115-code-preview.md) | 进行中 | 按用户新要求将每组调整为左代码、右 UI，逐组测试后形成实施结果并提交 |
+| 2026-11-15 23:17 | [示例代码与 UI 对照](PLAN-20261115-013-model-unknown-code-preview.md)；[结果](PLAN-20261115-013-model-unknown-code-preview-OUTCOME.md) | 已完成 | 14 组代码/UI 对照，宽窄屏与离线验证；完整 19 项浏览器测试、最终针对性六项测试通过 |

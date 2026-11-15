@@ -1,9 +1,9 @@
-// 用途：分组比较按钮的外观、尺寸、状态和主题，保留可操作的刷新场景。
+// 用途：以代码/UI 对照分组比较按钮的外观、尺寸、状态和主题，保留可操作的刷新场景。
 // 仓库运行：在仓库根执行 pnpm install、pnpm demo，打开终端打印地址下的 /button。
 // 离线 HTML：pnpm examples:build 后双击 examples/html/button.html。
 // 独立运行：安装本库打包文件、React/ReactDOM，在 TSX 项目提供 #root 并以此文件为入口。
 // 预期：点击增加刷新次数；紫色例外不改变旁边的默认按钮；无需后端或 Provider。
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Button } from 'block-ui/button';
 import 'block-ui/button/style.css';
@@ -18,7 +18,7 @@ const pageStyles = `
   .example-header h1 { margin: 8px 0; font-size: 32px; line-height: 1.25; }
   .example-kicker { margin: 0; color: #475569; font-size: 12px; }
   .example-description { margin: 8px 0 24px; color: #475569; font-size: 14px; }
-  .example-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+  .example-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
   .example-panel { min-width: 0; padding: 24px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; }
   .example-panel h2 { margin: 0; font-size: 24px; }
   .example-feature { margin-bottom: 24px; border-color: #cbd5e1; }
@@ -29,7 +29,13 @@ const pageStyles = `
   .example-toggle { display: flex; align-items: center; gap: 8px; width: fit-content; min-height: 44px; margin-top: 16px; font-size: 14px; }
   .example-stack { display: grid; gap: 24px; }
   .example-theme { padding: 16px; border: 1px solid #cbd5e1; border-radius: 8px; }
+
+  .example-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+  .example-source { box-sizing: border-box; min-width: 0; max-width: 100%; margin: 0; padding: 16px; overflow: auto; border: 1px solid #e2e8f0; border-radius: 8px; color: #e2e8f0; background: #0f172a; font: 14px/1.6 ui-monospace, monospace; tab-size: 2; }
+  .example-source:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+  .example-preview { min-width: 0; }
   @media (max-width: 760px) {
+    .example-comparison { grid-template-columns: minmax(0, 1fr); }
     .example-page { padding: 24px 16px 40px; }
     .example-grid { grid-template-columns: minmax(0, 1fr); }
   }
@@ -44,6 +50,13 @@ const tones = [
 ] as const;
 const arrowIcon = <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 8h10M9 4l4 4-4 4" /></svg>;
 
+function Preview({ code, children }: { code: string; children: ReactNode }) {
+  return <div className="example-comparison">
+    <pre className="example-source" tabIndex={0} aria-label="JSX 代码"><code>{code}</code></pre>
+    <div className="example-preview">{children}</div>
+  </div>;
+}
+
 function Example() {
   const [count, setCount] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -54,63 +67,103 @@ function Example() {
     <header className="example-header">
       <p className="example-kicker">Button · 操作</p>
       <h1>按钮与局部外观</h1>
-      <p className="example-description">从常用操作开始，按组比较外观、颜色与交互状态。</p>
+      <p className="example-description">左侧阅读关键 JSX，右侧实际操作；各组按钮共用快速试用中的刷新计数。</p>
     </header>
 
     <section className="example-panel example-feature" aria-labelledby="button-try">
       <h2 id="button-try">快速试用</h2>
       <p className="example-description">点击“刷新报告”或下方可用的样式按钮，查看计数变化。</p>
+      <Preview code={`const [count, setCount] = useState(0);
+const refreshReport = () => setCount(n => n + 1);
+
+<Button onClick={refreshReport}>刷新报告</Button>
+<Button variant="outline" tone="neutral"
+  onClick={() => setCount(0)}>清零计数</Button>
+<p role="status">已请求刷新 {count} 次</p>`}>
       <div className="example-row">
         <Button onClick={refreshReport}>刷新报告</Button>
         <Button variant="outline" tone="neutral" onClick={() => setCount(0)}>清零计数</Button>
       </div>
       <p className="example-result" role="status">已请求刷新 {count} 次</p>
+      </Preview>
     </section>
 
     <div className="example-grid">
       <section className="example-panel" aria-labelledby="button-variants">
         <h2 id="button-variants">外观</h2>
         <p className="example-description">同一主色的四种表达，按操作的重要程度选择。</p>
+      <Preview code={`<Button variant="solid" onClick={refreshReport}>实心按钮</Button>
+<Button variant="soft" onClick={refreshReport}>柔和按钮</Button>
+<Button variant="outline" onClick={refreshReport}>描边按钮</Button>
+<Button variant="ghost" onClick={refreshReport}>文字按钮</Button>`}>
         <div className="example-samples">
           {variants.map(([variant, label]) => <div key={variant}>
             <span className="example-label">{variant}</span>
             <Button variant={variant} onClick={refreshReport}>{label}</Button>
           </div>)}
         </div>
+      </Preview>
       </section>
 
       <section className="example-panel" aria-labelledby="button-tones">
         <h2 id="button-tones">语义颜色</h2>
         <p className="example-description">主要、次要与结果提示，颜色和文字共同表达含义。</p>
+      <Preview code={`<Button tone="primary" onClick={refreshReport}>主要操作</Button>
+<Button tone="neutral" onClick={refreshReport}>次要操作</Button>
+<Button tone="success" onClick={refreshReport}>成功操作</Button>
+<Button tone="warning" onClick={refreshReport}>警告操作</Button>
+<Button tone="danger" onClick={refreshReport}>危险操作</Button>`}>
         <div className="example-row">
           {tones.map(([tone, label]) => <Button key={tone} tone={tone} onClick={refreshReport}>{label}</Button>)}
         </div>
+      </Preview>
       </section>
 
       <section className="example-panel" aria-labelledby="button-sizes">
         <h2 id="button-sizes">尺寸</h2>
         <p className="example-description">小、中、大三档，适配紧凑工具栏到主要行动。</p>
+      <Preview code={`<Button size="sm" onClick={refreshReport}>小尺寸</Button>
+<Button size="md" onClick={refreshReport}>默认尺寸</Button>
+<Button size="lg" onClick={refreshReport}>大尺寸</Button>`}>
         <div className="example-row">
           <Button size="sm" onClick={refreshReport}>小尺寸</Button>
           <Button size="md" onClick={refreshReport}>默认尺寸</Button>
           <Button size="lg" onClick={refreshReport}>大尺寸</Button>
         </div>
+      </Preview>
       </section>
 
       <section className="example-panel" aria-labelledby="button-states">
         <h2 id="button-states">交互状态</h2>
         <p className="example-description">加载时阻止重复操作，可以保留原文案或显示提示。</p>
+      <Preview code={`const [busy, setBusy] = useState(false);
+
+<Button loading={busy} onClick={refreshReport}>加载示例</Button>
+<Button disabled>禁用按钮</Button>
+<Button loading loadingLabel="正在保存">保存</Button>
+<label><input type="checkbox" checked={busy}
+  onChange={e => setBusy(e.currentTarget.checked)} />显示加载状态</label>`}>
         <div className="example-row">
           <Button loading={busy} onClick={refreshReport}>加载示例</Button>
           <Button disabled>禁用按钮</Button>
           <Button loading loadingLabel="正在保存">保存</Button>
         </div>
         <label className="example-toggle"><input type="checkbox" checked={busy} onChange={event => setBusy(event.currentTarget.checked)} />显示加载状态</label>
+      </Preview>
       </section>
 
       <section className="example-panel" aria-labelledby="button-icons">
         <h2 id="button-icons">图标与宽度</h2>
         <p className="example-description">图标可放在文字前后；整行按钮适合空间明确的区域。</p>
+      <Preview code={`const arrowIcon = <svg width="16" height="16" viewBox="0 0 16 16"
+  fill="none" stroke="currentColor" strokeWidth="1.5">
+  <path d="M3 8h10M9 4l4 4-4 4" />
+</svg>;
+
+<Button icon={arrowIcon} onClick={refreshReport}>前置图标</Button>
+<Button icon={arrowIcon} iconPosition="end" variant="outline"
+  onClick={refreshReport}>后置图标</Button>
+<Button fullWidth onClick={refreshReport}>整行按钮</Button>`}>
         <div className="example-stack">
           <div className="example-row">
             <Button icon={arrowIcon} onClick={refreshReport}>前置图标</Button>
@@ -118,11 +171,24 @@ function Example() {
           </div>
           <Button fullWidth onClick={refreshReport}>整行按钮</Button>
         </div>
+      </Preview>
       </section>
 
       <section className="example-panel" aria-labelledby="button-themes">
         <h2 id="button-themes">主题与局部外观</h2>
         <p className="example-description">主题协调一片区域，局部外观只改变指定的按钮。</p>
+      <Preview code={`<div data-bu-theme="light">
+  <Button variant="outline" onClick={refreshReport}>浅色描边</Button>
+  <Button variant="soft" onClick={refreshReport}>浅色柔和</Button>
+</div>
+<div data-bu-theme="dark">
+  <Button variant="outline" onClick={refreshReport}>深色描边</Button>
+  <Button variant="soft" onClick={refreshReport}>深色柔和</Button>
+</div>
+<Button variant="outline" style={{ color: '#6d28d9', borderRadius: 14 }}
+  onClick={refreshReport}>自定义外观</Button>
+<Button tone="neutral" style={{ borderRadius: 999 }}
+  onClick={refreshReport}>胶囊按钮</Button>`}>
         <div className="example-stack">
           <div className="example-theme" data-bu-theme="light">
             <span className="example-label">浅色主题</span>
@@ -140,6 +206,7 @@ function Example() {
             </div>
           </div>
         </div>
+      </Preview>
       </section>
     </div>
   </main>;
