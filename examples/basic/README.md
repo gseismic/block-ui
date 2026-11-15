@@ -30,9 +30,9 @@ pnpm install
 pnpm demo
 ```
 
-打开 `http://127.0.0.1:4173/button` 或 `http://127.0.0.1:4173/input`。这个命令构建库、生成 tgz，并在系统临时目录安装该文件，再分别构建例子；没有使用指向库源码的 alias。终端 Ctrl+C 停止服务器。业务操作只更新页面状态，不需要账号、后端或密钥。
+默认打开 `http://127.0.0.1:4173/button` 或 `http://127.0.0.1:4173/input`；端口被占用时自动选择空闲端口，请打开终端打印的实际地址。这个命令构建库、生成 tgz，并在系统临时目录安装该文件，再分别构建例子；没有使用指向库源码的 alias。终端 Ctrl+C 停止本次启动的服务器，已有服务不受影响。业务操作只更新页面状态，不需要账号、后端或密钥。
 
-例子各自在入口检查 `#root` 是否存在，缺失会给出可读错误；没有额外环境变量，不添加空的“环境检查”框架。脚本生成的 HTML 已提供 root。安装与样例构建依据 `scripts/verify-consumer.mjs:19`、`scripts/verify-consumer.mjs:46`；服务器只绑定 127.0.0.1，见 `scripts/serve-fixture.mjs:18`。
+例子各自在入口检查 `#root` 是否存在，缺失会给出可读错误；没有额外环境变量，不添加空的“环境检查”框架。脚本生成的 HTML 已提供 root。安装与样例构建依据 `scripts/verify-consumer.mjs:19`、`scripts/verify-consumer.mjs:46`；服务器只绑定 127.0.0.1，见 `scripts/serve-fixture.mjs:9`、`scripts/serve-fixture.mjs:41`。端口行为更新于 2026-11-15 22:33（Asia/Shanghai），Codex（基于 GPT-6，具体模型 ID 未知）；WORKTREE 基准 `082e104cf82ab20ae35e6ffcd605d0b1a697f4f6`，见[修复结果](../../docs/plans/PLAN-20261115-010-model-unknown-demo-port-conflict-OUTCOME.md)。
 
 ## 独立接入普通网页
 

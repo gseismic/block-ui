@@ -16,3 +16,5 @@
 | 2026-11-15 22:06 | [离线 HTML 例子](PLAN-20261115-008-model-unknown-offline-examples.md)；[结果](PLAN-20261115-008-model-unknown-offline-examples-OUTCOME.md) | 已完成 | 同源 TSX 生成可双击单文件 HTML，保留 pnpm demo；10 项浏览器测试通过，新增两项断网 file:// 交互与无网络请求检查 |
 | 2026-11-15 22:22 | [示例截图与审查修复](PLAN-20261115-009-model-unknown-review-fixes.md) | 进行中 | 已验证公开示例并截图，开始修复五条 Review，按 review-fix-loop 回归与复审 |
 | 2026-11-15 22:25 | [示例截图与审查修复](PLAN-20261115-009-model-unknown-review-fixes.md)；[结果](PLAN-20261115-009-model-unknown-review-fixes-OUTCOME.md) | 已完成 | 五项问题修复；8 项工具、13 项浏览器、类型/构建/真实消费全部通过；重拍桌面/模拟触屏/修复前后对照，复审无待修复逻辑问题 |
+| 2026-11-15 22:31 | [示例端口冲突修复](PLAN-20261115-010-model-unknown-demo-port-conflict.md) | 进行中 | 默认端口占用时 demo 自动选空闲端口；测试保持严格模式，保留现有服务 |
+| 2026-11-15 22:34 | [示例端口冲突修复](PLAN-20261115-010-model-unknown-demo-port-conflict.md)；[结果](PLAN-20261115-010-model-unknown-demo-port-conflict-OUTCOME.md) | 已完成 | 12 项工具测试通过；实际 demo 遇占用后自动启动，两个示例及资源正常，原服务保留 |

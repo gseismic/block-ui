@@ -1,6 +1,13 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+const requestedPort=process.argv.find(argument=>argument.startsWith('--port='))?.slice(7)??'4173';
+if(!/^\d+$/.test(requestedPort)||Number(requestedPort)>65535){
+  console.error('端口无效：请使用 --port=0 到 --port=65535，0 表示自动选择空闲端口。');
+  process.exit(1);
+}
+const port=Number(requestedPort),host='127.0.0.1';
+let allowPortFallback=process.argv.includes('--fallback-port');
 const directory=new URL('../.artifacts/site/',import.meta.url);
 const allowed=new Map([['/','index.html'],['/index.html','index.html'],['/client.js','client.js'],['/client.css','client.css']]);
 for(const name of ['button','input']){
@@ -15,5 +22,21 @@ const server=createServer(async(req,res)=>{
   try {const body=await readFile(fileURLToPath(new URL(file,directory)));res.setHeader('Content-Type',file.endsWith('.css')?'text/css':file.endsWith('.js')?'text/javascript':'text/html; charset=utf-8');res.end(body);}
   catch {res.writeHead(500);res.end('请先运行 pnpm verify:consumer');}
 });
-server.listen(4173,'127.0.0.1',()=>console.log('消费验证：http://127.0.0.1:4173'));
+server.on('error',error=>{
+  if(error.code==='EADDRINUSE'&&allowPortFallback){
+    allowPortFallback=false;
+    console.warn(`端口 ${host}:${port} 已被占用，正在选择空闲端口。`);
+    server.listen(0,host);
+    return;
+  }
+  console.error(error.code==='EADDRINUSE'
+    ? `端口 ${host}:${port} 已被占用。请使用 --port=其他端口，或运行 pnpm demo 自动选择空闲端口。`
+    : `示例服务启动失败：${error.message}`);
+  process.exitCode=1;
+});
+server.on('listening',()=>{
+  const address=`http://${host}:${server.address().port}`;
+  console.log(`消费验证：${address}\n按钮示例：${address}/button\n表单示例：${address}/input`);
+});
+server.listen(port,host);
 for(const signal of ['SIGTERM','SIGINT'])process.on(signal,()=>server.close(()=>process.exit(0)));
