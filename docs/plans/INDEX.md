@@ -37,3 +37,5 @@
 | 2026-11-16 01:42 | [Link](PLAN-20261116-002-model-unknown-link.md)；[结果](PLAN-20261116-002-model-unknown-link-OUTCOME.md) | 已完成，继续核心工作 | 修复示例深色背景；55 项浏览器/12 项工具及完整 verify 通过，五组例子，完整 gzip 911 bytes |
 | 2026-11-16 01:46 | [Icon](PLAN-20261116-003-model-unknown-icon.md)；[设计](../design/icon-20261116-api.md) | 进行中 | 接收宿主图形，处理尺寸/颜色/描边与名称，验证按钮组合及五组示例 |
 | 2026-11-16 02:00 | [Icon](PLAN-20261116-003-model-unknown-icon.md)；[结果](PLAN-20261116-003-model-unknown-icon-OUTCOME.md) | 已完成，继续核心工作 | 修正名称类型约束和测试夹具；61 项浏览器/12 项工具及真实消费通过，五组例子，完整 gzip 683 bytes |
+| 2026-11-16 02:04 | [Text](PLAN-20261116-004-model-unknown-text.md)；[设计](../design/text-20261116-api.md) | 进行中 | 保留原生/富文本内容，验证语义、换行、截行和五组独立示例 |
+| 2026-11-16 02:22 | [Text](PLAN-20261116-004-model-unknown-text.md)；[结果](PLAN-20261116-004-model-unknown-text-OUTCOME.md) | 已完成，继续核心工作 | 字阶/密度对齐既有设计；68项浏览器/12项工具和真实消费通过，五组例子，完整gzip 741 bytes |

@@ -8,6 +8,7 @@ import 'block-ui/icon-button/style.css';
 import 'block-ui/button-group/style.css';
 import 'block-ui/link/style.css';
 import 'block-ui/icon/style.css';
+import 'block-ui/text/style.css';
 import 'block-ui/theme.css';
 
 hydrateRoot(document.getElementById('root')!, <Fixture />, {

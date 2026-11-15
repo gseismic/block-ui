@@ -2,17 +2,17 @@ import { test, expect } from '@playwright/test';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-for(const name of ['button','input','card','search-field','icon-button','button-group','link','icon'] as const){
+for(const name of ['button','input','card','search-field','icon-button','button-group','link','icon','text'] as const){
   test(`${name} HTML 可直接离线打开和交互`,async({page,context})=>{
     const errors:string[]=[],network:string[]=[];
     page.on('pageerror',error=>errors.push(error.message));
     page.on('request',request=>{if(/^https?:/.test(request.url()))network.push(request.url());});
     await context.setOffline(true);
     await page.goto(pathToFileURL(resolve('examples/html/index.html')).href);
-    const label={button:'按钮与局部外观',input:'输入与原生表单',card:'卡片与内容分区','search-field':'搜索与表单组合','icon-button':'图标按钮与原生操作','button-group':'按钮组与动作集合',link:'链接与原生导航',icon:'图形与可访问名称'}[name];
+    const label={button:'按钮与局部外观',input:'输入与原生表单',card:'卡片与内容分区','search-field':'搜索与表单组合','icon-button':'图标按钮与原生操作','button-group':'按钮组与动作集合',link:'链接与原生导航',icon:'图形与可访问名称',text:'正文与文本显示'}[name];
     await page.getByRole('link',{name:label}).click();
     expect(page.url()).toBe(pathToFileURL(resolve(`examples/html/${name}.html`)).href);
-    const groups={button:7,input:7,card:5,'search-field':6,'icon-button':5,'button-group':5,link:5,icon:5}[name];
+    const groups={button:7,input:7,card:5,'search-field':6,'icon-button':5,'button-group':5,link:5,icon:5,text:5}[name];
     await expect(page.locator('.example-comparison')).toHaveCount(groups);
     for (const code of await page.locator('.example-source code').all()) {
       await expect(code).not.toBeEmpty();
@@ -48,11 +48,16 @@ for(const name of ['button','input','card','search-field','icon-button','button-
       const downloadPromise=page.waitForEvent('download');
       await page.getByRole('link',{name:'下载报告摘要'}).click();
       expect((await downloadPromise).suggestedFilename()).toBe('summary.txt');
-    }else{
+    }else if(name==='icon'){
       await page.getByRole('button',{name:'切换报告状态'}).click();
       await expect(page.getByRole('status')).toHaveText('报告已归档');
       await page.getByRole('checkbox',{name:'加粗描边'}).check();
       await expect(page.getByRole('img',{name:'描边预览'}).locator('svg')).toHaveCSS('stroke-width','3px');
+    }else{
+      await page.getByRole('link',{name:'阅读本期摘要'}).press('Enter');
+      await expect(page).toHaveURL(/text\.html#text-example-summary$/);
+      await page.getByRole('button',{name:'展开摘要'}).click();
+      await expect(page.getByRole('button',{name:'收起摘要'})).toHaveAttribute('aria-expanded','true');
     }
     await page.getByRole('link',{name:'← 全部组件'}).click();
     expect(page.url()).toBe(pathToFileURL(resolve('examples/html/index.html')).href);

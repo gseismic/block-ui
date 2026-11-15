@@ -7,6 +7,11 @@
   "files": ["dist"],
   "sideEffects": ["**/*.css"],
   "exports": {
+    "./text": {
+      "types": "./dist/typography/text/index.d.ts",
+      "import": "./dist/typography/text/index.js"
+    },
+    "./text/style.css": "./dist/typography/text/style.css",
     "./icon": {
       "types": "./dist/typography/icon/index.d.ts",
       "import": "./dist/typography/icon/index.js"

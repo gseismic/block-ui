@@ -1,0 +1,22 @@
+.bu-text {
+  --bu-text-fg: initial;
+  --_text-fg: var(--bu-text, #0f172a);
+  margin: 0;
+  min-width: 0;
+  font-family: inherit;
+  font-size: var(--bu-font-size-body, 16px);
+  font-weight: 400;
+  line-height: var(--bu-font-line-height, 1.5);
+  color: var(--bu-text-fg, var(--_text-fg));
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.bu-text[data-size="caption"] { font-size: var(--bu-font-size-caption, 12px); }
+.bu-text[data-size="lead"] { font-size: var(--bu-font-size-lead, 20px); }
+.bu-text[data-tone="muted"] { --_text-fg: var(--bu-muted, #475569); }
+.bu-text[data-tone="danger"] { --_text-fg: var(--bu-danger-text, #b91c1c); }
+.bu-text[data-weight="medium"] { font-weight: 500; }
+.bu-text[data-weight="semibold"] { font-weight: 600; }
+.bu-text[data-weight="bold"] { font-weight: 700; }
+.bu-text[data-wrap="false"] { white-space: nowrap; overflow-wrap: normal; }
+.bu-text[data-line-clamp] { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; overflow-wrap: anywhere; }

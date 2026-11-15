@@ -1,0 +1,10 @@
+{
+  "id": "C006",
+  "name": "Text",
+  "layer": 2,
+  "domain": "typography",
+  "entry": "block-ui/text",
+  "css": "block-ui/text/style.css",
+  "dependencies": [],
+  "budgetGzipBytes": 3072
+}

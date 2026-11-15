@@ -1,6 +1,7 @@
 import { createRef } from 'react';
 import { Link, type LinkProps } from 'block-ui/link';
 import { Icon, type IconProps } from 'block-ui/icon';
+import { Text, type TextProps } from 'block-ui/text';
 import { Button, type ButtonProps } from 'block-ui/button';
 import { Input } from 'block-ui/input';
 import { Card, type CardProps } from 'block-ui/card';
@@ -107,3 +108,14 @@ export const focusableGraphic = <Icon tabIndex={0}><svg /></Icon>;
 export const interactiveGraphic = <Icon role="button"><svg /></Icon>;
 // @ts-expect-error 尺寸是 px 数值，CSS 单位用 style 变量。
 export const invalidGraphicSize = <Icon size="large"><svg /></Icon>;
+
+export const textProps: TextProps = { as: 'p', children: <>本期<strong>重点</strong></>, lineClamp: 2, tone: 'muted', style: { '--bu-text-fg': 'purple', whiteSpace: 'pre-wrap' } };
+export const text = <Text {...textProps} ref={createRef<HTMLElement>()} onCopy={event => event.currentTarget.focus()} />;
+// @ts-expect-error 有限语义标签，不接受未承诺的交互标签。
+export const textButton = <Text as="button">按钮</Text>;
+// @ts-expect-error 文字尺寸使用明确的语义枚举。
+export const invalidTextSize = <Text size="large">正文</Text>;
+// @ts-expect-error 截行只接收数值。
+export const invalidTextClamp = <Text lineClamp="2">正文</Text>;
+// @ts-expect-error 不增加另一套 HTML 字符串入口。
+export const rawTextHtml = <Text dangerouslySetInnerHTML={{ __html: '正文' }} />;

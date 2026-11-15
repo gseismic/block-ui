@@ -62,6 +62,6 @@
   color-scheme: dark;
 }
 /* 尺寸与间距默认值由组件 fallback 提供，嵌套配色不得重置继承的密度和风格。 */
-[data-bu-density="compact"] { --bu-control-height: 32px; --bu-control-padding: 12px; --bu-radius-md: 4px; }
-[data-bu-density="comfortable"] { --bu-control-height: 40px; --bu-control-padding: 16px; --bu-radius-md: 8px; }
+[data-bu-density="compact"] { --bu-control-height: 32px; --bu-control-padding: 12px; --bu-radius-md: 4px; --bu-font-size-body: 14px; }
+[data-bu-density="comfortable"] { --bu-control-height: 40px; --bu-control-padding: 16px; --bu-radius-md: 8px; --bu-font-size-body: 16px; }
 [data-bu-style="soft"] { --bu-control-height: 48px; --bu-radius-md: 12px; }

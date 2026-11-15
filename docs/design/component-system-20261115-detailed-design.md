@@ -1,13 +1,13 @@
 # React 组件体系详细设计：场景、分层、组件契约与主题
 
 - 创建时间：2026-11-15 20:08（Asia/Shanghai）；文档时间统一使用该时区。
-- 更新时间：2026-11-16 02:00（Asia/Shanghai）；同步 Icon 状态，保留完整设计目录。
+- 更新时间：2026-11-16 02:22（Asia/Shanghai）；同步 Text 和既有字阶/密度实现，保留完整设计目录。
 - 模型：Codex，环境说明基于 GPT-6；具体模型 ID 未知。
-- 分析版本：本文当前修订为 `WORKTREE`，代码基准 `3fd29de5106c4b82b8e013670ffcb580aa428ee0`；Icon 在 WORKTREE，其余实现已提交。初次设计时无源码，21:16 双入口设计基于 `d831319c1f48224b5945c25495aa495b21653185`。最终文档更新与代码事实分开；用户 AGENTS.md/GOAL.md 保持原样。
+- 分析版本：本文当前修订为 `WORKTREE`，代码基准 `8d6f519ce49290640071f67d38a7eb5c6f2ce221`；Text 与字阶密度在 WORKTREE，其余实现已提交。初次设计时无源码，21:16 双入口设计基于 `d831319c1f48224b5945c25495aa495b21653185`。最终文档更新与代码事实分开；用户 AGENTS.md/GOAL.md 保持原样。
 - 需求依据：`GOAL.md:2`、`GOAL.md:4`；本次用户要求另起详细设计文件，覆盖所有主要场景、逐组件数据/代码职责/绘制偏好，并同时支持统一主题与实例属性覆盖。
 - 对应计划：[初次详细设计](../plans/PLAN-20261115-002-model-unknown-component-system-design.md)、[本次双入口修订与交接](../plans/PLAN-20261115-003-model-unknown-react-markdown-handoff.md)。
 - 配套设计：[分层与依赖设计](component-dependencies-20261115-overview.md)、[Markdown 声明与读写器协议](markdown-components-20261115-protocol.md)。本文定义普通 React 组件；协议文档定义可选声明适配，两者共享 UI 实现。文件中的路径与接口均为拟实施契约。
-- 状态：整体详细设计；C001 Button、C002 IconButton、C003 ButtonGroup、C004 Link、C005 Icon、C011 Card、C016 Input、C034 SearchField 已实现并自动化验证，其余 84 项仍是规格。第 9 节保留参考代码，实际源码和结果见第 14–20 节；不能把目录总数当成实现数量。
+- 状态：整体详细设计；C001 Button、C002 IconButton、C003 ButtonGroup、C004 Link、C005 Icon、C006 Text、C011 Card、C016 Input、C034 SearchField 已实现并自动化验证，其余 83 项仍是规格。第 9 节保留参考代码，实际源码和结果见第 14–21 节；不能把目录总数当成实现数量。
 
 ## 1. 设计输入与范围
 
@@ -902,3 +902,9 @@ Button 默认忙碌图形使用覆盖定位保持尺寸；显式 loadingLabel �
 本次 WORKTREE 基准 `3fd29de5106c4b82b8e013670ffcb580aa428ee0`。图形包装、命名/装饰语义、尺寸和描边边界见 `packages/core/src/typography/icon/Icon.tsx:6`，类型入口见 `packages/core/src/typography/icon/types.ts:9`，直接 SVG/img 规则在 `packages/core/src/typography/icon/style.css:2`；不捆图标库，不替代按钮交互。接口取舍见 [Icon 设计](icon-20261116-api.md)。
 
 五组例子位于 `examples/basic/008-icon.tsx:57`，名称/尺寸/描边/主题/按钮及宽窄屏验证见 `tests/browser/icon.spec.ts:9`、`:77`。完整检查集合通过 61 项浏览器和 12 项工具；Icon 完整 gzip 683 bytes，八件组合 5,751 bytes，其余单入口不变。端口处理、类型约束和测试夹具修复见[结果](../plans/PLAN-20261116-003-model-unknown-icon-OUTCOME.md)。
+
+## 21. Text 扩展（2026-11-16 02:22）
+
+本次 WORKTREE 基准 `8d6f519ce49290640071f67d38a7eb5c6f2ce221`。有限原生标签/HTMLElement ref、富文本和纯 CSS 截行见 `packages/core/src/typography/text/Text.tsx:5`，类型见 `packages/core/src/typography/text/types.ts:6`。根实例颜色与区域字阶见 `packages/core/src/typography/text/style.css:1`，正文 compact/comfortable 的14/16px 在 `packages/core/src/theme/theme.css:65`、`:66`，深浅配色不重置字号。接口取舍与行数/换行优先级见 [Text 设计](text-20261116-api.md)。
+
+五组例子位于 `examples/basic/009-text.tsx:50`，原生语义/样式/密度/截行和宽窄屏验证见 `tests/browser/text.spec.ts:9`、`:101`。完整检查集合通过68项浏览器与12项工具；Text完整gzip 741 bytes，九件组合6,143 bytes，其他单入口不变。默认文字与surface的六种配色对比度均大于4.5:1；自定义配色和实际读屏器未全量验收。详细修订、hover验证现象和测量见[结果](../plans/PLAN-20261116-004-model-unknown-text-OUTCOME.md)。
