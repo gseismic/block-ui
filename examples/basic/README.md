@@ -1,0 +1,41 @@
+# basic：最少代码完成常见网页任务
+
+- 创建时间：2026-11-15 21:50（Asia/Shanghai）。
+- 模型：Codex，基于 GPT-6，具体模型 ID 未知。
+- 范围：代码基准 `106580f3111d0c891d79183a60e4bc8ec5fb833d`；本文新增于 WORKTREE。按用户明确指定的 library-examples-zh 整理。
+
+当前只保留两个不同任务的完整例子；不为每种颜色或尺寸复制示例。两份源码互相独立，只导入本库公开入口及 React/ReactDOM，无需先运行另一例。
+
+| 顺序 | 任务与入口 | 关键用法 | 预期结果 |
+| --- | --- | --- | --- |
+| 1 | [001-button.tsx](001-button.tsx) | 默认 Button、原生 onClick、当前实例 style | 两个按钮均增加刷新次数；紫色/14px 圆角只影响指定按钮 |
+| 2 | [002-input.tsx](002-input.tsx) | 受控报告名称、非受控邮箱、label/required/email、原生 FormData、Button submit | 合法输入提交后显示报告名称与邮箱；非法邮箱走浏览器校验 |
+
+文件名以三位顺序号表示本 basic 组的阅读顺序；尚无其他组，不提前创建空目录。以后新增场景保持现有文件路径，通过索引调整推荐顺序即可。
+
+## 在仓库运行
+
+前提：Node.js 22+、pnpm 12.3.4，开发依赖已经安装；实测 Node 24.14.1。首次在仓库根执行：
+
+```sh
+pnpm install
+pnpm demo
+```
+
+打开 `http://127.0.0.1:4173/button` 或 `http://127.0.0.1:4173/input`。这个命令构建库、生成 tgz，并在系统临时目录安装该文件，再分别构建例子；没有使用指向库源码的 alias。终端 Ctrl+C 停止服务器。业务操作只更新页面状态，不需要账号、后端或密钥。
+
+例子各自在入口检查 `#root` 是否存在，缺失会给出可读错误；没有额外环境变量，不添加空的“环境检查”框架。脚本生成的 HTML 已提供 root。安装与样例构建依据 `scripts/verify-consumer.mjs:17`、`scripts/verify-consumer.mjs:44`；服务器只绑定 127.0.0.1，见 `scripts/serve-fixture.mjs:18`。
+
+## 独立接入普通网页
+
+1. 在本仓库构建和打包：`pnpm build`，再执行 `pnpm --dir packages/core pack --pack-destination ../../.artifacts`。
+2. 在你自己的 React/TSX 网页项目中，用 pnpm 安装本仓库 `.artifacts/block-ui-0.1.0.tgz` 的实际路径；安装 React/ReactDOM 19（当前实测 19.3.1）。这里的 block-ui 尚未发布，不直接从公共 registry 猜测安装同名包。
+3. 任选一个 `.tsx` 作为网页入口，HTML 提供 `<div id="root"></div>`，使用你项目现有支持 TSX/CSS 的开发命令。示例所需依赖和样式都在该文件显式导入，不需要其他示例的代码或初始化。
+
+把 Button 或 Input 嵌入已有 React 树时，只保留组件/状态部分，由原应用负责 createRoot；不要在已有 root 内再创建第二个 root。两个示例包含 createRoot 是为了可独立作为页面入口，依据各文件最后三行。
+
+## 验证
+
+`pnpm verify` 已对安装包完成类型和浏览器验证，并分别打开 `/button`、`/input` 执行操作；依据 `tests/browser/button.spec.ts:28`、`tests/browser/input.spec.ts:50`。当前 Playwright 配置使用系统 Google Chrome，运行自动浏览器测试需要已安装该浏览器；手工打开例子不依赖 Playwright。
+
+示例没有 Markdown JSON 接口，因为适配 runtime 尚未实现。协议中的作者示例可以阅读[Markdown 设计](../../docs/design/markdown-components-20261115-protocol.md)，不能假装它们已可通过当前库直接执行。

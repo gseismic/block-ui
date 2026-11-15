@@ -12,3 +12,4 @@
 | 2026-11-15 21:26 | [工程底层](PLAN-20261115-004-model-unknown-core-foundation.md)；[结果](PLAN-20261115-004-model-unknown-core-foundation-OUTCOME.md) | 工程阶段完成 | pnpm/ESM/types/CSS、可选主题、纯共享模块及实际依赖扫描；严格类型/构建/4 项工具验证通过，组件实现下一阶段 |
 | 2026-11-15 21:33 | [Button 样板](PLAN-20261115-005-model-unknown-button-sample.md)；[结果](PLAN-20261115-005-model-unknown-button-sample-OUTCOME.md) | Button 阶段完成 | 真实 pack/type/SSR/hydration 与 4 项 Chrome 测试通过；JS+CSS gzip 1,711 bytes；下一阶段 Input |
 | 2026-11-15 21:47 | [Input 与隔离验证](PLAN-20261115-006-model-unknown-input-and-delivery.md)；[结果](PLAN-20261115-006-model-unknown-input-and-delivery-OUTCOME.md) | 两组件实现完成；最终文档单独下一阶段 | 4 项工具与 8 项 Chrome 测试、真实安装/类型/SSR/hydration 全通过；Input gzip 1,103 bytes，Button 保持 1,711，组合 2,264 |
+| 2026-11-15 22:00 | [扩展指南与交接](PLAN-20261115-007-model-unknown-final-handoff.md)；[结果](PLAN-20261115-007-model-unknown-final-handoff-OUTCOME.md) | 文档阶段完成；追加离线 HTML 下阶段继续 | 完整设计保留，传统 React 样板、使用例子索引、扩展指南和交接统一到实际状态；后续两项登记，文档检查通过 |

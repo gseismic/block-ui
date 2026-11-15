@@ -1,8 +1,10 @@
 # block-ui
 
-独立导入的 React 组件库样板。普通网页使用传统 React API；Markdown 声明适配另行交付。完整设计覆盖 92 项组件，当前正在建立 Button、Input 两件实现样板。
+文档更新：2026-11-15 22:00（Asia/Shanghai）；Codex（基于 GPT-6，具体模型 ID 未知）。代码基准 `106580f3111d0c891d79183a60e4bc8ec5fb833d`，本文更新属 WORKTREE。
 
-目前已实现 Button。普通用法：
+独立导入的 React 组件库样板。普通网页使用传统 React API；Markdown 声明适配有独立设计，尚未实现。完整设计覆盖 92 项组件，当前已交付 Button、Input 两件样板和可扩展工程结构。
+
+Button 普通用法（refreshReport 由网页提供）：
 
 ```tsx
 import { Button } from 'block-ui/button';
@@ -14,6 +16,31 @@ import 'block-ui/button/style.css';
 ```
 
 `pnpm demo` 会构建、打包并在外部临时项目安装本库，然后在 `http://127.0.0.1:4173/button` 展示独立示例。`pnpm verify` 包含源码检查、真实安装/类型/SSR/体积和 Playwright 浏览器回归。当前浏览器测试使用系统 Google Chrome；需已安装 Chrome，运行环境实测为 macOS 12/Chrome 150。没有公开发布 npm；接入其他网页时先 `pnpm build`、`pnpm --dir packages/core pack --pack-destination ../../.artifacts`，在网页项目用 pnpm 安装生成的 tgz。
+
+Input 使用原生标签、值和事件；视觉尺寸叫 controlSize，原生 size 仍为数字：
+
+```tsx
+import { useState } from 'react';
+import { Input } from 'block-ui/input';
+import 'block-ui/input/style.css';
+
+function QueryField() {
+  const [query, setQuery] = useState('本月');
+  return <>
+    <label htmlFor="query">查询条件</label>
+    <Input id="query" value={query} onChange={event => setQuery(event.currentTarget.value)} />
+  </>;
+}
+```
+
+完整例子按常见任务排列，源文件互不依赖，均有准备/运行/预期说明：
+
+| 使用任务 | 源文件 | 仓库演示地址 |
+| --- | --- | --- |
+| 点击按钮触发操作，保留局部颜色/圆角例外 | [001-button.tsx](examples/basic/001-button.tsx) | `http://127.0.0.1:4173/button` |
+| 填写表单，使用原生 label、约束与 FormData | [002-input.tsx](examples/basic/002-input.tsx) | `http://127.0.0.1:4173/input` |
+
+先执行 `pnpm install`、`pnpm demo`；示例不会联网处理业务。独立复制到其他 TSX 网页的方法与运行前提见[示例索引](examples/basic/README.md)。
 
 ## 开发
 
@@ -30,6 +57,14 @@ pnpm check
 
 组件 CSS 自带默认值；可选 `block-ui/theme.css` 在 `[data-bu-theme="light"]` / `[data-bu-theme="dark"]` 作用域下统一 tokens。主题影响区域，组件变量只影响实例；无需 ThemeProvider。compact/comfortable 密度和 soft 风格使用独立 data 属性。
 
+普通 style 保留正常行内样式优先级；需要控制 hover/disabled 时使用公开组件变量，例如 `style={{ '--bu-button-fg': '#6d28d9', '--bu-button-hover-fg': '#5b21b6' }}`。变量在根重置、主题继续继承，Button CSS 依据 `packages/core/src/actions/button/style.css:2`；Input 对应 `packages/core/src/forms/input/style.css:2`。Button 的 radius 数字写成普通 `borderRadius: 14`，CSS 变量值需要带单位 `'14px'`。
+
 层级、功能域与包边界分别管理。组件以 `component.meta.json` 声明 ID、层级、直接视觉依赖和预算；依赖检查解析实际 TS/TSX（含类型引用和静态动态 import）与 CSS @import，拒绝向上、循环、未声明依赖和跨组件私有路径。全目录不进入浏览器。
 
 详细说明：[设计](docs/design/component-system-20261115-detailed-design.md)、[Markdown 协议](docs/design/markdown-components-20261115-protocol.md)、[交接](docs/HANDOFF.md)、[阶段索引](docs/plans/INDEX.md)。
+
+## 当前验证与扩展入口
+
+`pnpm verify` 已通过：4 项工具测试、8 项 Chrome 浏览器测试、真实 tgz 安装、消费类型、SSR/hydration、目录与源码依赖检查。完整单入口 JS+CSS gzip：Button **1,711 bytes**、Input **1,103 bytes**；组合 **2,264 bytes**。React peer 外置，gzip level 9；测量与隔离检查见 `scripts/verify-consumer.mjs:57`，详细环境和结果见[阶段 006 结果](docs/plans/PLAN-20261115-006-model-unknown-input-and-delivery-OUTCOME.md)。
+
+当前仅验证 React 19.3.1/TypeScript 5.9.3/Chrome 150；peer 范围为 React 19，其他版本及浏览器尚无测试矩阵。未实现 Card/SearchField、Markdown runtime、图表或高层区块。新增组件请从[扩展指南](CONTRIBUTING.md)和两件样板开始，不要求为未用的层创建框架。

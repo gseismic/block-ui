@@ -1,13 +1,13 @@
 # React 组件体系详细设计：场景、分层、组件契约与主题
 
 - 创建时间：2026-11-15 20:08（Asia/Shanghai）；文档时间统一使用该时区。
-- 更新时间：2026-11-15 21:16（Asia/Shanghai）。
+- 更新时间：2026-11-15 21:54（Asia/Shanghai）；同步两组件实际实现状态，保留完整设计目录。
 - 模型：Codex，环境说明基于 GPT-6；具体模型 ID 未知。
-- 分析版本：`WORKTREE`；本次基准提交 `d831319c1f48224b5945c25495aa495b21653185`。建立时尚无提交；本次修改本文、依赖设计和待实施计划，新增 Markdown 协议设计及交接。用户未跟踪的 `AGENTS.md`、`GOAL.md` 保持原样。仍无源码。
+- 分析版本：本文当前修订为 `WORKTREE`，代码基准 `106580f3111d0c891d79183a60e4bc8ec5fb833d`；Button/Input 已实现。初次设计时无源码，21:16 双入口设计基于 `d831319c1f48224b5945c25495aa495b21653185`。最终文档更新与代码事实分开；用户 AGENTS.md/GOAL.md 保持原样。
 - 需求依据：`GOAL.md:2`、`GOAL.md:4`；本次用户要求另起详细设计文件，覆盖所有主要场景、逐组件数据/代码职责/绘制偏好，并同时支持统一主题与实例属性覆盖。
 - 对应计划：[初次详细设计](../plans/PLAN-20261115-002-model-unknown-component-system-design.md)、[本次双入口修订与交接](../plans/PLAN-20261115-003-model-unknown-react-markdown-handoff.md)。
 - 配套设计：[分层与依赖设计](component-dependencies-20261115-overview.md)、[Markdown 声明与读写器协议](markdown-components-20261115-protocol.md)。本文定义普通 React 组件；协议文档定义可选声明适配，两者共享 UI 实现。文件中的路径与接口均为拟实施契约。
-- 状态：详细设计；组件代码目录、接口及预算均为拟实施契约。文中少量 React 代码用于表达实现方式，不表示完整组件库已存在。
+- 状态：整体详细设计；C001 Button、C016 Input 已实现并验证，其余 90 项仍是规格。第 9 节保留参考代码，实际源码和结果见第 14 节；不能把目录总数当成实现数量。
 
 ## 1. 设计输入与范围
 
@@ -69,7 +69,7 @@ G 的判断是组件跨多个工作流反复出现，D 是至少一个领域关�
 
 所有层禁止向上依赖；同层只允许目录中列出的具体有向边，禁止环；可跳层。React peer、标准 DOM、构建工具不属于组件目录层级。L4 应用适配入口可以依赖业务 SDK，但通用 L4 区块只收数据并发出事件。
 
-L0/L1 不是必须给使用者增加的包装组件。以下能力按真实需要建立，默认私有：`controllable-state`、`stable-id`、`merged-refs`、`focus-scope`、`dismiss-layer`、`roving-focus`、`floating-position`、`live-region`、`collection-key`、`number-format`、`local-date`。每项独立模块；Portal/DOM 能力不得由 Button 等不需要它的组件引入。
+L0/L1 不是必须给使用者增加的包装组件。以下能力按真实需要建立，默认私有：`controllable-state`、`stable-id`、`merged-refs`、`focus-scope`、`dismiss-layer`、`roving-focus`、`floating-position`、`live-region`、`collection-key`、`number-format`、`local-date`。每项独立模块；Portal/DOM 能力不得由 Button 等不需要它的组件引入。当前仅实现实际需要的 L0 纯类型和类名工具，L1 能力尚未建立。
 
 ## 4. 统一的组件定义
 
@@ -144,7 +144,7 @@ packages/<package>/src/<domain>/<kebab-name>/
   <Name>.tsx        # UI 实现，只有本组件需要的 import
   style.css         # 自身样式及必要子组件样式引用
   index.ts          # 明确的公共导出
-  component.meta.ts # 构建期层级、入口、依赖、预算；不进入运行时
+  component.meta.json # 构建期层级、入口、依赖、预算；不进入运行时
   <Name>.test.tsx   # 有价值的行为验证
 ```
 
@@ -262,7 +262,7 @@ variant/tone、布局等有限值由组件 CSS 实现；局部任意颜色/圆�
 
 | ID / 组件 / 层级·频率·波次 | 内容/值模型 | UI 组件代码与职责 | 绘制偏好：选项与默认 | 状态、事件与直接依赖 |
 | --- | --- | --- | --- | --- |
-| C016 Input / L2·G·W0 | `{value?:string; defaultValue?:string; name?:string; placeholder?:string}` | `Input.tsx` 渲染 input，受支持 type=text/email/tel/url/search/password；透传 id、ref、aria、原生约束；不得在输入时格式化并移动光标 | variant=outlined/filled/unstyled 默认 outlined；size 继承；width=full；textAlign=start | disabled/readOnly/invalid；onChange 原生事件；焦点与输入法状态内部处理；依赖：无 |
+| C016 Input / L2·G·W0 | `{value?:string; defaultValue?:string; name?:string; placeholder?:string}` | `Input.tsx` 渲染 input，受支持 type=text/email/tel/url/search/password；透传 id、ref、aria、原生约束；不得在输入时格式化并移动光标 | variant=outlined/filled/unstyled 默认 outlined；controlSize 继承；fullWidth=true；textAlign 由 style 控制 | disabled/readOnly/invalid；onChange 原生事件；焦点与输入法状态内部处理；依赖：无 |
 | C017 Textarea / L2·G·W1 | 同 Input 的字符串模型 | `Textarea.tsx` 渲染 textarea；支持原生长度限制，必要 autosize 在布局阶段测量并清理监听 | rows=3；resize=vertical/none/both 默认 vertical；autosize=false，启用时 minRows=3、maxRows=8 | onChange、onBlur 原生事件；保留换行；依赖：无 |
 | C018 NumberInput / L3·G·W1 | `{value?:DecimalString\|null; defaultValue?:DecimalString\|null; name?:string}` | `NumberInput.tsx` 保留编辑草稿如空串、负号和小数点；提交/失焦时校验并提交有效十进制值；Input 配 inputMode | size 继承；align=end；showSteppers=false；grouping=false；fractionDigits 仅影响显示 | min/max/step 为 DecimalString 行为约束；onValueChange(value)、onInvalidDraft(text)；不静默把非法值改成 0；依赖：Input、Button |
 | C019 PasswordInput / L3·G·W1 | Input 字符串模型 | `PasswordInput.tsx` 使用 Input 与 IconButton，type=password/text；保留 autoComplete；可见状态内部或显式受控 | size 继承；revealPlacement=end；variant=outlined | onChange；visible/defaultVisible、onVisibleChange；切换保持光标；依赖：Input、IconButton；不存储密码 |
@@ -730,7 +730,7 @@ export function Example() {
 }
 ```
 
-普通 style 的 color 会持续覆盖该 CSS 属性；组件变量保留 disabled 的默认语义，适合声明 ui 的映射。color 不自动改 outline 边框，需同时改边框时明确设置 borderColor 或对应变量。实际发布后示例使用公开组件子路径与 CSS 子路径；这里采用本地模块只为验证未实施的设计样本，不鼓励消费项目引用私有源码。当前未实际运行 pnpm dev 或浏览器视觉检查。
+普通 style 的 color 会持续覆盖该 CSS 属性；组件变量保留 disabled 的默认语义，适合声明 ui 的映射。color 不自动改 outline 边框，需同时改边框时明确设置 borderColor 或对应变量。这里的本地模块只用于独立验证设计参考代码，不鼓励消费项目引用私有源码。当前可运行的公开子路径例子位于 examples/basic，已经由真实 pack 和浏览器检查验证；本节参考代码与生产源码不要求逐字一致，见第 14 节。
 
 ### 9.3 DataTable：业务记录、列映射、交互状态与绘制偏好
 
@@ -800,7 +800,7 @@ L1 Portal 在使用指定容器时继承该容器作用域；默认挂到 body �
 
 ## 11. 体积、性能与依赖控制
 
-- 继续采用原设计的首阶段预算：Button、Input、Card 各自完整闭包 JS+CSS gzip ≤3 KiB；SearchField ≤8 KiB，React peer 外置。预算是工程目标，当前没有实测。
+- 继续采用原设计的首阶段预算：Button、Input、Card 各自完整闭包 JS+CSS gzip ≤3 KiB；SearchField ≤8 KiB，React peer 外置。Button/Input 当前实测分别 1,711/1,103 bytes，Card/SearchField 尚未实现；详见第 14 节。
 - 图表、金融、电商、移动区块有各自入口和依赖闭包；消费某个扩展不自动加载其他扩展。配置某个 prop 关闭某能力不等于静态 import 已被裁剪，重能力需独立入口。
 - 多种颜色/圆角由 tokens 和实例 CSS 变量表达；不会为每种颜色生成一个组件，也不为覆盖一处属性引入通用主题运行时。
 - 组件样式引用实际依赖，组合入口提供完整 CSS。共同使用 Input 和 SearchField 时检查 CSS/JS 共享，禁止按每个入口复制整套基础样式。
@@ -832,7 +832,7 @@ L1 Portal 在使用指定容器时继承该容器作用域；默认挂到 body �
 
 已据设计自查修正：MultiSelect 复用 L1 多选能力而非把单选 Combobox 强制转为多选；AppShell 不默认引入移动 Drawer；Table 列的宽度/对齐属于列配置；SearchField 的按钮文案为 submitLabel 内容 prop；Form 模型命名避开浏览器 FormData；实例 radius 和颜色覆盖不会通过全局 token 泄漏给其他组件。
 
-仍需实施时验证：真实消费体积、所有主题色对、复杂控件完整键盘交互、Portal 的动态主题跟随、React/TypeScript/浏览器版本矩阵、图表引擎选择及大数据性能。当前不把这些写成已解决问题，也不声称存在运行中的组件。
+尚未覆盖：其他 90 项组件、所有主题色对、复杂控件完整键盘交互、Portal 动态主题跟随、完整 React/TypeScript/浏览器版本矩阵、图表引擎及大数据性能。Button/Input 已有实际消费与浏览器证据；不将其外推到未实现组件。
 
 高频排序的开放依据是实际消费项目：接入后统计组件出现页面数、关键任务覆盖和使用反馈，再调整波次。品牌、精确主题色和各领域扩展名单是 [设计假设]，可按后续项目修改；用户已确认的覆盖范围、三项组件主体与实例可覆盖性保持不变。
 
@@ -854,3 +854,15 @@ L1 Portal 在使用指定容器时继承该容器作用域；默认挂到 body �
 92 项详细目录与原依赖边保留，新增 92 项普通 React API 映射；自动检查确认 ID/名称对应完整、117 边无向上依赖和环。主设计与协议里的代表 TS/TSX 严格类型检查通过，6 个作者 JSON 可解析，所有文档的本地链接、表格、围栏和 diff 格式检查通过。检查方法和具体环境见计划 003 的结果，未执行浏览器或真实包体积验证。
 
 用户最新授权下一阶段实施 Button、Input 两件常用样板及核心底层，并按阶段多次提交。本次完整设计仍覆盖 92 项，不因首批范围小而压缩目录；当前没有用文档类型检查冒充实现完成。
+
+## 14. 两组件样板已交付（2026-11-15 21:54）
+
+代码基准为 `106580f3111d0c891d79183a60e4bc8ec5fb833d`。Button 实现位于 `packages/core/src/actions/button/Button.tsx:5`，Input 位于 `packages/core/src/forms/input/Input.tsx:6`；输入互斥类型在 `packages/core/src/forms/input/types.ts:7`。两者普通 React API、独立 types/CSS/meta 和 L0 共享模块已经存在；没有 Markdown runtime 或全局 Provider。
+
+实际工程以 component.meta.json 作为构建期元数据、pnpm workspace 管理单 core 包、tsc 输出 ESM/types、CSS 独立复制；Node 24.14.1、React 19.3.1、TypeScript 5.9.3、系统 Chrome 150 为实测环境。
+
+Button 默认忙碌图形使用覆盖定位保持尺寸；显式 loadingLabel 改变文案时按正常内容排版，宿主可设 minWidth。Input 视觉宽度为 fullWidth，默认 true；controlSize 与原生 size 不冲突。可选 theme.css 已提供 light/dark、compact/comfortable 和 soft 起点，system 模式与完整主题编译仍为后续能力。
+
+完整 `pnpm verify` 已通过：4 项工具测试、8 项浏览器测试、真实包安装与类型/SSR/hydration、实际 import/CSS 图及导入隔离。Button/Input/组合完整 JS+CSS gzip 分别为 1,711/1,103/2,264 bytes；React peer 排除，gzip level 9。详见[阶段 006 结果](../plans/PLAN-20261115-006-model-unknown-input-and-delivery-OUTCOME.md)。
+
+使用者从[独立例子](../../examples/basic/README.md)开始，扩展者阅读[扩展指南](../../CONTRIBUTING.md)。Card/SearchField 和 Markdown 接入分别在[后续索引](../TODOS.md)跟踪；原四件套计划尚未整体完成。目录与接口细节全部保留，首批两件实现不缩减整体设计范围。

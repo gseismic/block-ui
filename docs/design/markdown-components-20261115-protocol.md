@@ -1,6 +1,6 @@
 # Markdown 组件声明、React 适配与读写器协议
 
-- 创建时间：2026-11-15 21:08（Asia/Shanghai）。
+- 创建时间：2026-11-15 21:08；更新时间：2026-11-15 21:54（Asia/Shanghai），补充核心已实现、适配未实现的准确状态。
 - 模型：Codex，环境说明基于 GPT-6；具体模型 ID 未知。
 - 分析范围：`WORKTREE`；基准提交 `d831319c1f48224b5945c25495aa495b21653185`。本文为新增设计，配套更新主设计、依赖设计及待实施计划；尚无适配包或读写器代码。
 - 需求来源：用户指定 LLM 生成 Markdown、读写器可渲染 React、自控 `plugin-xxx` 围栏解析、基于 live-markdown；明确 Button 应渐进复杂，JSON 只是额外编译接口，普通网页仍使用 UI 库。
@@ -400,3 +400,7 @@ Portal 复用主设计的主题传递规则；读写器必须提供合适的 por
 ## 13. 设计自查
 
 2026-11-15 21:08：已逐项复核受众、默认路径、参数/状态/持久化边界和依赖方向。修正了强制 envelope、ui.overrides、data.label/actions.click 双写法，以及把可序列化限制施加给 React 核心的问题；稳定身份、流式完成判定、schema default 不自动应用、并发回写和实例变量继承均有明确规则。本文尚未经过真实宿主集成、浏览器行为或体积验证，不能作为这些功能已实现的证明。
+
+## 14. 核心实现进展（2026-11-15 21:54）
+
+普通 React 的 Button/Input 已在代码提交 `106580f3111d0c891d79183a60e4bc8ec5fb833d` 实现并验证；作者适配类型/validator/registry/读写器事务仍是本文设计，没有可执行 Markdown runtime。最短 JSON 示例不能直接传给现有 ButtonProps；应按第 5 节将来建立可选 adapter。后续任务见 TD-20261115-2154-002（[索引](../TODOS.md)），可运行 JSX 示例见[使用例子](../../examples/basic/README.md)。

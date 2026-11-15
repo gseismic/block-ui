@@ -1,0 +1,89 @@
+# 组件样板与扩展指南
+
+- 创建时间：2026-11-15 21:50（Asia/Shanghai）。
+- 模型：Codex，基于 GPT-6，具体模型 ID 未知。
+- 代码依据：完整提交 `106580f3111d0c891d79183a60e4bc8ec5fb833d`；本文新增于 WORKTREE。行号针对该实现版本；后续改代码时同步核对。
+- 目标：其他 Agent 能从两件样板学习接口、目录、样式、依赖、验证和交付，不必重新推演全库架构。
+
+## 1. 从两个样板分别学什么
+
+| 样板 | 学习重点 | 对应事实依据 |
+| --- | --- | --- |
+| Button | 原生语义和默认值、children/onClick/ref、有限视觉 props、loading 局部展示 | [Button 实现](packages/core/src/actions/button/Button.tsx)，`packages/core/src/actions/button/Button.tsx:5`；禁用映射第 15 行 |
+| Button 类型 | 原生属性扩展、组件专用 CSS 变量类型、不接 data/ui envelope | [Button 类型](packages/core/src/actions/button/types.ts)，第 4、7 行 |
+| Input | 不复制受控状态、不修改输入值，原生 ref/事件/表单透传 | [Input 实现](packages/core/src/forms/input/Input.tsx)，第 6、12 行 |
+| Input 类型 | value/defaultValue 互斥，可编辑受控值要求 onChange，controlSize 不占用原生 size | [Input 类型](packages/core/src/forms/input/types.ts)，第 7、16 行 |
+| 实例样式 | 重置组件变量、继承主题，默认/hover/disabled 等有独立规则 | [Button CSS](packages/core/src/actions/button/style.css)、[Input CSS](packages/core/src/forms/input/style.css)，各第 2 行 |
+| 主题 | 仅对显式区域设置 tokens，不要求全局 Provider | [theme.css](packages/core/src/theme/theme.css)，第 2 行 |
+| 纯共享模块 | 跨组件稳定词汇和 classNames，不引入 React/DOM/业务运行时 | [appearance.ts](packages/core/src/internal/types/appearance.ts)、[class-names.ts](packages/core/src/internal/utils/class-names.ts)，各第 2 行 |
+
+当前没有 L1 状态 hook 是有意选择：两件组件直接复用 React/原生 DOM 就能完成工作。新增真实组合交互时再抽取稳定能力，不为填满层级先写万能状态机。
+
+## 2. 目录与发布入口
+
+```text
+packages/core/src/<domain>/<component>/
+  types.ts                # 公开 Props、必要模型和样式类型
+  Component.tsx           # React 语义、事件、状态映射
+  style.css               # 自身规则及实际依赖的静态 CSS 引用
+  index.ts                # 明确公共导出
+  component.meta.json     # 构建期 ID、层级、域、入口、依赖、预算
+packages/core/src/internal/types|utils/  # 私有 L0
+packages/core/src/internal/behavior/     # 有真实需要时才建立 L1
+packages/core/src/theme/theme.css        # 可选主题
+tests/consumer/                         # 真实安装包的类型和运行消费
+tests/browser/                          # 浏览器使用行为
+tests/tooling/                          # 依赖检查器的反例验证
+examples/basic/                         # 公开、独立、少量的真实用例
+```
+
+源码相对 TS import 写 `.js` 扩展，TypeScript NodeNext 输出可直接解析的 ESM；类型用 `import type`。跨组件引用对方 index.js 或 style.css，不读对方实现文件；跨包只走公开导出。禁止从整个库根入口回引造成隐式聚合。
+
+公开路径在 [packages/core/package.json](packages/core/package.json) 第 9 行声明，目前 button/input/theme.css。没有全库根入口，也不把内部工具变成公开 API。types 声明中的相对内部类型引用随 dist 一并交付；消费方不应直接导入私有路径。
+
+构建流程在 [scripts/build.mjs](scripts/build.mjs) 第 10 行：先查架构，清理固定生成目录，调用 tsc，复制 CSS，再确认 exports 目标存在。构建不 bundle React，也不复制元数据、源码测试或示例到发布包。
+
+## 3. 新增一个组件的最小步骤
+
+1. 在[主设计](docs/design/component-system-20261115-detailed-design.md) 找到相应 ID、层级、内容模型、渲染职责、绘制偏好、状态和直接依赖；同时阅读 7.12 的真实 React prop 映射。先确定最常用的调用，不机械照抄 data/ui 包装。
+2. 参考 Button 或 Input 建立上述五个文件。只复制结构，重新判断当前组件需要的原生语义、ref 指向、受控/非受控模式、异常输入和无障碍名称。
+3. 在 component.meta.json 声明 ID/name/layer/domain/entry/css/dependencies/budgetGzipBytes；依赖数组只列直接视觉依赖，L0/L1 import 由实际图检查。依赖和预算不凭关闭 prop 假装消失。
+4. 在包 exports 增加 JS/types/CSS 子路径；JS 无副作用，CSS 在 sideEffects 中保留。组合 CSS 静态引用实际子组件 CSS，不能让使用者手工猜依赖。
+5. 增加消费类型与真实行为验证：重点是原生语义、受控边界、键盘、主题/覆盖和资源清理；只有新增真实用例时增加公开例子，颜色枚举放参数文档或测试。
+6. 在独立 consumer 中加入能够满足新组件必要 props 的消费样例。`scripts/verify-consumer.mjs:81` 的应用增量样本目前只为 Button/Input 编写，新增复杂组件时改成该组件的真实最小使用，而不是假设全部组件都有 children。完整闭包测量从元数据自动取入口，见第 57 行。
+7. 运行 `pnpm verify`，核对 `.artifacts/consumer-result.json` 中模块/CSS 和体积，再更新设计/结果/交接，按阶段提交。增加目录之外的第 93 个条目时同步设计检查器的目录总数约束，不能只绕过检查。
+
+例如下一步 SearchField 应声明 Input、Button 两条直接边，输入只在一个位置持有，Enter 需处理 composition，根不能嵌套 form；这些是[原 P0 计划](docs/plans/PLAN-20261115-001-model-unknown-minimal-components.md)的后续范围，当前尚未实现。
+
+## 4. 主题与外观扩展约定
+
+有限偏好是普通 props，例如 variant/controlSize；任意 CSS 可通过 style/className。组件只开放已承诺的变量或部位，不暴露所有内部 DOM 选择器作为兼容接口。Input invalid 改无效语义和相应外观，不改输入值；Button tone=danger 不自动执行危险动作。
+
+实例变量与主题变量分开：`--bu-primary-*` 等用于区域；`--bu-button-*`、`--bu-input-*` 只用于实例并在根重置。CSS 变量值带单位；普通 CSSProperties 数字按 React 规则处理。hover/active 默认继承实例基础值，disabled 用专门色；普通行内 color 则按原生 CSS 优先级覆盖对应状态。这两个出口都保留，并写清区别。
+
+多部位组件将来使用严格类型 partStyles/partClassNames；不要给简单 Button 强加一套 parts 容器。Portal 到来时才引入主题传递能力，并验证打开期间切换主题，不把它偷偷变成所有基础组件的运行时依赖。
+
+## 5. 验证链路与结果边界
+
+| 命令 | 实际检查内容 | 入口 |
+| --- | --- | --- |
+| pnpm typecheck | 本库严格类型，含 exactOptionalPropertyTypes | 根 package.json、packages/core/tsconfig.json |
+| pnpm check:architecture | 真实 import/export/type/CSS 图、外部依赖、层级、循环、元数据 | `scripts/architecture.mjs:32` |
+| pnpm check:design | 92 目录/92 映射/117 设计边、实现元数据一致、文档链接/JSON | `scripts/check-design.mjs:8` |
+| pnpm test:tools | 检查器能检出错误，而非只通过正确图 | `tests/tooling/architecture.test.mjs:10` |
+| pnpm build | ESM/types/CSS 与导出存在性 | `scripts/build.mjs:10` |
+| pnpm verify:consumer | tgz 外部安装、公开类型、SSR、生产 bundle、隔离与体积 | `scripts/verify-consumer.mjs:17` |
+| pnpm test:browser | 真实浏览器行为、hydration 与独立例子 | `playwright.config.ts:2`、tests/browser |
+| pnpm verify | 上述完整交付链路 | 根 package.json |
+
+consumer 在系统临时目录安装真实 tgz，避免仓库 node_modules 掩盖未声明依赖；生成报告写入仓库 `.artifacts`，不提交产物。`verify:consumer` 假定已有当前 build，完整命令 `pnpm verify` 会先构建。示例浏览器服务器不会自动构建，也不读取库源码。
+
+基础预算为完整 JS+CSS 分别 minify/gzip level 9 后求和 ≤3,072 bytes；React peer 排除，其他必要依赖计入。组合图检查共享模块/样式只出现一次（`scripts/verify-consumer.mjs:72`）；真实应用的 React 基线和增量另算。未来高层/图表需要独立预算，不能强套基础组件门槛。
+
+不要以合成 composition 事件测试宣称验证所有真实中文输入法，不以 Chrome 单浏览器结果宣称所有浏览器，不以类型通过宣称可访问性认证。当前实测环境与数字见[阶段 006 结果](docs/plans/PLAN-20261115-006-model-unknown-input-and-delivery-OUTCOME.md)。
+
+## 6. Markdown 开发时的边界
+
+先读[独立协议](docs/design/markdown-components-20261115-protocol.md)。作者字段、runtime schema、归一化、动作绑定和来源/状态/编辑事务进入可选适配包；核心继续普通 React。不要为支持 JSON 在 Button 加 data/label/action prop，或在 Input 嵌入文档存储。
+
+第一件 adapter 可以用 Button 验证最短 label/action/ui、未知动作诊断和局部外观映射，再用 Input 验证草稿与写回；需要用户实际读写器路径/版本/API 才做 live-markdown 接入。目前这两项未实现，跟踪于[后续索引](docs/TODOS.md)。
