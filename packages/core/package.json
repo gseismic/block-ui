@@ -7,6 +7,11 @@
   "files": ["dist"],
   "sideEffects": ["**/*.css"],
   "exports": {
+    "./button": {
+      "types": "./dist/actions/button/index.d.ts",
+      "import": "./dist/actions/button/index.js"
+    },
+    "./button/style.css": "./dist/actions/button/style.css",
     "./theme.css": "./dist/theme/theme.css",
     "./package.json": "./package.json"
   },

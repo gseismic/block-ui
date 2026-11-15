@@ -1,0 +1,121 @@
+/* 实例变量在根重置，主题变量继续继承；公开变量见 types.ts。 */
+.bu-button {
+  --bu-button-fg: initial;
+  --bu-button-bg: initial;
+  --bu-button-border: initial;
+  --bu-button-radius: initial;
+  --bu-button-shadow: initial;
+  --bu-button-hover-fg: initial;
+  --bu-button-hover-bg: initial;
+  --bu-button-hover-border: initial;
+  --bu-button-hover-radius: initial;
+  --bu-button-hover-shadow: initial;
+  --bu-button-active-fg: initial;
+  --bu-button-active-bg: initial;
+  --bu-button-active-border: initial;
+  --bu-button-active-radius: initial;
+  --bu-button-active-shadow: initial;
+  --bu-button-disabled-fg: initial;
+  --bu-button-disabled-bg: initial;
+  --bu-button-disabled-border: initial;
+  --bu-button-disabled-radius: initial;
+  --bu-button-disabled-shadow: initial;
+  --bu-button-focus: initial;
+  --_solid: var(--bu-primary-solid, #1d4ed8);
+  --_on-solid: var(--bu-primary-on-solid, #fff);
+  --_text: var(--bu-primary-text, #1d4ed8);
+  --_soft: var(--bu-primary-soft, #eff6ff);
+  --_bg: var(--_solid);
+  --_fg: var(--_on-solid);
+  --_border: transparent;
+  --_radius: var(--bu-radius-md, 8px);
+  --_height: var(--bu-control-height, 40px);
+  box-sizing: border-box;
+  appearance: none;
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bu-space-2, 8px);
+  min-height: var(--_height);
+  padding: 0 var(--bu-control-padding, 16px);
+  font: inherit;
+  line-height: 1.25;
+  text-decoration: none;
+  vertical-align: middle;
+  border: 1px solid var(--bu-button-border, var(--_border));
+  border-radius: var(--bu-button-radius, var(--_radius));
+  color: var(--bu-button-fg, var(--_fg));
+  background: var(--bu-button-bg, var(--_bg));
+  box-shadow: var(--bu-button-shadow, none);
+  cursor: pointer;
+}
+.bu-button[data-tone="neutral"] {
+  --_solid: var(--bu-neutral-solid, #334155);
+  --_on-solid: var(--bu-neutral-on-solid, #fff);
+  --_text: var(--bu-neutral-text, #334155);
+  --_soft: var(--bu-neutral-soft, #f1f5f9);
+}
+.bu-button[data-tone="danger"] {
+  --_solid: var(--bu-danger-solid, #b91c1c);
+  --_on-solid: var(--bu-danger-on-solid, #fff);
+  --_text: var(--bu-danger-text, #b91c1c);
+  --_soft: var(--bu-danger-soft, #fef2f2);
+}
+.bu-button[data-tone="success"] {
+  --_solid: var(--bu-success-solid, #15803d);
+  --_on-solid: var(--bu-success-on-solid, #fff);
+  --_text: var(--bu-success-text, #15803d);
+  --_soft: var(--bu-success-soft, #f0fdf4);
+}
+.bu-button[data-tone="warning"] {
+  --_solid: var(--bu-warning-solid, #92400e);
+  --_on-solid: var(--bu-warning-on-solid, #fff);
+  --_text: var(--bu-warning-text, #92400e);
+  --_soft: var(--bu-warning-soft, #fffbeb);
+}
+.bu-button[data-variant="soft"] { --_bg: var(--_soft); --_fg: var(--_text); }
+.bu-button[data-variant="outline"] { --_bg: transparent; --_fg: var(--_text); --_border: var(--_text); }
+.bu-button[data-variant="ghost"] { --_bg: transparent; --_fg: var(--_text); }
+.bu-button[data-size="sm"] { --_height: 32px; }
+.bu-button[data-size="md"] { --_height: 40px; }
+.bu-button[data-size="lg"] { --_height: 48px; }
+.bu-button[data-full-width] { width: 100%; }
+.bu-button[data-icon-position="end"] .bu-button__icon { order: 1; }
+.bu-button:hover:not(:disabled) {
+  background: var(--bu-button-hover-bg, var(--bu-button-bg, var(--_bg)));
+  color: var(--bu-button-hover-fg, var(--bu-button-fg, var(--_fg)));
+  border-color: var(--bu-button-hover-border, var(--bu-button-border, var(--_border)));
+  border-radius: var(--bu-button-hover-radius, var(--bu-button-radius, var(--_radius)));
+  box-shadow: var(--bu-button-hover-shadow, inset 0 0 0 1px currentColor);
+}
+.bu-button:active:not(:disabled) {
+  background: var(--bu-button-active-bg, var(--bu-button-bg, var(--_bg)));
+  color: var(--bu-button-active-fg, var(--bu-button-fg, var(--_fg)));
+  border-color: var(--bu-button-active-border, var(--bu-button-border, var(--_border)));
+  border-radius: var(--bu-button-active-radius, var(--bu-button-radius, var(--_radius)));
+  box-shadow: var(--bu-button-active-shadow, inset 0 0 0 1px currentColor);
+}
+.bu-button:disabled {
+  background: var(--bu-button-disabled-bg, var(--bu-disabled-bg, #e2e8f0));
+  color: var(--bu-button-disabled-fg, var(--bu-disabled-fg, #64748b));
+  border-color: var(--bu-button-disabled-border, transparent);
+  border-radius: var(--bu-button-disabled-radius, var(--bu-button-radius, var(--_radius)));
+  box-shadow: var(--bu-button-disabled-shadow, none);
+  cursor: not-allowed;
+}
+.bu-button:focus-visible { outline: 2px solid var(--bu-button-focus, var(--bu-focus, #2563eb)); outline-offset: 2px; }
+@media (pointer: coarse) { .bu-button { min-height: max(44px, var(--_height)); min-width: 44px; } }
+
+.bu-button__busy {
+  position: absolute; inset-block-start: 50%; inset-inline-start: 50%; translate: -50% -50%;
+  width: 1em; height: 1em; box-sizing: border-box;
+  border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%;
+  animation: bu-button-spin 800ms linear infinite;
+}
+.bu-button__icon { display: inline-flex; flex: none; }
+.bu-button[data-loading]:not([data-loading-label]) > .bu-button__label,
+.bu-button[data-loading]:not([data-loading-label]) > .bu-button__icon { opacity: 0; }
+.bu-button[data-loading-label] > .bu-button__busy { display: none; }
+@keyframes bu-button-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .bu-button__busy { animation: none; } }

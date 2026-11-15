@@ -1,0 +1,10 @@
+{
+  "id": "C001",
+  "name": "Button",
+  "layer": 2,
+  "domain": "actions",
+  "entry": "block-ui/button",
+  "css": "block-ui/button/style.css",
+  "dependencies": [],
+  "budgetGzipBytes": 3072
+}

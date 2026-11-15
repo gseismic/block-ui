@@ -2,6 +2,19 @@
 
 独立导入的 React 组件库样板。普通网页使用传统 React API；Markdown 声明适配另行交付。完整设计覆盖 92 项组件，当前正在建立 Button、Input 两件实现样板。
 
+目前已实现 Button。普通用法：
+
+```tsx
+import { Button } from 'block-ui/button';
+import 'block-ui/button/style.css';
+
+<Button onClick={refreshReport}>刷新报告</Button>
+<Button variant="outline" style={{ color: '#6d28d9', borderRadius: 14 }}
+  onClick={refreshReport}>刷新报告</Button>
+```
+
+`pnpm demo` 会构建、打包并在外部临时项目安装本库，然后在 `http://127.0.0.1:4173/button` 展示独立示例。`pnpm verify` 包含源码检查、真实安装/类型/SSR/体积和 Playwright 浏览器回归。当前浏览器测试使用系统 Google Chrome；需已安装 Chrome，运行环境实测为 macOS 12/Chrome 150。没有公开发布 npm；接入其他网页时先 `pnpm build`、`pnpm --dir packages/core pack --pack-destination ../../.artifacts`，在网页项目用 pnpm 安装生成的 tgz。
+
 ## 开发
 
 使用 Node.js 22+ 和 pnpm 12.3.4；当前验证机 Node.js 24.14.1。执行：

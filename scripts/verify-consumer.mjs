@@ -1,0 +1,75 @@
+import { access, copyFile, mkdir, mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { spawnSync } from 'node:child_process';
+import { gzipSync } from 'node:zlib';
+import { build } from 'esbuild';
+import { inspectSource } from './architecture.mjs';
+
+const root = fileURLToPath(new URL('../',import.meta.url));
+const artifacts = path.join(root,'.artifacts'), site = path.join(artifacts,'site');
+await mkdir(site,{recursive:true});
+function run(command,args,cwd=root) {
+  const result=spawnSync(command,args,{cwd,stdio:'inherit'});
+  if(result.status!==0) throw new Error(`${command} ${args.join(' ')} 失败，退出码 ${result.status}`);
+}
+run('pnpm',['--dir','packages/core','pack','--pack-destination',artifacts]);
+const pkg=JSON.parse(await readFile(path.join(root,'packages/core/package.json'),'utf8'));
+const dev=JSON.parse(await readFile(path.join(root,'package.json'),'utf8')).devDependencies;
+const archive=path.join(artifacts,`${pkg.name}-${pkg.version}.tgz`);
+const consumer=await mkdtemp(path.join(tmpdir(),'block-ui-consumer-'));
+await writeFile(path.join(consumer,'package.json'),JSON.stringify({name:'isolated-block-ui-consumer',private:true,type:'module',
+  dependencies:{'block-ui':`file:${archive}`,react:dev.react,'react-dom':dev['react-dom']},
+  devDependencies:{'@types/react':dev['@types/react'],'@types/react-dom':dev['@types/react-dom']},
+},null,2));
+run('pnpm',['install','--offline'],consumer);
+for(const file of await readdir(path.join(root,'tests/consumer'))) await copyFile(path.join(root,'tests/consumer',file),path.join(consumer,file));
+const examples = (await readdir(path.join(root,'examples/basic'))).filter(file=>file.endsWith('.tsx'));
+for(const file of examples) await copyFile(path.join(root,'examples/basic',file),path.join(consumer,file));
+await writeFile(path.join(consumer,'assets.d.ts'),'declare module "*.css";\n');
+await writeFile(path.join(consumer,'tsconfig.json'),JSON.stringify({compilerOptions:{target:'ES2022',module:'NodeNext',moduleResolution:'NodeNext',jsx:'react-jsx',strict:true,noEmit:true,skipLibCheck:true,exactOptionalPropertyTypes:true},include:['*.ts','*.tsx']},null,2));
+run('pnpm',['exec','tsc','-p',path.join(consumer,'tsconfig.json')]);
+const installed=path.join(consumer,'node_modules/block-ui');
+for(const target of Object.values(pkg.exports).flatMap(value=>typeof value==='string'?[value]:Object.values(value))) await access(path.resolve(installed,target));
+const dependencies=JSON.parse(await readFile(path.join(installed,'package.json'),'utf8'));
+if(Object.keys(dependencies.dependencies??{}).length)throw new Error('核心引入了第三方运行时依赖');
+const common={bundle:true,format:'esm',target:'es2022',absWorkingDir:consumer,define:{'process.env.NODE_ENV':'"production"'},logLevel:'warning'};
+const ssr=path.join(consumer,'server.mjs');
+await build({...common,entryPoints:['server.tsx'],outfile:ssr,platform:'node',packages:'external'});
+const {markup}=await import(pathToFileURL(ssr).href);
+if(!markup.includes('bu-button'))throw new Error('SSR 未生成 Button');
+await build({...common,entryPoints:['client.tsx'],outfile:path.join(site,'client.js'),minify:true});
+await writeFile(path.join(site,'index.html'),`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>组件消费验证</title><link rel="stylesheet" href="/client.css"><body><div id="root">${markup}</div><script type="module" src="/client.js"></script></body></html>`);
+for(const example of examples){
+ const name=example.replace(/^\d+-/,'').replace(/\.tsx$/,'');
+ await build({...common,entryPoints:[example],outfile:path.join(site,`${name}-demo.js`),minify:true});
+ await writeFile(path.join(site,`${name}.html`),`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${name} 示例</title><link rel="stylesheet" href="/${name}-demo.css"><body><div id="root"></div><script type="module" src="/${name}-demo.js"></script></body></html>`);
+}
+const graph=await inspectSource(path.join(root,'packages/core/src'));
+const results=[];
+for(const component of graph.components){
+  const code=`export { ${component.name} } from '${component.entry}';\nimport '${component.css}';`;
+  const result=await build({...common,stdin:{contents:code,resolveDir:consumer,loader:'tsx'},outdir:path.join(consumer,'measure'),write:false,minify:true,metafile:true,external:['react','react/*','react-dom','react-dom/*']});
+  const entries=result.outputFiles.map(file=>({kind:path.extname(file.path),minifiedBytes:file.contents.length,gzipBytes:gzipSync(file.contents,{level:9}).length}));
+  const gzipBytes=entries.reduce((sum,file)=>sum+file.gzipBytes,0);
+  if(gzipBytes>component.budgetGzipBytes)throw new Error(`${component.name} 超预算：${gzipBytes}`);
+  const inputs=Object.keys(result.metafile.inputs);
+  if(inputs.some(input=>/node_modules\/(react|react-dom)\//.test(input)))throw new Error('React 未外置');
+  if(inputs.some(input=>input.includes('/src/')||input.includes('markdown')||input.includes('component.meta')))throw new Error('闭包混入源码或声明运行时');
+  for(const other of graph.components.filter(other=>other.name!==component.name&&!component.dependencies.includes(other.name))){
+    const otherDir=path.relative(path.join(root,'packages/core/src'),other.directory).split(path.sep).join('/');
+    if(inputs.some(input=>input.includes(`/dist/${otherDir}/`)))throw new Error(`${component.name} 混入 ${other.name}`);
+  }
+  results.push({name:component.name,gzipBytes,budget:component.budgetGzipBytes,files:entries,inputs});
+}
+// 实际应用的 React 基线与库增量另列，不能替代上面的完整闭包门槛。
+for(const [name,imports,element] of [
+  ['baseline','',`<button>操作</button>`],
+  ...graph.components.map(component=>[component.name,`import {${component.name}} from '${component.entry}'; import '${component.css}';`,component.name==='Input'?'<Input aria-label="输入" />':`<${component.name}>操作</${component.name}>`]),
+]){
+ const result=await build({...common,stdin:{contents:`import React from 'react';import {createRoot} from 'react-dom/client';${imports}createRoot(document.getElementById('root')).render(${element});`,loader:'tsx',resolveDir:consumer},outdir:path.join(consumer,'app-measure'),write:false,minify:true});
+ results.push({application:name,gzipBytes:result.outputFiles.reduce((n,file)=>n+gzipSync(file.contents,{level:9}).length,0)});
+}
+await writeFile(path.join(artifacts,'consumer-result.json'),JSON.stringify({consumer,archive,versions:dev,results},null,2));
+console.log(JSON.stringify({consumer,components:results.filter(row=>row.name).map(({name,gzipBytes,budget})=>({name,gzipBytes,budget}))},null,2));
