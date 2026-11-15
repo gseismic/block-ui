@@ -1,5 +1,6 @@
 import { createRef } from 'react';
 import { Link, type LinkProps } from 'block-ui/link';
+import { Icon, type IconProps } from 'block-ui/icon';
 import { Button, type ButtonProps } from 'block-ui/button';
 import { Input } from 'block-ui/input';
 import { Card, type CardProps } from 'block-ui/card';
@@ -89,3 +90,20 @@ export const invalidLinkRef = <Link href="#summary" ref={createRef<HTMLButtonEle
 export const invalidLinkUnderline = <Link href="#summary" underline="sometimes">摘要</Link>;
 // @ts-expect-error 内容使用 children，不增加第二套 HTML 字符串入口。
 export const unsafeLinkContent = <Link href="#summary" dangerouslySetInnerHTML={{ __html: '摘要' }} />;
+
+export const iconGraphicProps: IconProps = { children: <svg />, label: '已完成', size: 24, strokeWidth: 0, color: 'currentColor', style: { '--bu-icon-size': '2em' } };
+export const graphicIcon = <Icon {...iconGraphicProps} ref={createRef<HTMLSpanElement>()} title="原生说明" />;
+// @ts-expect-error 图形内容必需。
+export const missingGraphicIcon = <Icon />;
+// @ts-expect-error 可访问名称使用 label，不增加第二套命名字段。
+export const duplicateGraphicName = <Icon aria-label="状态"><svg /></Icon>;
+// @ts-expect-error 不允许另一套标签引用绕过 label。
+export const duplicateGraphicLabelledBy = <Icon aria-labelledby="status"><svg /></Icon>;
+// @ts-expect-error 装饰语义由 label 是否为空确定。
+export const overriddenGraphicHidden = <Icon label="状态" aria-hidden="true"><svg /></Icon>;
+// @ts-expect-error Icon 本身为非交互图形，不进入 Tab 顺序。
+export const focusableGraphic = <Icon tabIndex={0}><svg /></Icon>;
+// @ts-expect-error 不允许把图形改成按钮语义。
+export const interactiveGraphic = <Icon role="button"><svg /></Icon>;
+// @ts-expect-error 尺寸是 px 数值，CSS 单位用 style 变量。
+export const invalidGraphicSize = <Icon size="large"><svg /></Icon>;

@@ -35,3 +35,5 @@
 | 2026-11-16 00:28 | [ButtonGroup](PLAN-20261116-001-model-unknown-button-group.md)；[结果](PLAN-20261116-001-model-unknown-button-group-OUTCOME.md) | 已完成；提交后按用户指令暂停 | 修复 IconButton CSS 顺序和窄区焦点显示；48 项浏览器/12 项工具通过，五组例子，完整 gzip 2,489 bytes |
 | 2026-11-16 01:34 | [Link](PLAN-20261116-002-model-unknown-link.md)；[设计](../design/link-20261116-api.md) | 进行中 | 用户恢复并要求持续完成核心工作；实施原生链接、安全新窗口和五组独立例子 |
 | 2026-11-16 01:42 | [Link](PLAN-20261116-002-model-unknown-link.md)；[结果](PLAN-20261116-002-model-unknown-link-OUTCOME.md) | 已完成，继续核心工作 | 修复示例深色背景；55 项浏览器/12 项工具及完整 verify 通过，五组例子，完整 gzip 911 bytes |
+| 2026-11-16 01:46 | [Icon](PLAN-20261116-003-model-unknown-icon.md)；[设计](../design/icon-20261116-api.md) | 进行中 | 接收宿主图形，处理尺寸/颜色/描边与名称，验证按钮组合及五组示例 |
+| 2026-11-16 02:00 | [Icon](PLAN-20261116-003-model-unknown-icon.md)；[结果](PLAN-20261116-003-model-unknown-icon-OUTCOME.md) | 已完成，继续核心工作 | 修正名称类型约束和测试夹具；61 项浏览器/12 项工具及真实消费通过，五组例子，完整 gzip 683 bytes |

@@ -1,0 +1,10 @@
+{
+  "id": "C005",
+  "name": "Icon",
+  "layer": 2,
+  "domain": "typography",
+  "entry": "block-ui/icon",
+  "css": "block-ui/icon/style.css",
+  "dependencies": [],
+  "budgetGzipBytes": 3072
+}

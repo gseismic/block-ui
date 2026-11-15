@@ -2,9 +2,9 @@
 
 - 创建时间：2026-11-15 21:50（Asia/Shanghai）。
 - 模型：Codex，基于 GPT-6，具体模型 ID 未知。
-- 范围：七个组件的独立示例；本次 Link 修订为 WORKTREE，基准 `edae7f307aa6e34b7d10728abbb35e8b73d9f262`，更新于 2026-11-16 01:42（Asia/Shanghai）。示例遵循 library-examples-zh，只使用公开入口。
+- 范围：八个组件的独立示例；本次 Icon 修订为 WORKTREE，基准 `3fd29de5106c4b82b8e013670ffcb580aa428ee0`，更新于 2026-11-16 02:00（Asia/Shanghai）。示例遵循 library-examples-zh，只使用公开入口。
 
-当前保留七个不同任务的完整例子；不为每种颜色或尺寸复制文件。每页先提供常用交互，再按外观、尺寸、状态、主题等分组比较样式。每组宽屏左侧关键 JSX、右侧实际 UI，窄屏先代码后 UI；长代码可聚焦并在区内横向滚动。代码片段省略页面样式和重复导入，完整可独立运行的入口就是对应 TSX。各份源码互相独立，只导入本库公开入口及 React/ReactDOM，无需先运行另一例。首页只提供组件链接，页面顶部“全部组件”可返回目录。
+当前保留八个不同任务的完整例子；不为每种颜色或尺寸复制文件。每页先提供常用交互，再按外观、尺寸、状态、主题等分组比较样式。每组宽屏左侧关键 JSX、右侧实际 UI，窄屏先代码后 UI；长代码可聚焦并在区内横向滚动。代码片段省略页面样式和重复导入，完整可独立运行的入口就是对应 TSX。各份源码互相独立，只导入本库公开入口及 React/ReactDOM，无需先运行另一例。首页只提供组件链接，页面顶部“全部组件”可返回目录。
 
 | 顺序 | 任务与入口 | 关键用法 | 预期结果 |
 | --- | --- | --- | --- |
@@ -15,6 +15,7 @@
 | 5 | [005-icon-button.tsx](005-icon-button.tsx) | aria-label、收藏开关、形状尺寸、忙碌禁用、主题与局部变量 | 图形按钮保持原生交互；方圆形跨状态稳定；五组代码/UI 独立运行 |
 | 6 | [006-button-group.tsx](006-button-group.tsx) | actions/label、普通 Tab、连体/换行、pending=0、原生 submit/reset、主题 | 回传动作键；局部滚动完整显示焦点；保留每项禁用和原生表单行为 |
 | 7 | [007-link.tsx](007-link.tsx) | 原生 href/Enter、preventDefault、新窗口、download、富内容、主题和局部颜色 | 五组代码/UI；实际导航和下载，装饰标记不改变名称 |
+| 8 | [008-icon.tsx](008-icon.tsx) | SVG/字形、label 与装饰、尺寸/描边、Button/IconButton、继承颜色与覆盖 | 五组代码/UI；状态/收藏操作和描边变化可见，名称归属正确 |
 
 文件名以三位顺序号表示本 basic 组的阅读顺序；尚无其他组，不提前创建空目录。以后新增场景保持现有文件路径，通过索引调整推荐顺序即可。
 
@@ -22,9 +23,9 @@
 
 ### 方式一：直接打开 HTML
 
-当前工作区已生成 `examples/html/index.html`；在文件管理器中双击即可选例子。也可以分别双击 `examples/html/button.html`、`examples/html/input.html`、`examples/html/card.html`、`examples/html/search-field.html`、`examples/html/icon-button.html`、`examples/html/button-group.html`、`examples/html/link.html`。每个文件内嵌所需 JS/CSS，不依赖服务器、CDN 或网络，复制单个文件到其他目录也能打开。
+当前工作区已生成 `examples/html/index.html`；在文件管理器中双击即可选例子。也可以分别双击 `examples/html/button.html`、`examples/html/input.html`、`examples/html/card.html`、`examples/html/search-field.html`、`examples/html/icon-button.html`、`examples/html/button-group.html`、`examples/html/link.html`、`examples/html/icon.html`。每个文件内嵌所需 JS/CSS，不依赖服务器、CDN 或网络，复制单个文件到其他目录也能打开。
 
-新检出或修改源码后，在仓库根执行 `pnpm install`、`pnpm examples:build` 重建。HTML 是由本文七份 TSX 自动生成的产物，不要手改 HTML；生成目录已 gitignore。构建实现在 `scripts/verify-consumer.mjs:50`，包含 React 运行时以便独立打开，其文件大小与库单组件增量不是同一口径。
+新检出或修改源码后，在仓库根执行 `pnpm install`、`pnpm examples:build` 重建。HTML 是由本文八份 TSX 自动生成的产物，不要手改 HTML；生成目录已 gitignore。构建实现在 `scripts/verify-consumer.mjs:50`，包含 React 运行时以便独立打开，其文件大小与库单组件增量不是同一口径。
 
 ### 方式二：pnpm 启动本地例子
 
@@ -35,7 +36,7 @@ pnpm install
 pnpm demo
 ```
 
-默认打开 `http://127.0.0.1:4173/`，首页列出七个组件入口；也可以直接打开 `/button`、`/input`、`/card`、`/search-field`、`/icon-button`、`/button-group` 或 `/link`。端口被占用时自动选择空闲端口，请打开终端打印的“示例入口”实际地址。`/fixture` 是自动化消费测试页，包含边界与状态回归用例，不作为使用例子展示。这个命令构建库、生成 tgz，并在系统临时目录安装该文件，再分别构建例子；没有使用指向库源码的 alias。终端 Ctrl+C 停止本次启动的服务器，已有服务不受影响。业务操作只使用本地内容，不需要账号、后端或密钥。
+默认打开 `http://127.0.0.1:4173/`，首页列出八个组件入口；也可以直接打开 `/button`、`/input`、`/card`、`/search-field`、`/icon-button`、`/button-group` 、`/link` 或 `/icon`。端口被占用时自动选择空闲端口，请打开终端打印的“示例入口”实际地址。`/fixture` 是自动化消费测试页，包含边界与状态回归用例，不作为使用例子展示。这个命令构建库、生成 tgz，并在系统临时目录安装该文件，再分别构建例子；没有使用指向库源码的 alias。终端 Ctrl+C 停止本次启动的服务器，已有服务不受影响。业务操作只使用本地内容，不需要账号、后端或密钥。
 
 例子各自在入口检查 `#root` 是否存在，缺失会给出可读错误；没有额外环境变量，不添加空的“环境检查”框架。脚本生成的 HTML 已提供 root。安装与样例构建依据 `scripts/verify-consumer.mjs:19`、`scripts/verify-consumer.mjs:46`；在线与离线索引分别生成，见 `scripts/verify-consumer.mjs:56`。服务器只绑定 127.0.0.1，见 `scripts/serve-fixture.mjs:9`、`scripts/serve-fixture.mjs:41`；示例及测试路由见 `scripts/serve-fixture.mjs:12`，最新入口调整见[实施计划](../../docs/plans/PLAN-20261115-011-model-unknown-demo-home.md)。
 
@@ -66,3 +67,5 @@ IconButton 五组宽窄屏、原生属性/名称/ref、忙碌/形状/粗指针�
 ButtonGroup 的五组代码/UI、原生焦点/表单、RTL 边角、pending=0、滚动与粗指针验证见 `tests/browser/button-group.spec.ts:12`、最新[ButtonGroup 结果](../../docs/plans/PLAN-20261116-001-model-unknown-button-group-OUTCOME.md)。
 
 Link 五组代码/UI 的原生导航、宿主取消、新窗口、下载和主题见 `tests/browser/link.spec.ts:105`；七件离线入口在 `tests/browser/offline-examples.spec.ts:5`。完整 55 项浏览器验证及示例深色背景修复见[Link 结果](../../docs/plans/PLAN-20261116-002-model-unknown-link-OUTCOME.md)。
+
+Icon 五组代码/UI、图形名称/装饰、尺寸描边、颜色/主题和按钮组合见 `tests/browser/icon.spec.ts:9`、`:77`；八件离线入口在 `tests/browser/offline-examples.spec.ts:5`。61 项浏览器和 12 项工具通过，实际端口与复审过程见[Icon 结果](../../docs/plans/PLAN-20261116-003-model-unknown-icon-OUTCOME.md)。

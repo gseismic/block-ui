@@ -1,6 +1,6 @@
 # 组件样板与扩展指南
 
-最新补充：2026-11-16 01:42（Asia/Shanghai）；Codex（基于 GPT-6，完整模型 ID 未提供）。Link 本次为 WORKTREE，基准 `edae7f307aa6e34b7d10728abbb35e8b73d9f262`，其余六件已提交。Link 的原生 a/属性/ref 与新窗口策略可参考 `packages/core/src/actions/link/Link.tsx:5`、`:19`；不要给导航增加另一套状态/路由系统。五组例子及完整 55 项浏览器验证见[Link 结果](docs/plans/PLAN-20261116-002-model-unknown-link-OUTCOME.md)。以下较早补充保留历史依据。
+最新补充：2026-11-16 02:00（Asia/Shanghai）；Codex（基于 GPT-6，完整模型 ID 未提供）。Icon 本次为 WORKTREE，基准 `3fd29de5106c4b82b8e013670ffcb580aa428ee0`，其余七件已提交。图形语义/尺寸/样式映射见 `packages/core/src/typography/icon/Icon.tsx:6`，连字符名称属性的 never 约束见 `packages/core/src/typography/icon/types.ts:9`。五组例子及完整 61 项浏览器验证见[Icon 结果](docs/plans/PLAN-20261116-003-model-unknown-icon-OUTCOME.md)。以下较早补充保留历史依据。
 
 当前补充：2026-11-15 23:42（Asia/Shanghai）；Codex（基于 GPT-6，模型 ID 未提供）。Card 已在 `d33c3ba30fe1e577b5454718a435cd6aa4185681` 提交，SearchField 扩展处 WORKTREE，基准为该提交；以下保留原创建背景，实际扩展状态以本补充和代码为准。
 
@@ -43,7 +43,7 @@ examples/basic/                         # 公开、独立、少量的真实用�
 
 源码相对 TS import 写 `.js` 扩展，TypeScript NodeNext 输出可直接解析的 ESM；类型用 `import type`。跨组件引用对方 index.js 或 style.css，不读对方实现文件；跨包只走公开导出。禁止从整个库根入口回引造成隐式聚合。
 
-公开路径在 [packages/core/package.json](packages/core/package.json) 第 9 行声明，目前 button/input/card/search-field/icon-button/button-group/link/theme.css。没有全库根入口，也不把内部工具变成公开 API。types 声明中的相对内部类型引用随 dist 一并交付；消费方不应直接导入私有路径。
+公开路径在 [packages/core/package.json](packages/core/package.json) 第 9 行声明，目前 button/input/card/search-field/icon-button/button-group/link/icon/theme.css。没有全库根入口，也不把内部工具变成公开 API。types 声明中的相对内部类型引用随 dist 一并交付；消费方不应直接导入私有路径。
 
 构建流程在 [scripts/build.mjs](scripts/build.mjs) 第 10 行：先查架构，清理固定生成目录，调用 tsc，复制 CSS，再确认 exports 目标存在。构建不 bundle React，也不复制元数据、源码测试或示例到发布包。
 
@@ -54,7 +54,7 @@ examples/basic/                         # 公开、独立、少量的真实用�
 3. 在 component.meta.json 声明 ID/name/layer/domain/entry/css/dependencies/budgetGzipBytes；依赖数组只列直接视觉依赖，L0/L1 import 由实际图检查。依赖和预算不凭关闭 prop 假装消失。
 4. 在包 exports 增加 JS/types/CSS 子路径；JS 无副作用，CSS 在 sideEffects 中保留。组合 CSS 静态引用实际子组件 CSS，不能让使用者手工猜依赖。
 5. 增加消费类型与真实行为验证：重点是原生语义、受控边界、键盘、主题/覆盖和资源清理；只有新增真实用例时增加公开例子，颜色枚举放参数文档或测试。
-6. 在独立 consumer 中加入能够满足新组件必要 props 的消费样例。`scripts/verify-consumer.mjs:119` 的 samples 为每件组件提供真实最小消费；新增组件须补该映射，缺失时失败，不假设全部组件都有 children。完整闭包测量从元数据自动取入口，见第 80 行。
+6. 在独立 consumer 中加入能够满足新组件必要 props 的消费样例。`scripts/verify-consumer.mjs:120` 的 samples 为每件组件提供真实最小消费；新增组件须补该映射，缺失时失败，不假设全部组件都有 children。完整闭包测量从元数据自动取入口，见第 80 行。
 7. 运行 `pnpm verify`，核对 `.artifacts/consumer-result.json` 中模块/CSS 和体积，再更新设计/结果/交接，按阶段提交。增加目录之外的第 93 个条目时同步设计检查器的目录总数约束，不能只绕过检查。
 
 SearchField 已声明 Input/Button 两条直接边，单一值源和非 form 根见 `packages/core/src/forms/search-field/SearchField.tsx:8`；reset 监听及待执行任务清理见第 23 行，Enter/composition 过滤见第 58 行。Card 内容区域/命名与部位见 `packages/core/src/content/card/Card.tsx:10`。分别阅读[Card 结果](docs/plans/PLAN-20261115-014-model-unknown-card-OUTCOME.md)与[SearchField 结果](docs/plans/PLAN-20261115-015-model-unknown-search-field-OUTCOME.md)。

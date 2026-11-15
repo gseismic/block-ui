@@ -6,6 +6,7 @@ import { SearchFixture } from './SearchFixture.js';
 import { IconButtonFixture } from './IconButtonFixture.js';
 import { ButtonGroupFixture } from './ButtonGroupFixture.js';
 import { LinkFixture } from './LinkFixture.js';
+import { IconFixture } from './IconFixture.js';
 
 function ControlPair({ id }: { id: string }) {
   return <div data-testid={id}><Button>保存</Button><Input aria-label={id} /></div>;
@@ -109,5 +110,6 @@ export function Fixture() {
       <Card data-testid="card-invalid-padding" padding={-1} />
     </section>
     <LinkFixture />
+    <IconFixture />
   </main>;
 }

@@ -10,7 +10,7 @@ for (const route of ['/', '/index.html']) {
     await expect(page).toHaveTitle('block-ui 使用例子');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('block-ui 使用例子');
     const examples = page.getByRole('navigation', { name: '使用例子' });
-    await expect(examples.getByRole('link')).toHaveCount(7);
+    await expect(examples.getByRole('link')).toHaveCount(8);
     await expect(page.getByRole('button')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
@@ -48,6 +48,10 @@ for (const route of ['/', '/index.html']) {
     await examples.getByRole('link', { name: '链接与原生导航' }).click();
     await page.getByRole('link', { name: '在当前视图查看详情' }).click();
     await expect(page.getByRole('status')).toHaveText('已在当前视图打开报告详情');
+    await page.goBack();
+    await examples.getByRole('link', { name: '图形与可访问名称' }).click();
+    await page.getByRole('button', { name: '切换报告状态' }).click();
+    await expect(page.getByRole('status')).toHaveText('报告已归档');
     expect(errors).toEqual([]);
   });
 }

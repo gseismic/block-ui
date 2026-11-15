@@ -1,8 +1,8 @@
 # block-ui
 
-文档更新：2026-11-16 01:42（Asia/Shanghai）；Codex（基于 GPT-6，完整模型 ID 未提供）。Link 扩展为 WORKTREE，基准 `edae7f307aa6e34b7d10728abbb35e8b73d9f262`；见[Link 结果](docs/plans/PLAN-20261116-002-model-unknown-link-OUTCOME.md)。
+文档更新：2026-11-16 02:00（Asia/Shanghai）；Codex（基于 GPT-6，完整模型 ID 未提供）。Icon 扩展为 WORKTREE，基准 `3fd29de5106c4b82b8e013670ffcb580aa428ee0`；见[Icon 结果](docs/plans/PLAN-20261116-003-model-unknown-icon-OUTCOME.md)。
 
-独立导入的 React 组件库。普通网页使用传统 React API；Markdown 声明适配有独立设计，尚未实现。完整设计覆盖 92 项组件，当前已交付 Button、Input、Card、SearchField、IconButton、ButtonGroup、Link 和可扩展工程结构。
+独立导入的 React 组件库。普通网页使用传统 React API；Markdown 声明适配有独立设计，尚未实现。完整设计覆盖 92 项组件，当前已交付 Button、Input、Card、SearchField、IconButton、ButtonGroup、Link、Icon 和可扩展工程结构。
 
 Button 普通用法（refreshReport 由网页提供）：
 
@@ -15,7 +15,7 @@ import 'block-ui/button/style.css';
   onClick={refreshReport}>刷新报告</Button>
 ```
 
-`pnpm demo` 会构建、打包并在外部临时项目安装本库，在 `http://127.0.0.1:4173/` 提供示例首页，分别进入 `/button`、`/input`、`/card`、`/search-field`、`/icon-button`、`/button-group` 和 `/link` 例子；`/fixture` 是自动化测试页。若 4173 已被占用，会自动选择空闲端口，打开终端打印的“示例入口”即可；已有服务继续运行。`pnpm verify` 包含源码检查、真实安装/类型/SSR/体积和 Playwright 浏览器回归，测试仍固定使用 4173，运行前需释放该端口。当前浏览器测试使用系统 Google Chrome；需已安装 Chrome，运行环境实测为 macOS 12/Chrome 150。没有公开发布 npm；接入其他网页时先 `pnpm build`、`pnpm --dir packages/core pack --pack-destination ../../.artifacts`，在网页项目用 pnpm 安装生成的 tgz。
+`pnpm demo` 会构建、打包并在外部临时项目安装本库，在 `http://127.0.0.1:4173/` 提供示例首页，分别进入 `/button`、`/input`、`/card`、`/search-field`、`/icon-button`、`/button-group` 、`/link` 和 `/icon` 例子；`/fixture` 是自动化测试页。若 4173 已被占用，会自动选择空闲端口，打开终端打印的“示例入口”即可；已有服务继续运行。`pnpm verify` 包含源码检查、真实安装/类型/SSR/体积和 Playwright 浏览器回归，测试仍固定使用 4173，运行前需释放该端口。当前浏览器测试使用系统 Google Chrome；需已安装 Chrome，运行环境实测为 macOS 12/Chrome 150。没有公开发布 npm；接入其他网页时先 `pnpm build`、`pnpm --dir packages/core pack --pack-destination ../../.artifacts`，在网页项目用 pnpm 安装生成的 tgz。
 
 Input 使用原生标签、值和事件；视觉尺寸叫 controlSize，原生 size 仍为数字：
 
@@ -55,6 +55,7 @@ import 'block-ui/search-field/style.css';
 | 使用命名的图形按钮，比较方圆形和状态 | [005-icon-button.tsx](examples/basic/005-icon-button.tsx) | `http://127.0.0.1:4173/icon-button` |
 | 组织动作集合，体验连体/状态/原生表单 | [006-button-group.tsx](examples/basic/006-button-group.tsx) | `http://127.0.0.1:4173/button-group` |
 | 阅读报告，使用原生导航、新窗口和下载 | [007-link.tsx](examples/basic/007-link.tsx) | `http://127.0.0.1:4173/link` |
+| 使用宿主图形、名称、描边与按钮组合 | [008-icon.tsx](examples/basic/008-icon.tsx) | `http://127.0.0.1:4173/icon` |
 
 先执行 `pnpm install`、`pnpm demo`；示例不会联网处理业务。独立复制到其他 TSX 网页的方法与运行前提见[示例索引](examples/basic/README.md)。
 
@@ -65,7 +66,7 @@ pnpm install
 pnpm examples:build
 ```
 
-生成目录为 `examples/html/`，不提交构建产物；TSX 是唯一维护来源。离线构建依据 `scripts/verify-consumer.mjs:50`，七个 file:// 例子已经在断网模式下验证交互，见 `tests/browser/offline-examples.spec.ts:5`。
+生成目录为 `examples/html/`，不提交构建产物；TSX 是唯一维护来源。离线构建依据 `scripts/verify-consumer.mjs:50`，八个 file:// 例子已经在断网模式下验证交互，见 `tests/browser/offline-examples.spec.ts:5`。
 
 ## 开发
 
@@ -90,6 +91,6 @@ pnpm check
 
 ## 当前验证与扩展入口
 
-当前完整 `pnpm verify` 通过：12 项工具、55 项 Chrome 浏览器、真实 tgz 安装、消费类型、SSR/hydration、目录与依赖检查。Button/Input/Card/SearchField/IconButton/ButtonGroup/Link 完整 JS+CSS gzip 分别为 **1,727/1,103/1,243/3,263/1,963/2,489/911 bytes**，七件组合 **5,434 bytes**；React peer 外置，gzip level 9。具体结果见[Link 结果](docs/plans/PLAN-20261116-002-model-unknown-link-OUTCOME.md)。
+当前完整检查集合通过：12 项工具、61 项 Chrome 浏览器、真实 tgz 安装、消费类型、SSR/hydration、目录与依赖检查。Button/Input/Card/SearchField/IconButton/ButtonGroup/Link/Icon 完整 JS+CSS gzip 分别为 **1,727/1,103/1,243/3,263/1,963/2,489/911/683 bytes**，八件组合 **5,751 bytes**；React peer 外置，gzip level 9。本轮保留被占用的 4173，浏览器改用自己的临时端口；实际命令和边界见[Icon 结果](docs/plans/PLAN-20261116-003-model-unknown-icon-OUTCOME.md)。
 
 当前仅验证 React 19.3.1/TypeScript 5.9.3/Chrome 150；peer 范围为 React 19，其他版本及浏览器尚无测试矩阵。SearchField 的 composition/229 路径已模拟验证，真实操作系统输入法全过程尚未验证。Markdown runtime、其余主要组件、图表和高层区块尚未完成。新增组件请从[扩展指南](CONTRIBUTING.md)和已有样板开始，不要求为未用的层创建框架。
