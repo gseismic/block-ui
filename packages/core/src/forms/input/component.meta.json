@@ -1,0 +1,10 @@
+{
+  "id": "C016",
+  "name": "Input",
+  "layer": 2,
+  "domain": "forms",
+  "entry": "block-ui/input",
+  "css": "block-ui/input/style.css",
+  "dependencies": [],
+  "budgetGzipBytes": 3072
+}

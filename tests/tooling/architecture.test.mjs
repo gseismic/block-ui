@@ -24,7 +24,7 @@ test('扫描真实类型导入与无引号 CSS url，不能绕过分层', async 
   try {
     await mkdir(path.join(root,'actions/button'),{recursive:true});
     await mkdir(path.join(root,'internal/types'),{recursive:true});
-    await writeFile(path.join(root,'actions/button/component.meta.json'),JSON.stringify({id:'C001',name:'Button',layer:2,dependencies:[]}));
+    await writeFile(path.join(root,'actions/button/component.meta.json'),JSON.stringify({id:'C001',name:'Button',layer:2,domain:'actions',entry:'block-ui/button',css:'block-ui/button/style.css',budgetGzipBytes:3072,dependencies:[]}));
     await writeFile(path.join(root,'actions/button/index.ts'),'export type ButtonProps = { label: string };');
     await writeFile(path.join(root,'actions/button/style.css'),'.bu-button { color: blue; }');
     await writeFile(path.join(root,'internal/types/bad.ts'),'export type Bad = import("../../actions/button/index.js").ButtonProps;');

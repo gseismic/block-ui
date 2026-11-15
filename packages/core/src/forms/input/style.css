@@ -1,0 +1,62 @@
+/* 主题继承；实例覆盖在每个根上重新开始，避免同名变量从父区域泄漏。 */
+.bu-input {
+  --bu-input-fg: initial; --bu-input-bg: initial; --bu-input-border: initial;
+  --bu-input-radius: initial; --bu-input-shadow: initial;
+  --bu-input-hover-fg: initial; --bu-input-hover-bg: initial; --bu-input-hover-border: initial;
+  --bu-input-hover-radius: initial; --bu-input-hover-shadow: initial;
+  --bu-input-active-fg: initial; --bu-input-active-bg: initial; --bu-input-active-border: initial;
+  --bu-input-active-radius: initial; --bu-input-active-shadow: initial;
+  --bu-input-disabled-fg: initial; --bu-input-disabled-bg: initial; --bu-input-disabled-border: initial;
+  --bu-input-disabled-radius: initial; --bu-input-disabled-shadow: initial; --bu-input-focus: initial;
+  --_fg: var(--bu-text, #0f172a);
+  --_bg: var(--bu-surface, #ffffff);
+  --_border: var(--bu-border, #94a3b8);
+  --_radius: var(--bu-radius-md, 8px);
+  --_height: var(--bu-control-height, 40px);
+  --_focus: var(--bu-focus, #2563eb);
+  box-sizing: border-box;
+  appearance: none;
+  min-width: 0;
+  min-height: var(--_height);
+  padding: 0 var(--bu-control-padding, 16px);
+  font: inherit;
+  line-height: 1.25;
+  color: var(--bu-input-fg, var(--_fg));
+  background: var(--bu-input-bg, var(--_bg));
+  border: 1px solid var(--bu-input-border, var(--_border));
+  border-radius: var(--bu-input-radius, var(--_radius));
+  box-shadow: var(--bu-input-shadow, none);
+}
+.bu-input[data-full-width] { width: 100%; }
+.bu-input[data-variant="filled"] { --_bg: var(--bu-filled, #f1f5f9); --_border: transparent; }
+.bu-input[data-variant="unstyled"] { --_bg: transparent; --_border: transparent; }
+.bu-input[data-control-size="sm"] { --_height: 32px; }
+.bu-input[data-control-size="md"] { --_height: 40px; }
+.bu-input[data-control-size="lg"] { --_height: 48px; }
+.bu-input[data-invalid] { --_border: var(--bu-danger-text, #b91c1c); --_focus: var(--bu-danger-text, #b91c1c); }
+.bu-input::placeholder { color: var(--bu-muted, #475569); opacity: 1; }
+.bu-input:hover:not(:disabled) {
+  color: var(--bu-input-hover-fg, var(--bu-input-fg, var(--_fg)));
+  background: var(--bu-input-hover-bg, var(--bu-input-bg, var(--_bg)));
+  border-color: var(--bu-input-hover-border, var(--bu-input-border, var(--_border)));
+  border-radius: var(--bu-input-hover-radius, var(--bu-input-radius, var(--_radius)));
+  box-shadow: var(--bu-input-hover-shadow, var(--bu-input-shadow, none));
+}
+.bu-input:active:not(:disabled) {
+  color: var(--bu-input-active-fg, var(--bu-input-fg, var(--_fg)));
+  background: var(--bu-input-active-bg, var(--bu-input-bg, var(--_bg)));
+  border-color: var(--bu-input-active-border, var(--bu-input-border, var(--_border)));
+  border-radius: var(--bu-input-active-radius, var(--bu-input-radius, var(--_radius)));
+  box-shadow: var(--bu-input-active-shadow, var(--bu-input-shadow, none));
+}
+.bu-input:disabled {
+  color: var(--bu-input-disabled-fg, var(--bu-disabled-fg, #64748b));
+  background: var(--bu-input-disabled-bg, var(--bu-disabled-bg, #e2e8f0));
+  border-color: var(--bu-input-disabled-border, transparent);
+  border-radius: var(--bu-input-disabled-radius, var(--bu-input-radius, var(--_radius)));
+  box-shadow: var(--bu-input-disabled-shadow, none);
+  cursor: not-allowed;
+  opacity: 1;
+}
+.bu-input:focus-visible { outline: 2px solid var(--bu-input-focus, var(--_focus)); outline-offset: 2px; }
+@media (pointer: coarse) { .bu-input { min-height: max(44px, var(--_height)); } }

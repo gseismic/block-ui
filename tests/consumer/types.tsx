@@ -1,5 +1,6 @@
 import { createRef } from 'react';
 import { Button, type ButtonProps } from 'block-ui/button';
+import { Input } from 'block-ui/input';
 
 export const normal = <Button ref={createRef<HTMLButtonElement>()} type="submit" form="report" aria-label="保存" onClick={event => event.currentTarget.focus()}>保存</Button>;
 export const appearance: ButtonProps = { variant: 'outline', style: { '--bu-button-radius': '14px', color: 'purple' } };
@@ -9,3 +10,16 @@ export const wrong = <Button data={{ label: '保存' }} />;
 export const badVariant = <Button variant="outlined" />;
 // @ts-expect-error 普通 button 的 ref 不能冒充 div。
 export const badRef = <Button ref={createRef<HTMLDivElement>()} />;
+
+export const controlled = <Input value="查询" onChange={event=>event.currentTarget.select()} ref={createRef<HTMLInputElement>()} />;
+export const uncontrolled = <Input defaultValue="查询" size={10} controlSize="sm" />;
+export const readonly = <Input value="查询" readOnly />;
+export const disabled = <Input value="查询" disabled />;
+// @ts-expect-error 值不能同时由两种模式提供。
+export const duplicate = <Input value="甲" defaultValue="乙" onChange={()=>{}} />;
+// @ts-expect-error 可编辑受控值需要原生 onChange。
+export const missingHandler = <Input value="甲" />;
+// @ts-expect-error 原生 size 保持数字含义。
+export const wrongSize = <Input size="sm" />;
+// @ts-expect-error Checkbox 是另一组件，Input 不伪装成 checkbox。
+export const wrongType = <Input type="checkbox" />;

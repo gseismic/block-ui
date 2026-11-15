@@ -7,6 +7,11 @@
   "files": ["dist"],
   "sideEffects": ["**/*.css"],
   "exports": {
+    "./input": {
+      "types": "./dist/forms/input/index.d.ts",
+      "import": "./dist/forms/input/index.js"
+    },
+    "./input/style.css": "./dist/forms/input/style.css",
     "./button": {
       "types": "./dist/actions/button/index.d.ts",
       "import": "./dist/actions/button/index.js"

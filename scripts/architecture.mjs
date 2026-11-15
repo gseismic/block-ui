@@ -33,12 +33,14 @@ export async function inspectSource(sourceRoot) {
   const files = await filesIn(sourceRoot), errors = [], metadata = [];
   for (const file of files.filter(file => file.endsWith('/component.meta.json'))) {
     const value = JSON.parse(await readFile(file, 'utf8'));
-    if (!value.id || !value.name || ![2, 3, 4].includes(value.layer) || !Array.isArray(value.dependencies)) {
+    if (!value.id || !value.name || !value.domain || !value.entry || !value.css || ![2, 3, 4].includes(value.layer) || !Array.isArray(value.dependencies)
+      || !Number.isInteger(value.budgetGzipBytes) || value.budgetGzipBytes <= 0) {
       errors.push(`无效组件元数据：${file}`);
     }
     metadata.push({ ...value, directory: path.dirname(file) });
   }
   if (new Set(metadata.map(item => item.id)).size !== metadata.length) errors.push('组件 ID 重复');
+  if (new Set(metadata.map(item => item.name)).size !== metadata.length) errors.push('组件名称重复');
   const modules = files.filter(file => /\.(?:ts|tsx|css)$/.test(file));
   const byFile = new Map();
   for (const file of modules) {

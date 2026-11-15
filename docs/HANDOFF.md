@@ -7,6 +7,8 @@
 
 ## 1. 用户要做什么
 
+**最新补充（2026-11-15 21:47）**：Input 已完成且 `pnpm verify` 全部通过；Button/Input 分别 gzip 1,711/1,103 bytes，组合 2,264 bytes，8 项浏览器测试通过。详见[计划 006 结果](plans/PLAN-20261115-006-model-unknown-input-and-delivery-OUTCOME.md)。用户再次要求定期提交，因此先提交本代码阶段，剩余工作是最终扩展指南、设计状态与交接整理；不要重复实现组件。下段保留上一阶段记录，最终文档阶段会统一为现状。
+
 **最新阶段状态（2026-11-15 21:33）**：设计提交 `c31d5b633df4c78b30ecc5156990a2f170a12b50`，工程提交 `32056397d10d456bc05e3d7de0213fa6277c0b67`。Button 已通过真实安装、类型、SSR/hydration 和 4 项 Chrome 测试，gzip 1,711 bytes，详见[计划 005 结果](plans/PLAN-20261115-005-model-unknown-button-sample-OUTCOME.md)。下一步 Input；不能重建现有工程。下文第 4 节为设计结束历史状态。TypeScript 实际 5.9.3，pnpm 12 allowBuilds；浏览器使用已安装 Chrome 150（本机 macOS 12 不支持当前 Playwright 内置 Chromium 安装）。按阶段继续独立提交。
 
 项目是独立自包含 React 组件集合，尽量减少运行时依赖和使用单个组件时的包体积；将来覆盖成百上千组件，需要分层、明确依赖与统一视觉。普通网页可以直接使用，另有可选声明接口用于 LLM 生成的 Markdown。用户的读写器支持渲染 React，围栏形如 `plugin-button`，正文由用户控制解析；用户说基于 live-markdown，但实际项目/版本/API 尚未找到。

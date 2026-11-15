@@ -1,4 +1,4 @@
-import { access, copyFile, mkdir, mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises';
+import { access, copyFile, mkdir, mkdtemp, readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -48,6 +48,12 @@ for(const example of examples){
 }
 const graph=await inspectSource(path.join(root,'packages/core/src'));
 const results=[];
+function componentClosure(name, seen=new Set()) {
+  if(seen.has(name))return seen;
+  seen.add(name);
+  for(const dependency of graph.components.find(component=>component.name===name)?.dependencies??[])componentClosure(dependency,seen);
+  return seen;
+}
 for(const component of graph.components){
   const code=`export { ${component.name} } from '${component.entry}';\nimport '${component.css}';`;
   const result=await build({...common,stdin:{contents:code,resolveDir:consumer,loader:'tsx'},outdir:path.join(consumer,'measure'),write:false,minify:true,metafile:true,external:['react','react/*','react-dom','react-dom/*']});
@@ -57,12 +63,20 @@ for(const component of graph.components){
   const inputs=Object.keys(result.metafile.inputs);
   if(inputs.some(input=>/node_modules\/(react|react-dom)\//.test(input)))throw new Error('React 未外置');
   if(inputs.some(input=>input.includes('/src/')||input.includes('markdown')||input.includes('component.meta')))throw new Error('闭包混入源码或声明运行时');
-  for(const other of graph.components.filter(other=>other.name!==component.name&&!component.dependencies.includes(other.name))){
+  for(const other of graph.components.filter(other=>!componentClosure(component.name).has(other.name))){
     const otherDir=path.relative(path.join(root,'packages/core/src'),other.directory).split(path.sep).join('/');
     if(inputs.some(input=>input.includes(`/dist/${otherDir}/`)))throw new Error(`${component.name} 混入 ${other.name}`);
   }
   results.push({name:component.name,gzipBytes,budget:component.budgetGzipBytes,files:entries,inputs});
 }
+const combined=await build({...common,stdin:{contents:graph.components.map(component=>`export { ${component.name} } from '${component.entry}'; import '${component.css}';`).join('\n'),resolveDir:consumer,loader:'tsx'},outdir:path.join(consumer,'combined'),write:false,minify:true,metafile:true,external:['react','react/*','react-dom','react-dom/*']});
+const combinedInputs=Object.keys(combined.metafile.inputs);
+if(combinedInputs.filter(input=>input.endsWith('/internal/utils/class-names.js')).length!==1)throw new Error('组合消费未共享唯一的 classNames 模块');
+for(const component of graph.components){
+ const directory=path.relative(path.join(root,'packages/core/src'),component.directory).split(path.sep).join('/');
+ if(combinedInputs.filter(input=>input.endsWith(`/dist/${directory}/style.css`)).length!==1)throw new Error(`${component.name} 样式引用不唯一`);
+}
+results.push({combined:graph.components.map(component=>component.name),gzipBytes:combined.outputFiles.reduce((sum,file)=>sum+gzipSync(file.contents,{level:9}).length,0),inputs:combinedInputs});
 // 实际应用的 React 基线与库增量另列，不能替代上面的完整闭包门槛。
 for(const [name,imports,element] of [
   ['baseline','',`<button>操作</button>`],
@@ -71,5 +85,7 @@ for(const [name,imports,element] of [
  const result=await build({...common,stdin:{contents:`import React from 'react';import {createRoot} from 'react-dom/client';${imports}createRoot(document.getElementById('root')).render(${element});`,loader:'tsx',resolveDir:consumer},outdir:path.join(consumer,'app-measure'),write:false,minify:true});
  results.push({application:name,gzipBytes:result.outputFiles.reduce((n,file)=>n+gzipSync(file.contents,{level:9}).length,0)});
 }
-await writeFile(path.join(artifacts,'consumer-result.json'),JSON.stringify({consumer,archive,versions:dev,results},null,2));
+const baseline=results.find(result=>result.application==='baseline').gzipBytes;
+for(const result of results.filter(result=>result.application))result.incrementGzipBytes=result.gzipBytes-baseline;
+await writeFile(path.join(artifacts,'consumer-result.json'),JSON.stringify({consumer,archive,archiveBytes:(await stat(archive)).size,versions:dev,results},null,2));
 console.log(JSON.stringify({consumer,components:results.filter(row=>row.name).map(({name,gzipBytes,budget})=>({name,gzipBytes,budget}))},null,2));

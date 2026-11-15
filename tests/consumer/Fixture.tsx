@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Button } from 'block-ui/button';
+import { Input } from 'block-ui/input';
 
 export function Fixture() {
   const [ready, setReady] = useState(false);
@@ -7,6 +8,10 @@ export function Fixture() {
   const [submits, setSubmits] = useState(0);
   const [busy, setBusy] = useState(false);
   const ref = useRef<HTMLButtonElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [query,setQuery] = useState('初始查询');
+  const [values,setValues] = useState('');
+  const [composition,setComposition] = useState('');
   useEffect(() => setReady(true), []);
   return <main data-ready={ready} style={{ padding: 24, fontFamily: 'sans-serif' }}>
     <form id="sample-form" onSubmit={event => { event.preventDefault(); setSubmits(value => value + 1); }}>
@@ -32,5 +37,22 @@ export function Fixture() {
     <Button data-testid="full-width" fullWidth>整行操作</Button>
     <Button data-testid="icon" icon={<svg width="12" height="12"><circle cx="6" cy="6" r="4" /></svg>}>含图标</Button>
     <button data-testid="native">原生按钮</button>
+    <form id="input-form" onSubmit={event=>{event.preventDefault();setValues(JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))));}}>
+      <label htmlFor="query">受控查询</label>
+      <Input id="query" name="query" ref={inputRef} value={query} onChange={event=>setQuery(event.currentTarget.value)}
+        onCompositionStart={()=>setComposition(value=>`${value}start;`)} onCompositionEnd={()=>setComposition(value=>`${value}end;`)} />
+      <label htmlFor="title">非受控标题</label><Input id="title" name="title" defaultValue="默认标题" />
+      <Input aria-label="只读字段" name="fixed" value="固定值" readOnly />
+      <Input aria-label="禁用字段" name="ignored" value="忽略值" disabled />
+      <Button type="submit">提交输入</Button><Button type="reset">重置输入</Button>
+    </form>
+    <button onClick={()=>inputRef.current?.focus()}>聚焦查询</button>
+    <output data-testid="values">{values}</output><output data-testid="composition">{composition}</output>
+    <Input aria-label="原生尺寸" size={10} controlSize="sm" fullWidth={false} />
+    <Input aria-label="无效输入" invalid aria-describedby="input-error" /><p id="input-error">请输入有效内容</p>
+    <Input aria-label="原生无效语义" aria-invalid="grammar" />
+    <Input aria-label="局部输入" style={{'--bu-input-radius':'14px','--bu-input-fg':'#6d28d9'}} />
+    <section data-bu-theme="dark"><Input aria-label="深色输入" /></section>
+    <form onSubmit={event=>event.preventDefault()}><label htmlFor="email">校验邮箱</label><Input id="email" type="email" required /><Button type="submit">检查邮箱</Button></form>
   </main>;
 }

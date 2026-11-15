@@ -8,12 +8,13 @@
     "build": "node scripts/build.mjs",
     "typecheck": "tsc -p packages/core/tsconfig.json --noEmit",
     "check:architecture": "node scripts/check-architecture.mjs",
+    "check:design": "node scripts/check-design.mjs",
     "test:tools": "node --test tests/tooling/*.test.mjs",
     "verify:consumer": "node scripts/verify-consumer.mjs",
     "test:browser": "playwright test",
     "verify": "pnpm check && pnpm verify:consumer && pnpm test:browser",
     "demo": "pnpm build && pnpm verify:consumer && node scripts/serve-fixture.mjs",
-    "check": "pnpm typecheck && pnpm check:architecture && pnpm test:tools && pnpm build"
+    "check": "pnpm typecheck && pnpm check:architecture && pnpm check:design && pnpm test:tools && pnpm build"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
