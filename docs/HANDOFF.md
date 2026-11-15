@@ -1,4 +1,82 @@
-# block-ui：给零背景 Agent 的完整交接
+# block-ui：持续开发的最新交接
+
+- 更新时间：2026-11-15 23:46（Asia/Shanghai）。
+- 模型：Codex，基于 GPT-6；完整模型 ID 未提供，继续使用 model-unknown 文档文件名。
+- 固定实现版本：`a531ae6110074ac5f1e171d5e444fae8e5286ebc`。本次 P0 收口文档为以该提交为基准的 WORKTREE；本交接最终提交用 `git log -1 -- docs/HANDOFF.md` 查询。
+- **当前授权是持续完成主要功能与组件**，不再受下面历史交接中“两组件止步”的旧范围限制。总目标仍进行中，只有四个 W0 已完成，不能标记全库或主要组件整体完成。
+
+## 最新用户要求与工作方式
+
+1. 每个功能先拟定独立计划，实施前自查。
+2. 实现后 review、测试、修复、再 review，直至约定范围没有待修复逻辑问题；最后一轮不再修改实现且必要测试通过。
+3. 每个组件有一组独立例子，宽屏左代码右实际 UI，窄屏上下；每组浏览器测试，保留离线 HTML。
+4. **必须先有实施结果文件，才可提交**。用户本轮两次重申；每功能计划/OUTCOME/索引完整后单独中文提交，大功能阶段提交也不得漏结果。
+5. 不需再次询问是否继续开发。不得修改用户 GOAL.md/AGENTS.md，不覆盖用户改动；不自动发布或强推。
+
+本轮使用 review-fix-loop、api-design-zh、library-examples-zh、playwright-cli，以及示例布局的 ui-design-zh。没有使用子 Agent。完整公开设计仍为 92 项，普通 React API 优先，Markdown adapter 单向可选且尚未实现。
+
+## 本轮已完成与提交
+
+| 功能 | 固定提交 | 计划/结果 |
+| --- | --- | --- |
+| 所有已有演示组代码/UI 对照 | `776887464203d522b16412c340aa02805fe028a8` | 计划 013 及同名 OUTCOME |
+| Card 独立容器、五组例子、安装/浏览器/体积 | `d33c3ba30fe1e577b5454718a435cd6aa4185681` | 计划 014 及同名 OUTCOME |
+| SearchField 组合、六组例子、reset 修复、专项去重 | `a531ae6110074ac5f1e171d5e444fae8e5286ebc` | 计划 015 及同名 OUTCOME |
+
+计划与结果均在 `docs/plans/`，从 [计划索引](plans/INDEX.md) 打开。原计划 001 的 P0 四件套逐项验收已形成[收口结果](plans/PLAN-20261115-001-model-unknown-minimal-components-OUTCOME.md)，本次只提交该计划的文档收口，后续主要组件继续实施。
+
+## 当前实现与验证证据
+
+四件组件为 C001 Button、C011 Card、C016 Input、C034 SearchField；其余 88 项仍为设计。源码按功能域、五文件结构、ESM/types/CSS 子路径，无根聚合 runtime，React 是唯一 peer，无第三方运行时 dependencies。
+
+- Card 的 section/ref、标题/说明关联、空区域、三变体/部位与样式隔离：`packages/core/src/content/card/Card.tsx:10`；设计在 `docs/design/card-20261115-api.md`。
+- SearchField 单一值源与非 form 根：`packages/core/src/forms/search-field/SearchField.tsx:8`；reset/清理第 23 行，原生校验第 46 行，Enter/composition 第 58 行。id/name/aria 指输入，根 className/style/ref 与 inputRef 分开，设计在 `docs/design/search-field-20261115-api.md`。
+- SearchField CSS 第 1 行静态引用 Input/Button；只需导入组合 CSS。`scripts/verify-consumer.mjs:105` 检查 SearchField+Input 的实现/CSS 唯一，`scripts/verify-consumer.mjs:115` 的 samples 为每组件指定真实最小用法，新增组件须补映射。
+- 独立例子为 `examples/basic/001-button.tsx` 至 `004-search-field.tsx`；每份自含页面样式、只用公开入口，无例子间依赖。现有 25 个演示组均有代码/UI 对照，首两个各七组、Card 五组、SearchField 六组。
+
+最终完整 `pnpm verify` 已通过：严格类型、4 组件/19 模块/24 实际源码边、92 目录/92 API/117 设计边、12 项工具与 **34 项 Chrome 浏览器测试**、真实 tgz 外部安装、SSR/hydration、单件隔离与七种应用场景。具体命令结果、修复过程和测量见阶段 015 结果，不需凭历史结果猜当前状态；接续新增组件后重跑。
+
+| 入口 | 完整 JS+CSS gzip bytes |
+| --- | --- |
+| Button | 1,727 |
+| Input | 1,103 |
+| Card | 1,243 |
+| SearchField | 3,263 |
+| SearchField+Input | 3,270 |
+| 四件组合 | 4,062 |
+
+React peer 外置、gzip level 9；当前 tgz 9,067 bytes。实际应用七场景分 JS/CSS minified/gzip 及 React 基线/增量在 `.artifacts/consumer-result.json`，可重建，不提交产物。基础预算 3 KiB，SearchField 8 KiB 均达标。系统 Chrome、React 19.3.1 实测，未承诺完整版本/浏览器矩阵。
+
+## 已修复与仍需关注
+
+SearchField 第一轮 33/34 通过，复现外层取消 reset 仍重置草稿。微任务会早于 React 委托 onReset，已改为 dispatch 后任务，并取消卸载时待执行任务；回归与最终 34 项全通过。带修饰键 Enter 意外外层提交也已处理。当前没有已确认遗留代码缺陷，不创建空 KNOWN-ISSUES。
+
+后续统一从 [TODO 索引](TODOS.md) 查详情：
+
+- TD-20261115-2154-001：四件实现与自动化完成，但真实操作系统中文输入法全过程尚未验收，保留进行中；不能用合成 composition/isComposing/229 宣称实际平台已测。
+- TD-20261115-2154-002：Markdown adapter 与真实读写器接入未实现。宿主路径、精确 live-markdown 包/版本和扩展/编辑 API 尚未取得，不猜同名库，不把 parser/schema/registry 导入核心。
+
+这些验证/集成缺口不阻塞继续实现独立 React 主要组件。
+
+## 接续下一步
+
+先读 GOAL.md、git status 与本节；然后按 `docs/design/component-system-20261115-detailed-design.md` 的 W1 及依赖顺序继续。建议从 C002 IconButton 开始，复用 Button，形成独立子路径、元数据/CSS、代码/UI 例子、原生键盘/禁用/loading/可访问名称/形状与体积验证；功能计划编号以当天已有文件确定，不直接照抄旧序号。
+
+之后推进动作/文字/布局与基础表单，再扩展导航、反馈、数据呈现及常用组合。每个功能照用户要求独立计划、结果与提交，不一次生成大量未验证外壳，不用 W0 验收替代主要功能整体完成。需要 L1 能力时按真实复用抽取，保留 92 项设计范围。
+
+新增组件还需同步：package exports、实际样例 samples、示例目录说明、服务器路由、首页/离线测试、设计实现数量与说明。服务器白名单运行时固定，新增路由后需要重启本次自己的服务；不会因为磁盘 JS 更新自动获得新路由。测试服务固定 4173，普通 demo 使用空闲端口回退。
+
+## 工作区与运行
+
+分支 main；上述均本地提交，**未推送、未发布**。用户 AGENTS.md/GOAL.md 仍未跟踪且未修改，不 git add .。本次收口提交之后应只剩这两个未跟踪文件，先以实际 git status 核实。
+
+常用命令：`pnpm verify` 完整验证；`pnpm demo` 生成并启动服务；`pnpm examples:build` 重建可双击的 `examples/html/index.html` 与四份离线页。截图与构建在忽略目录 `.artifacts`、`examples/html` 等，不提交。
+
+---
+
+# 历史交接（截至 2026-11-15 22:06，仅供追溯）
+
+以下记录属于旧“两组件样板”授权与当时实现；当前状态、授权与验证以上方最新交接为准。
 
 - 创建时间：2026-11-15 21:15；更新时间：2026-11-15 22:06（Asia/Shanghai）。
 - 模型：Codex，环境说明基于 GPT-6；具体模型 ID 未知。

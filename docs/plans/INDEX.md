@@ -28,3 +28,4 @@
 | 2026-11-15 23:26 | [Card](PLAN-20261115-014-model-unknown-card.md)；[结果](PLAN-20261115-014-model-unknown-card-OUTCOME.md) | 已完成 | 五组代码/UI、24 项 Chrome 测试及离线交互通过；Card gzip 1,243 bytes，单入口隔离成立 |
 | 2026-11-15 23:31 | [SearchField](PLAN-20261115-015-model-unknown-search-field.md)；[设计](../design/search-field-20261115-api.md) | 进行中 | 实施首个 L3 Input/Button 组合，专项验证事件、表单重置、组合 CSS 与去重 |
 | 2026-11-15 23:44 | [SearchField](PLAN-20261115-015-model-unknown-search-field.md)；[结果](PLAN-20261115-015-model-unknown-search-field-OUTCOME.md) | 已完成 | 修复取消 reset，34 项 Chrome 与 12 项工具通过；六组代码/UI、组合 CSS/去重、七场景测量完整；真实平台 IME 留原 TODO |
+| 2026-11-15 23:46 | [P0 四件套总计划](PLAN-20261115-001-model-unknown-minimal-components.md)；[结果](PLAN-20261115-001-model-unknown-minimal-components-OUTCOME.md) | P0 完成，持续扩展目标未完成 | 逐项核对四件公开交付、34 项浏览器与七场景测量；更新交接，真实平台 IME 继续跟踪 |

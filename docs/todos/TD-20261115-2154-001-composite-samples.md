@@ -37,3 +37,9 @@
 - 完整 `pnpm verify` 通过：12 项工具与 34 项 Chrome 测试；SearchField gzip 3,263 bytes，SearchField+Input gzip 3,270 bytes，Input/Button 及 CSS 只出现一次；七种真实应用消费场景、tgz 大小、基线与增量已记录。
 - 修复已复现的取消 reset 失效，补充带修饰键 Enter、重复回车、原生约束、焦点、disabled/loading/readOnly 与外层 form/重置验证。六组代码/UI 与四个离线例子通过，结果见 `docs/plans/PLAN-20261115-015-model-unknown-search-field-OUTCOME.md`。
 - 原条目要求的真实操作系统中文输入法全过程尚未执行；合成 composition/isComposing/229 路径通过不能替代该验收。四件实现与自动化完成，但本条目保留平台验收缺口，不将其误写成现有缺陷；后续具备真实平台操作条件时继续本条目。
+
+## 2026-11-15 23:46（Asia/Shanghai）：补全实现提交依据
+
+- 模型：Codex，基于 GPT-6，完整模型 ID 未提供；状态保持进行中，原因仍为真实平台 IME 验收未完成。
+- SearchField 实现/修复/34 项浏览器验证及阶段 015 结果的实际提交为 `a531ae6110074ac5f1e171d5e444fae8e5286ebc`，补全前次 WORKTREE 记录。Card 提交仍为 `d33c3ba30fe1e577b5454718a435cd6aa4185681`。
+- 原计划 001 的 P0 自动化范围已逐项复核并形成 `docs/plans/PLAN-20261115-001-model-unknown-minimal-components-OUTCOME.md`；这不代表本条目额外要求的真实操作系统 IME 全过程已验收。
