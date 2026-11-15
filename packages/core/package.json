@@ -7,6 +7,11 @@
   "files": ["dist"],
   "sideEffects": ["**/*.css"],
   "exports": {
+    "./icon-button": {
+      "types": "./dist/actions/icon-button/index.d.ts",
+      "import": "./dist/actions/icon-button/index.js"
+    },
+    "./icon-button/style.css": "./dist/actions/icon-button/style.css",
     "./search-field": {
       "types": "./dist/forms/search-field/index.d.ts",
       "import": "./dist/forms/search-field/index.js"

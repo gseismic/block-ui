@@ -1,13 +1,13 @@
 # React 组件体系详细设计：场景、分层、组件契约与主题
 
 - 创建时间：2026-11-15 20:08（Asia/Shanghai）；文档时间统一使用该时区。
-- 更新时间：2026-11-15 23:42（Asia/Shanghai）；同步 SearchField 扩展实现状态，保留完整设计目录。
+- 更新时间：2026-11-16 00:01（Asia/Shanghai）；同步 IconButton 扩展实现状态，保留完整设计目录。
 - 模型：Codex，环境说明基于 GPT-6；具体模型 ID 未知。
-- 分析版本：本文当前修订为 `WORKTREE`，代码基准 `d33c3ba30fe1e577b5454718a435cd6aa4185681`；SearchField 扩展在 WORKTREE，Button/Input/Card 已提交。初次设计时无源码，21:16 双入口设计基于 `d831319c1f48224b5945c25495aa495b21653185`。最终文档更新与代码事实分开；用户 AGENTS.md/GOAL.md 保持原样。
+- 分析版本：本文当前修订为 `WORKTREE`，代码基准 `e19ac5247643cc43dd20bdefebb93cafb356e600`；IconButton 扩展在 WORKTREE，其余四件已提交。初次设计时无源码，21:16 双入口设计基于 `d831319c1f48224b5945c25495aa495b21653185`。最终文档更新与代码事实分开；用户 AGENTS.md/GOAL.md 保持原样。
 - 需求依据：`GOAL.md:2`、`GOAL.md:4`；本次用户要求另起详细设计文件，覆盖所有主要场景、逐组件数据/代码职责/绘制偏好，并同时支持统一主题与实例属性覆盖。
 - 对应计划：[初次详细设计](../plans/PLAN-20261115-002-model-unknown-component-system-design.md)、[本次双入口修订与交接](../plans/PLAN-20261115-003-model-unknown-react-markdown-handoff.md)。
 - 配套设计：[分层与依赖设计](component-dependencies-20261115-overview.md)、[Markdown 声明与读写器协议](markdown-components-20261115-protocol.md)。本文定义普通 React 组件；协议文档定义可选声明适配，两者共享 UI 实现。文件中的路径与接口均为拟实施契约。
-- 状态：整体详细设计；C001 Button、C011 Card、C016 Input、C034 SearchField 已实现并自动化验证，其余 88 项仍是规格。第 9 节保留参考代码，实际源码和结果见第 14–16 节；不能把目录总数当成实现数量。
+- 状态：整体详细设计；C001 Button、C002 IconButton、C011 Card、C016 Input、C034 SearchField 已实现并自动化验证，其余 87 项仍是规格。第 9 节保留参考代码，实际源码和结果见第 14–17 节；不能把目录总数当成实现数量。
 
 ## 1. 设计输入与范围
 
@@ -878,3 +878,9 @@ Button 默认忙碌图形使用覆盖定位保持尺寸；显式 loadingLabel �
 本节为 WORKTREE，基准 `d33c3ba30fe1e577b5454718a435cd6aa4185681`。SearchField 的值、非 form 根与 ref 位于 `packages/core/src/forms/search-field/SearchField.tsx:8`；reset 和清理第 23 行，搜索/原生约束第 46 行，Enter/组合过滤第 58 行。原生属性属于 input，根 className/style/ref 与 inputRef、三个样式部位分开；类型见 `packages/core/src/forms/search-field/types.ts:19`，取舍见 [SearchField 设计](search-field-20261115-api.md)。
 
 组合 CSS 从 `packages/core/src/forms/search-field/style.css:1` 静态引入 Input/Button，默认无需调用者再列子样式。六组独立例子位于 `examples/basic/004-search-field.tsx:48`，每组左代码右 UI、窄屏上下。完整 `pnpm verify` 的 34 项 Chrome 测试通过；SearchField/与 Input 并用/四件组合完整 gzip 为 3,263/3,270/4,062 bytes，基础三件保持不变。真实平台输入法全过程未验证，继续在原 TODO 跟踪，详见[结果](../plans/PLAN-20261115-015-model-unknown-search-field-OUTCOME.md)。
+
+## 17. IconButton 扩展（2026-11-16 00:01）
+
+本次为 WORKTREE，基准 `e19ac5247643cc43dd20bdefebb93cafb356e600`。IconButton 复用 Button、原生属性/ref 与方圆形映射见 `packages/core/src/actions/icon-button/IconButton.tsx:7`；必填 aria-label/icon 及样式类型见 `packages/core/src/actions/icon-button/types.ts:7`，不新增重复 label。样式静态复用、尺寸与粗指针规则在 `packages/core/src/actions/icon-button/style.css:1`；接口取舍见 [IconButton 设计](icon-button-20261115-api.md)。
+
+五组独立例子见 `examples/basic/005-icon-button.tsx:49`，宽屏左代码右 UI、窄屏上下，离线正常。40 项 Chrome 测试通过，IconButton 含 Button 完整 JS+CSS gzip 1,961 bytes，其余单入口体积不变；独立端口验证与具体边界见[结果](../plans/PLAN-20261115-016-model-unknown-icon-button-OUTCOME.md)。

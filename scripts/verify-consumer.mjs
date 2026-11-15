@@ -61,6 +61,7 @@ function exampleIndex(offline=false){
    input:['输入与原生表单','填写报告名称与邮箱，体验输入、校验和提交。'],
    card:['卡片与内容分区','阅读分组内容，比较卡片外观、部位样式和主题。'],
    'search-field':['搜索与表单组合','输入并搜索报告，体验清空、状态与表单嵌入。'],
+   'icon-button':['图标按钮与原生操作','切换收藏，比较图形按钮的形状、尺寸、状态与主题。'],
   }[name];
   if(!information)throw new Error(`示例缺少目录说明：${name}`);
   const [label,description]=information;
@@ -96,6 +97,7 @@ for(const component of graph.components){
 const combined=await build({...common,stdin:{contents:graph.components.map(component=>`export { ${component.name} } from '${component.entry}'; import '${component.css}';`).join('\n'),resolveDir:consumer,loader:'tsx'},outdir:path.join(consumer,'combined'),write:false,minify:true,metafile:true,external:['react','react/*','react-dom','react-dom/*']});
 const combinedInputs=Object.keys(combined.metafile.inputs);
 if(combinedInputs.filter(input=>input.endsWith('/internal/utils/class-names.js')).length!==1)throw new Error('组合消费未共享唯一的 classNames 模块');
+if(combinedInputs.filter(input=>input.endsWith('/actions/button/Button.js')).length!==1)throw new Error('组合消费未共享唯一的 Button 实现');
 for(const component of graph.components){
  const directory=path.relative(path.join(root,'packages/core/src'),component.directory).split(path.sep).join('/');
  if(combinedInputs.filter(input=>input.endsWith(`/dist/${directory}/style.css`)).length!==1)throw new Error(`${component.name} 样式引用不唯一`);
@@ -115,6 +117,7 @@ results.push({scenario:'SearchField+Input',files:sizes(searchPair.outputFiles),g
 const samples={
  Button:'<Button>操作</Button>', Input:'<Input aria-label="输入" />', Card:'<Card title="摘要">内容</Card>',
  SearchField:'<SearchField aria-label="搜索" onSearch={()=>{}} />',
+ IconButton:'<IconButton aria-label="操作" icon={<svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" /></svg>} />',
 };
 function sample(component){
  const element=samples[component.name];

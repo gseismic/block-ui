@@ -3,6 +3,7 @@ import { Button, type ButtonProps } from 'block-ui/button';
 import { Input } from 'block-ui/input';
 import { Card, type CardProps } from 'block-ui/card';
 import { SearchField, type SearchFieldProps } from 'block-ui/search-field';
+import { IconButton, type IconButtonProps } from 'block-ui/icon-button';
 
 export const normal = <Button ref={createRef<HTMLButtonElement>()} type="submit" form="report" aria-label="保存" onClick={event => event.currentTarget.focus()}>保存</Button>;
 export const appearance: ButtonProps = { variant: 'outline', style: { '--bu-button-radius': '14px', color: 'purple' } };
@@ -48,3 +49,16 @@ export const missingSearchChange = <SearchField value="甲" onSearch={() => {}} 
 export const missingSearch = <SearchField />;
 // @ts-expect-error 其他控件的 ref 不能传给布局根。
 export const badSearchRef = <SearchField onSearch={() => {}} ref={createRef<HTMLButtonElement>()} />;
+
+export const iconProps: IconButtonProps = { 'aria-label': '收藏', icon: <svg />, shape: 'circle', style: { '--bu-icon-button-size': '60px', '--bu-button-radius': '14px' } };
+export const iconButton = <IconButton {...iconProps} type="button" ref={createRef<HTMLButtonElement>()} aria-pressed={false} onClick={event => event.currentTarget.focus()} />;
+// @ts-expect-error 无文字按钮必须显式提供可访问名称。
+export const unnamedIconButton = <IconButton icon={<svg />} />;
+// @ts-expect-error 图形插槽必需。
+export const missingIconButtonGraphic = <IconButton aria-label="操作" />;
+// @ts-expect-error 不新增第二套 label 名称接口。
+export const duplicateIconLabel = <IconButton aria-label="操作" label="操作" icon={<svg />} />;
+// @ts-expect-error 图形按钮不接受可见文字 children。
+export const iconText = <IconButton aria-label="操作" icon={<svg />}>文字</IconButton>;
+// @ts-expect-error shape 是有限取值。
+export const badIconShape = <IconButton aria-label="操作" icon={<svg />} shape="round" />;

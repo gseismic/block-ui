@@ -1,5 +1,7 @@
 # block-ui：持续开发的最新交接
 
+最新增量（2026-11-16 00:02，Asia/Shanghai；Codex，基于 GPT-6，完整模型 ID 未提供）：C002 IconButton 已按计划 016 完成五组代码/UI、真实安装/类型/SSR、40 项全量 Chrome 测试（独立 53999 端口，保留被占用的 4173 服务），gzip 1,961 bytes。该实现处 WORKTREE，基准 `e19ac5247643cc43dd20bdefebb93cafb356e600`，本交接随功能提交；实际 commit 用 Git 查询。当前共五件组件、30 组演示，其余 87 项仍是规格。下文四件 W0 数字为上一轮基线；接续从 C003 ButtonGroup 开始，不重复实现 IconButton。计划/结果见[计划索引](plans/INDEX.md)。
+
 - 更新时间：2026-11-15 23:46（Asia/Shanghai）。
 - 模型：Codex，基于 GPT-6；完整模型 ID 未提供，继续使用 model-unknown 文档文件名。
 - 固定实现版本：`a531ae6110074ac5f1e171d5e444fae8e5286ebc`。本次 P0 收口文档为以该提交为基准的 WORKTREE；本交接最终提交用 `git log -1 -- docs/HANDOFF.md` 查询。

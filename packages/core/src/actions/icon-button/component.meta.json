@@ -1,0 +1,10 @@
+{
+  "id": "C002",
+  "name": "IconButton",
+  "layer": 2,
+  "domain": "actions",
+  "entry": "block-ui/icon-button",
+  "css": "block-ui/icon-button/style.css",
+  "dependencies": ["Button"],
+  "budgetGzipBytes": 3072
+}

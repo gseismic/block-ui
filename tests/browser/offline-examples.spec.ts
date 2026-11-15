@@ -2,17 +2,17 @@ import { test, expect } from '@playwright/test';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-for(const name of ['button','input','card','search-field'] as const){
+for(const name of ['button','input','card','search-field','icon-button'] as const){
   test(`${name} HTML 可直接离线打开和交互`,async({page,context})=>{
     const errors:string[]=[],network:string[]=[];
     page.on('pageerror',error=>errors.push(error.message));
     page.on('request',request=>{if(/^https?:/.test(request.url()))network.push(request.url());});
     await context.setOffline(true);
     await page.goto(pathToFileURL(resolve('examples/html/index.html')).href);
-    const label={button:'按钮与局部外观',input:'输入与原生表单',card:'卡片与内容分区','search-field':'搜索与表单组合'}[name];
+    const label={button:'按钮与局部外观',input:'输入与原生表单',card:'卡片与内容分区','search-field':'搜索与表单组合','icon-button':'图标按钮与原生操作'}[name];
     await page.getByRole('link',{name:label}).click();
     expect(page.url()).toBe(pathToFileURL(resolve(`examples/html/${name}.html`)).href);
-    const groups={button:7,input:7,card:5,'search-field':6}[name];
+    const groups={button:7,input:7,card:5,'search-field':6,'icon-button':5}[name];
     await expect(page.locator('.example-comparison')).toHaveCount(groups);
     for (const code of await page.locator('.example-source code').all()) {
       await expect(code).not.toBeEmpty();
@@ -29,11 +29,14 @@ for(const name of ['button','input','card','search-field'] as const){
     }else if(name==='card'){
       await page.getByRole('button',{name:'收藏报告',exact:true}).click();
       await expect(page.getByRole('status')).toHaveText('报告已收藏');
-    }else{
+    }else if(name==='search-field'){
       const input=page.getByRole('searchbox',{name:'搜索报告',exact:true});
       await input.fill('月度');
       await input.press('Enter');
       await expect(page.getByRole('status')).toHaveText('已搜索：月度');
+    }else{
+      await page.getByRole('button',{name:'收藏报告',exact:true}).click();
+      await expect(page.getByRole('status')).toHaveText('报告已收藏');
     }
     await page.getByRole('link',{name:'← 全部组件'}).click();
     expect(page.url()).toBe(pathToFileURL(resolve('examples/html/index.html')).href);

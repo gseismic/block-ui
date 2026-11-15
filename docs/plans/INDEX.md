@@ -29,3 +29,5 @@
 | 2026-11-15 23:31 | [SearchField](PLAN-20261115-015-model-unknown-search-field.md)；[设计](../design/search-field-20261115-api.md) | 进行中 | 实施首个 L3 Input/Button 组合，专项验证事件、表单重置、组合 CSS 与去重 |
 | 2026-11-15 23:44 | [SearchField](PLAN-20261115-015-model-unknown-search-field.md)；[结果](PLAN-20261115-015-model-unknown-search-field-OUTCOME.md) | 已完成 | 修复取消 reset，34 项 Chrome 与 12 项工具通过；六组代码/UI、组合 CSS/去重、七场景测量完整；真实平台 IME 留原 TODO |
 | 2026-11-15 23:46 | [P0 四件套总计划](PLAN-20261115-001-model-unknown-minimal-components.md)；[结果](PLAN-20261115-001-model-unknown-minimal-components-OUTCOME.md) | P0 完成，持续扩展目标未完成 | 逐项核对四件公开交付、34 项浏览器与七场景测量；更新交接，真实平台 IME 继续跟踪 |
+| 2026-11-15 23:53 | [IconButton](PLAN-20261115-016-model-unknown-icon-button.md)；[设计](../design/icon-button-20261115-api.md) | 进行中 | 以必填 aria-label 与 Button 复用实现图形动作，验证形状/触屏/状态及独立示例 |
+| 2026-11-16 00:01 | [IconButton](PLAN-20261115-016-model-unknown-icon-button.md)；[结果](PLAN-20261115-016-model-unknown-icon-button-OUTCOME.md) | 已完成 | 五组代码/UI、40 项浏览器/12 项工具通过，使用独立端口保留原服务；完整 gzip 1,961 bytes |
