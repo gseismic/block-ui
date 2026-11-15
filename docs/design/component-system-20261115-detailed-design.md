@@ -1,13 +1,13 @@
 # React 组件体系详细设计：场景、分层、组件契约与主题
 
 - 创建时间：2026-11-15 20:08（Asia/Shanghai）；文档时间统一使用该时区。
-- 更新时间：2026-11-15 23:24（Asia/Shanghai）；同步 Card 扩展实现状态，保留完整设计目录。
+- 更新时间：2026-11-15 23:42（Asia/Shanghai）；同步 SearchField 扩展实现状态，保留完整设计目录。
 - 模型：Codex，环境说明基于 GPT-6；具体模型 ID 未知。
-- 分析版本：本文当前修订为 `WORKTREE`，代码基准 `776887464203d522b16412c340aa02805fe028a8`；Card 扩展在 WORKTREE，Button/Input 已提交。初次设计时无源码，21:16 双入口设计基于 `d831319c1f48224b5945c25495aa495b21653185`。最终文档更新与代码事实分开；用户 AGENTS.md/GOAL.md 保持原样。
+- 分析版本：本文当前修订为 `WORKTREE`，代码基准 `d33c3ba30fe1e577b5454718a435cd6aa4185681`；SearchField 扩展在 WORKTREE，Button/Input/Card 已提交。初次设计时无源码，21:16 双入口设计基于 `d831319c1f48224b5945c25495aa495b21653185`。最终文档更新与代码事实分开；用户 AGENTS.md/GOAL.md 保持原样。
 - 需求依据：`GOAL.md:2`、`GOAL.md:4`；本次用户要求另起详细设计文件，覆盖所有主要场景、逐组件数据/代码职责/绘制偏好，并同时支持统一主题与实例属性覆盖。
 - 对应计划：[初次详细设计](../plans/PLAN-20261115-002-model-unknown-component-system-design.md)、[本次双入口修订与交接](../plans/PLAN-20261115-003-model-unknown-react-markdown-handoff.md)。
 - 配套设计：[分层与依赖设计](component-dependencies-20261115-overview.md)、[Markdown 声明与读写器协议](markdown-components-20261115-protocol.md)。本文定义普通 React 组件；协议文档定义可选声明适配，两者共享 UI 实现。文件中的路径与接口均为拟实施契约。
-- 状态：整体详细设计；C001 Button、C011 Card、C016 Input 已实现并验证，其余 89 项仍是规格。第 9 节保留参考代码，实际源码和结果见第 14–15 节；不能把目录总数当成实现数量。
+- 状态：整体详细设计；C001 Button、C011 Card、C016 Input、C034 SearchField 已实现并自动化验证，其余 88 项仍是规格。第 9 节保留参考代码，实际源码和结果见第 14–16 节；不能把目录总数当成实现数量。
 
 ## 1. 设计输入与范围
 
@@ -872,3 +872,9 @@ Button 默认忙碌图形使用覆盖定位保持尺寸；显式 loadingLabel �
 本节为 WORKTREE，基准 `776887464203d522b16412c340aa02805fe028a8`。Card 的原生 section/ref、标题与说明关联、空区域和部位实现见 `packages/core/src/content/card/Card.tsx:10`；公开类型见 `packages/core/src/content/card/types.ts:9`，样式见 `packages/core/src/content/card/style.css:2`。标题层级可独立选择，actions/footer 由宿主传内容，无其他视觉依赖。
 
 接口取舍与覆盖语义见 [Card 设计](card-20261115-api.md)。五组独立代码/UI 例子位于 `examples/basic/003-card.tsx:47`，在线/离线均使用相同源码。完整验证含 24 项 Chrome 测试，Card 完整 JS+CSS gzip 为 1,243 bytes，Button/Input 保持 1,727/1,103；此时 SearchField 尚未完成。详见[Card 结果](../plans/PLAN-20261115-014-model-unknown-card-OUTCOME.md)。
+
+## 16. SearchField 扩展（2026-11-15 23:42）
+
+本节为 WORKTREE，基准 `d33c3ba30fe1e577b5454718a435cd6aa4185681`。SearchField 的值、非 form 根与 ref 位于 `packages/core/src/forms/search-field/SearchField.tsx:8`；reset 和清理第 23 行，搜索/原生约束第 46 行，Enter/组合过滤第 58 行。原生属性属于 input，根 className/style/ref 与 inputRef、三个样式部位分开；类型见 `packages/core/src/forms/search-field/types.ts:19`，取舍见 [SearchField 设计](search-field-20261115-api.md)。
+
+组合 CSS 从 `packages/core/src/forms/search-field/style.css:1` 静态引入 Input/Button，默认无需调用者再列子样式。六组独立例子位于 `examples/basic/004-search-field.tsx:48`，每组左代码右 UI、窄屏上下。完整 `pnpm verify` 的 34 项 Chrome 测试通过；SearchField/与 Input 并用/四件组合完整 gzip 为 3,263/3,270/4,062 bytes，基础三件保持不变。真实平台输入法全过程未验证，继续在原 TODO 跟踪，详见[结果](../plans/PLAN-20261115-015-model-unknown-search-field-OUTCOME.md)。

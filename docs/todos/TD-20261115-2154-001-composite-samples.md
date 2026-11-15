@@ -29,3 +29,11 @@
 - 版本：WORKTREE，基准 `776887464203d522b16412c340aa02805fe028a8`；涉及 `packages/core/src/content/card/`、公开 exports、独立 Card 示例及消费/浏览器验证。引入版本在本计划提交后查询，不把基准当实现版本。
 - Card 部分已完成：独立闭包 gzip 1,243 bytes，无 Button/Input；完整 pnpm verify 的 12 项工具与 24 项 Chrome 测试通过，五组代码/UI 对照及离线交互已检查。结果见 `docs/plans/PLAN-20261115-014-model-unknown-card-OUTCOME.md`。
 - SearchField 与专门组合去重、IME 搜索验证尚未实施，本条目保持进行中，不能用 Card 结果代表四件套整体完成。
+
+## 2026-11-15 23:42（Asia/Shanghai）：SearchField 实现及自动化验证完成，保留平台输入法验收
+
+- 模型：Codex，基于 GPT-6，具体模型 ID 未提供；状态维持进行中。
+- Card 实际实现提交：`d33c3ba30fe1e577b5454718a435cd6aa4185681`，补全前次 WORKTREE 的提交依据。SearchField 与验证仍在 WORKTREE，基准为该提交，范围为 `packages/core/src/forms/search-field/`、示例/消费/浏览器及测量脚本。
+- 完整 `pnpm verify` 通过：12 项工具与 34 项 Chrome 测试；SearchField gzip 3,263 bytes，SearchField+Input gzip 3,270 bytes，Input/Button 及 CSS 只出现一次；七种真实应用消费场景、tgz 大小、基线与增量已记录。
+- 修复已复现的取消 reset 失效，补充带修饰键 Enter、重复回车、原生约束、焦点、disabled/loading/readOnly 与外层 form/重置验证。六组代码/UI 与四个离线例子通过，结果见 `docs/plans/PLAN-20261115-015-model-unknown-search-field-OUTCOME.md`。
+- 原条目要求的真实操作系统中文输入法全过程尚未执行；合成 composition/isComposing/229 路径通过不能替代该验收。四件实现与自动化完成，但本条目保留平台验收缺口，不将其误写成现有缺陷；后续具备真实平台操作条件时继续本条目。

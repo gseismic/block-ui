@@ -1,0 +1,10 @@
+{
+  "id": "C034",
+  "name": "SearchField",
+  "layer": 3,
+  "domain": "forms",
+  "entry": "block-ui/search-field",
+  "css": "block-ui/search-field/style.css",
+  "dependencies": ["Input", "Button"],
+  "budgetGzipBytes": 8192
+}

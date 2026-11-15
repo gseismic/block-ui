@@ -1,11 +1,13 @@
 # 组件样板与扩展指南
 
+当前补充：2026-11-15 23:42（Asia/Shanghai）；Codex（基于 GPT-6，模型 ID 未提供）。Card 已在 `d33c3ba30fe1e577b5454718a435cd6aa4185681` 提交，SearchField 扩展处 WORKTREE，基准为该提交；以下保留原创建背景，实际扩展状态以本补充和代码为准。
+
 - 创建时间：2026-11-15 21:50（Asia/Shanghai）。
 - 模型：Codex，基于 GPT-6，具体模型 ID 未知。
 - 代码依据：组件实现为完整提交 `106580f3111d0c891d79183a60e4bc8ec5fb833d`；离线示例脚本更新属本阶段 WORKTREE，基准 `d3efc08f69b233bec4e5c9c4137f11c9b42344e8`。行号针对当前实际文件；后续改代码时同步核对。
 - 目标：其他 Agent 能从两件样板学习接口、目录、样式、依赖、验证和交付，不必重新推演全库架构。
 
-## 1. 从两个样板分别学什么
+## 1. 从已有样板分别学什么
 
 | 样板 | 学习重点 | 对应事实依据 |
 | --- | --- | --- |
@@ -17,7 +19,7 @@
 | 主题 | 仅对显式区域设置 tokens，不要求全局 Provider | [theme.css](packages/core/src/theme/theme.css)，第 2 行 |
 | 纯共享模块 | 跨组件稳定词汇和 classNames，不引入 React/DOM/业务运行时 | [appearance.ts](packages/core/src/internal/types/appearance.ts)、[class-names.ts](packages/core/src/internal/utils/class-names.ts)，各第 2 行 |
 
-当前没有 L1 状态 hook 是有意选择：两件组件直接复用 React/原生 DOM 就能完成工作。新增真实组合交互时再抽取稳定能力，不为填满层级先写万能状态机。
+当前没有共享 L1 状态 hook 是有意选择：基础组件复用原生语义，SearchField 的值、键盘和 reset 逻辑位于自身实现。出现第二个真实共享场景后再抽取稳定能力，不为填满层级先写万能状态机。
 
 ## 2. 目录与发布入口
 
@@ -39,7 +41,7 @@ examples/basic/                         # 公开、独立、少量的真实用�
 
 源码相对 TS import 写 `.js` 扩展，TypeScript NodeNext 输出可直接解析的 ESM；类型用 `import type`。跨组件引用对方 index.js 或 style.css，不读对方实现文件；跨包只走公开导出。禁止从整个库根入口回引造成隐式聚合。
 
-公开路径在 [packages/core/package.json](packages/core/package.json) 第 9 行声明，目前 button/input/theme.css。没有全库根入口，也不把内部工具变成公开 API。types 声明中的相对内部类型引用随 dist 一并交付；消费方不应直接导入私有路径。
+公开路径在 [packages/core/package.json](packages/core/package.json) 第 9 行声明，目前 button/input/card/search-field/theme.css。没有全库根入口，也不把内部工具变成公开 API。types 声明中的相对内部类型引用随 dist 一并交付；消费方不应直接导入私有路径。
 
 构建流程在 [scripts/build.mjs](scripts/build.mjs) 第 10 行：先查架构，清理固定生成目录，调用 tsc，复制 CSS，再确认 exports 目标存在。构建不 bundle React，也不复制元数据、源码测试或示例到发布包。
 
@@ -50,10 +52,10 @@ examples/basic/                         # 公开、独立、少量的真实用�
 3. 在 component.meta.json 声明 ID/name/layer/domain/entry/css/dependencies/budgetGzipBytes；依赖数组只列直接视觉依赖，L0/L1 import 由实际图检查。依赖和预算不凭关闭 prop 假装消失。
 4. 在包 exports 增加 JS/types/CSS 子路径；JS 无副作用，CSS 在 sideEffects 中保留。组合 CSS 静态引用实际子组件 CSS，不能让使用者手工猜依赖。
 5. 增加消费类型与真实行为验证：重点是原生语义、受控边界、键盘、主题/覆盖和资源清理；只有新增真实用例时增加公开例子，颜色枚举放参数文档或测试。
-6. 在独立 consumer 中加入能够满足新组件必要 props 的消费样例。`scripts/verify-consumer.mjs:89` 的应用增量样本目前只为 Button/Input 编写，新增复杂组件时改成该组件的真实最小使用，而不是假设全部组件都有 children。完整闭包测量从元数据自动取入口，见第 65 行。
+6. 在独立 consumer 中加入能够满足新组件必要 props 的消费样例。`scripts/verify-consumer.mjs:115` 的 samples 为每件组件提供真实最小消费；新增组件须补该映射，缺失时失败，不假设全部组件都有 children。完整闭包测量从元数据自动取入口，见第 80 行。
 7. 运行 `pnpm verify`，核对 `.artifacts/consumer-result.json` 中模块/CSS 和体积，再更新设计/结果/交接，按阶段提交。增加目录之外的第 93 个条目时同步设计检查器的目录总数约束，不能只绕过检查。
 
-例如下一步 SearchField 应声明 Input、Button 两条直接边，输入只在一个位置持有，Enter 需处理 composition，根不能嵌套 form；这些是[原 P0 计划](docs/plans/PLAN-20261115-001-model-unknown-minimal-components.md)的后续范围，当前尚未实现。
+SearchField 已声明 Input/Button 两条直接边，单一值源和非 form 根见 `packages/core/src/forms/search-field/SearchField.tsx:8`；reset 监听及待执行任务清理见第 23 行，Enter/composition 过滤见第 58 行。Card 内容区域/命名与部位见 `packages/core/src/content/card/Card.tsx:10`。分别阅读[Card 结果](docs/plans/PLAN-20261115-014-model-unknown-card-OUTCOME.md)与[SearchField 结果](docs/plans/PLAN-20261115-015-model-unknown-search-field-OUTCOME.md)。
 
 ## 4. 主题与外观扩展约定
 
@@ -90,6 +92,6 @@ consumer 在系统临时目录安装真实 tgz，避免仓库 node_modules 掩�
 
 ## 7. HTML 与 TSX 示例同源
 
-用户要求例子可以直接点开。`pnpm examples:build` 从相同 TSX 生成 examples/html/index.html、button.html、input.html；IIFE 和 CSS 内嵌，无跨文件 module/CDN 请求。生成逻辑在 `scripts/verify-consumer.mjs:50`，结果为可忽略的构建产物；维护源文件而不是手改 HTML。pnpm demo 仍提供本地服务，两种方式均已验证。
+用户要求例子可以直接点开。`pnpm examples:build` 从相同 TSX 生成 examples/html/index.html、button.html、input.html、card.html、search-field.html；IIFE 和 CSS 内嵌，无跨文件 module/CDN 请求。生成逻辑在 `scripts/verify-consumer.mjs:50`，结果为可忽略的构建产物；维护源文件而不是手改 HTML。pnpm demo 仍提供本地服务，两种方式均已验证。
 
-新增例子时同步入口命名/索引和服务器白名单，不假设所有组件都能用 children 的同一模板。只为不同使用任务增加例子，避免参数变化导致示例数量膨胀。离线测试在 `tests/browser/offline-examples.spec.ts:5`，目前两件例子以断网 file:// 实际交互通过。
+新增例子时同步入口命名/索引和服务器白名单，不假设所有组件都能用 children 的同一模板。只为不同使用任务增加例子，避免参数变化导致示例数量膨胀。离线测试在 `tests/browser/offline-examples.spec.ts:5`，目前四件例子以断网 file:// 实际交互通过。

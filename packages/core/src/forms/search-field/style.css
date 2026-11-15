@@ -1,0 +1,16 @@
+@import '../input/style.css';
+@import '../../actions/button/style.css';
+
+.bu-search-field {
+  --bu-search-field-gap: initial;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bu-search-field-gap, 8px);
+  max-width: 100%;
+  min-width: 0;
+}
+.bu-search-field[data-full-width] { display: flex; width: 100%; }
+.bu-search-field__input { flex: 1 1 8rem; min-width: 0; }
+.bu-search-field__submit, .bu-search-field__clear { flex: 0 1 auto; max-width: 100%; }

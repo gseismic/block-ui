@@ -2,6 +2,7 @@ import { createRef } from 'react';
 import { Button, type ButtonProps } from 'block-ui/button';
 import { Input } from 'block-ui/input';
 import { Card, type CardProps } from 'block-ui/card';
+import { SearchField, type SearchFieldProps } from 'block-ui/search-field';
 
 export const normal = <Button ref={createRef<HTMLButtonElement>()} type="submit" form="report" aria-label="保存" onClick={event => event.currentTarget.focus()}>保存</Button>;
 export const appearance: ButtonProps = { variant: 'outline', style: { '--bu-button-radius': '14px', color: 'purple' } };
@@ -35,3 +36,15 @@ export const unknownPart = <Card partStyles={{ title: { color: 'red' } }} />;
 export const wrongHeading = <Card headingLevel={7} />;
 // @ts-expect-error 内部内容不能与原生 HTML 注入混用。
 export const cardHtml = <Card dangerouslySetInnerHTML={{ __html: '内容' }} />;
+
+export const searchProps: SearchFieldProps = { onSearch: query => query.trim(), value: '甲', onValueChange: query => query.trim(), partStyles: { input: { '--bu-input-border': 'purple' } } };
+export const search = <SearchField {...searchProps} id="search" name="query" size={10} ref={createRef<HTMLDivElement>()} inputRef={createRef<HTMLInputElement>()} />;
+export const readOnlySearch = <SearchField value="只读" readOnly onSearch={() => {}} />;
+// @ts-expect-error 组合值必须来自同一种模式。
+export const duplicateSearch = <SearchField value="甲" defaultValue="乙" onValueChange={() => {}} onSearch={() => {}} />;
+// @ts-expect-error 可编辑受控值需要 onValueChange。
+export const missingSearchChange = <SearchField value="甲" onSearch={() => {}} />;
+// @ts-expect-error 搜索意图是必要的公开接口。
+export const missingSearch = <SearchField />;
+// @ts-expect-error 其他控件的 ref 不能传给布局根。
+export const badSearchRef = <SearchField onSearch={() => {}} ref={createRef<HTMLButtonElement>()} />;

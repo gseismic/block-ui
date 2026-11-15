@@ -60,6 +60,7 @@ function exampleIndex(offline=false){
    button:['按钮与局部外观','点击按钮刷新报告，查看操作反馈和局部外观。'],
    input:['输入与原生表单','填写报告名称与邮箱，体验输入、校验和提交。'],
    card:['卡片与内容分区','阅读分组内容，比较卡片外观、部位样式和主题。'],
+   'search-field':['搜索与表单组合','输入并搜索报告，体验清空、状态与表单嵌入。'],
   }[name];
   if(!information)throw new Error(`示例缺少目录说明：${name}`);
   const [label,description]=information;
@@ -100,13 +101,35 @@ for(const component of graph.components){
  if(combinedInputs.filter(input=>input.endsWith(`/dist/${directory}/style.css`)).length!==1)throw new Error(`${component.name} 样式引用不唯一`);
 }
 results.push({combined:graph.components.map(component=>component.name),gzipBytes:combined.outputFiles.reduce((sum,file)=>sum+gzipSync(file.contents,{level:9}).length,0),inputs:combinedInputs});
+// 首个跨层组合与 Input 并用，单独确认共享实现和样式。
+const searchPair=await build({...common,stdin:{contents:`export {SearchField} from 'block-ui/search-field'; export {Input} from 'block-ui/input'; import 'block-ui/search-field/style.css'; import 'block-ui/input/style.css';`,loader:'tsx',resolveDir:consumer},outdir:path.join(consumer,'search-pair'),write:false,minify:true,metafile:true,external:['react','react/*','react-dom','react-dom/*']});
+const pairInputs=Object.keys(searchPair.metafile.inputs);
+for(const suffix of ['/forms/input/Input.js','/forms/input/style.css','/actions/button/Button.js','/actions/button/style.css','/internal/utils/class-names.js']){
+ if(pairInputs.filter(input=>input.endsWith(suffix)).length!==1)throw new Error(`SearchField+Input 未唯一复用 ${suffix}`);
+}
+function sizes(outputFiles){
+ return outputFiles.map(file=>({kind:path.extname(file.path),minifiedBytes:file.contents.length,gzipBytes:gzipSync(file.contents,{level:9}).length}));
+}
+results.push({scenario:'SearchField+Input',files:sizes(searchPair.outputFiles),gzipBytes:searchPair.outputFiles.reduce((sum,file)=>sum+gzipSync(file.contents,{level:9}).length,0),inputs:pairInputs});
 // 实际应用的 React 基线与库增量另列，不能替代上面的完整闭包门槛。
+const samples={
+ Button:'<Button>操作</Button>', Input:'<Input aria-label="输入" />', Card:'<Card title="摘要">内容</Card>',
+ SearchField:'<SearchField aria-label="搜索" onSearch={()=>{}} />',
+};
+function sample(component){
+ const element=samples[component.name];
+ if(!element)throw new Error(`缺少实际应用消费样例 ${component.name}`);
+ return element;
+}
+const allImports=graph.components.map(component=>`import {${component.name}} from '${component.entry}'; import '${component.css}';`).join('\n');
 for(const [name,imports,element] of [
   ['baseline','',`<button>操作</button>`],
-  ...graph.components.map(component=>[component.name,`import {${component.name}} from '${component.entry}'; import '${component.css}';`,component.name==='Input'?'<Input aria-label="输入" />':`<${component.name}>操作</${component.name}>`]),
+  ...graph.components.map(component=>[component.name,`import {${component.name}} from '${component.entry}'; import '${component.css}';`,sample(component)]),
+  ['SearchField+Input',`import {SearchField} from 'block-ui/search-field'; import {Input} from 'block-ui/input'; import 'block-ui/search-field/style.css'; import 'block-ui/input/style.css';`,`<>${samples.SearchField}${samples.Input}</>`],
+  ['all',allImports,`<>${graph.components.map(sample).join('')}</>`],
 ]){
  const result=await build({...common,stdin:{contents:`import React from 'react';import {createRoot} from 'react-dom/client';${imports}createRoot(document.getElementById('root')).render(${element});`,loader:'tsx',resolveDir:consumer},outdir:path.join(consumer,'app-measure'),write:false,minify:true});
- results.push({application:name,gzipBytes:result.outputFiles.reduce((n,file)=>n+gzipSync(file.contents,{level:9}).length,0)});
+ results.push({application:name,files:sizes(result.outputFiles),gzipBytes:result.outputFiles.reduce((n,file)=>n+gzipSync(file.contents,{level:9}).length,0)});
 }
 const baseline=results.find(result=>result.application==='baseline').gzipBytes;
 for(const result of results.filter(result=>result.application))result.incrementGzipBytes=result.gzipBytes-baseline;

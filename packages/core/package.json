@@ -7,6 +7,11 @@
   "files": ["dist"],
   "sideEffects": ["**/*.css"],
   "exports": {
+    "./search-field": {
+      "types": "./dist/forms/search-field/index.d.ts",
+      "import": "./dist/forms/search-field/index.js"
+    },
+    "./search-field/style.css": "./dist/forms/search-field/style.css",
     "./card": {
       "types": "./dist/content/card/index.d.ts",
       "import": "./dist/content/card/index.js"
