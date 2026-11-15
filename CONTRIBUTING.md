@@ -1,6 +1,6 @@
 # 组件样板与扩展指南
 
-最新补充：2026-11-16 05:49（Asia/Shanghai）；Codex（基于GPT-6，完整模型ID未提供）。当前v0.0.17，Tag为WORKTREE，基准 `ccaf7814d4786e9427622daa703a44738ff4ca11`。能力回调边界、真实内容命名、同级按钮与取消/冒泡见 `packages/core/src/content/tag/Tag.tsx:6`、`:11`、`:14`、`:21`、`:25`；类型见 `packages/core/src/content/tag/types.ts:16`。四组例子与131浏览器/15工具/29 SSR验收见[结果](docs/plans/PLAN-20261116-012-model-unknown-tag-OUTCOME.md)。不从React key取itemKey，不把按钮嵌套；功能版本继续+1。
+最新补充：2026-11-16 06:26（Asia/Shanghai）；Codex（基于GPT-6，完整模型ID未提供）。当前v0.0.18，Textarea为WORKTREE，基准 `84e41e9a88f60bc2b6ac10134d81caecf8da9118`。原生值与尺寸所有权见 `packages/core/src/forms/textarea/Textarea.tsx:9`、`:16`、`:23`；私有测量、宽度/字体和reset/cleanup见 `packages/core/src/forms/textarea/use-textarea-autosize.ts:22`、`:43`、`:50`、`:56`。四组例子/142浏览器/15工具/31 SSR验收见[结果](docs/plans/PLAN-20261116-013-model-unknown-textarea-OUTCOME.md)。没有强行抽共享L1；功能版本继续+1。
 
 当前补充：2026-11-15 23:42（Asia/Shanghai）；Codex（基于 GPT-6，模型 ID 未提供）。Card 已在 `d33c3ba30fe1e577b5454718a435cd6aa4185681` 提交，SearchField 扩展处 WORKTREE，基准为该提交；以下保留原创建背景，实际扩展状态以本补充和代码为准。
 
@@ -49,7 +49,7 @@ examples/basic/                         # 公开、独立、少量的真实用�
 
 源码相对 TS import 写 `.js` 扩展，TypeScript NodeNext 输出可直接解析的 ESM；类型用 `import type`。跨组件引用对方 index.js 或 style.css，不读对方实现文件；跨包只走公开导出。禁止从整个库根入口回引造成隐式聚合。
 
-公开路径在 [packages/core/package.json](packages/core/package.json) 第 9 行声明，目前 button/input/card/search-field/icon-button/button-group/link/icon/text/heading/stack/grid/divider/image/avatar/badge/tag/theme.css。没有全库根入口，也不把内部工具变成公开 API。types 声明中的相对内部类型引用随 dist 一并交付；消费方不应直接导入私有路径。
+公开路径在 [packages/core/package.json](packages/core/package.json) 第 9 行声明，目前 button/input/card/search-field/icon-button/button-group/link/icon/text/heading/stack/grid/divider/image/avatar/badge/tag/textarea/theme.css。没有全库根入口，也不把内部工具变成公开 API。types 声明中的相对内部类型引用随 dist 一并交付；消费方不应直接导入私有路径。
 
 构建流程在 [scripts/build.mjs](scripts/build.mjs) 第 10 行：先查架构，清理固定生成目录，调用 tsc，复制 CSS，再确认 exports 目标存在。构建不 bundle React，也不复制元数据、源码测试或示例到发布包。
 

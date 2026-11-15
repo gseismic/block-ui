@@ -10,7 +10,7 @@ for (const route of ['/', '/index.html']) {
     await expect(page).toHaveTitle('block-ui 使用例子');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('block-ui 使用例子');
     const examples = page.getByRole('navigation', { name: '使用例子' });
-    await expect(examples.getByRole('link')).toHaveCount(17);
+    await expect(examples.getByRole('link')).toHaveCount(18);
     await expect(page.getByRole('button')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
@@ -88,6 +88,11 @@ for (const route of ['/', '/index.html']) {
     await examples.getByRole('link', { name: '标签选择与移除' }).click();
     await page.getByRole('button', { name: '移除 北京', exact: true }).click();
     await expect(page.getByRole('status')).toHaveText('已移除：北京');
+    await page.goBack();
+    await examples.getByRole('link', { name: '多行输入与自动高度' }).click();
+    await page.getByRole('textbox', { name: '报告说明', exact: true }).fill('首页核验\n说明');
+    await page.getByRole('button', { name: '保存说明', exact: true }).click();
+    await expect(page.getByRole('status')).toHaveText('已保存：2行说明');
     expect(errors).toEqual([]);
   });
 }

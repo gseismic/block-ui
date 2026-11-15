@@ -55,3 +55,5 @@
 | 2026-11-16 05:20 | [Badge/v0.0.16](PLAN-20261116-011-model-unknown-badge.md)；[结果](PLAN-20261116-011-model-unknown-badge-OUTCOME.md)；[设计](../design/badge-20261116-api.md) | 已完成并验证 | 四组代码/UI；122浏览器/15工具/25 SSR和包版本通过，gzip1,376 bytes |
 | 2026-11-16 05:30 | [Tag/v0.0.17](PLAN-20261116-012-model-unknown-tag.md)；[设计](../design/tag-20261116-api.md) | 实施中 | 静态/受控选择/移除同级按钮，版本+1 |
 | 2026-11-16 05:49 | [Tag/v0.0.17](PLAN-20261116-012-model-unknown-tag.md)；[结果](PLAN-20261116-012-model-unknown-tag-OUTCOME.md)；[设计](../design/tag-20261116-api.md) | 已完成并验证 | 四组例子与真实删除焦点；131浏览器/15工具/29 SSR通过，gzip1,873 bytes |
+| 2026-11-16 06:11 | [Textarea/v0.0.18](PLAN-20261116-013-model-unknown-textarea.md)；[设计](../design/textarea-20261116-api.md) | 实施中 | 原生多行输入与可选自动高度，版本+1 |
+| 2026-11-16 06:26 | [Textarea/v0.0.18](PLAN-20261116-013-model-unknown-textarea.md)；[结果](PLAN-20261116-013-model-unknown-textarea-OUTCOME.md)；[设计](../design/textarea-20261116-api.md) | 已完成并验证 | 四组原生表单/草稿/自动高度；142浏览器/15工具/31 SSR通过，gzip2,547 bytes |

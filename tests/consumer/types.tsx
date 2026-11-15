@@ -258,3 +258,22 @@ export const duplicateTagDisabled = <Tag aria-disabled>已发布</Tag>;
 export const focusableTagRoot = <Tag tabIndex={0}>已发布</Tag>;
 // @ts-expect-error 框架ref不能是SVG。
 export const svgTagRef = <Tag ref={createRef<SVGSVGElement>()}>已发布</Tag>;
+import { Textarea, type TextareaProps } from 'block-ui/textarea';
+export const textareaProps: TextareaProps = { defaultValue: '报告\n说明', autosize: true, minRows: 2, maxRows: 8, resize: 'none', style: { '--bu-textarea-radius': '4px' } };
+export const textarea = <Textarea {...textareaProps} ref={createRef<HTMLTextAreaElement>()} onChange={event => event.currentTarget.setSelectionRange(0, 1)} />;
+export const readOnlyTextarea = <Textarea value="归档" readOnly />;
+export const disabledTextarea = <Textarea value="锁定" disabled />;
+// @ts-expect-error 受控可编辑值必须提供onChange。
+export const missingTextareaChange = <Textarea value="报告" />;
+// @ts-expect-error value与defaultValue互斥。
+export const duplicateTextareaValue = <Textarea value="报告" defaultValue="说明" onChange={() => {}} />;
+// @ts-expect-error 原生textarea使用字符串值。
+export const numericTextarea = <Textarea defaultValue={0} />;
+// @ts-expect-error 无水平单向resize选项。
+export const horizontalTextarea = <Textarea resize="horizontal" />;
+// @ts-expect-error 原生ref指向textarea。
+export const wrongTextareaRef = <Textarea ref={createRef<SVGSVGElement>()} />;
+// @ts-expect-error 内容只能通过value/defaultValue传入。
+export const childrenTextarea = <Textarea>内容</Textarea>;
+// @ts-expect-error 不接收原始HTML。
+export const htmlTextarea = <Textarea dangerouslySetInnerHTML={{ __html: '内容' }} />;

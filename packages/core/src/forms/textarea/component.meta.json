@@ -1,0 +1,10 @@
+{
+  "id": "C017",
+  "name": "Textarea",
+  "layer": 2,
+  "domain": "forms",
+  "entry": "block-ui/textarea",
+  "css": "block-ui/textarea/style.css",
+  "dependencies": [],
+  "budgetGzipBytes": 3072
+}

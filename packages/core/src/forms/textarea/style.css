@@ -1,0 +1,70 @@
+/* 主题继承；实例覆盖在每个根上重新开始，避免同名变量从父区域泄漏。 */
+.bu-textarea {
+  --bu-textarea-fg: initial; --bu-textarea-bg: initial; --bu-textarea-border: initial;
+  --bu-textarea-radius: initial; --bu-textarea-shadow: initial;
+  --bu-textarea-hover-fg: initial; --bu-textarea-hover-bg: initial; --bu-textarea-hover-border: initial;
+  --bu-textarea-hover-radius: initial; --bu-textarea-hover-shadow: initial;
+  --bu-textarea-active-fg: initial; --bu-textarea-active-bg: initial; --bu-textarea-active-border: initial;
+  --bu-textarea-active-radius: initial; --bu-textarea-active-shadow: initial;
+  --bu-textarea-disabled-fg: initial; --bu-textarea-disabled-bg: initial; --bu-textarea-disabled-border: initial;
+  --bu-textarea-disabled-radius: initial; --bu-textarea-disabled-shadow: initial; --bu-textarea-focus: initial;
+  --_fg: var(--bu-text, #0f172a);
+  --_bg: var(--bu-surface, #ffffff);
+  --_border: var(--bu-border, #94a3b8);
+  --_radius: var(--bu-radius-md, 8px);
+  --_height: var(--bu-control-height, 40px);
+  --_padding-block: initial;
+  --_focus: var(--bu-focus, #2563eb);
+  box-sizing: border-box;
+  appearance: none;
+  min-width: 0;
+  min-height: var(--_height);
+  padding: var(--_padding-block, 8px) var(--bu-control-padding, 16px);
+  max-width: 100%;
+  overflow: auto;
+  resize: vertical;
+  font: inherit;
+  line-height: 1.5;
+  color: var(--bu-textarea-fg, var(--_fg));
+  background: var(--bu-textarea-bg, var(--_bg));
+  border: 1px solid var(--bu-textarea-border, var(--_border));
+  border-radius: var(--bu-textarea-radius, var(--_radius));
+  box-shadow: var(--bu-textarea-shadow, none);
+}
+.bu-textarea[data-full-width] { width: 100%; }
+.bu-textarea[data-variant="filled"] { --_bg: var(--bu-filled, #f1f5f9); --_border: transparent; }
+.bu-textarea[data-variant="unstyled"] { --_bg: transparent; --_border: transparent; }
+.bu-textarea[data-control-size="sm"] { --_height: 32px; --_padding-block: 4px; }
+.bu-textarea[data-control-size="md"] { --_height: 40px; --_padding-block: 8px; }
+.bu-textarea[data-control-size="lg"] { --_height: 48px; --_padding-block: 12px; }
+.bu-textarea[data-invalid] { --_border: var(--bu-danger-text, #b91c1c); --_focus: var(--bu-danger-text, #b91c1c); }
+.bu-textarea::placeholder { color: var(--bu-muted, #475569); opacity: 1; }
+.bu-textarea:hover:not(:disabled) {
+  color: var(--bu-textarea-hover-fg, var(--bu-textarea-fg, var(--_fg)));
+  background: var(--bu-textarea-hover-bg, var(--bu-textarea-bg, var(--_bg)));
+  border-color: var(--bu-textarea-hover-border, var(--bu-textarea-border, var(--_border)));
+  border-radius: var(--bu-textarea-hover-radius, var(--bu-textarea-radius, var(--_radius)));
+  box-shadow: var(--bu-textarea-hover-shadow, var(--bu-textarea-shadow, none));
+}
+.bu-textarea:active:not(:disabled) {
+  color: var(--bu-textarea-active-fg, var(--bu-textarea-fg, var(--_fg)));
+  background: var(--bu-textarea-active-bg, var(--bu-textarea-bg, var(--_bg)));
+  border-color: var(--bu-textarea-active-border, var(--bu-textarea-border, var(--_border)));
+  border-radius: var(--bu-textarea-active-radius, var(--bu-textarea-radius, var(--_radius)));
+  box-shadow: var(--bu-textarea-active-shadow, var(--bu-textarea-shadow, none));
+}
+.bu-textarea:disabled {
+  color: var(--bu-textarea-disabled-fg, var(--bu-disabled-fg, #64748b));
+  background: var(--bu-textarea-disabled-bg, var(--bu-disabled-bg, #e2e8f0));
+  border-color: var(--bu-textarea-disabled-border, transparent);
+  border-radius: var(--bu-textarea-disabled-radius, var(--bu-textarea-radius, var(--_radius)));
+  box-shadow: var(--bu-textarea-disabled-shadow, none);
+  cursor: not-allowed;
+  opacity: 1;
+}
+.bu-textarea:focus-visible { outline: 2px solid var(--bu-textarea-focus, var(--_focus)); outline-offset: 2px; }
+@media (pointer: coarse) { .bu-textarea { min-height: max(44px, var(--_height)); } }
+
+.bu-textarea[data-resize="none"] { resize: none; }
+.bu-textarea[data-resize="both"] { resize: both; }
+.bu-textarea[data-autosize] { resize: none; }
