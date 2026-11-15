@@ -3,6 +3,7 @@ import { Link, type LinkProps } from 'block-ui/link';
 import { Icon, type IconProps } from 'block-ui/icon';
 import { Text, type TextProps } from 'block-ui/text';
 import { Heading, type HeadingProps } from 'block-ui/heading';
+import { Stack, type StackProps, type ResponsiveValue } from 'block-ui/stack';
 import { Button, type ButtonProps } from 'block-ui/button';
 import { Input } from 'block-ui/input';
 import { Card, type CardProps } from 'block-ui/card';
@@ -131,3 +132,15 @@ export const invalidHeadingLevel = <Heading level={7}>标题</Heading>;
 export const invalidHeadingScale = <Heading level={2} scale="h1">标题</Heading>;
 // @ts-expect-error 不提供重复的 as 语义入口。
 export const headingAs = <Heading level={2} as="h1">标题</Heading>;
+
+export const stackGap: ResponsiveValue<number> = { base: 0, md: 16 } as const;
+export const stackProps: StackProps = { as: 'nav', direction: { md: 'row' }, gap: stackGap, align: { base: 'stretch', lg: 'center' }, wrap: { base: false, sm: true }, style: { gap: '1rem' } };
+export const stack = <Stack {...stackProps} ref={createRef<HTMLElement>()} aria-label="报告导航"><a href="#report">报告</a></Stack>;
+// @ts-expect-error 响应式值只使用承诺的命名断点。
+export const unknownStackBreakpoint = <Stack direction={{ xl: 'row' }} />;
+// @ts-expect-error gap 的CSS单位通过标准style设置。
+export const stringStackGap = <Stack gap="1rem" />;
+// @ts-expect-error 不提供视觉逆序来改变DOM阅读顺序。
+export const reversedStack = <Stack direction="row-reverse" />;
+// @ts-expect-error as 仅支持有限非交互原生布局语义。
+export const buttonStack = <Stack as="button" />;

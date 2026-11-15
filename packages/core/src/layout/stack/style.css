@@ -1,0 +1,63 @@
+/* 私有断点变量在每个根重置，语义间距继续继承。 */
+.bu-stack {
+  --_bu-stack-direction-base: initial;
+  --_bu-stack-direction-sm: initial;
+  --_bu-stack-direction-md: initial;
+  --_bu-stack-direction-lg: initial;
+  --_bu-stack-gap-base: initial;
+  --_bu-stack-gap-sm: initial;
+  --_bu-stack-gap-md: initial;
+  --_bu-stack-gap-lg: initial;
+  --_bu-stack-align-base: initial;
+  --_bu-stack-align-sm: initial;
+  --_bu-stack-align-md: initial;
+  --_bu-stack-align-lg: initial;
+  --_bu-stack-justify-base: initial;
+  --_bu-stack-justify-sm: initial;
+  --_bu-stack-justify-md: initial;
+  --_bu-stack-justify-lg: initial;
+  --_bu-stack-wrap-base: initial;
+  --_bu-stack-wrap-sm: initial;
+  --_bu-stack-wrap-md: initial;
+  --_bu-stack-wrap-lg: initial;
+  box-sizing: border-box;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  overflow-wrap: anywhere;
+  flex-direction: var(--_bu-stack-direction-base, column);
+  gap: var(--_bu-stack-gap-base, var(--bu-space-4, 16px));
+  align-items: var(--_bu-stack-align-base, stretch);
+  justify-content: var(--_bu-stack-justify-base, flex-start);
+  flex-wrap: var(--_bu-stack-wrap-base, nowrap);
+}
+/* 零specificity不覆盖控件自己的最小命中尺寸。 */
+:where(.bu-stack > :not(button, input, select, textarea)) { min-width: 0; }
+:where(.bu-stack > button) { flex-shrink: 0; }
+@media (min-width: 640px) {
+.bu-stack {
+  flex-direction: var(--_bu-stack-direction-sm, var(--_bu-stack-direction-base, column));
+  gap: var(--_bu-stack-gap-sm, var(--_bu-stack-gap-base, var(--bu-space-4, 16px)));
+  align-items: var(--_bu-stack-align-sm, var(--_bu-stack-align-base, stretch));
+  justify-content: var(--_bu-stack-justify-sm, var(--_bu-stack-justify-base, flex-start));
+  flex-wrap: var(--_bu-stack-wrap-sm, var(--_bu-stack-wrap-base, nowrap));
+}
+}
+@media (min-width: 768px) {
+.bu-stack {
+  flex-direction: var(--_bu-stack-direction-md, var(--_bu-stack-direction-sm, var(--_bu-stack-direction-base, column)));
+  gap: var(--_bu-stack-gap-md, var(--_bu-stack-gap-sm, var(--_bu-stack-gap-base, var(--bu-space-4, 16px))));
+  align-items: var(--_bu-stack-align-md, var(--_bu-stack-align-sm, var(--_bu-stack-align-base, stretch)));
+  justify-content: var(--_bu-stack-justify-md, var(--_bu-stack-justify-sm, var(--_bu-stack-justify-base, flex-start)));
+  flex-wrap: var(--_bu-stack-wrap-md, var(--_bu-stack-wrap-sm, var(--_bu-stack-wrap-base, nowrap)));
+}
+}
+@media (min-width: 1024px) {
+.bu-stack {
+  flex-direction: var(--_bu-stack-direction-lg, var(--_bu-stack-direction-md, var(--_bu-stack-direction-sm, var(--_bu-stack-direction-base, column))));
+  gap: var(--_bu-stack-gap-lg, var(--_bu-stack-gap-md, var(--_bu-stack-gap-sm, var(--_bu-stack-gap-base, var(--bu-space-4, 16px)))));
+  align-items: var(--_bu-stack-align-lg, var(--_bu-stack-align-md, var(--_bu-stack-align-sm, var(--_bu-stack-align-base, stretch))));
+  justify-content: var(--_bu-stack-justify-lg, var(--_bu-stack-justify-md, var(--_bu-stack-justify-sm, var(--_bu-stack-justify-base, flex-start))));
+  flex-wrap: var(--_bu-stack-wrap-lg, var(--_bu-stack-wrap-md, var(--_bu-stack-wrap-sm, var(--_bu-stack-wrap-base, nowrap))));
+}
+}

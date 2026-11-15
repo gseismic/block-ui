@@ -41,3 +41,5 @@
 | 2026-11-16 02:22 | [Text](PLAN-20261116-004-model-unknown-text.md)；[结果](PLAN-20261116-004-model-unknown-text-OUTCOME.md) | 已完成，继续核心工作 | 字阶/密度对齐既有设计；68项浏览器/12项工具和真实消费通过，五组例子，完整gzip 741 bytes |
 | 2026-11-16 02:35 | [Heading](PLAN-20261116-005-model-unknown-heading.md)；[设计](../design/heading-20261116-api.md) | 进行中 | 原生标题层级与视觉分离，验证无效输入、截断和四组独立示例 |
 | 2026-11-16 02:45 | [Heading](PLAN-20261116-005-model-unknown-heading.md)；[结果](PLAN-20261116-005-model-unknown-heading-OUTCOME.md) | 已完成，继续核心工作 | 原生层级与字号独立；74项浏览器/12项工具/9种SSR输入断言通过，四组例子，完整gzip701 bytes |
+| 2026-11-16 02:51 | [Stack](PLAN-20261116-006-model-unknown-stack.md)；[设计](../design/stack-20261116-api.md) | 进行中 | 静态CSS响应式布局，验证断点继承、嵌套、原生顺序与子控件约束 |
+| 2026-11-16 03:15 | [Stack](PLAN-20261116-006-model-unknown-stack.md)；[结果](PLAN-20261116-006-model-unknown-stack-OUTCOME.md) | 已完成，继续核心工作 | 修复子按钮收缩；82项浏览器/15项工具和真实消费通过，五组例子，完整gzip1,111 bytes |

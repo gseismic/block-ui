@@ -10,6 +10,7 @@ import 'block-ui/link/style.css';
 import 'block-ui/icon/style.css';
 import 'block-ui/text/style.css';
 import 'block-ui/heading/style.css';
+import 'block-ui/stack/style.css';
 import 'block-ui/theme.css';
 
 hydrateRoot(document.getElementById('root')!, <Fixture />, {

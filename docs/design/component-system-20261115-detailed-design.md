@@ -1,13 +1,13 @@
 # React 组件体系详细设计：场景、分层、组件契约与主题
 
 - 创建时间：2026-11-15 20:08（Asia/Shanghai）；文档时间统一使用该时区。
-- 更新时间：2026-11-16 02:45（Asia/Shanghai）；同步 Heading 实现，保留完整设计目录。
+- 更新时间：2026-11-16 03:15（Asia/Shanghai）；同步 Stack 实现，保留完整设计目录。
 - 模型：Codex，环境说明基于 GPT-6；具体模型 ID 未知。
-- 分析版本：本文当前修订为 `WORKTREE`，代码基准 `1475d96bfbc97ff00ec6593d79ea5e029593eff3`；Heading 在 WORKTREE，其余实现已提交。初次设计时无源码，21:16 双入口设计基于 `d831319c1f48224b5945c25495aa495b21653185`。最终文档更新与代码事实分开；用户 AGENTS.md/GOAL.md 保持原样。
+- 分析版本：本文当前修订为 `WORKTREE`，代码基准 `ee18c0a8debd5b8b7fb1169ac5ae460be0b2b069`；Stack及L0响应式支持在 WORKTREE，其余实现已提交。初次设计时无源码，21:16 双入口设计基于 `d831319c1f48224b5945c25495aa495b21653185`。最终文档更新与代码事实分开；用户 AGENTS.md/GOAL.md 保持原样。
 - 需求依据：`GOAL.md:2`、`GOAL.md:4`；本次用户要求另起详细设计文件，覆盖所有主要场景、逐组件数据/代码职责/绘制偏好，并同时支持统一主题与实例属性覆盖。
 - 对应计划：[初次详细设计](../plans/PLAN-20261115-002-model-unknown-component-system-design.md)、[本次双入口修订与交接](../plans/PLAN-20261115-003-model-unknown-react-markdown-handoff.md)。
 - 配套设计：[分层与依赖设计](component-dependencies-20261115-overview.md)、[Markdown 声明与读写器协议](markdown-components-20261115-protocol.md)。本文定义普通 React 组件；协议文档定义可选声明适配，两者共享 UI 实现。文件中的路径与接口均为拟实施契约。
-- 状态：整体详细设计；C001 Button、C002 IconButton、C003 ButtonGroup、C004 Link、C005 Icon、C006 Text、C007 Heading、C011 Card、C016 Input、C034 SearchField 已实现并自动化验证，其余 82 项仍是规格。第 9 节保留参考代码，实际源码和结果见第 14–22 节；不能把目录总数当成实现数量。
+- 状态：整体详细设计；C001 Button、C002 IconButton、C003 ButtonGroup、C004 Link、C005 Icon、C006 Text、C007 Heading、C008 Stack、C011 Card、C016 Input、C034 SearchField 已实现并自动化验证，其余 81 项仍是规格。第 9 节保留参考代码，实际源码和结果见第 14–23 节；不能把目录总数当成实现数量。
 
 ## 1. 设计输入与范围
 
@@ -914,3 +914,9 @@ Button 默认忙碌图形使用覆盖定位保持尺寸；显式 loadingLabel �
 本次 WORKTREE 基准 `1475d96bfbc97ff00ec6593d79ea5e029593eff3`。h1–h6 与字号独立、原生ref和无效层级拒绝见 `packages/core/src/typography/heading/Heading.tsx:5`、`:8`，类型见 `packages/core/src/typography/heading/types.ts:6`，主题/字重/逻辑对齐/截断见 `packages/core/src/typography/heading/style.css:1`。接口取舍见 [Heading 设计](heading-20261116-api.md)。
 
 四组例子位于 `examples/basic/010-heading.tsx:50`，六级语义/样式/展开和宽窄屏验证见 `tests/browser/heading.spec.ts:9`、`:75`。完整检查集合通过74项浏览器、12项工具和 `tests/consumer/server.tsx:6` 的九种非法层级SSR单元；Heading完整gzip701 bytes，十件组合6,474 bytes，其余单入口不变。详细验证与边界见[结果](../plans/PLAN-20261116-005-model-unknown-heading-OUTCOME.md)。
+
+## 23. Stack 扩展（2026-11-16 03:15）
+
+本次WORKTREE基准 `ee18c0a8debd5b8b7fb1169ac5ae460be0b2b069`。原生语义与五项响应式参数见 `packages/core/src/layout/stack/Stack.tsx:16`，类型见 `packages/core/src/layout/stack/types.ts:9`；纯编码器在 `packages/core/src/internal/utils/responsive-variables.ts:4`。媒体查询与实例隔离见 `packages/core/src/layout/stack/style.css:1`，子项收缩/按钮自然宽度在第35/36行；不读取窗口或重建children。断点/非法值/样式边界见 [Stack设计](stack-20261116-api.md)。
+
+五组例子在 `examples/basic/011-stack.tsx:53`，逐断点与控件/原生语义验证见 `tests/browser/stack.spec.ts:9`、`:34`、`:79`、`:90`，五组宽窄屏见第111行。完整检查集合通过82项浏览器和15项工具；Stack完整gzip1,111 bytes，十一件组合7,242 bytes，其他单入口不变。首轮按钮收缩修复、SSR/类型/闭包和离线验收见[结果](../plans/PLAN-20261116-006-model-unknown-stack-OUTCOME.md)。

@@ -1,0 +1,10 @@
+{
+  "id": "C008",
+  "name": "Stack",
+  "layer": 2,
+  "domain": "layout",
+  "entry": "block-ui/stack",
+  "css": "block-ui/stack/style.css",
+  "dependencies": [],
+  "budgetGzipBytes": 3072
+}

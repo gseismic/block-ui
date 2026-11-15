@@ -7,6 +7,11 @@
   "files": ["dist"],
   "sideEffects": ["**/*.css"],
   "exports": {
+    "./stack": {
+      "types": "./dist/layout/stack/index.d.ts",
+      "import": "./dist/layout/stack/index.js"
+    },
+    "./stack/style.css": "./dist/layout/stack/style.css",
     "./heading": {
       "types": "./dist/typography/heading/index.d.ts",
       "import": "./dist/typography/heading/index.js"

@@ -67,6 +67,7 @@ function exampleIndex(offline=false){
    icon:['图形与可访问名称','使用宿主图形，比较尺寸描边、名称、按钮组合和主题。'],
    text:['正文与文本显示','阅读富文本，比较文字层次、换行、摘要截行和主题。'],
    heading:['标题语义与视觉层次','选择原生标题层级，比较独立字号、长标题和主题。'],
+   stack:['分组布局与响应式排列','组织内容和筛选行，体验断点、换行、语义及嵌套。'],
   }[name];
   if(!information)throw new Error(`示例缺少目录说明：${name}`);
   const [label,description]=information;
@@ -128,6 +129,7 @@ const samples={
  Icon:'<Icon label="报告"><svg viewBox="0 0 16 16"><path d="M4 2h8v12H4z" /></svg></Icon>',
  Text:'<Text as="p">报告正文<strong>重点</strong></Text>',
  Heading:'<Heading level={2}>报告章节</Heading>',
+ Stack:'<Stack gap={8}><span>报告</span><span>摘要</span></Stack>',
 };
 function sample(component){
  const element=samples[component.name];

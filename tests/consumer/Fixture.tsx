@@ -9,6 +9,7 @@ import { LinkFixture } from './LinkFixture.js';
 import { IconFixture } from './IconFixture.js';
 import { TextFixture } from './TextFixture.js';
 import { HeadingFixture } from './HeadingFixture.js';
+import { StackFixture } from './StackFixture.js';
 
 function ControlPair({ id }: { id: string }) {
   return <div data-testid={id}><Button>保存</Button><Input aria-label={id} /></div>;
@@ -115,5 +116,6 @@ export function Fixture() {
     <IconFixture />
     <TextFixture />
     <HeadingFixture />
+    <StackFixture />
   </main>;
 }
