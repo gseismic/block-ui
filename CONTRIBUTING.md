@@ -1,5 +1,7 @@
 # 组件样板与扩展指南
 
+用户补充（2026-11-16 18:56，Asia/Shanghai）：后续例子默认沿用 `http://127.0.0.1:4173/select` 的简洁任务分组、左代码右UI风格（源码 `examples/basic/022-select.tsx:14`、`:32`），保持既有tokens，窄屏上下排列。Switch设备框仅为既有样板，其他组件预览继续延期。允许一批实现多个组件，再统一编写测试、review/修复与回归；每个功能仍先保存计划、记录实施结果并逐个累加版本，批次验证须覆盖每组件/每组真实例子，提交仍按计划与Git范围规则执行。
+
 最新补充：2026-11-16 18:20（Asia/Shanghai）；Codex（基于GPT-6，完整模型ID未提供）。当前v0.0.23、22组件/103组，Select为WORKTREE，基准 `e0d676f1062e4845341dccc00ab6c9b9b6853b26`。原生select/ref/事件与空业务值映射见 `packages/core/src/forms/select/Select.tsx:6`、`:21`、`:24`；受控类型见 `packages/core/src/forms/select/types.ts:6`，原生size与视觉controlSize分开。场景、兼容边界和required列表框差异见[Select设计](docs/design/select-20261116-api.md)，四组例子入口 `examples/basic/022-select.tsx:35`。其他组件设备外框仍按用户要求延期，不因新增例子自动推广。
 
 最新补充：2026-11-16 17:27（Asia/Shanghai）；Codex（基于GPT-6，完整模型ID未提供）。当前v0.0.22，Switch设备预览为WORKTREE，基准 `746fbc6dc40b7a5fea389b5844b104d8e57b6768`。本次只做Switch样板，其他组件三端预览按用户要求延期至 [TD-20261116-1657-001](docs/todos/TD-20261116-1657-001-component-device-previews.md)。代码/界面分别呈现、真实视口和预览外层见 `examples/basic/021-switch.tsx:31`、`:126`、`:163`；沿用原生Switch，未增加核心运行时依赖。原组件行为/178浏览器/15工具/51 SSR基线见[结果016](docs/plans/PLAN-20261116-016-model-unknown-switch-OUTCOME.md)，本次见[计划017](docs/plans/PLAN-20261116-017-model-unknown-switch-device-preview.md)。

@@ -29,6 +29,10 @@ for (const host of [
       await expect(devices.getByRole('button')).toHaveCount(3);
       await expect(page.getByRole('status')).toHaveCount(0);
       const initialDocument = await frame.locator('html').elementHandle();
+      if (host.width >= 1100) {
+        expect((await page.locator('.device-shell').first().boundingBox())!.y).toBeLessThanOrEqual(200);
+        expect((await page.locator('.example-code details').first().boundingBox())!.y).toBeLessThanOrEqual(200);
+      }
       const code = page.getByRole('region', { name: 'Switch示例代码' }).locator('.example-source');
       await expect(code).toHaveCount(4);
       await expect(code.first()).toBeVisible();

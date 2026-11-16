@@ -60,7 +60,7 @@ function Example({ view = 'full' }: { view?: ExampleView }) {
   const Container = view === 'code' ? 'section' : 'main', Title = view === 'code' ? 'h2' : 'h1';
   return <Container className={view === 'code' ? 'example-code' : `example-page${view === 'screen' ? ' example-screen' : ''}`} data-bu-theme="light" aria-label={view === 'code' ? 'Switch示例代码' : undefined}>
     <style>{pageStyles}</style>{view === 'full' && <a className="example-back" href="./index.html" target="_top">← 全部组件</a>}
-    <header className="example-header"><p className="example-kicker">Switch · 表单</p><Title>{view === 'code' ? '调用代码' : '二态设置与保存确认'}</Title><p className="example-description">{view === 'code' ? '四组关键JSX。代码区域独立于设备预览。' : '开关使用固定名称，原生checked表示状态，业务确认由宿主处理。'}</p></header>
+    <header className="example-header">{view === 'full' && <p className="example-kicker">Switch · 表单</p>}<Title>{view === 'code' ? '调用代码' : '二态设置与保存确认'}</Title>{view === 'full' && <p className="example-description">开关使用固定名称，原生checked表示状态，业务确认由宿主处理。</p>}</header>
     <div className="example-panels">
       <ExampleGroup id="switch-notice" title="即时通知设置" description="受控checked跟随宿主；可见开启/关闭文字不会改变辅助名称。" view={view}>
         <Preview view={view} code={['const [enabled, setEnabled] = useState(false);', '<Switch label="接收报告通知" checked={enabled} showStateText', '  onChange={event => setEnabled(event.currentTarget.checked)} />'].join('\n')}>
@@ -94,18 +94,20 @@ const devices = {
   pad: { label: 'PAD', width: 820, height: 1180 },
 } as const;
 const deviceStyles = `
-.device-page { box-sizing: border-box; max-width: 1440px; margin: auto; padding: 24px; font: 16px/1.5 system-ui, sans-serif; }
+.device-page { box-sizing: border-box; max-width: 1440px; margin: auto; padding: 16px 24px 40px; font: 16px/1.5 system-ui, sans-serif; }
 .device-links, .device-toolbar, .device-buttons { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .device-links { justify-content: space-between; gap: 16px; } .device-links a { display: inline-flex; align-items: center; min-height: 44px; color: #475569; }
-.device-heading { margin: 16px 0; font-size: 24px; } .device-toolbar { position: sticky; top: 0; z-index: 1; gap: 16px; padding: 8px 0; background: #fff; }
+.device-heading { margin: 0; font-size: 24px; } .device-toolbar { position: sticky; top: 0; z-index: 1; gap: 16px; margin: 4px 0 8px; padding: 0 0 8px; background: #fff; }
 .device-toolbar .bu-button { min-width: 64px; min-height: 44px; }
 .device-description { margin: 16px 0; color: #475569; font-size: 14px; }
 .device-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: start; gap: 24px; }
 .device-previews { grid-column: 2; grid-row: 1; min-width: 0; display: grid; gap: 32px; }
 .device-demo { min-width: 0; } .device-demo[hidden] { display: none; }
-.device-demo h2 { font-size: 20px; margin: 24px 0 8px; }
+.device-caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; margin-bottom: 8px; }
+.device-demo h2 { font-size: 20px; margin: 0; }
+.device-caption .device-description { margin: 0; font-size: 12px; }
 .example-code { grid-column: 1; grid-row: 1; min-width: 0; } .example-code .example-panel { padding: 16px; }
-.example-code .example-panel h3 { margin: 0; font-size: 20px; } .example-code .example-header h2 { font-size: 24px; }
+.example-code .example-panel h3 { margin: 0; font-size: 20px; } .example-code .example-header { margin: 0 0 8px; min-height: 32px; display: flex; align-items: center; } .example-code .example-header h2 { margin: 0; font-size: 20px; }
 .example-code summary { min-height: 44px; cursor: pointer; align-content: center; }
 .example-code summary h3 { display: inline; } .example-code summary:focus-visible { outline: 2px solid #2563eb; outline-offset: 4px; }
 .device-workspace { min-width: 0; width: 100%; }
@@ -120,6 +122,11 @@ const deviceStyles = `
 .monitor-stand { width: 80px; height: 32px; margin: auto; background: #cbd5e1; }
 .monitor-base { width: 160px; height: 8px; margin: auto; border-radius: 8px; background: #94a3b8; }
 .example-screen .example-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.example-screen.example-page { padding: 16px; }
+.example-screen .example-header { margin: 0 0 16px; }
+.example-screen .example-header h1 { margin: 0; font-size: 24px; }
+.example-screen .example-panel { padding: 16px; }
+.example-screen .example-description { margin: 8px 0 16px; }
 @media (min-width: 1100px) { .device-previews[data-device="pad"] { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 24px; } }
 @media (max-width: 760px) { .device-page { padding: 16px; } .device-layout { grid-template-columns: minmax(0, 1fr); } .device-previews, .example-code { grid-column: 1; grid-row: auto; } .example-screen .example-panels { grid-template-columns: minmax(0, 1fr); } }
 `;
@@ -146,7 +153,7 @@ function DeviceFrame({ id, kind, label, width, height, contentUrl, hidden = fals
   }, [attempt]);
   const scale = availableWidth > 24 ? Math.min(1, (availableWidth - 24) / width) : 0;
   return <article className="device-demo" aria-label={`${label}预览`} hidden={hidden}>
-    <h2>{label}</h2><p className="device-description" aria-live="polite" data-testid={`${id}-size`}>{width} × {height} · 显示比例 {Math.round(scale * 100)}%</p>
+    <header className="device-caption"><h2>{label}</h2><p className="device-description" aria-live="polite" data-testid={`${id}-size`}>{width} × {height} · 显示比例 {Math.round(scale * 100)}%</p></header>
     {status === 'loading' && <p role="status">正在加载Switch预览…</p>}
     {status === 'error' && <p role="alert">预览未能加载，请打开自适应页面或<Button variant="outline" onClick={() => { setStatus('loading'); setAttempt(value => value + 1); }}>重新加载</Button>。</p>}
     <div className="device-workspace" ref={workspace}>
@@ -172,11 +179,10 @@ function DevicePreview() {
   return <main className="device-page" data-bu-theme="light">
     <style>{pageStyles + deviceStyles}</style>
     <nav className="device-links" aria-label="Switch示例导航"><a href="./index.html">← 全部组件</a><a href={originalUrl.href}>打开自适应页面</a></nav>
-    <h1 className="device-heading">Switch · 设备预览</h1>
     <div className="device-toolbar">
+      <h1 className="device-heading">Switch · 设备预览</h1>
       <div className="device-buttons" role="group" aria-label="预览设备">{(Object.keys(devices) as (keyof typeof devices)[]).map(key => <Button key={key} variant={device === key ? 'solid' : 'outline'} aria-pressed={device === key} aria-controls="switch-previews" onClick={() => setDevice(key)}>{devices[key].label}</Button>)}</div>
     </div>
-    <p className="device-description">代码保持独立排版。设备内仅预览界面，切换保留设置；PAD横竖屏可分别操作。</p>
     <div className="device-layout">
       <section className="device-previews" id="switch-previews" aria-label="设备效果" data-device={device}>
         <DeviceFrame id="switch-device-frame" kind={device} label={device === 'pad' ? 'PAD竖屏' : preset.label} width={preset.width} height={preset.height} contentUrl={contentUrl} />

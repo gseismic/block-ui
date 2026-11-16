@@ -1,10 +1,12 @@
 # block-ui
 
-文档更新：2026-11-16 18:29（Asia/Shanghai）；Codex（基于GPT-6，完整模型ID未提供）。当前 **v0.0.23**，Select为WORKTREE，基准 `e0d676f1062e4845341dccc00ab6c9b9b6853b26`；见[实施结果](docs/plans/PLAN-20261116-018-model-unknown-select-OUTCOME.md)。每feature版本+1，规则见[贡献说明](CONTRIBUTING.md)。
+文档更新：2026-11-16 19:16（Asia/Shanghai）；Codex（基于GPT-6，完整模型ID未提供）。当前 **v0.0.24**，Switch页首密度修正为WORKTREE，基准 `5202ef27c50b248c071223457cb0cbef17c0d651`；见[实施结果](docs/plans/PLAN-20261116-019-model-unknown-switch-header-OUTCOME.md)。每feature版本+1，规则见[贡献说明](CONTRIBUTING.md)。
 
 独立导入的 React 组件库。普通网页使用传统 React API；Markdown 声明适配有独立设计，尚未实现。完整设计覆盖 92 项组件，当前已交付 Button、Input、Card、SearchField、IconButton、ButtonGroup、Link、Icon、Text、Heading、Stack、Grid、Divider、Image、Avatar、Badge、Tag、Textarea、Checkbox、RadioGroup、Switch、Select 和可扩展工程结构。
 
 Switch 的 `/switch` 页面顶部提供 **PC / 移动端 / PAD** 切换，分别套显示器、手机、平板外框；PAD 横竖屏同时显示，宽宿主并排。代码独立于设备视口、按场景展开；窄宿主先看可操作效果，再读代码。离线 `examples/html/switch.html` 使用同一份源码生成。其他组件的三端预览按用户要求延期，见 [TODO](docs/todos/TD-20261116-1657-001-component-device-previews.md)。
+
+后续普通例子沿用 `/select` 的简洁任务分组及左代码右UI风格，窄屏上下排列；允许按批次实现多个组件，再统一补测试和回归。Switch页首已收紧，在1440px宿主上设备外框从356px提前至164px，见本次结果；不将设备预览样板作为所有例子的默认布局。
 
 Button 普通用法（refreshReport 由网页提供）：
 
@@ -107,6 +109,8 @@ pnpm check
 
 ## 当前验证与扩展入口
 
-v0.0.23已通过15项工具、199项Chrome浏览器、66项SSR边界、真实tgz安装/版本、消费类型、SSR/hydration与依赖检查，见[实施结果](docs/plans/PLAN-20261116-018-model-unknown-select-OUTCOME.md)。当前22件与103组场景；Select完整JS+CSS gzip **1,669 bytes**，二十二件组合 **15,491 bytes**。Select四组在PC/移动/PAD横竖屏均验收，原生表单/reset/键盘与空值边界见[设计](docs/design/select-20261116-api.md)。其他组件的设备切换预览继续延期，不能用新组件结果替代旧组件未验收范围。默认4173及用户服务保留，本次使用自己的53999。
+v0.0.23基线已通过15项工具、199项Chrome浏览器、66项SSR边界、真实tgz安装/版本、消费类型、SSR/hydration与依赖检查，见[实施结果](docs/plans/PLAN-20261116-018-model-unknown-select-OUTCOME.md)。当前22件与103组场景；Select完整JS+CSS gzip **1,669 bytes**，二十二件组合 **15,491 bytes**。Select四组在PC/移动/PAD横竖屏均验收，原生表单/reset/键盘与空值边界见[设计](docs/design/select-20261116-api.md)。其他组件的设备切换预览继续延期，不能用新组件结果替代旧组件未验收范围。默认4173及用户服务保留，本次使用自己的53999。
 
 当前仅验证 React 19.3.1/TypeScript 5.9.3/Chrome 150；peer 范围为 React 19，其他版本及浏览器尚无测试矩阵。SearchField 的 composition/229 路径已模拟验证，真实操作系统输入法全过程尚未验证。Markdown runtime、其余主要组件、图表和高层区块尚未完成。新增组件请从[扩展指南](CONTRIBUTING.md)和已有样板开始，不要求为未用的层创建框架。
+
+v0.0.24仅收紧Switch示例页首，15工具/66SSR及43项相关浏览器回归通过，核心体积不变；见[本次结果](docs/plans/PLAN-20261116-019-model-unknown-switch-header-OUTCOME.md)。

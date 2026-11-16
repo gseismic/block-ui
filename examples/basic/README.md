@@ -2,7 +2,7 @@
 
 - 创建时间：2026-11-15 21:50（Asia/Shanghai）。
 - 模型：Codex，基于 GPT-6，具体模型 ID 未知。
-- 范围：二十二个组件、103组代码/UI；当前v0.0.23，本次Select为WORKTREE，基准 `e0d676f1062e4845341dccc00ab6c9b9b6853b26`，更新于2026-11-16 18:20（Asia/Shanghai）。仅使用公开入口。
+- 范围：二十二个组件、103组代码/UI；当前v0.0.24，本次Switch页首密度修正为WORKTREE，基准 `5202ef27c50b248c071223457cb0cbef17c0d651`，更新于2026-11-16 19:16（Asia/Shanghai）。仅使用公开入口。
 
 当前保留二十二个组件的完整例子；不为每种颜色或尺寸复制文件。每页先提供常用交互，再按外观、尺寸、状态、主题等分组比较样式。每组宽屏左侧关键 JSX、右侧实际 UI，窄屏先代码后 UI；长代码可聚焦并在区内横向滚动。代码片段省略页面样式和重复导入，完整可独立运行的入口就是对应 TSX。各份源码互相独立，只导入本库公开入口及 React/ReactDOM，无需先运行另一例。首页只提供组件链接，页面顶部“全部组件”可返回目录。
 
@@ -110,6 +110,8 @@ Checkbox入口 `examples/basic/019-checkbox.tsx:33`；原生标签/表单/ref、
 
 RadioGroup入口 `examples/basic/020-radio-group.tsx:34`；原生键盘/ref、受控、动态项、同步reset/取消、必填/空键/隔离、卡片/方向/触屏及四组宽窄屏见 `tests/browser/radio-group.spec.ts:6`、`:16`、`:23`、`:31`、`:39`、`:56`、`:64`、`:71`、`:81`。二十个离线入口通过；完整验收见[结果](../../docs/plans/PLAN-20261116-015-model-unknown-radio-group-OUTCOME.md)。
 
-Switch业务例子 `examples/basic/021-switch.tsx:43`，代码/界面分离见 `:31`，场景代码展开见 `:37`，预览外层见 `:163`。原生行为与四视口回归仍在 `tests/browser/switch.spec.ts:6`、`:16`、`:32`、`:46`、`:56`、`:64`、`:71`、`:77`；新设备视口、代码不随切换变化、PAD同时展示与离线/重试见 `tests/browser/switch-preview.spec.ts:7`、`:23`。最终184浏览器、15工具、51SSR及真实安装通过，见[实施结果](../../docs/plans/PLAN-20261116-017-model-unknown-switch-device-preview-OUTCOME.md)。其他20件保持原验收范围，按用户最新要求延期。
+Switch业务例子 `examples/basic/021-switch.tsx:43`，代码/界面分离见 `:31`，场景代码展开见 `:37`，预览外层见 `:170`。原生行为与四视口回归仍在 `tests/browser/switch.spec.ts:6`、`:16`、`:32`、`:46`、`:56`、`:64`、`:71`、`:77`；新设备视口、代码不随切换变化、PAD同时展示与离线/重试见 `tests/browser/switch-preview.spec.ts:7`、`:23`。最终184浏览器、15工具、51SSR及真实安装通过，见[实施结果](../../docs/plans/PLAN-20261116-017-model-unknown-switch-device-preview-OUTCOME.md)。其他20件保持原验收范围，按用户最新要求延期。
 
 Select入口 `examples/basic/022-select.tsx:35`；原生名称/表单/ref、空值/'0'/禁用提交、同步reset/取消、受控/动态项/原生对照、列表键盘/required、样式/触控及四视口逐组见 `tests/browser/select.spec.ts:6`、`:15`、`:27`、`:35`、`:42`、`:52`、`:60`、`:69`、`:77`、`:82`、`:97`。22份离线HTML及完整199浏览器/15工具/66SSR通过，见[结果](../../docs/plans/PLAN-20261116-018-model-unknown-select-OUTCOME.md)。未新增设备预览外框。
+
+用户最新约定（2026-11-16 19:16）：后续例子默认沿用022-select的简洁分组/左代码右UI风格，允许批量实现组件后统一补测试与回归；每功能保留计划、结果和版本记录。Switch页首已去掉重复说明，外框356→164px、首个代码419.8→164px，密度实现见 `examples/basic/021-switch.tsx:100`、`:106`、`:110`、`:125`，本次43项相关回归通过，见[结果019](../../docs/plans/PLAN-20261116-019-model-unknown-switch-header-OUTCOME.md)。

@@ -1,5 +1,13 @@
 # block-ui：持续开发的最新交接
 
+最新交接（2026-11-16 19:16，Asia/Shanghai；Codex，基于GPT-6，完整模型ID未提供）：用户新增两点持续偏好：允许一次实现多个组件、完成后统一编写测试/review/修复/回归；后续例子默认沿用 `http://127.0.0.1:4173/select` 的简洁任务分组、左代码右UI风格（窄屏上下），不默认推广Switch设备框。每功能仍须有实施前计划和结果、版本逐个递增，提交按计划独立范围执行。用户没有要求暂停整体核心目标。
+
+本次v0.0.24先处理用户截图中Switch页首空白：外层标题/按钮同排、删除重复说明、代码单行标题、设备名称/尺寸同行及设备内紧凑页首。1440宿主中外框356→164px、代码419.8→164px、首个开关594.4→299px；三端切换、PAD两向同显、代码展开/状态/离线保留。WORKTREE基准 `5202ef27c50b248c071223457cb0cbef17c0d651`，计划019/[结果](plans/PLAN-20261116-019-model-unknown-switch-header-OUTCOME.md)/设计已保存，最终独立本地提交hash用git log查询，未推送/发布。实现 `examples/basic/021-switch.tsx:100`、`:106`、`:110`、`:125`、`:170`。
+
+43项相关浏览器、15工具、66SSR、真实0.0.24消费/类型/导出/预算通过；核心未改，仍22/94/122源码图与22组件/103组，Switch gzip1,592/组合15,491/tgz35,752 bytes。4173参考/目标页与前后截图、PC/移动/PAD及触屏已实际检查，sw24与子context关闭；没有重复跑未改核心的199全量，43项结果如实记录。当前4173与自己的53999服务均可用，不停止用户服务。
+
+下一批建议C019 PasswordInput与C027 DateInput，先分别明确功能计划/版本，再一起实现例子、统一编写测试/回归并逐项复核结果；PasswordInput本轮只有调研，没有遗留半成品。下一版本从v0.0.25、计划020开始，创建前核实。C018 NumberInput与其余主要组件仍未完成，不能遗漏或标总目标完成。用户Markdown索引/事件/备忘录、GOAL.md、AGENTS.md原改动保留，不随本feature提交。以下为历史记录，以本节和最新用户指令为准。
+
 最新交接（2026-11-16 18:29，Asia/Shanghai；Codex，基于GPT-6，完整模型ID未提供）：目标active，继续主要功能与组件。v0.0.23完成C023 Select，22组件/103组，其余70规格与Markdown仍未实现，不能标记总目标完成。WORKTREE基准 `e0d676f1062e4845341dccc00ab6c9b9b6853b26`，计划018/设计/结果完整，本feature单独本地提交，最终hash用git log查询，未推送/发布。
 
 Select原生单选、空字符串空业务值、缺失受控key映射空项、不暗选其他项，原生onChange/ref/form/reset/size与主题/44px在 `packages/core/src/forms/select/Select.tsx:6`、`:21`、`:24`；类型 `types.ts:6`。四组独立例子 `examples/basic/022-select.tsx:35`，PC1280×900/移动390×844/PAD820×1180及1180×820逐组通过；原生size>1的空option/required规则与受控reset责任见 `docs/design/select-20261116-api.md`。其他组件设备外框继续延期（TD-20261116-1657-001），没有复制Switch预览层。
