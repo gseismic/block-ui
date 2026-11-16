@@ -14,7 +14,7 @@
   --_radius: var(--bu-radius-md, 8px);
   --_height: var(--bu-control-height, 40px);
   --_padding-block: initial;
-  --_focus: var(--bu-focus, #2563eb);
+  --_focus: var(--bu-field-focus, #4779b5);
   box-sizing: border-box;
   appearance: none;
   min-width: 0;
@@ -62,7 +62,15 @@
   cursor: not-allowed;
   opacity: 1;
 }
-.bu-textarea:focus-visible { outline: 2px solid var(--bu-textarea-focus, var(--_focus)); outline-offset: 2px; }
+.bu-textarea:focus:not(:disabled) {
+  outline: none;
+  outline-offset: 0;
+  border-color: var(--bu-textarea-focus, var(--_focus));
+  box-shadow: 0 0 5px color-mix(in srgb, var(--bu-textarea-focus, var(--_focus)) 32%, transparent);
+}
+@media (forced-colors: active) {
+  .bu-textarea:focus:not(:disabled) { outline: 2px solid Highlight; outline-offset: 2px; border-color: Highlight; box-shadow: none; }
+}
 @media (pointer: coarse) { .bu-textarea { min-height: max(44px, var(--_height)); } }
 
 .bu-textarea[data-resize="none"] { resize: none; }

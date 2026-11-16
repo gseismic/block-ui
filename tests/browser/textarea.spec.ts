@@ -85,7 +85,7 @@ test.describe('Textarea 原生输入与可选自动高度', () => {
     const custom = page.getByRole('textbox', { name: '局部原文' }); await expect(custom).toHaveCSS('background-color', 'rgb(109, 40, 217)'); await expect(custom).toHaveCSS('border-radius', '6px');
     await expect(page.getByRole('textbox', { name: '独立原文' })).toHaveCSS('background-color', 'rgb(255, 255, 255)'); await expect(page.getByRole('textbox', { name: '标准样式原文' })).toHaveCSS('border-radius', '2px');
     await expect(page.getByRole('textbox', { name: '深色原文' })).toHaveCSS('background-color', 'rgb(30, 41, 59)'); await expect(page.getByRole('textbox', { name: '反向原文' })).toHaveCSS('direction', 'rtl');
-    await invalid.focus(); await page.keyboard.press('Tab'); await page.keyboard.press('Shift+Tab'); await expect(invalid).toBeFocused(); await expect(invalid).toHaveCSS('outline-style', 'solid');
+    await invalid.focus(); await page.keyboard.press('Tab'); await page.keyboard.press('Shift+Tab'); await expect(invalid).toBeFocused(); await expect(invalid).toHaveCSS('outline-style', 'none'); await expect(invalid).toHaveCSS('border-top-color', 'rgb(185, 28, 28)'); await expect(invalid).not.toHaveCSS('box-shadow', 'none');
   });
 });
 

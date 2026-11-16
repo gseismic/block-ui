@@ -1,4 +1,4 @@
-import { forwardRef, useId } from 'react';
+import { forwardRef, useId, useRef } from 'react';
 import { Button } from '../../actions/button/index.js';
 import { classNames } from '../../internal/utils/class-names.js';
 import type { PaginationLabels, PaginationProps } from './types.js';
@@ -14,7 +14,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
   { page, pageSize, total, onPageChange, pageSizeOptions, onPageSizeChange, label = '分页', labels,
     siblingCount = 1, showTotal = true, variant = 'numbered', size, disabled = false, className, ...native }, ref,
 ) {
-  const id = useId();
+  const id = useId(), pointerSelection = useRef(false);
   for (const [name, number, minimum] of [['page', page, 1], ['pageSize', pageSize, 1], ['total', total, 0]] as const) {
     if (!Number.isSafeInteger(number) || number < minimum) throw new RangeError(`Pagination.${name} 必须是至少 ${minimum} 的安全整数。`);
   }
@@ -66,9 +66,15 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
       : !valid ? <p className="bu-pagination__summary">{text.outOfRange(page, pageCount)}</p>
       : showTotal && <p className="bu-pagination__summary">{text.total(total, start, end)}</p>}
     {pageSizeOptions && <div className="bu-pagination__size"><label htmlFor={id}>{text.pageSize}</label>
-      <select id={id} value={pageSize} disabled={disabled} onChange={event => {
+      <select id={id} value={pageSize} disabled={disabled}
+        onPointerDown={() => { pointerSelection.current = true; }}
+        onKeyDown={() => { pointerSelection.current = false; }}
+        onBlur={() => { pointerSelection.current = false; }} onChange={event => {
+        const select = event.currentTarget, fromPointer = pointerSelection.current;
+        pointerSelection.current = false;
         const next = Number(event.currentTarget.value);
         if (!disabled && next !== pageSize) onPageSizeChange?.(next);
+        if (fromPointer && select.ownerDocument.activeElement === select) select.blur();
       }}>
         {!pageSizeOptions.includes(pageSize) && <option value={pageSize}>{pageSize}</option>}
         {pageSizeOptions.map(number => <option key={number} value={number}>{number}</option>)}

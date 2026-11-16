@@ -12,3 +12,7 @@ showTotal 默认true，size 继承 Button，disabled 禁止意图。onPageChange
 nav/ref 指向 HTMLElement，内部列表和 Button 均为原生语义，按钮 type=button 不提交外层表单；aria-labelledby 和根原生属性保留。style/className 及 --bu-pagination-gap/fg/active-bg/active-fg 为实例出口，主题可选。按钮保留禁用和焦点，触屏44px；窄容器允许局部页码滚动但不使页面横向溢出，总数和大小选择换行。
 
 直接依赖 Button，无 Select 视觉依赖；原生 select 只有当前显式选择能力需要时渲染。已比较全量页码数组与有限窗口，选择后者；整数边界、重复页、空结果、受控拒绝、越界恢复、外层 form、长语言、RTL 和主题纳入复核及测试。该批为新 API，不改变现有公开接口。
+
+## 2026-11-17 04:36 焦点体验更新
+
+Codex，基于GPT-6，完整模型ID未提供；WORKTREE基准 `7c3e181cf2c318586d507676c0713f7f62e00831`。根据用户图3，大小选择使用单线边框/浅晕；指针选定不同大小后结束该select焦点，键盘来源保留。更新仅影响焦点体验，不自动改变page、丢失回调或重置宿主数据；[设计](field-focus-20261117-reference.md)、[结果](../plans/PLAN-20261117-005-model-unknown-field-focus-OUTCOME.md)。

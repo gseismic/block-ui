@@ -20,5 +20,6 @@
 .bu-pagination__size { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
 .bu-pagination__size label { overflow-wrap: anywhere; }
 .bu-pagination__size select { box-sizing: border-box; max-width: 100%; min-height: 36px; padding: 4px 8px; font: inherit; color: inherit; background: var(--bu-surface, #fff); border: 1px solid var(--bu-border, #cbd5e1); border-radius: var(--bu-radius-sm, 4px); }
-.bu-pagination__size select:focus-visible { outline: 2px solid var(--bu-focus, #2563eb); outline-offset: 2px; }
+.bu-pagination__size select:focus:not(:disabled) { outline: none; outline-offset: 0; border-color: var(--bu-field-focus, #4779b5); box-shadow: 0 0 5px color-mix(in srgb, var(--bu-field-focus, #4779b5) 32%, transparent); }
+@media (forced-colors: active) { .bu-pagination__size select:focus:not(:disabled) { outline: 2px solid Highlight; outline-offset: 2px; border-color: Highlight; box-shadow: none; } }
 @media (pointer: coarse) { .bu-pagination .bu-button, .bu-pagination__size select { min-height: 44px; min-width: 44px; } }

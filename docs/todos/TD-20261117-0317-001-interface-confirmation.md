@@ -20,3 +20,9 @@
 - 本条记录后续工作，不表示当前已经获得新的界面改版或发布授权。
 
 关联：[导航基础计划](../plans/PLAN-20261117-001-model-unknown-navigation-foundations.md)。
+
+## 2026-11-17 04:36（Asia/Shanghai）：用户指定输入焦点参考并开始逐项反馈
+
+- 模型：Codex，基于GPT-6，完整模型ID未提供。状态：待实施 → 进行中；依据用户对Pagination/Accordion焦点的明确截图反馈及图3设计稿，已进入按意见修正阶段。
+- 范围只确认本次焦点方向：单线蓝边与浅晕、分页指针选择结束后退出聚焦；其余界面及本次最终效果仍待用户确认，不标记全体设计完成。
+- 版本：WORKTREE，基准 `7c3e181cf2c318586d507676c0713f7f62e00831`；涉及五类字段CSS、主题字段focus token和Pagination局部来源判断，包版本0.0.43。构建、真实安装、两项专项与必要旧断言复验通过；[计划005](../plans/PLAN-20261117-005-model-unknown-field-focus.md)、[结果](../plans/PLAN-20261117-005-model-unknown-field-focus-OUTCOME.md)。尚未固定为本批提交，实际hash在取得后追加。

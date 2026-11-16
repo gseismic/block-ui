@@ -1,5 +1,7 @@
 # 组件样板与扩展指南
 
+当前焦点规范（2026-11-17 04:36，Asia/Shanghai；Codex，基于GPT-6，完整模型ID未提供）：v0.0.43统一输入类控件的单线边框和浅晕，区域token --bu-field-focus、实例focus变量及invalid色按[参考设计](docs/design/field-focus-20261117-reference.md)。分页只对指针提交结束聚焦，键盘仍保持可操作。按用户截图作两处局部视觉核对与必要专项，不扩跑全量；[结果](docs/plans/PLAN-20261117-005-model-unknown-field-focus-OUTCOME.md)。
+
 当前实现（2026-11-17 04:05，Asia/Shanghai；Codex，基于GPT-6，完整模型ID未提供）：v0.0.42、40组件/165组。本批四个独立L2反馈元素与两个Button组合结果状态，各自有独立例子；review、构建、真实消费与六项基本用例通过，见[结果](docs/plans/PLAN-20261117-003-model-unknown-feedback-states-OUTCOME.md)。继续遵守界面待用户确认和基本必要验证约定。
 
 当前实现（2026-11-17 03:36，Asia/Shanghai；Codex，基于GPT-6，完整模型ID未提供）：v0.0.36、34组件/151组。新增NavList/Accordion/PageHeader，两个真实折叠场景共享私有L1，PageHeader只组合Heading/Breadcrumb。已做review、构建、真实消费与三项基本用例；见[结果](docs/plans/PLAN-20261117-002-model-unknown-page-structure-OUTCOME.md)。继续遵守界面待用户确认、基本必要验证的最新约定，不默认全量测试。

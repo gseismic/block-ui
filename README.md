@@ -1,6 +1,6 @@
 # block-ui
 
-文档更新：2026-11-17 04:05（Asia/Shanghai）；Codex，基于GPT-6，完整模型ID未提供。当前 **v0.0.42**，本批新增Spinner/Skeleton/Progress/Alert/EmptyState/ErrorState六组件（0.0.37至0.0.42），当前40组件/165组例子。WORKTREE基准 `b0db1d1b2ed6a85087a95c7e03805681a2c6217d`；代码review、构建、真实安装消费和六项基本交互检查通过，见[本批结果](docs/plans/PLAN-20261117-003-model-unknown-feedback-states-OUTCOME.md)。**界面待用户后续确认；仅做review和基本必要测试，不默认全量回归、设备矩阵或截图验收。**
+文档更新：2026-11-17 04:36（Asia/Shanghai）；Codex，基于GPT-6，完整模型ID未提供。当前 **v0.0.43**，按用户图3统一输入类控件为单线焦点边框与浅晕，并让分页指针选定新条数后结束聚焦；键盘来源保留焦点。仍40组件/165组例子，WORKTREE基准 `7c3e181cf2c318586d507676c0713f7f62e00831`；review、构建、真实安装和必要专项通过，见[本次结果](docs/plans/PLAN-20261117-005-model-unknown-field-focus-OUTCOME.md)。**其他界面继续待用户确认，仅做review和基本必要测试。**
 
 独立导入的 React 组件库。普通网页使用传统 React API；Markdown 声明适配有独立设计，尚未实现。完整设计覆盖 92 项组件，当前已交付 Button、Input、Card、SearchField、IconButton、ButtonGroup、Link、Icon、Text、Heading、Stack、Grid、Divider、Image、Avatar、Badge、Tag、Textarea、Checkbox、RadioGroup、Switch、Select、PasswordInput、DateInput、NumberInput、TimeInput、FormField、Form、Breadcrumb、Tabs、Pagination、NavList、Accordion、PageHeader、Spinner、Skeleton、Progress、Alert、EmptyState、ErrorState 和可扩展工程结构。
 

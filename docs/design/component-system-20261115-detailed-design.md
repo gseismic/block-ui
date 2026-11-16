@@ -1012,3 +1012,7 @@ Codex，基于GPT-6，完整模型ID未提供；WORKTREE基准 `eb3a887d3d00343f
 ## 39. 反馈与结果状态批次（2026-11-17 04:05）
 
 Codex，基于GPT-6，完整模型ID未提供；WORKTREE基准 `b0db1d1b2ed6a85087a95c7e03805681a2c6217d`。C044–C047及C053/C054已实现，依次计0.0.37至0.0.42，40组件/165组，剩余52项及Markdown未实现。状态名称/装饰见 `packages/core/src/feedback/spinner/Spinner.tsx:13`；占位形状见 `packages/core/src/feedback/skeleton/Skeleton.tsx:18`；进度原始值/未知见 `packages/core/src/feedback/progress/Progress.tsx:13`、`:15`；播报与关闭见 `packages/core/src/feedback/alert/Alert.tsx:20`、`:27`；空态/错误业务入口见 `packages/core/src/feedback/empty-state/EmptyState.tsx:7`、`packages/core/src/feedback/error-state/ErrorState.tsx:7`。review、构建、真实安装及6项基本用例通过，无新运行时依赖；[结果](../plans/PLAN-20261117-003-model-unknown-feedback-states-OUTCOME.md)。界面仍待用户确认，未运行全量/设备矩阵/截图。同步PageHeader历史映射的headingLevel名称，未改已交付接口。
+
+## 40. 用户图3输入焦点修正（2026-11-17 04:36）
+
+Codex，基于GPT-6，完整模型ID未提供；WORKTREE基准 `7c3e181cf2c318586d507676c0713f7f62e00831`。v0.0.43，仍40组件/165组。输入类焦点改为单线边框与贴边浅晕，见 `packages/core/src/forms/input/style.css:61`；Pagination指针/键盘判断及结束焦点见 `packages/core/src/navigation/pagination/Pagination.tsx:70`、`:77`。区域token见 `packages/core/src/theme/theme.css:29`、`:61`。review、构建/真实消费、两项专项与必要旧断言复验通过；[结果](../plans/PLAN-20261117-005-model-unknown-field-focus-OUTCOME.md)。界面确认条目转为进行中，其他界面尚待确认，计划004数据组件未实施。

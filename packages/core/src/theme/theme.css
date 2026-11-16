@@ -26,6 +26,7 @@
   --bu-danger-text: #b91c1c;
   --bu-danger-soft: #fef2f2;
   --bu-focus: #2563eb;
+  --bu-field-focus: #4779b5;
   --bu-disabled-bg: #e2e8f0;
   --bu-disabled-fg: #64748b;
   --bu-radius-none: 0px;
@@ -57,6 +58,7 @@
   --bu-danger-text: #fca5a5;
   --bu-danger-soft: #450a0a;
   --bu-focus: #93c5fd;
+  --bu-field-focus: #93b8e8;
   --bu-disabled-bg: #334155;
   --bu-disabled-fg: #94a3b8;
   color-scheme: dark;
