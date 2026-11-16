@@ -58,6 +58,9 @@ function exampleIndex(offline=false){
  const links=examples.map(example=>{
   const name=example.replace(/^\d+-/,'').replace(/\.tsx$/,'');
   const information={
+   'popover':["展开筛选与非模态说明","定位筛选面板，保留主题并明确关闭。"],
+   'dialog':["模态编辑与关闭确认","编辑报告，体验模态焦点及受控关闭。"],
+   'tooltip':["操作说明与键盘阅读","通过焦点或悬停阅读非交互说明。"],
    button:['按钮与局部外观','点击按钮刷新报告，查看操作反馈和局部外观。'],
    input:['输入与原生表单','填写报告名称与邮箱，体验输入、校验和提交。'],
    card:['卡片与内容分区','阅读分组内容，比较卡片外观、部位样式和主题。'],
@@ -178,6 +181,9 @@ for(const [name, dependency, suffix] of [['Breadcrumb','Link','actions/link'],['
 }
 // 实际应用的 React 基线与库增量另列，不能替代上面的完整闭包门槛。
 const samples={
+ Popover:"<Popover trigger={props=><button {...props}>筛选</button>} label=\"筛选\">内容</Popover>",
+ Dialog:"<Dialog title=\"编辑报告\">内容</Dialog>",
+ Tooltip:"<Tooltip text=\"查看报告\">{props=><button {...props}>报告</button>}</Tooltip>",
  Button:'<Button>操作</Button>', Input:'<Input aria-label="输入" />', Card:'<Card title="摘要">内容</Card>',
  SearchField:'<SearchField aria-label="搜索" onSearch={()=>{}} />',
  IconButton:'<IconButton aria-label="操作" icon={<svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" /></svg>} />',

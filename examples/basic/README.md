@@ -146,3 +146,11 @@ PasswordInput和DateInput均从各文件 `:33` 的Example进入，各四组保�
 2026-11-17 04:55（Asia/Shanghai）；Codex，基于GPT-6，完整模型ID未提供：三份数据展示例子沿用Select分组风格，宽屏代码/UI并列，窄屏上下。真实0.0.46安装及三个基本用例通过，未扩跑全量/设备矩阵/截图；[结果](../../docs/plans/PLAN-20261117-004-model-unknown-data-foundations-OUTCOME.md)。
 
 2026-11-17 05:59（Asia/Shanghai）；Codex，基于GPT-6，完整模型ID未提供：数值链路四份独立例子沿用Select分组风格，宽屏代码/UI并列，窄屏上下。必要格式化、真实安装和四项基本浏览器通过，末轮只复验修改后的Statistic；未扩跑全量/设备矩阵/截图。[结果](../../docs/plans/PLAN-20261117-006-model-unknown-numeric-display-OUTCOME.md)。
+
+## 2026-11-17 06:42 高优组件
+
+| 使用任务 | 独立源文件 | 演示入口 |
+| --- | --- | --- |
+| 展开筛选与非模态说明 | [048-popover.tsx](048-popover.tsx) | `/popover` |
+| 模态编辑与关闭确认 | [049-dialog.tsx](049-dialog.tsx) | `/dialog` |
+| 操作说明与键盘阅读 | [050-tooltip.tsx](050-tooltip.tsx) | `/tooltip` |

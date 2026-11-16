@@ -1,0 +1,7 @@
+.bu-tooltip {
+  --bu-tooltip-bg: initial; --bu-tooltip-fg: initial; --bu-tooltip-radius: initial;
+  box-sizing: border-box; position: fixed; inset: auto; margin: 0; width: max-content; max-height: calc(100dvh - 16px); overflow: auto;
+  padding: 8px 12px; border: 0; border-radius: var(--bu-tooltip-radius, var(--bu-radius, 8px));
+  background: var(--bu-tooltip-bg, #0f172a); color: var(--bu-tooltip-fg, #fff); font: inherit; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere;
+}
+.bu-tooltip[popover]:not(:popover-open) { display: none; }

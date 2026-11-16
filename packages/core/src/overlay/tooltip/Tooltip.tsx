@@ -1,0 +1,28 @@
+import { useEffect, useId, useRef } from 'react';
+import { useAnchoredLayer } from '../../internal/behavior/use-anchored-layer.js';
+import { useDismissLayer } from '../../internal/behavior/use-dismiss-layer.js';
+import { useOpenState } from '../../internal/behavior/use-open-state.js';
+import { classNames } from '../../internal/utils/class-names.js';
+import type { TooltipProps } from './types.js';
+
+/** 非交互说明；宿主仍需提供可见名称和可聚焦触发器。 */
+export function Tooltip({ text, children, open, defaultOpen, onOpenChange, placement = 'top', delayMs = 300, maxWidth = 240, className, style }: TooltipProps) {
+  const [visible, change] = useOpenState({ open, defaultOpen, onOpenChange }), id = useId();
+  const anchor = useRef<HTMLElement>(null), panel = useRef<HTMLDivElement>(null), timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const focused = useRef(false), hovered = useRef(false), dismissed = useRef(false);
+  const clear = () => { clearTimeout(timer.current); timer.current = undefined; };
+  useEffect(() => () => clearTimeout(timer.current), []);
+  useDismissLayer(visible, panel, anchor, reason => { clear(); dismissed.current = true; change(false, reason); });
+  useAnchoredLayer(visible, anchor, panel, placement, 8);
+  if (!text.trim() || typeof children !== 'function') throw new TypeError('Tooltip 需要非空 text 和触发器 render prop。');
+  if (!Number.isFinite(delayMs) || delayMs < 0) throw new RangeError('Tooltip.delayMs 必须为非负有限数。');
+  const leave = () => { clear(); timer.current = setTimeout(() => { if (!focused.current && !hovered.current) change(false, 'hover'); }, 120); };
+  return <>{children({ ref: element => { anchor.current = element; }, 'aria-describedby': id,
+    onFocus: () => { clear(); focused.current = true; dismissed.current = false; change(true, 'focus'); },
+    onBlur: () => { focused.current = false; if (!hovered.current) { clear(); change(false, 'focus'); } },
+    onPointerEnter: event => { if (event.pointerType === 'touch') return; clear(); hovered.current = true; dismissed.current = false; timer.current = setTimeout(() => { if (!dismissed.current) change(true, 'hover'); }, delayMs); },
+    onPointerLeave: () => { hovered.current = false; leave(); },
+  })}<div id={id} ref={panel} role="tooltip" popover="manual" className={classNames('bu-tooltip', className)}
+    style={{ maxWidth: `min(${typeof maxWidth === 'number' ? `${maxWidth}px` : maxWidth}, calc(100vw - 16px))`, ...style }}
+    onPointerEnter={() => { clear(); hovered.current = true; }} onPointerLeave={() => { hovered.current = false; leave(); }}>{text}</div></>;
+}

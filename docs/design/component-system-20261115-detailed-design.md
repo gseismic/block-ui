@@ -306,8 +306,8 @@ variant/tone、布局等有限值由组件 CSS 实现；局部任意颜色/圆�
 | C047 Alert / L2·G·W1 | `{title?:string;message:string;severity:"info"/"success"/"warning"/"error"}` | `Alert.tsx` 信息区与可选关闭按钮；紧急内容才 role=alert，普通提示 status/region；icon 为可选插槽 | variant=soft/outlined 默认 soft；showIcon=true（未提供图形时用本地语义标记） | closable=false；onClose；severity 决定默认色，实例样式可局部改色但不改含义；依赖：无 |
 | C048 ToastRegion / L3·G·W2 | `{items:{key:Key;message:string;severity:string;durationMs?:number}[]}`，severity 限 Alert 四值 | `ToastRegion.tsx` 使用 Alert 和局部 live region；由宿主持有队列，不提供全局单例 toast() | placement=bottom-end；maxVisible=3；gap=8 | onDismiss(key,reason)；计时在失焦/悬停策略下暂停；重要内容可 duration=0；依赖：Alert；不能替代持续错误信息 |
 | C049 Tooltip / L3·G·W2 | `{text:string}`；slots.trigger 接关联属性/ref | `Tooltip.tsx` L1 定位、描述关联和显隐；仅非交互文本；焦点及 hover 均能触发 | placement=top；maxWidth=240 | delayMs=300；open/defaultOpen、onOpenChange；Esc 关闭，移动不作为唯一信息源；依赖：无；不使用模态 Dialog |
-| C050 Popover / L3·G·W2 | `{label?:string}`；slots.trigger/content | `Popover.tsx` L1 定位、dismiss-layer 与 Portal，默认非模态；公开 trigger/content 关联约定 | placement=bottom-start；offset=8；maxWidth=360；parts=panel/arrow；arrow=false | open/defaultOpen、onOpenChange；closeOnOutside=true；焦点处理按内容语义；依赖：无；继承主题并清理订阅 |
-| C051 Dialog / L3·G·W2 | `{title:string;description?:string}`；slots.body/footer | `Dialog.tsx` 模态面板、标题、关闭控件；L1 focus-scope、Portal、背景 inert、滚动锁及主题传递；或使用经过验证的原生 dialog 实现 | width=md（480）；size=sm/md/lg/full；parts=panel/header/body/footer/overlay；radius 继承 | open/defaultOpen、onOpenChange(reason)；closeOnEscape=true、closeOnOutside=false；依赖：IconButton；关闭回焦，卸载清理锁 |
+| C050 Popover / L3·G·W2 | `{label?:string}`；slots.trigger/content | `Popover.tsx` L1 定位、dismiss-layer 与原生 top layer，默认非模态；公开 trigger/content 关联约定 | placement=bottom-start；offset=8；maxWidth=360；parts=panel/arrow；arrow=false | open/defaultOpen、onOpenChange；closeOnOutside=true；焦点处理按内容语义；依赖：无；继承主题并清理订阅 |
+| C051 Dialog / L3·G·W2 | `{title:string;description?:string}`；slots.body/footer | `Dialog.tsx` 模态面板、标题、关闭控件；原生 dialog/showModal 提供焦点约束与背景 inert，L1 负责滚动锁及回焦；留在原 DOM 继承主题 | width=md（480）；size=sm/md/lg/full；parts=panel/header/body/footer/overlay；radius 继承 | open/defaultOpen、onOpenChange(reason)；closeOnEscape=true、closeOnOutside=false；依赖：IconButton；关闭回焦，卸载清理锁 |
 | C052 Drawer / L3·G·W2 | Dialog 的标题/描述模型 | `Drawer.tsx` 复用 Dialog 的模态行为和面板结构，滚动体与固定页脚分开 | placement=end/start/bottom 默认 end；width=400；bottomHeight=auto；parts 同 Dialog | open/defaultOpen、onOpenChange；依赖：Dialog；移动安全区；不得手势关闭后仍残留背景锁 |
 | C053 EmptyState / L3·G·W1 | `{title:string;description?:string;action?:Action}` | `EmptyState.tsx` 说明将出现什么及可采取行动；可选插图插槽；action 使用 Button | size=md；align=center；illustration=slot/none 默认 none；tone=neutral | onAction(key)；依赖：Button；区分首次无数据与筛选无结果的文案 |
 | C054 ErrorState / L3·G·W1 | `{title:string;message:string;retryLabel?:string;referenceId?:string}` | `ErrorState.tsx` 错误说明与 Button 重试；不展示堆栈；referenceId 是可选业务追踪信息 | size=md；align=center；variant=inline/panel 默认 panel | onRetry；retrying 状态由宿主给出；依赖：Button；不可恢复错误不显示无效重试 |
@@ -447,8 +447,8 @@ variant/tone、布局等有限值由组件 CSS 实现；局部任意颜色/圆�
 | C047 Alert | title、children、severity | icon、actions；variant；closable/onClose；children 对应模型 message，支持 ReactNode |
 | C048 ToastRegion | items | onDismiss；每个 item 为消息模型；无全局 toast 单例 |
 | C049 Tooltip | content | children 为触发 render prop；open/defaultOpen/onOpenChange；不得把不可聚焦 div 当默认触发 |
-| C050 Popover | children 为浮层内容 | trigger 为 render prop；open/defaultOpen/onOpenChange；portalContainer |
-| C051 Dialog | title、description、children | footer；open/defaultOpen/onOpenChange；initialFocusRef/portalContainer；ref 指 panel |
+| C050 Popover | children 为浮层内容 | trigger 为 render prop；open/defaultOpen/onOpenChange；原生 top layer 保留原 DOM |
+| C051 Dialog | title、description、children | footer；open/defaultOpen/onOpenChange；initialFocusRef；ref 指原生 dialog 面板 |
 | C052 Drawer | title、description、children | footer；复用 Dialog 状态/焦点契约；placement/size 为面板绘制含义 |
 | C053 EmptyState | title、description、action | illustration；onAction(key)，未提供时不出现可执行动作 |
 | C054 ErrorState | title、message、retryLabel、referenceId | details；onRetry、retrying；可恢复错误由宿主决定 |
@@ -1024,3 +1024,7 @@ Codex，基于GPT-6，完整模型ID未提供；WORKTREE基准 `3107c519e24c0700
 ## 42. 数值与指标展示（2026-11-17 05:59）
 
 Codex，基于GPT-6，完整模型ID未提供；WORKTREE基准 `91a5ca9250494b36cb32c8d6a7df5b737091170a`。新增C063/C064/C065/C062，依次计0.0.47–0.0.50，47组件/186组，其余45项及Markdown未实现。精确格式化见 `packages/core/src/internal/utils/format-number.ts:34`、摘要辅助文本见 `packages/core/src/data/number-text/NumberText.tsx:14`；金额币种策略见 `packages/core/src/data/price-text/PriceText.tsx:11`、方向契约见 `packages/core/src/data/trend-indicator/TrendIndicator.tsx:13`；指标分组/前后缀见 `packages/core/src/data/statistic/Statistic.tsx:18`、`packages/core/src/data/statistic/Statistic.tsx:22`。按既定NumberText/PriceText/TrendIndicator/Statistic依赖交付，无新增运行时包；review、构建、真实安装及基本检查通过，界面待用户确认。[结果](../plans/PLAN-20261117-006-model-unknown-numeric-display-OUTCOME.md)。
+
+## 2026-11-17 高优浮层基础
+
+Popover、Dialog、Tooltip 的具体契约见[浮层 API](overlay-20261117-api.md)。原生 top layer 替代早期 Portal 草案，不提供 portalContainer；Dialog 的 overlay 使用原生 ::backdrop，仅开放 partStyles.overlay.backgroundColor 和 --bu-dialog-overlay，不提供伪造的遮罩 className。三个组件保持原设计视觉依赖与 React 唯一 peer。

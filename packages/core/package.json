@@ -1,6 +1,6 @@
 {
   "name": "block-ui",
-  "version": "0.0.50",
+  "version": "0.0.53",
   "description": "独立导入、主题可选的轻量 React 组件样板",
   "license": "UNLICENSED",
   "type": "module",
@@ -247,7 +247,22 @@
       "types": "./dist/data/statistic/index.d.ts",
       "import": "./dist/data/statistic/index.js"
     },
-    "./statistic/style.css": "./dist/data/statistic/style.css"
+    "./statistic/style.css": "./dist/data/statistic/style.css",
+    "./popover": {
+      "types": "./dist/overlay/popover/index.d.ts",
+      "import": "./dist/overlay/popover/index.js"
+    },
+    "./popover/style.css": "./dist/overlay/popover/style.css",
+    "./dialog": {
+      "types": "./dist/overlay/dialog/index.d.ts",
+      "import": "./dist/overlay/dialog/index.js"
+    },
+    "./dialog/style.css": "./dist/overlay/dialog/style.css",
+    "./tooltip": {
+      "types": "./dist/overlay/tooltip/index.d.ts",
+      "import": "./dist/overlay/tooltip/index.js"
+    },
+    "./tooltip/style.css": "./dist/overlay/tooltip/style.css"
   },
   "peerDependencies": {
     "react": "^19.0.0"

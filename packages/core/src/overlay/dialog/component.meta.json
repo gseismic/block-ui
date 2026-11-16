@@ -1,0 +1,5 @@
+{
+  "id": "C051", "name": "Dialog", "layer": 3, "domain": "overlay",
+  "entry": "block-ui/dialog", "css": "block-ui/dialog/style.css",
+  "dependencies": ["IconButton"], "budgetGzipBytes": 8192
+}

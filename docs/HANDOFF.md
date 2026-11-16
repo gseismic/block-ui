@@ -1,5 +1,15 @@
 # block-ui 开发交接
 
+## 最新接续：Popover、Dialog、Tooltip 已完成，v0.0.53，50/92 组件。
+
+- 更新：2026-11-17 06:48（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。WORKTREE 基准 `b54a164d9397fe0b60a9f62ae5750de383336670`，实际提交由包含本节的提交确定。
+- 用户已明确恢复并授权完成交接中的全部 11 件高优组件。本批见[计划](plans/PLAN-20261117-007-model-unknown-overlay-foundations.md)、[结果](plans/PLAN-20261117-007-model-unknown-overlay-foundations-OUTCOME.md)。
+- 代码 review、类型/架构/设计检查、29 项现有工具检查、构建与真实 0.0.53 安装消费（严格类型、SSR、独立闭包/预算）通过；4/4 基本浏览器用例通过（5.3 秒）。最终修复后重新构建并重新安装消费。日志 .artifacts/overlay-{check,build,consumer,browser}.log。Popover 内部关闭回焦的 ref 清理顺序问题已修复并复验。未运行全量回归、设备矩阵或截图。
+- 原生 top layer 替代 Portal 草案，未增加 react-dom peer；遮罩只开放原生 ::backdrop 的背景色变量。Popover/Dialog/Tooltip 完整闭包 gzip 分别约 2.9/4.2/2.4 KB。其余 8 件高优组件继续后续计划；界面确认和跨浏览器扩展仍待后续处理。
+- 原用户编辑保留；只提交本任务的代码、文档新增节与验证。保留 4173 用户服务，测试服务由用例自动清理；不推送、不发布、不改 GOAL、不执行 auto 系列 skill。
+
+以下为此前交接：
+
 ## 当前交接：本阶段完成，按用户要求暂停
 
 - 更新：2026-11-17 06:11（Asia/Shanghai）；Codex，基于GPT-6，完整模型ID未提供。当前代码提交 `370f95cb498df9b35ef3ba04e20888dbbe8ba641`，v0.0.50、47/92组件、186组例子；本文与测试缺口索引为随后整理的WORKTREE文档。45项核心及Markdown runtime未完成，不能把总目标标记为完成。
