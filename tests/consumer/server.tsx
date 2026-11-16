@@ -1,3 +1,4 @@
+import './data-table-server.js';
 import './overlay-server.js';
 import './numeric-server.js';
 import './data-server.js';

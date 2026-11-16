@@ -90,3 +90,5 @@
 | 2026-11-17 05:59 | [数值与指标展示](PLAN-20261117-006-model-unknown-numeric-display.md)；[结果](PLAN-20261117-006-model-unknown-numeric-display-OUTCOME.md) | 代码完成并通过必要验证，界面待确认 | v0.0.50、47组件/186组；6项格式化、真实消费与4项基本浏览器，末轮只复验Statistic |
 
 | 2026-11-17 06:48 | [PLAN-20261117-007-model-unknown-overlay-foundations](PLAN-20261117-007-model-unknown-overlay-foundations.md)；[结果](PLAN-20261117-007-model-unknown-overlay-foundations-OUTCOME.md) | 已完成 | Popover、Dialog、Tooltip 已完成，v0.0.53，50/92 组件。 |
+
+| 2026-11-17 06:54 | [PLAN-20261117-008-model-unknown-data-table](PLAN-20261117-008-model-unknown-data-table.md)；[结果](PLAN-20261117-008-model-unknown-data-table-OUTCOME.md) | 已完成 | DataTable 已完成，v0.0.54，51/92 组件。 |

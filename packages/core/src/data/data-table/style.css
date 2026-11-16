@@ -1,0 +1,6 @@
+@import '../table/style.css';
+@import '../../forms/checkbox/style.css';
+@import '../../actions/button/style.css';
+.bu-data-table { --bu-data-table-selected-bg: initial; }
+.bu-data-table > tbody > .bu-table__row[data-selected] > .bu-table__cell { background: var(--bu-data-table-selected-bg, var(--bu-primary-soft, #eff6ff)); }
+.bu-data-table > thead > tr > th > .bu-button { justify-content: start; }

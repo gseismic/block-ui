@@ -1,0 +1,5 @@
+{
+  "id": "C059", "name": "DataTable", "layer": 3, "domain": "data",
+  "entry": "block-ui/data-table", "css": "block-ui/data-table/style.css",
+  "dependencies": ["Table", "Checkbox", "Button"], "budgetGzipBytes": 8192
+}

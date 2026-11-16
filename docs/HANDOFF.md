@@ -1,5 +1,15 @@
 # block-ui 开发交接
 
+## 最新接续：DataTable 已完成，v0.0.54，51/92 组件。
+
+- 更新：2026-11-17 06:54（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。WORKTREE 基准 `9197fd32e5ade8222f6785f63cff0778a517d41e`，实际提交由包含本节的提交确定。
+- 用户已明确恢复并授权完成交接中的全部 11 件高优组件。本批见[计划](plans/PLAN-20261117-008-model-unknown-data-table.md)、[结果](plans/PLAN-20261117-008-model-unknown-data-table-OUTCOME.md)。
+- review、类型/架构/设计、构建、真实 0.0.54 安装消费（严格泛型、SSR、独立闭包/预算）通过；2/2 实际例子浏览器检查通过（3.8 秒），覆盖排序意图、半选、禁用行、跨页保留与加载空体。日志 .artifacts/data-table-{build,consumer,browser}.log。未运行全量、设备矩阵或截图。
+- 无新增长期缺陷；界面确认与扩展测试继续沿用原 TODO。
+- 原用户编辑保留；只提交本任务的代码、文档新增节与验证。保留 4173 用户服务，测试服务由用例自动清理；不推送、不发布、不改 GOAL、不执行 auto 系列 skill。
+
+以下为此前交接：
+
 ## 最新接续：Popover、Dialog、Tooltip 已完成，v0.0.53，50/92 组件。
 
 - 更新：2026-11-17 06:48（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。WORKTREE 基准 `b54a164d9397fe0b60a9f62ae5750de383336670`，实际提交由包含本节的提交确定。

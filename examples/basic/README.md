@@ -154,3 +154,9 @@ PasswordInput和DateInput均从各文件 `:33` 的Example进入，各四组保�
 | 展开筛选与非模态说明 | [048-popover.tsx](048-popover.tsx) | `/popover` |
 | 模态编辑与关闭确认 | [049-dialog.tsx](049-dialog.tsx) | `/dialog` |
 | 操作说明与键盘阅读 | [050-tooltip.tsx](050-tooltip.tsx) | `/tooltip` |
+
+## 2026-11-17 06:51 高优组件
+
+| 使用任务 | 独立源文件 | 演示入口 |
+| --- | --- | --- |
+| 排序意图与跨页选择 | [051-data-table.tsx](051-data-table.tsx) | `/data-table` |
