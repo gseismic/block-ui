@@ -1,0 +1,12 @@
+@import '../../actions/button/style.css';
+.bu-empty-state { --bu-empty-state-fg: initial; --bu-empty-state-gap: initial; display: grid; justify-items: center; gap: var(--bu-empty-state-gap, 12px); min-width: 0; padding: 24px; color: var(--bu-empty-state-fg, var(--bu-text, #0f172a)); text-align: center; font: 16px/1.5 var(--bu-font-family, system-ui, sans-serif); overflow-wrap: anywhere; }
+.bu-empty-state__title { min-width: 0; margin: 0; font: inherit; font-size: 20px; font-weight: 600; }
+.bu-empty-state__description { min-width: 0; margin: 0; color: var(--bu-muted, #475569); }
+.bu-empty-state__illustration { max-width: 100%; color: var(--bu-muted, #475569); }
+.bu-empty-state__illustration > img, .bu-empty-state__illustration > svg { max-width: 100%; height: auto; }
+.bu-empty-state__action { min-width: 0; max-width: 100%; }
+.bu-empty-state[data-align="start"] { justify-items: start; text-align: start; }
+.bu-empty-state[data-align="end"] { justify-items: end; text-align: end; }
+.bu-empty-state[data-size="sm"] { padding: 16px; font-size: 14px; }
+.bu-empty-state[data-size="lg"] { padding: 32px; }
+.bu-empty-state[data-size="lg"] > .bu-empty-state__title { font-size: 24px; }

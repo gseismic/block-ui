@@ -1,0 +1,8 @@
+.bu-skeleton { --bu-skeleton-bg: initial; --bu-skeleton-radius: initial; --bu-skeleton-gap: initial; --bu-skeleton-line-height: initial; display: grid; box-sizing: border-box; max-width: 100%; min-width: 0; gap: var(--bu-skeleton-gap, 8px); pointer-events: none; }
+.bu-skeleton__line, .bu-skeleton[data-shape="rect"], .bu-skeleton[data-shape="circle"] { background: var(--bu-skeleton-bg, var(--bu-filled, #e2e8f0)); border-radius: var(--bu-skeleton-radius, var(--bu-radius-sm, 4px)); }
+.bu-skeleton__line { display: block; height: var(--bu-skeleton-line-height, 1em); width: 100%; }
+.bu-skeleton__line:last-child:not(:first-child) { width: 65%; }
+.bu-skeleton[data-shape="circle"] { border-radius: 50%; }
+.bu-skeleton[data-animated] { animation: bu-skeleton-pulse 1.6s ease-in-out infinite; }
+@keyframes bu-skeleton-pulse { 50% { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .bu-skeleton[data-animated] { animation: none; } }

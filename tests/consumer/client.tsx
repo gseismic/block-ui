@@ -34,6 +34,12 @@ import 'block-ui/pagination/style.css';
 import 'block-ui/nav-list/style.css';
 import 'block-ui/accordion/style.css';
 import 'block-ui/page-header/style.css';
+import 'block-ui/spinner/style.css';
+import 'block-ui/skeleton/style.css';
+import 'block-ui/progress/style.css';
+import 'block-ui/alert/style.css';
+import 'block-ui/empty-state/style.css';
+import 'block-ui/error-state/style.css';
 import 'block-ui/theme.css';
 
 hydrateRoot(document.getElementById('root')!, <Fixture />, {

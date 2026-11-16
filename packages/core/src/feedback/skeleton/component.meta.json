@@ -1,0 +1,10 @@
+{
+  "id": "C045",
+  "name": "Skeleton",
+  "layer": 2,
+  "domain": "feedback",
+  "entry": "block-ui/skeleton",
+  "css": "block-ui/skeleton/style.css",
+  "dependencies": [],
+  "budgetGzipBytes": 3072
+}

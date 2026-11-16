@@ -1,0 +1,10 @@
+{
+  "id": "C044",
+  "name": "Spinner",
+  "layer": 2,
+  "domain": "feedback",
+  "entry": "block-ui/spinner",
+  "css": "block-ui/spinner/style.css",
+  "dependencies": [],
+  "budgetGzipBytes": 3072
+}

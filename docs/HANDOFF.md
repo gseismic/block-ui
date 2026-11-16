@@ -1,5 +1,16 @@
 # block-ui 开发交接
 
+## 最新接续：反馈与结果六组件已完成
+
+- 更新：2026-11-17 04:05（Asia/Shanghai）；Codex，基于GPT-6，完整模型ID未提供。WORKTREE基准 `b0db1d1b2ed6a85087a95c7e03805681a2c6217d`，本节为提交前快照，下文保留前批及用户原交接。
+- 当前v0.0.42、40组件/165组，新增Spinner/Skeleton/Progress/Alert/EmptyState/ErrorState及035–040独立例子（共14组）；剩余52项与Markdown adapter未实现，总目标保持未完成。
+- 已做review、构建、真实0.0.42安装/类型/SSR/隔离/预算和6项基本浏览器（6.3秒），无失败或待修复问题。四个L2无视觉依赖，两个L3只依赖Button；无新运行时依赖或资源监听。详见[计划](plans/PLAN-20261117-003-model-unknown-feedback-states.md)、[结果](plans/PLAN-20261117-003-model-unknown-feedback-states-OUTCOME.md)。
+- 用户最新约束继续有效：界面待本人后续确认，仅review与基本必要测试，不默认全量/设备矩阵/截图；不调用auto系列skill，不改GOAL。设计确认沿用TD-20261117-0317-001；未新增需长期跟踪的确认缺陷。
+- 原有五项用户内容保持不变；交接仅追加本节并单独暂存，原编辑保留。53999任务测试已关闭，4173用户预览未停止/重启，六件离线HTML已生成。按计划独立中文提交，不推送/发布，实际commit由提交后回复报告。
+- 后续继续依赖就绪的W1；List/DescriptionList/Table及数值展示链路尚未实现。保持独立依赖和既有例子布局，按风险选择最小必要验证，不能把已有通过结果当作所有未来实现的证明。
+
+以下为此前交接：
+
 ## 最新接续：页面结构三组件已完成
 
 - 更新：2026-11-17 03:36（Asia/Shanghai）；Codex，基于GPT-6，完整模型ID未提供。WORKTREE基准 `eb3a887d3d00343f9336cae8fa321ca42670577f`，本节为提交前快照；下文保留前一批和用户原交接内容。

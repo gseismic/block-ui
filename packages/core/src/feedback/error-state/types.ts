@@ -1,0 +1,20 @@
+import type { CSSProperties, HTMLAttributes, MouseEvent, ReactNode } from 'react';
+import type { ControlSize } from '../../internal/types/appearance.js';
+export type ErrorStateStyle = CSSProperties & Partial<Record<`--bu-error-state-${'fg' | 'bg' | 'border' | 'gap'}`,string>>;
+type Part = 'title' | 'message' | 'details' | 'reference' | 'action';
+export type ErrorStateProps = Omit<HTMLAttributes<HTMLElement>,'children' | 'title' | 'style' | 'dangerouslySetInnerHTML'> & {
+  title: string;
+  message: string;
+  referenceId?: string | undefined;
+  details?: ReactNode;
+  retryLabel?: string | undefined;
+  retrying?: boolean | undefined;
+  onRetry?: ((event:MouseEvent<HTMLButtonElement>) => void) | undefined;
+  headingLevel?: 1 | 2 | 3 | 4 | 5 | 6 | undefined;
+  size?: ControlSize | undefined;
+  align?: 'start' | 'center' | 'end' | undefined;
+  variant?: 'panel' | 'inline' | undefined;
+  style?: ErrorStateStyle | undefined;
+  partStyles?: Partial<Record<Part,CSSProperties>> | undefined;
+  partClassNames?: Partial<Record<Part,string>> | undefined;
+};

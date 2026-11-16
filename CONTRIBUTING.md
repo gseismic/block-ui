@@ -1,5 +1,7 @@
 # 组件样板与扩展指南
 
+当前实现（2026-11-17 04:05，Asia/Shanghai；Codex，基于GPT-6，完整模型ID未提供）：v0.0.42、40组件/165组。本批四个独立L2反馈元素与两个Button组合结果状态，各自有独立例子；review、构建、真实消费与六项基本用例通过，见[结果](docs/plans/PLAN-20261117-003-model-unknown-feedback-states-OUTCOME.md)。继续遵守界面待用户确认和基本必要验证约定。
+
 当前实现（2026-11-17 03:36，Asia/Shanghai；Codex，基于GPT-6，完整模型ID未提供）：v0.0.36、34组件/151组。新增NavList/Accordion/PageHeader，两个真实折叠场景共享私有L1，PageHeader只组合Heading/Breadcrumb。已做review、构建、真实消费与三项基本用例；见[结果](docs/plans/PLAN-20261117-002-model-unknown-page-structure-OUTCOME.md)。继续遵守界面待用户确认、基本必要验证的最新约定，不默认全量测试。
 
 当前约定（2026-11-17 03:17，Asia/Shanghai；Codex，基于GPT-6，完整模型ID未提供）：**界面留待用户确认，当前仅进行代码 review 和基本必要测试。** 下文历史完整验收链路为可用工具，不代表每次开发必须全量执行；不默认做完整回归、设备矩阵或截图。当前新增 Breadcrumb/Tabs/Pagination，v0.0.33、31组件/139组；实现与必要验证见[导航批次结果](docs/plans/PLAN-20261117-001-model-unknown-navigation-foundations-OUTCOME.md)。用户“继续”已恢复开发，历史停止记录不再约束当前接续；auto系列skill仍不使用。

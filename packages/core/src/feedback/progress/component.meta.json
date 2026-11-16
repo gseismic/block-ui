@@ -1,0 +1,10 @@
+{
+  "id": "C046",
+  "name": "Progress",
+  "layer": 2,
+  "domain": "feedback",
+  "entry": "block-ui/progress",
+  "css": "block-ui/progress/style.css",
+  "dependencies": [],
+  "budgetGzipBytes": 3072
+}

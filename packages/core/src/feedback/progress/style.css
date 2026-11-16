@@ -1,0 +1,20 @@
+.bu-progress { --bu-progress-color: initial; --bu-progress-track: initial; --bu-progress-radius: initial; --_progress-color: var(--bu-primary-solid, #1d4ed8); --_progress-height: 8px; --_progress-ring: 48px; display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--bu-text, #0f172a); font: 14px/1.5 var(--bu-font-family, system-ui, sans-serif); }
+.bu-progress[data-tone="neutral"] { --_progress-color: var(--bu-neutral-solid, #334155); }
+.bu-progress[data-tone="success"] { --_progress-color: var(--bu-success-solid, #15803d); }
+.bu-progress[data-tone="warning"] { --_progress-color: var(--bu-warning-solid, #92400e); }
+.bu-progress[data-tone="danger"] { --_progress-color: var(--bu-danger-solid, #b91c1c); }
+.bu-progress[data-size="sm"] { --_progress-height: 4px; --_progress-ring: 32px; }
+.bu-progress[data-size="lg"] { --_progress-height: 12px; --_progress-ring: 64px; }
+.bu-progress__track { flex: 1; min-width: 0; height: var(--_progress-height); background: var(--bu-progress-track, var(--bu-filled, #e2e8f0)); border-radius: var(--bu-progress-radius, 999px); overflow: hidden; }
+.bu-progress__fill { display: block; height: 100%; background: var(--bu-progress-color, var(--_progress-color)); border-radius: inherit; }
+.bu-progress__value { min-width: 0; overflow-wrap: anywhere; }
+.bu-progress[data-variant="circular"] { display: inline-flex; flex-direction: column; max-width: 100%; }
+.bu-progress__ring { display: block; flex: none; width: var(--_progress-ring); height: var(--_progress-ring); }
+.bu-progress__circle-track, .bu-progress__indicator { fill: none; stroke-width: 8; }
+.bu-progress__circle-track { stroke: var(--bu-progress-track, var(--bu-filled, #e2e8f0)); }
+.bu-progress__indicator { stroke: var(--bu-progress-color, var(--_progress-color)); transform: rotate(-90deg); transform-origin: center; stroke-linecap: butt; }
+.bu-progress[data-indeterminate] .bu-progress__fill { animation: bu-progress-slide 1.5s linear infinite; }
+.bu-progress[data-indeterminate] .bu-progress__indicator { animation: bu-progress-turn 1s linear infinite; }
+@keyframes bu-progress-slide { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+@keyframes bu-progress-turn { to { transform: rotate(270deg); } }
+@media (prefers-reduced-motion: reduce) { .bu-progress[data-indeterminate] .bu-progress__fill, .bu-progress[data-indeterminate] .bu-progress__indicator { animation: none; } }

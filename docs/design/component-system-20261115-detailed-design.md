@@ -440,7 +440,7 @@ variant/tone、布局等有限值由组件 CSS 实现；局部任意颜色/圆�
 | C040 Stepper | steps、currentKey | onStepRequest、allowNavigation；步骤状态由应用提供 |
 | C041 Accordion | items、expandedKeys/defaultExpandedKeys | renderContent(key)、mode、mountPolicy、onExpandedChange |
 | C042 AppShell | title、children 为 main | header、navigation、footer、mobileNavigationContent；navigationOpen/defaultNavigationOpen/onNavigationChange |
-| C043 PageHeader | title、subtitle、breadcrumbs | actions；Heading 语义层级显式 titleLevel，默认 1 |
+| C043 PageHeader | title、subtitle、breadcrumbs | actions；Heading 语义层级显式 headingLevel，默认 1 |
 | C044 Spinner | label | decorative；showLabel/size/tone |
 | C045 Skeleton | lines | shape/width/height/animated；非业务数据 |
 | C046 Progress | value、max、label | value=null 为不确定进度；状态保持前表 |
@@ -1008,3 +1008,7 @@ Codex，基于GPT-6，完整模型ID未提供。WORKTREE基准 `bf6ffceaa179ace6
 ## 38. 页面结构批次（2026-11-17 03:36）
 
 Codex，基于GPT-6，完整模型ID未提供；WORKTREE基准 `eb3a887d3d00343f9336cae8fa321ca42670577f`。新增C039 NavList、C041 Accordion、C043 PageHeader，分别计0.0.34至0.0.36，当前34组件/151组。普通链接与独立展开见 `packages/core/src/navigation/nav-list/NavList.tsx:45`、`:47`；Accordion标题及内容策略见 `packages/core/src/navigation/accordion/Accordion.tsx:34`、`:43`、`:47`；页首组合见 `packages/core/src/navigation/page-header/PageHeader.tsx:19`、`:23`、`:26`。源码/元数据直接依赖符合既定目录，无新运行时依赖。代码review、最终构建/真实安装及3项基本用例通过，闭包gzip3313/2692/3514 bytes；[结果](../plans/PLAN-20261117-002-model-unknown-page-structure-OUTCOME.md)。界面仍待用户确认，未运行全量/设备矩阵/截图，其余58项及Markdown未完成。
+
+## 39. 反馈与结果状态批次（2026-11-17 04:05）
+
+Codex，基于GPT-6，完整模型ID未提供；WORKTREE基准 `b0db1d1b2ed6a85087a95c7e03805681a2c6217d`。C044–C047及C053/C054已实现，依次计0.0.37至0.0.42，40组件/165组，剩余52项及Markdown未实现。状态名称/装饰见 `packages/core/src/feedback/spinner/Spinner.tsx:13`；占位形状见 `packages/core/src/feedback/skeleton/Skeleton.tsx:18`；进度原始值/未知见 `packages/core/src/feedback/progress/Progress.tsx:13`、`:15`；播报与关闭见 `packages/core/src/feedback/alert/Alert.tsx:20`、`:27`；空态/错误业务入口见 `packages/core/src/feedback/empty-state/EmptyState.tsx:7`、`packages/core/src/feedback/error-state/ErrorState.tsx:7`。review、构建、真实安装及6项基本用例通过，无新运行时依赖；[结果](../plans/PLAN-20261117-003-model-unknown-feedback-states-OUTCOME.md)。界面仍待用户确认，未运行全量/设备矩阵/截图。同步PageHeader历史映射的headingLevel名称，未改已交付接口。

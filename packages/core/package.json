@@ -1,6 +1,6 @@
 {
   "name": "block-ui",
-  "version": "0.0.36",
+  "version": "0.0.42",
   "description": "独立导入、主题可选的轻量 React 组件样板",
   "license": "UNLICENSED",
   "type": "module",
@@ -182,7 +182,37 @@
       "types": "./dist/navigation/page-header/index.d.ts",
       "import": "./dist/navigation/page-header/index.js"
     },
-    "./page-header/style.css": "./dist/navigation/page-header/style.css"
+    "./page-header/style.css": "./dist/navigation/page-header/style.css",
+    "./spinner": {
+      "types": "./dist/feedback/spinner/index.d.ts",
+      "import": "./dist/feedback/spinner/index.js"
+    },
+    "./spinner/style.css": "./dist/feedback/spinner/style.css",
+    "./skeleton": {
+      "types": "./dist/feedback/skeleton/index.d.ts",
+      "import": "./dist/feedback/skeleton/index.js"
+    },
+    "./skeleton/style.css": "./dist/feedback/skeleton/style.css",
+    "./progress": {
+      "types": "./dist/feedback/progress/index.d.ts",
+      "import": "./dist/feedback/progress/index.js"
+    },
+    "./progress/style.css": "./dist/feedback/progress/style.css",
+    "./alert": {
+      "types": "./dist/feedback/alert/index.d.ts",
+      "import": "./dist/feedback/alert/index.js"
+    },
+    "./alert/style.css": "./dist/feedback/alert/style.css",
+    "./empty-state": {
+      "types": "./dist/feedback/empty-state/index.d.ts",
+      "import": "./dist/feedback/empty-state/index.js"
+    },
+    "./empty-state/style.css": "./dist/feedback/empty-state/style.css",
+    "./error-state": {
+      "types": "./dist/feedback/error-state/index.d.ts",
+      "import": "./dist/feedback/error-state/index.js"
+    },
+    "./error-state/style.css": "./dist/feedback/error-state/style.css"
   },
   "peerDependencies": {
     "react": "^19.0.0"

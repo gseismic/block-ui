@@ -1,0 +1,10 @@
+{
+  "id": "C047",
+  "name": "Alert",
+  "layer": 2,
+  "domain": "feedback",
+  "entry": "block-ui/alert",
+  "css": "block-ui/alert/style.css",
+  "dependencies": [],
+  "budgetGzipBytes": 3072
+}

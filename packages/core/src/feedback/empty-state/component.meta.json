@@ -1,0 +1,12 @@
+{
+  "id": "C053",
+  "name": "EmptyState",
+  "layer": 3,
+  "domain": "feedback",
+  "entry": "block-ui/empty-state",
+  "css": "block-ui/empty-state/style.css",
+  "dependencies": [
+    "Button"
+  ],
+  "budgetGzipBytes": 8192
+}

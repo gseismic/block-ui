@@ -1,0 +1,12 @@
+@import '../../actions/button/style.css';
+.bu-error-state { --bu-error-state-fg: initial; --bu-error-state-bg: initial; --bu-error-state-border: initial; --bu-error-state-gap: initial; display: grid; justify-items: center; gap: var(--bu-error-state-gap, 12px); min-width: 0; padding: 24px; color: var(--bu-error-state-fg, var(--bu-text, #0f172a)); background: var(--bu-error-state-bg, var(--bu-surface, #fff)); border: 1px solid var(--bu-error-state-border, var(--bu-border, #94a3b8)); border-radius: var(--bu-radius-md, 8px); text-align: center; font: 16px/1.5 var(--bu-font-family, system-ui, sans-serif); overflow-wrap: anywhere; }
+.bu-error-state__title { min-width: 0; margin: 0; font: inherit; font-size: 20px; font-weight: 600; }
+.bu-error-state__message, .bu-error-state__reference { min-width: 0; margin: 0; }
+.bu-error-state__reference { color: var(--bu-muted, #475569); font-size: 14px; }
+.bu-error-state__details, .bu-error-state__action { min-width: 0; max-width: 100%; }
+.bu-error-state[data-align="start"] { justify-items: start; text-align: start; }
+.bu-error-state[data-align="end"] { justify-items: end; text-align: end; }
+.bu-error-state[data-variant="inline"] { padding: 12px 0; background: transparent; border: 0; border-radius: 0; }
+.bu-error-state[data-size="sm"] { padding: 16px; font-size: 14px; }
+.bu-error-state[data-size="lg"] { padding: 32px; }
+.bu-error-state[data-size="lg"] > .bu-error-state__title { font-size: 24px; }

@@ -1,3 +1,4 @@
+import { FeedbackFixture } from './FeedbackFixture.js';
 import { PageStructureFixture } from './PageStructureFixture.js';
 import { NavigationFixture } from './NavigationFixture.js';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
@@ -155,5 +156,6 @@ export function Fixture() {
     <FormFixture />
     <NavigationFixture />
     <PageStructureFixture />
+    <FeedbackFixture />
   </main>;
 }

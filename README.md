@@ -1,8 +1,8 @@
 # block-ui
 
-文档更新：2026-11-17 03:36（Asia/Shanghai）；Codex，基于GPT-6，完整模型ID未提供。当前 **v0.0.36**，新增 NavList（0.0.34）、Accordion（0.0.35）、PageHeader（0.0.36），当前34组件/151组例子。WORKTREE基准 `eb3a887d3d00343f9336cae8fa321ca42670577f`；代码review、构建、真实安装消费及三项基本交互检查通过，见[本批结果](docs/plans/PLAN-20261117-002-model-unknown-page-structure-OUTCOME.md)。**界面待用户后续确认；只做review和基本必要测试，不默认执行全量回归、设备矩阵或截图验收。**
+文档更新：2026-11-17 04:05（Asia/Shanghai）；Codex，基于GPT-6，完整模型ID未提供。当前 **v0.0.42**，本批新增Spinner/Skeleton/Progress/Alert/EmptyState/ErrorState六组件（0.0.37至0.0.42），当前40组件/165组例子。WORKTREE基准 `b0db1d1b2ed6a85087a95c7e03805681a2c6217d`；代码review、构建、真实安装消费和六项基本交互检查通过，见[本批结果](docs/plans/PLAN-20261117-003-model-unknown-feedback-states-OUTCOME.md)。**界面待用户后续确认；仅做review和基本必要测试，不默认全量回归、设备矩阵或截图验收。**
 
-独立导入的 React 组件库。普通网页使用传统 React API；Markdown 声明适配有独立设计，尚未实现。完整设计覆盖 92 项组件，当前已交付 Button、Input、Card、SearchField、IconButton、ButtonGroup、Link、Icon、Text、Heading、Stack、Grid、Divider、Image、Avatar、Badge、Tag、Textarea、Checkbox、RadioGroup、Switch、Select、PasswordInput、DateInput、NumberInput、TimeInput、FormField、Form、Breadcrumb、Tabs、Pagination、NavList、Accordion、PageHeader 和可扩展工程结构。
+独立导入的 React 组件库。普通网页使用传统 React API；Markdown 声明适配有独立设计，尚未实现。完整设计覆盖 92 项组件，当前已交付 Button、Input、Card、SearchField、IconButton、ButtonGroup、Link、Icon、Text、Heading、Stack、Grid、Divider、Image、Avatar、Badge、Tag、Textarea、Checkbox、RadioGroup、Switch、Select、PasswordInput、DateInput、NumberInput、TimeInput、FormField、Form、Breadcrumb、Tabs、Pagination、NavList、Accordion、PageHeader、Spinner、Skeleton、Progress、Alert、EmptyState、ErrorState 和可扩展工程结构。
 
 Switch 的 `/switch` 页面顶部提供 **PC / 移动端 / PAD** 切换，分别套显示器、手机、平板外框；PAD 横竖屏同时显示，宽宿主并排。代码独立于设备视口、按场景展开；窄宿主先看可操作效果，再读代码。离线 `examples/html/switch.html` 使用同一份源码生成。其他组件的三端预览按用户要求延期，见 [TODO](docs/todos/TD-20261116-1657-001-component-device-previews.md)。
 
@@ -19,7 +19,7 @@ import 'block-ui/button/style.css';
   onClick={refreshReport}>刷新报告</Button>
 ```
 
-`pnpm demo` 会构建、打包并在外部临时项目安装本库，在 `http://127.0.0.1:4173/` 提供示例首页，分别进入 `/button`、`/input`、`/card`、`/search-field`、`/icon-button`、`/button-group`、`/link`、`/icon`、`/text`、`/heading`、`/stack`、`/grid`、`/divider`、`/image`、`/avatar`、`/badge`、`/tag`、`/textarea`、`/checkbox`、`/radio-group`、`/switch`、`/select`、`/password-input`、`/date-input`、`/number-input`、`/time-input`、`/form-field`、`/form`、`/breadcrumb`、`/tabs`、`/pagination`、`/nav-list`、`/accordion` 和 `/page-header` 例子；`/fixture` 是自动化测试页。若 4173 已被占用，会自动选择空闲端口，打开终端打印的“示例入口”即可；已有服务继续运行。`pnpm verify` 包含源码检查、真实安装/类型/SSR/体积和 Playwright 浏览器回归，测试仍固定使用 4173，运行前需释放该端口。当前浏览器测试使用系统 Google Chrome；需已安装 Chrome，运行环境实测为 macOS 12/Chrome 150。没有公开发布 npm；接入其他网页时先 `pnpm build`、`pnpm --dir packages/core pack --pack-destination ../../.artifacts`，在网页项目用 pnpm 安装生成的 tgz。
+`pnpm demo` 会构建、打包并在外部临时项目安装本库，在 `http://127.0.0.1:4173/` 提供示例首页，分别进入 `/button`、`/input`、`/card`、`/search-field`、`/icon-button`、`/button-group`、`/link`、`/icon`、`/text`、`/heading`、`/stack`、`/grid`、`/divider`、`/image`、`/avatar`、`/badge`、`/tag`、`/textarea`、`/checkbox`、`/radio-group`、`/switch`、`/select`、`/password-input`、`/date-input`、`/number-input`、`/time-input`、`/form-field`、`/form`、`/breadcrumb`、`/tabs`、`/pagination`、`/nav-list`、`/accordion`、`/page-header`、`/spinner`、`/skeleton`、`/progress`、`/alert`、`/empty-state` 和 `/error-state` 例子；`/fixture` 是自动化测试页。若 4173 已被占用，会自动选择空闲端口，打开终端打印的“示例入口”即可；已有服务继续运行。`pnpm verify` 包含源码检查、真实安装/类型/SSR/体积和 Playwright 浏览器回归，测试仍固定使用 4173，运行前需释放该端口。当前浏览器测试使用系统 Google Chrome；需已安装 Chrome，运行环境实测为 macOS 12/Chrome 150。没有公开发布 npm；接入其他网页时先 `pnpm build`、`pnpm --dir packages/core pack --pack-destination ../../.artifacts`，在网页项目用 pnpm 安装生成的 tgz。
 
 Input 使用原生标签、值和事件；视觉尺寸叫 controlSize，原生 size 仍为数字：
 
@@ -86,6 +86,12 @@ import 'block-ui/search-field/style.css';
 | 普通页面导航与独立展开子列表 | [032-nav-list.tsx](examples/basic/032-nav-list.tsx) | `http://127.0.0.1:4173/nav-list` |
 | 分段阅读、单开/多开与编辑草稿 | [033-accordion.tsx](examples/basic/033-accordion.tsx) | `http://127.0.0.1:4173/accordion` |
 | 组织标题、路径、状态与宿主操作 | [034-page-header.tsx](examples/basic/034-page-header.tsx) | `http://127.0.0.1:4173/page-header` |
+| 忙碌状态与父级统一播报 | [035-spinner.tsx](examples/basic/035-spinner.tsx) | `http://127.0.0.1:4173/spinner` |
+| 正文与成员区域的确定性占位 | [036-skeleton.tsx](examples/basic/036-skeleton.tsx) | `http://127.0.0.1:4173/skeleton` |
+| 零值、未知总量与明确进度 | [037-progress.tsx](examples/basic/037-progress.tsx) | `http://127.0.0.1:4173/progress` |
+| 持续提示、关闭意图与显式播报 | [038-alert.tsx](examples/basic/038-alert.tsx) | `http://127.0.0.1:4173/alert` |
+| 首次无数据与筛选无结果 | [039-empty-state.tsx](examples/basic/039-empty-state.tsx) | `http://127.0.0.1:4173/empty-state` |
+| 错误恢复、业务编号与宿主重试 | [040-error-state.tsx](examples/basic/040-error-state.tsx) | `http://127.0.0.1:4173/error-state` |
 
 先执行 `pnpm install`、`pnpm demo`；示例不会联网处理业务。独立复制到其他 TSX 网页的方法与运行前提见[示例索引](examples/basic/README.md)。
 
