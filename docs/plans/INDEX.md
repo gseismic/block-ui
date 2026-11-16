@@ -96,3 +96,5 @@
 | 2026-11-17 07:03 | [PLAN-20261117-009-model-unknown-choice-and-menu](PLAN-20261117-009-model-unknown-choice-and-menu.md)；[结果](PLAN-20261117-009-model-unknown-choice-and-menu-OUTCOME.md) | 已完成 | Combobox、MultiSelect、Menu 已完成，v0.0.57，54/92 组件。 |
 
 | 2026-11-17 07:08 | [PLAN-20261117-010-model-unknown-modal-compositions](PLAN-20261117-010-model-unknown-modal-compositions.md)；[结果](PLAN-20261117-010-model-unknown-modal-compositions-OUTCOME.md) | 已完成 | Drawer、ConfirmDialog 已完成，v0.0.59，56/92 组件。 |
+
+| 2026-11-17 07:13 | [PLAN-20261117-011-model-unknown-file-upload](PLAN-20261117-011-model-unknown-file-upload.md)；[结果](PLAN-20261117-011-model-unknown-file-upload-OUTCOME.md) | 已完成 | FileUpload 已完成，v0.0.60，57/92 组件。 |

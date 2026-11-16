@@ -1,0 +1,21 @@
+import type { CSSProperties, HTMLAttributes, Ref } from 'react';
+export type { FileRejection, FileRejectionCode } from '../../internal/utils/file-selection.js';
+import type { FileRejection } from '../../internal/utils/file-selection.js';
+export type UploadFile = { key: string; name: string; sizeBytes: number; status: 'queued' | 'uploading' | 'done' | 'error'; progress?: number | undefined; error?: string | undefined };
+export type FileUploadProps = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'dangerouslySetInnerHTML' | 'onChange' | 'onDrop' | 'onDragEnter' | 'onDragLeave' | 'onDragOver'> & {
+  files: readonly UploadFile[];
+  onFilesSelect: (files: File[]) => void;
+  onFilesReject?: ((files: FileRejection[]) => void) | undefined;
+  onRemove?: ((key: string) => void) | undefined;
+  onRetry?: ((key: string) => void) | undefined;
+  label?: string | undefined;
+  selectLabel?: string | undefined;
+  accept?: string | undefined;
+  multiple?: boolean | undefined;
+  maxSizeBytes?: number | undefined;
+  variant?: 'button' | 'dropzone' | undefined;
+  showSize?: boolean | undefined;
+  disabled?: boolean | undefined;
+  ref?: Ref<HTMLInputElement> | undefined;
+  style?: CSSProperties | undefined;
+};

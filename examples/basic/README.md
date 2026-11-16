@@ -175,3 +175,9 @@ PasswordInput和DateInput均从各文件 `:33` 的Example进入，各四组保�
 | --- | --- | --- |
 | 侧栏详情与底部面板 | [055-drawer.tsx](055-drawer.tsx) | `/drawer` |
 | 明确确认与宿主结果 | [056-confirm-dialog.tsx](056-confirm-dialog.tsx) | `/confirm-dialog` |
+
+## 2026-11-17 07:11 高优组件
+
+| 使用任务 | 独立源文件 | 演示入口 |
+| --- | --- | --- |
+| 选择附件与宿主上传状态 | [057-file-upload.tsx](057-file-upload.tsx) | `/file-upload` |

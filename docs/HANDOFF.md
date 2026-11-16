@@ -1,5 +1,15 @@
 # block-ui 开发交接
 
+## 最新接续：FileUpload 已完成，v0.0.60，57/92 组件。
+
+- 更新：2026-11-17 07:13（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。WORKTREE 基准 `d77b25adcbc9e9cc38b27930dd4a858f256d784c`，实际提交由包含本节的提交确定。
+- 用户已明确恢复并授权完成交接中的全部 11 件高优组件。本批见[计划](plans/PLAN-20261117-011-model-unknown-file-upload.md)、[结果](plans/PLAN-20261117-011-model-unknown-file-upload-OUTCOME.md)。
+- review、3/3 纯约束测试、类型/架构/设计、构建与真实 0.0.60 安装消费（严格类型、SSR、隔离/预算）通过；2/2 实际例子浏览器检查通过（4.2 秒），覆盖原生选择、同文件重选、拒绝原因、拖放、禁用与宿主重试/进度/成功。日志 .artifacts/file-upload-{unit,build,consumer,browser}.log。测试按已有 Progress 的 aria-valuenow 契约校正后通过。未运行全量、设备矩阵或截图。
+- 两组独立例子已实际运行；约束只核对名称/MIME/大小，文件内容与真实上传由宿主处理。当前本次 10/11 件已完成，只余 ToastRegion；界面与扩展验证仍在原 TODO 中跟踪。
+- 原用户编辑保留；只提交本任务的代码、文档新增节与验证。保留 4173 用户服务，测试服务由用例自动清理；不推送、不发布、不改 GOAL、不执行 auto 系列 skill。
+
+以下为此前交接：
+
 ## 最新接续：Drawer、ConfirmDialog 已完成，v0.0.59，56/92 组件。
 
 - 更新：2026-11-17 07:08（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。WORKTREE 基准 `955af24f52fa299d640c6b483c23249a295e31db`，实际提交由包含本节的提交确定。

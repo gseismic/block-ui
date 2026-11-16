@@ -1,0 +1,11 @@
+@import '../../actions/button/style.css';
+@import '../../feedback/progress/style.css';
+.bu-file-upload { min-width: 0; }
+.bu-file-upload__select[data-variant="dropzone"] { padding: 24px; text-align: center; border: 1px dashed var(--bu-border, #94a3b8); border-radius: var(--bu-radius, 8px); }
+.bu-file-upload__select[data-dragging] { background: var(--bu-filled, #f1f5f9); outline: 2px solid var(--bu-focus, #2563eb); }
+.bu-file-upload__help { font-size: 14px; color: var(--bu-muted, #475569); overflow-wrap: anywhere; }
+.bu-file-upload__files { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 12px; }
+.bu-file-upload__file { padding-block: 12px; border-block-start: 1px solid var(--bu-border, #94a3b8); overflow-wrap: anywhere; }
+.bu-file-upload__file > .bu-progress { margin-block: 8px; }
+.bu-file-upload__actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.bu-file-upload__errors, .bu-file-upload__error { color: var(--bu-danger, #b91c1c); }

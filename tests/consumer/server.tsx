@@ -1,3 +1,4 @@
+import './file-upload-server.js';
 import './modal-server.js';
 import './choice-server.js';
 import './data-table-server.js';

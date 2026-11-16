@@ -1,0 +1,5 @@
+{
+  "id": "C031", "name": "FileUpload", "layer": 3, "domain": "forms",
+  "entry": "block-ui/file-upload", "css": "block-ui/file-upload/style.css",
+  "dependencies": ["Button", "Progress"], "budgetGzipBytes": 8192
+}
