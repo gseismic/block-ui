@@ -22,3 +22,7 @@
 沿用项目 surface/text/border/focus/radius tokens、触摸控件最小高度、宽屏两栏/窄屏单栏，不新增页面布局系统。Popover 暴露 panel/arrow，Dialog 暴露 panel/header/body/footer/overlay 部位；主体 CSS 变量每实例重置，普通 style 直达面板。浮层长内容局部滚动，模态正文与页脚分开。默认、关闭、受控拒绝、长内容和主题场景纳入实现及必要检查，界面仍待用户确认。
 
 定稿前复核：不引入反向视觉依赖，Tooltip 只依赖 L1；不把原生 open 属性当作模态打开；不同时允许 defaultOpen/open；外部关闭不抢业务焦点；原 DOM 主题和嵌套模态可共同工作。后续新增可选能力保持兼容，不公开内部层栈。
+
+## 2026-11-17 07:26 收尾复核
+
+同一次外部指针交互仅报告一次 outside，随后产生的 focus-out 在本交互结束前合并；后续键盘移焦仍独立处理。箭头按锚点中心相对于最终面板位置计算并限制在圆角边界内，随翻转、end 对齐和视口避让更新。Tooltip 的焦点离开不会覆盖仍有效的悬停；触屏 pointer 来源不会因随后 focus 强制开启，键盘重新聚焦恢复正常说明。Dialog 在冒泡阶段处理 method=dialog，尊重内部表单 preventDefault。上述边界由本批20项代表用例中的定向检查覆盖，未作实际辅助技术或完整平台认证。

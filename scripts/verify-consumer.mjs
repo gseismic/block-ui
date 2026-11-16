@@ -58,6 +58,7 @@ function exampleIndex(offline=false){
  const links=examples.map(example=>{
   const name=example.replace(/^\d+-/,'').replace(/\.tsx$/,'');
   const information={
+   'toast-region':["宿主通知队列与暂停计时","查看操作结果、关闭通知，并在阅读时暂停倒计时。"],
    'file-upload':["选择附件与宿主上传状态","选择符合约束的附件，并查看宿主提供的上传结果。"],
    'drawer':["侧栏详情与底部面板","保持原页面上下文，编辑侧栏草稿或阅读底部面板。"],
    'confirm-dialog':["明确确认与宿主结果","核对破坏性操作，并等待宿主明确结果。"],
@@ -188,6 +189,7 @@ for(const [name, dependency, suffix] of [['Breadcrumb','Link','actions/link'],['
 }
 // 实际应用的 React 基线与库增量另列，不能替代上面的完整闭包门槛。
 const samples={
+ ToastRegion:"<ToastRegion items={[]} onDismiss={()=>{}} />",
  FileUpload:"<FileUpload files={[]} onFilesSelect={()=>{}} />",
  Drawer:"<Drawer title=\"报告详情\">内容</Drawer>",
  ConfirmDialog:"<ConfirmDialog title=\"归档报告\" message=\"请确认\" confirmLabel=\"归档\" onConfirm={()=>{}} />",

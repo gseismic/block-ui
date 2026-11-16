@@ -26,6 +26,8 @@ export function useAnchoredLayer(open: boolean, anchor: RefObject<HTMLElement | 
       let y = vertical ? (side === 'top' ? a.top - p.height - offset : a.bottom + offset) : align === 'start' ? a.top : align === 'end' ? a.bottom - p.height : a.top + (a.height - p.height) / 2;
       x = Math.max(left + 8, Math.min(x, right - p.width - 8)); y = Math.max(top + 8, Math.min(y, bottom - p.height - 8));
       element.style.left = `${x}px`; element.style.top = `${y}px`; element.dataset.placement = `${side}${align ? `-${align}` : ''}`;
+      element.style.setProperty('--bu-layer-arrow-x', `${Math.max(12, Math.min(a.left + a.width / 2 - x, p.width - 12))}px`);
+      element.style.setProperty('--bu-layer-arrow-y', `${Math.max(12, Math.min(a.top + a.height / 2 - y, p.height - 12))}px`);
     };
     update();
     const observer = new win.ResizeObserver(update); observer.observe(trigger); observer.observe(element);

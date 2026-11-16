@@ -1,0 +1,10 @@
+@import '../alert/style.css';
+.bu-toast-region { --bu-toast-gap: initial; box-sizing: border-box; position: fixed; z-index: 1000; display: grid; gap: var(--bu-toast-gap, 8px); width: 360px; max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); overflow: auto; font: inherit; }
+.bu-toast-region[data-placement^="bottom"] { bottom: max(16px, env(safe-area-inset-bottom)); }
+.bu-toast-region[data-placement^="top"] { top: max(16px, env(safe-area-inset-top)); }
+.bu-toast-region[data-placement$="end"] { inset-inline-end: 16px; }
+.bu-toast-region[data-placement$="start"] { inset-inline-start: 16px; }
+.bu-toast-region[data-position="inline"] { position: static; inset: auto; width: 100%; max-width: 100%; }
+.bu-toast-region:focus-visible { outline: 2px solid var(--bu-focus, #2563eb); outline-offset: 2px; }
+.bu-toast-region__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bu-toast-region__waiting { margin: 0; font-size: 14px; color: var(--bu-muted, #475569); }

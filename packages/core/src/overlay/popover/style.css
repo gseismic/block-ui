@@ -1,5 +1,6 @@
 .bu-popover {
   --bu-popover-bg: initial; --bu-popover-fg: initial; --bu-popover-border: initial; --bu-popover-radius: initial;
+  --bu-layer-arrow-x: initial; --bu-layer-arrow-y: initial;
   box-sizing: border-box; position: fixed; inset: auto; margin: 0; padding: 16px;
   width: max-content; max-width: calc(100vw - 16px); max-height: calc(100dvh - 16px); overflow: visible;
   border: 1px solid var(--bu-popover-border, var(--bu-border, #94a3b8)); border-radius: var(--bu-popover-radius, var(--bu-radius, 8px));
@@ -8,7 +9,7 @@
 }
 .bu-popover[popover]:not(:popover-open) { display: none; }
 .bu-popover__content { max-height: calc(100dvh - 50px); overflow: auto; }
-.bu-popover__arrow { position: absolute; top: -5px; left: 16px; width: 8px; height: 8px; background: var(--bu-popover-bg, var(--bu-surface, #fff)); border-inline-start: 1px solid var(--bu-popover-border, var(--bu-border, #94a3b8)); border-block-start: 1px solid var(--bu-popover-border, var(--bu-border, #94a3b8)); transform: rotate(45deg); }
+.bu-popover__arrow { box-sizing: border-box; position: absolute; top: -5px; left: calc(var(--bu-layer-arrow-x, 20px) - 4px); width: 8px; height: 8px; background: var(--bu-popover-bg, var(--bu-surface, #fff)); border-inline-start: 1px solid var(--bu-popover-border, var(--bu-border, #94a3b8)); border-block-start: 1px solid var(--bu-popover-border, var(--bu-border, #94a3b8)); transform: rotate(45deg); }
 .bu-popover[data-placement^="top"] > .bu-popover__arrow { top: auto; bottom: -5px; transform: rotate(225deg); }
-.bu-popover[data-placement^="left"] > .bu-popover__arrow { top: 16px; left: auto; right: -5px; transform: rotate(135deg); }
-.bu-popover[data-placement^="right"] > .bu-popover__arrow { top: 16px; left: -5px; transform: rotate(-45deg); }
+.bu-popover[data-placement^="left"] > .bu-popover__arrow { top: calc(var(--bu-layer-arrow-y, 20px) - 4px); left: auto; right: -5px; transform: rotate(135deg); }
+.bu-popover[data-placement^="right"] > .bu-popover__arrow { top: calc(var(--bu-layer-arrow-y, 20px) - 4px); left: -5px; transform: rotate(-45deg); }

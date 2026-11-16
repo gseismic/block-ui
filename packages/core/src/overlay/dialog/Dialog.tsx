@@ -9,7 +9,7 @@ import type { DialogPart, DialogProps } from './types.js';
 /** 宿主持有受控状态时，关闭按钮仅发出意图。 */
 export function Dialog({ title, description, children, footer, open, defaultOpen, onOpenChange, size = 'md', width, closeLabel = '关闭',
   showCloseButton = true, closeOnEscape = true, closeOnOutside = false, initialFocusRef, ref, style, className, partClassNames, partStyles,
-  onPointerDown, onClick, onSubmitCapture, ...native }: DialogProps) {
+  onPointerDown, onClick, onSubmit, ...native }: DialogProps) {
   const [visible, change] = useOpenState({ open, defaultOpen, onOpenChange }), panel = useRef<HTMLDialogElement>(null), id = useId();
   const outsideStart = useRef(false);
   useImperativeHandle(ref, () => panel.current!, []);
@@ -24,7 +24,7 @@ export function Dialog({ title, description, children, footer, open, defaultOpen
     style={{ ...(width !== undefined ? { width } : {}), ...partStyles?.panel, ...style,
       ...(partStyles?.overlay?.backgroundColor ? { '--bu-dialog-overlay': partStyles.overlay.backgroundColor } : {}) }}
     onCancel={event => { event.preventDefault(); if (closeOnEscape) change(false, 'escape'); }}
-    onSubmitCapture={event => { onSubmitCapture?.(event); const form = event.target as HTMLFormElement, submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
+    onSubmit={event => { onSubmit?.(event); const form = event.target as HTMLFormElement, submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
       if (!event.defaultPrevented && (submitter?.formMethod || form.method).toLowerCase() === 'dialog') { event.preventDefault(); change(false, 'native'); } }}
     onPointerDown={event => { onPointerDown?.(event); outsideStart.current = event.target === event.currentTarget && outside(event.clientX, event.clientY); }}
     onClick={event => { onClick?.(event); if (!event.defaultPrevented && closeOnOutside && outsideStart.current && event.target === event.currentTarget && outside(event.clientX, event.clientY)) change(false, 'outside'); outsideStart.current = false; }}>

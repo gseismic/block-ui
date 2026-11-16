@@ -98,3 +98,5 @@
 | 2026-11-17 07:08 | [PLAN-20261117-010-model-unknown-modal-compositions](PLAN-20261117-010-model-unknown-modal-compositions.md)；[结果](PLAN-20261117-010-model-unknown-modal-compositions-OUTCOME.md) | 已完成 | Drawer、ConfirmDialog 已完成，v0.0.59，56/92 组件。 |
 
 | 2026-11-17 07:13 | [PLAN-20261117-011-model-unknown-file-upload](PLAN-20261117-011-model-unknown-file-upload.md)；[结果](PLAN-20261117-011-model-unknown-file-upload-OUTCOME.md) | 已完成 | FileUpload 已完成，v0.0.60，57/92 组件。 |
+
+| 2026-11-17 07:26 | [PLAN-20261117-012-model-unknown-toast-region](PLAN-20261117-012-model-unknown-toast-region.md)；[结果](PLAN-20261117-012-model-unknown-toast-region-OUTCOME.md) | 已完成 | ToastRegion 与全部 11 件高优组件已完成，v0.0.61，58/92 组件。 |

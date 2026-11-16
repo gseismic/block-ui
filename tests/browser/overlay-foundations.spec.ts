@@ -17,6 +17,7 @@ test('Popover 实际筛选、回焦、受控拒绝与外部关闭', async ({ pag
 test('Dialog 初焦点、模态 Tab、关闭拒绝和卸载清理', async ({ page }) => {
   await page.goto('/dialog'); const trigger = page.getByRole('button', { name: '编辑报告', exact: true }); await trigger.click();
   const dialog = page.getByRole('dialog', { name: '编辑报告' }); await expect(dialog.getByRole('textbox')).toBeFocused();
+  await dialog.getByRole('button', { name: '保留草稿窗口' }).click(); await expect(dialog).toBeVisible();
   for (let i = 0; i < 7; i++) await page.keyboard.press('Tab');
   expect(await dialog.evaluate(element => element.contains(document.activeElement))).toBe(true);
   await dialog.getByRole('button', { name: '暂不允许关闭' }).click(); await page.keyboard.press('Escape'); await expect(dialog).toBeVisible();
@@ -42,4 +43,35 @@ test('Tooltip 焦点即时显示、Esc 关闭且文本可悬停', async ({ page 
   await page.getByRole('button', { name: '归档规则' }).hover(); const archive = page.getByRole('tooltip', { name: '归档后仍可通过报告编号查找原记录。' });
   await expect(archive).toBeVisible(); await archive.hover(); await expect(archive).toBeVisible();
   await page.getByRole('heading', { name: '键盘与长说明' }).hover(); await expect(archive).toBeHidden();
+});
+
+test('Tooltip 保留仍有效的鼠标悬停，焦点移走后继续显示', async ({ page }) => {
+  await page.goto('/tooltip'); const trigger = page.getByRole('button', { name: '刷新报告' }); await trigger.hover(); await trigger.focus();
+  const tip = page.getByRole('tooltip', { name: '按报告日期重新整理结果' }); await expect(tip).toBeVisible();
+  await page.getByRole('button', { name: '归档规则' }).focus(); await expect(tip).toBeVisible();
+  await page.getByRole('heading', { name: '为明确动作补充说明' }).hover(); await expect(tip).toBeHidden();
+});
+
+test.describe('Tooltip 触屏来源', () => {
+  test.use({ hasTouch: true });
+  test('触屏焦点不展开，随后键盘重新聚焦可正常说明', async ({ page }) => {
+    await page.goto('/tooltip'); const trigger = page.getByRole('button', { name: '刷新报告' }); await trigger.tap(); await expect(trigger).toBeFocused();
+    const tip = page.getByRole('tooltip', { name: '按报告日期重新整理结果' }); await expect(tip).toBeHidden();
+    await page.keyboard.press('Tab'); await page.keyboard.press('Shift+Tab'); await expect(trigger).toBeFocused(); await expect(tip).toBeVisible();
+  });
+});
+
+test('Popover 受控拒绝一次外部点击只报告 outside 一次', async ({ page }) => {
+  await page.goto('/popover'); await page.getByRole('button', { name: '锁定关闭', exact: true }).click(); await page.getByRole('button', { name: '受控面板' }).click();
+  await page.getByRole('button', { name: '解除关闭锁定' }).click(); await expect(page.getByRole('dialog', { name: '受控说明' })).toBeVisible();
+  await expect(page.getByTestId('popover-close-count')).toHaveText('关闭请求：1'); await expect(page.getByTestId('popover-reason')).toHaveText('关闭意图：outside');
+});
+
+test('Popover 箭头跟随居中、end 对齐和视口避让后的锚点', async ({ page }) => {
+  await page.goto('/popover'); const trigger = page.getByRole('button', { name: '筛选报告', exact: true }), panel = page.getByRole('dialog', { name: '报告筛选' });
+  const aligned = async () => { const a = (await trigger.boundingBox())!, arrow = (await panel.locator('.bu-popover__arrow').boundingBox())!; return Math.abs(a.x + a.width / 2 - arrow.x - arrow.width / 2); };
+  await trigger.click(); await expect.poll(aligned).toBeLessThan(2); await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: '切换浮层对齐' }).click(); await trigger.click(); await expect.poll(aligned).toBeLessThan(2);
+  await page.setViewportSize({ width: 390, height: 844 }); await expect.poll(aligned).toBeLessThan(2);
+  const bounds = (await panel.boundingBox())!; expect(bounds.x).toBeGreaterThanOrEqual(0); expect(bounds.x + bounds.width).toBeLessThanOrEqual(390);
 });

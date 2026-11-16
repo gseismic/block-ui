@@ -181,3 +181,9 @@ PasswordInput和DateInput均从各文件 `:33` 的Example进入，各四组保�
 | 使用任务 | 独立源文件 | 演示入口 |
 | --- | --- | --- |
 | 选择附件与宿主上传状态 | [057-file-upload.tsx](057-file-upload.tsx) | `/file-upload` |
+
+## 2026-11-17 07:16 高优组件
+
+| 使用任务 | 独立源文件 | 演示入口 |
+| --- | --- | --- |
+| 宿主通知队列与暂停计时 | [058-toast-region.tsx](058-toast-region.tsx) | `/toast-region` |

@@ -3,7 +3,7 @@ import type { LayerPlacement } from '../../internal/behavior/use-anchored-layer.
 import type { OpenStateProps } from '../../internal/behavior/use-open-state.js';
 
 export type TooltipOpenReason = 'hover' | 'focus' | 'escape' | 'outside' | 'focus-out';
-export type TooltipTriggerProps = Pick<HTMLAttributes<HTMLElement>, 'onPointerEnter' | 'onPointerLeave' | 'onFocus' | 'onBlur' | 'aria-describedby'> & {
+export type TooltipTriggerProps = Pick<HTMLAttributes<HTMLElement>, 'onPointerEnter' | 'onPointerLeave' | 'onPointerDown' | 'onKeyDown' | 'onFocus' | 'onBlur' | 'aria-describedby'> & {
   ref: (element: HTMLElement | null) => void;
 };
 export type TooltipProps = OpenStateProps<TooltipOpenReason> & {

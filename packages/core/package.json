@@ -1,6 +1,6 @@
 {
   "name": "block-ui",
-  "version": "0.0.60",
+  "version": "0.0.61",
   "description": "独立导入、主题可选的轻量 React 组件样板",
   "license": "UNLICENSED",
   "type": "module",
@@ -297,7 +297,12 @@
       "types": "./dist/forms/file-upload/index.d.ts",
       "import": "./dist/forms/file-upload/index.js"
     },
-    "./file-upload/style.css": "./dist/forms/file-upload/style.css"
+    "./file-upload/style.css": "./dist/forms/file-upload/style.css",
+    "./toast-region": {
+      "types": "./dist/feedback/toast-region/index.d.ts",
+      "import": "./dist/feedback/toast-region/index.js"
+    },
+    "./toast-region/style.css": "./dist/feedback/toast-region/style.css"
   },
   "peerDependencies": {
     "react": "^19.0.0"

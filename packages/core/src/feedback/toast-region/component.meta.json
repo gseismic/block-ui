@@ -1,0 +1,5 @@
+{
+  "id": "C048", "name": "ToastRegion", "layer": 3, "domain": "feedback",
+  "entry": "block-ui/toast-region", "css": "block-ui/toast-region/style.css",
+  "dependencies": ["Alert"], "budgetGzipBytes": 8192
+}
