@@ -84,3 +84,5 @@
 | 2026-11-17 04:05 | [反馈与结果六组件](PLAN-20261117-003-model-unknown-feedback-states.md)；[结果](PLAN-20261117-003-model-unknown-feedback-states-OUTCOME.md) | 代码完成并通过必要验证，界面待确认 | v0.0.42、40组件/165组；review、真实消费和6项基本浏览器通过，未扩跑 |
 
 | 2026-11-17 04:36 | [输入焦点体验](PLAN-20261117-005-model-unknown-field-focus.md)；[结果](PLAN-20261117-005-model-unknown-field-focus-OUTCOME.md) | 已实现并通过必要验证，等待用户查看效果 | v0.0.43，单线浅晕及分页指针结束焦点，键盘来源保留；40组件/165组，无全量扩跑 |
+
+| 2026-11-17 04:55 | [基础数据展示三组件](PLAN-20261117-004-model-unknown-data-foundations.md)；[结果](PLAN-20261117-004-model-unknown-data-foundations-OUTCOME.md) | 代码完成并通过必要验证，界面待确认 | v0.0.46、43组件/174组；review/真实消费与3项基本浏览器通过，未扩跑 |

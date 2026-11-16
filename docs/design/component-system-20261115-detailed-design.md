@@ -734,7 +734,7 @@ export function Example() {
 
 ### 9.3 DataTable：业务记录、列映射、交互状态与绘制偏好
 
-以下是复杂组件公开接口样本，不是已实现表格。静态 Table 复用 TableColumn；DataTable 增加排序与选择，虚拟化、列拖动、导出独立增强。columns 可含函数，这是普通网页的合理能力；Markdown 适配另有可序列化列格式，不序列化函数。
+以下是尚未实现的DataTable公开接口样本。静态Table已在0.0.46实现，实际TableColumn见[Table API](table-20261117-api.md)；DataTable将复用该类型并增加排序与选择，虚拟化、列拖动、导出独立增强。columns 可含函数，这是普通网页的合理能力；Markdown 适配另有可序列化列格式，不序列化函数。
 
 ```ts
 import type { ReactNode, CSSProperties, Ref } from "react";
@@ -1016,3 +1016,7 @@ Codex，基于GPT-6，完整模型ID未提供；WORKTREE基准 `b0db1d1b2ed6a850
 ## 40. 用户图3输入焦点修正（2026-11-17 04:36）
 
 Codex，基于GPT-6，完整模型ID未提供；WORKTREE基准 `7c3e181cf2c318586d507676c0713f7f62e00831`。v0.0.43，仍40组件/165组。输入类焦点改为单线边框与贴边浅晕，见 `packages/core/src/forms/input/style.css:61`；Pagination指针/键盘判断及结束焦点见 `packages/core/src/navigation/pagination/Pagination.tsx:70`、`:77`。区域token见 `packages/core/src/theme/theme.css:29`、`:61`。review、构建/真实消费、两项专项与必要旧断言复验通过；[结果](../plans/PLAN-20261117-005-model-unknown-field-focus-OUTCOME.md)。界面确认条目转为进行中，其他界面尚待确认，计划004数据组件未实施。
+
+## 41. 基础数据展示（2026-11-17 04:55）
+
+Codex，基于GPT-6，完整模型ID未提供；WORKTREE基准 `3107c519e24c0700c0425fedf871abd23626e3d1`。新增C056/C057/C058，依次计0.0.44–0.0.46，43组件/174组，剩余49项及Markdown未实现。List业务键和原生列表见 `packages/core/src/data/list/List.tsx:9`、`:17`、`:23`；DescriptionList分组和值见 `packages/core/src/data/description-list/DescriptionList.tsx:18`、`:21`；Table默认绘制/持续滚动容器及表头/行头见 `packages/core/src/data/table/Table.tsx:6`、`:27`、`:33`、`:41`。三件L2无视觉或第三方运行时依赖。review、最终构建/真实消费与3项基本用例通过；[结果](../plans/PLAN-20261117-004-model-unknown-data-foundations-OUTCOME.md)。界面仍待用户确认，未扩跑全量/设备矩阵/截图。

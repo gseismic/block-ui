@@ -1,3 +1,4 @@
+import { DataFixture } from './DataFixture.js';
 import { FeedbackFixture } from './FeedbackFixture.js';
 import { PageStructureFixture } from './PageStructureFixture.js';
 import { NavigationFixture } from './NavigationFixture.js';
@@ -156,6 +157,7 @@ export function Fixture() {
     <FormFixture />
     <NavigationFixture />
     <PageStructureFixture />
-    <FeedbackFixture />
+    <DataFixture />
+      <FeedbackFixture />
   </main>;
 }

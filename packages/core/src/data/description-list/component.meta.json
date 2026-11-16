@@ -1,0 +1,5 @@
+{
+  "id": "C057", "name": "DescriptionList", "layer": 2, "domain": "data",
+  "entry": "block-ui/description-list", "css": "block-ui/description-list/style.css",
+  "dependencies": [], "budgetGzipBytes": 8192
+}

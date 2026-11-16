@@ -1,6 +1,6 @@
 {
   "name": "block-ui",
-  "version": "0.0.43",
+  "version": "0.0.46",
   "description": "独立导入、主题可选的轻量 React 组件样板",
   "license": "UNLICENSED",
   "type": "module",
@@ -212,7 +212,22 @@
       "types": "./dist/feedback/error-state/index.d.ts",
       "import": "./dist/feedback/error-state/index.js"
     },
-    "./error-state/style.css": "./dist/feedback/error-state/style.css"
+    "./error-state/style.css": "./dist/feedback/error-state/style.css",
+    "./list": {
+      "types": "./dist/data/list/index.d.ts",
+      "import": "./dist/data/list/index.js"
+    },
+    "./list/style.css": "./dist/data/list/style.css",
+    "./description-list": {
+      "types": "./dist/data/description-list/index.d.ts",
+      "import": "./dist/data/description-list/index.js"
+    },
+    "./description-list/style.css": "./dist/data/description-list/style.css",
+    "./table": {
+      "types": "./dist/data/table/index.d.ts",
+      "import": "./dist/data/table/index.js"
+    },
+    "./table/style.css": "./dist/data/table/style.css"
   },
   "peerDependencies": {
     "react": "^19.0.0"

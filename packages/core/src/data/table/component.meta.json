@@ -1,0 +1,5 @@
+{
+  "id": "C058", "name": "Table", "layer": 2, "domain": "data",
+  "entry": "block-ui/table", "css": "block-ui/table/style.css",
+  "dependencies": [], "budgetGzipBytes": 8192
+}

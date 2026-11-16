@@ -26,3 +26,8 @@
 - 模型：Codex，基于GPT-6，完整模型ID未提供。状态：待实施 → 进行中；依据用户对Pagination/Accordion焦点的明确截图反馈及图3设计稿，已进入按意见修正阶段。
 - 范围只确认本次焦点方向：单线蓝边与浅晕、分页指针选择结束后退出聚焦；其余界面及本次最终效果仍待用户确认，不标记全体设计完成。
 - 版本：WORKTREE，基准 `7c3e181cf2c318586d507676c0713f7f62e00831`；涉及五类字段CSS、主题字段focus token和Pagination局部来源判断，包版本0.0.43。构建、真实安装、两项专项与必要旧断言复验通过；[计划005](../plans/PLAN-20261117-005-model-unknown-field-focus.md)、[结果](../plans/PLAN-20261117-005-model-unknown-field-focus-OUTCOME.md)。尚未固定为本批提交，实际hash在取得后追加。
+
+## 2026-11-17 04:55（Asia/Shanghai）：补充焦点提交与本批待确认范围
+
+- 模型：Codex，基于GPT-6，完整模型ID未提供。状态仍为进行中，未获得整体界面定稿确认。前一事件的焦点实现已提交为 `3107c519e24c0700c0425fedf871abd23626e3d1`；该hash固定计划005实现，不代替用户确认。
+- 本批新增List/DescriptionList/Table及041–043例子，版本WORKTREE/0.0.46、基准同上，三个基本用例和真实消费通过。其界面继续待用户后续查看，未扩跑全量/设备矩阵/截图；[结果](../plans/PLAN-20261117-004-model-unknown-data-foundations-OUTCOME.md)。

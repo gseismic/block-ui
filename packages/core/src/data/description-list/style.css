@@ -1,0 +1,30 @@
+.bu-description-list {
+  --bu-description-list-fg: initial;
+  --bu-description-list-muted: initial;
+  --bu-description-list-border: initial;
+  --bu-description-list-gap: initial;
+  --bu-description-list-label-width: initial;
+  --_bu-description-list-columns-base: initial;
+  --_bu-description-list-columns-sm: initial;
+  --_bu-description-list-columns-md: initial;
+  --_bu-description-list-columns-lg: initial;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(var(--_bu-description-list-columns-base, 1), minmax(0, 1fr));
+  gap: var(--bu-description-list-gap, 16px);
+  min-width: 0;
+  margin: 0;
+  color: var(--bu-description-list-fg, var(--bu-text, #0f172a));
+  font: inherit;
+  font-size: var(--bu-font-size-body, 16px);
+  overflow-wrap: anywhere;
+}
+.bu-description-list > .bu-description-list__item { display: grid; grid-template-columns: minmax(min-content, min(var(--bu-description-list-label-width, 120px), 40%)) minmax(0, 1fr); gap: 8px; min-width: 0; align-content: start; }
+.bu-description-list__item > .bu-description-list__label { min-width: 0; color: var(--bu-description-list-muted, var(--bu-muted, #475569)); }
+.bu-description-list__item > .bu-description-list__value { min-width: 0; margin: 0; }
+.bu-description-list[data-bordered] > .bu-description-list__item { padding: 12px; border: 1px solid var(--bu-description-list-border, var(--bu-border, #94a3b8)); border-radius: var(--bu-radius-md, 8px); }
+.bu-description-list[data-label-placement="top"] > .bu-description-list__item { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 639px) { .bu-description-list > .bu-description-list__item { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 640px) { .bu-description-list { grid-template-columns: repeat(var(--_bu-description-list-columns-sm, var(--_bu-description-list-columns-base, 1)), minmax(0, 1fr)); } }
+@media (min-width: 768px) { .bu-description-list { grid-template-columns: repeat(var(--_bu-description-list-columns-md, var(--_bu-description-list-columns-sm, var(--_bu-description-list-columns-base, 1))), minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .bu-description-list { grid-template-columns: repeat(var(--_bu-description-list-columns-lg, var(--_bu-description-list-columns-md, var(--_bu-description-list-columns-sm, var(--_bu-description-list-columns-base, 1)))), minmax(0, 1fr)); } }

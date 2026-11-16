@@ -1,3 +1,4 @@
+import './data-server.js';
 import './feedback-server.js';
 import './structure-server.js';
 import './navigation-server.js';

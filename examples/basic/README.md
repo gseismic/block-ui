@@ -50,6 +50,9 @@ Switch为新的设备预览样板：顶部PC/移动端/PAD三按钮；外层代�
 | 38 | [038-alert.tsx](038-alert.tsx) | 持续提示、关闭意图与显式播报 | 3组：持续说明、宿主关闭、显式紧急播报 |
 | 39 | [039-empty-state.tsx](039-empty-state.tsx) | 首次无数据与筛选无结果 | 2组：创建第一份报告、清除筛选 |
 | 40 | [040-error-state.tsx](040-error-state.tsx) | 错误恢复、业务编号与宿主重试 | 2组：宿主重试确认、不可重试错误 |
+| 41 | [041-list.tsx](041-list.tsx) | 内容动作、稳定业务key、原生ul/ol | 3组：报告操作、重排草稿、有序步骤 |
+| 42 | [042-description-list.tsx](042-description-list.tsx) | 原生定义、零/缺失、业务解释、响应式 | 3组：补齐来源、业务解释、长内容主题 |
+| 43 | [043-table.tsx](043-table.tsx) | 泛型列、原生表头/行头、草稿与滚动 | 3组：阅读明细、稳定草稿、空体与宽内容 |
 
 文件名以三位顺序号表示本 basic 组的阅读顺序；尚无其他组，不提前创建空目录。以后新增场景保持现有文件路径，通过索引调整推荐顺序即可。
 
@@ -59,7 +62,7 @@ Switch为新的设备预览样板：顶部PC/移动端/PAD三按钮；外层代�
 
 当前工作区已生成 `examples/html/index.html`；在文件管理器中双击即可选例子。也可以分别双击 `examples/html/button.html`、`examples/html/input.html`、`examples/html/card.html`、`examples/html/search-field.html`、`examples/html/icon-button.html`、`examples/html/button-group.html`、`examples/html/link.html`、`examples/html/icon.html`、`examples/html/text.html`、`examples/html/heading.html`、`examples/html/stack.html`、`examples/html/grid.html`、`examples/html/divider.html`、`examples/html/image.html`、`examples/html/avatar.html`、`examples/html/badge.html`、`examples/html/tag.html`、`examples/html/textarea.html`、`examples/html/checkbox.html`、`examples/html/radio-group.html`、`examples/html/switch.html`、`examples/html/select.html`、`examples/html/password-input.html`、`examples/html/date-input.html`、`examples/html/number-input.html`、`examples/html/time-input.html`、`examples/html/form-field.html`、`examples/html/form.html`。每个文件内嵌所需 JS/CSS，不依赖服务器、CDN 或网络，复制单个文件到其他目录也能打开。
 
-新检出或修改源码后，在仓库根执行 `pnpm install`、`pnpm examples:build` 重建。HTML 是由本文二十一份 TSX 自动生成的产物，不要手改 HTML；生成目录已 gitignore。构建实现在 `scripts/verify-consumer.mjs:51`，包含 React 运行时以便独立打开，其文件大小与库单组件增量不是同一口径。
+新检出或修改源码后，在仓库根执行 `pnpm install`、`pnpm examples:build` 重建。HTML 是由当前独立 TSX 例子自动生成的产物，不要手改 HTML；生成目录已 gitignore。构建实现在 `scripts/verify-consumer.mjs:51`，包含 React 运行时以便独立打开，其文件大小与库单组件增量不是同一口径。
 
 ### 方式二：pnpm 启动本地例子
 
@@ -135,3 +138,5 @@ Select入口 `examples/basic/022-select.tsx:35`；原生名称/表单/ref、空�
 用户最新约定（2026-11-16 19:16）：后续例子默认沿用022-select的简洁分组/左代码右UI风格，允许批量实现组件后统一补测试与回归；每功能保留计划、结果和版本记录。Switch页首已去掉重复说明，外框356→164px、首个代码419.8→164px，密度实现见 `examples/basic/021-switch.tsx:100`、`:106`、`:110`、`:125`，本次43项相关回归通过，见[结果019](../../docs/plans/PLAN-20261116-019-model-unknown-switch-header-OUTCOME.md)。
 
 PasswordInput和DateInput均从各文件 `:33` 的Example进入，各四组保持Select的分组/代码与UI布局。密码原生表单/指针键盘/选区/受控拒绝见 `tests/browser/password-input.spec.ts:6`、`:18`、`:29`、`:37`，三端四视口 `:76`；日期原生表单/约束/reset/方向及三端例子见 `tests/browser/date-input.spec.ts:10`、`:18`、`:28`、`:47`、`:71`。24份离线HTML及223全量浏览器、最终22专项/15工具/103SSR通过；详见[批次结果](../../docs/plans/PLAN-20261116-020-model-unknown-password-date-input-OUTCOME.md)。
+
+2026-11-17 04:55（Asia/Shanghai）；Codex，基于GPT-6，完整模型ID未提供：三份数据展示例子沿用Select分组风格，宽屏代码/UI并列，窄屏上下。真实0.0.46安装及三个基本用例通过，未扩跑全量/设备矩阵/截图；[结果](../../docs/plans/PLAN-20261117-004-model-unknown-data-foundations-OUTCOME.md)。

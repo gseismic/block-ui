@@ -40,6 +40,9 @@ import 'block-ui/progress/style.css';
 import 'block-ui/alert/style.css';
 import 'block-ui/empty-state/style.css';
 import 'block-ui/error-state/style.css';
+import 'block-ui/list/style.css';
+import 'block-ui/description-list/style.css';
+import 'block-ui/table/style.css';
 import 'block-ui/theme.css';
 
 hydrateRoot(document.getElementById('root')!, <Fixture />, {
