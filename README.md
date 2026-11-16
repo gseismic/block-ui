@@ -1,8 +1,8 @@
 # block-ui
 
-文档更新：2026-11-16 22:57（Asia/Shanghai）；Codex，基于GPT-6，完整模型ID未提供。当前 **v0.0.30**，本批次补齐NumberInput（0.0.27）、TimeInput（0.0.28）、FormField（0.0.29）、Form（0.0.30），WORKTREE基准 `3c129ba3e5fceea4badf34e62eca3bd0dad00fb3`。接口、23工具、真实消费/147SSR及263全量浏览器均已通过，三端四视口例子已验收；见[批次结果](docs/plans/PLAN-20261116-021-model-unknown-form-foundations-OUTCOME.md)。
+文档更新：2026-11-17 03:17（Asia/Shanghai）；Codex，基于GPT-6，完整模型ID未提供。当前 **v0.0.33**，新增 Breadcrumb（0.0.31）、Tabs（0.0.32）、Pagination（0.0.33），当前31组件/139组例子。WORKTREE基准 `bf6ffceaa179ace6233d895ed704dc68801ddcc8`；已做代码 review、构建/真实安装消费与必要专项复验，详见[本批结果](docs/plans/PLAN-20261117-001-model-unknown-navigation-foundations-OUTCOME.md)。**界面待用户后续确认；后续只做 review 和基本必要测试，不默认执行全量回归、设备矩阵或截图验收。**
 
-独立导入的 React 组件库。普通网页使用传统 React API；Markdown 声明适配有独立设计，尚未实现。完整设计覆盖 92 项组件，当前已交付 Button、Input、Card、SearchField、IconButton、ButtonGroup、Link、Icon、Text、Heading、Stack、Grid、Divider、Image、Avatar、Badge、Tag、Textarea、Checkbox、RadioGroup、Switch、Select、PasswordInput、DateInput、NumberInput、TimeInput、FormField、Form 和可扩展工程结构。
+独立导入的 React 组件库。普通网页使用传统 React API；Markdown 声明适配有独立设计，尚未实现。完整设计覆盖 92 项组件，当前已交付 Button、Input、Card、SearchField、IconButton、ButtonGroup、Link、Icon、Text、Heading、Stack、Grid、Divider、Image、Avatar、Badge、Tag、Textarea、Checkbox、RadioGroup、Switch、Select、PasswordInput、DateInput、NumberInput、TimeInput、FormField、Form、Breadcrumb、Tabs、Pagination 和可扩展工程结构。
 
 Switch 的 `/switch` 页面顶部提供 **PC / 移动端 / PAD** 切换，分别套显示器、手机、平板外框；PAD 横竖屏同时显示，宽宿主并排。代码独立于设备视口、按场景展开；窄宿主先看可操作效果，再读代码。离线 `examples/html/switch.html` 使用同一份源码生成。其他组件的三端预览按用户要求延期，见 [TODO](docs/todos/TD-20261116-1657-001-component-device-previews.md)。
 
@@ -19,7 +19,7 @@ import 'block-ui/button/style.css';
   onClick={refreshReport}>刷新报告</Button>
 ```
 
-`pnpm demo` 会构建、打包并在外部临时项目安装本库，在 `http://127.0.0.1:4173/` 提供示例首页，分别进入 `/button`、`/input`、`/card`、`/search-field`、`/icon-button`、`/button-group`、`/link`、`/icon`、`/text`、`/heading`、`/stack`、`/grid`、`/divider`、`/image`、`/avatar`、`/badge`、`/tag`、`/textarea`、`/checkbox`、`/radio-group`、`/switch`、`/select`、`/password-input`、`/date-input`、`/number-input`、`/time-input`、`/form-field` 和 `/form` 例子；`/fixture` 是自动化测试页。若 4173 已被占用，会自动选择空闲端口，打开终端打印的“示例入口”即可；已有服务继续运行。`pnpm verify` 包含源码检查、真实安装/类型/SSR/体积和 Playwright 浏览器回归，测试仍固定使用 4173，运行前需释放该端口。当前浏览器测试使用系统 Google Chrome；需已安装 Chrome，运行环境实测为 macOS 12/Chrome 150。没有公开发布 npm；接入其他网页时先 `pnpm build`、`pnpm --dir packages/core pack --pack-destination ../../.artifacts`，在网页项目用 pnpm 安装生成的 tgz。
+`pnpm demo` 会构建、打包并在外部临时项目安装本库，在 `http://127.0.0.1:4173/` 提供示例首页，分别进入 `/button`、`/input`、`/card`、`/search-field`、`/icon-button`、`/button-group`、`/link`、`/icon`、`/text`、`/heading`、`/stack`、`/grid`、`/divider`、`/image`、`/avatar`、`/badge`、`/tag`、`/textarea`、`/checkbox`、`/radio-group`、`/switch`、`/select`、`/password-input`、`/date-input`、`/number-input`、`/time-input`、`/form-field`、`/form`、`/breadcrumb`、`/tabs` 和 `/pagination` 例子；`/fixture` 是自动化测试页。若 4173 已被占用，会自动选择空闲端口，打开终端打印的“示例入口”即可；已有服务继续运行。`pnpm verify` 包含源码检查、真实安装/类型/SSR/体积和 Playwright 浏览器回归，测试仍固定使用 4173，运行前需释放该端口。当前浏览器测试使用系统 Google Chrome；需已安装 Chrome，运行环境实测为 macOS 12/Chrome 150。没有公开发布 npm；接入其他网页时先 `pnpm build`、`pnpm --dir packages/core pack --pack-destination ../../.artifacts`，在网页项目用 pnpm 安装生成的 tgz。
 
 Input 使用原生标签、值和事件；视觉尺寸叫 controlSize，原生 size 仍为数字：
 
@@ -80,6 +80,9 @@ import 'block-ui/search-field/style.css';
 | 发送时间、秒级与跨午夜窗口 | [026-time-input.tsx](examples/basic/026-time-input.tsx) | `http://127.0.0.1:4173/time-input` |
 | 字段标签、说明、纠错与组 | [027-form-field.tsx](examples/basic/027-form-field.tsx) | `http://127.0.0.1:4173/form-field` |
 | 原生数据、错误定位、确认与附件 | [028-form.tsx](examples/basic/028-form.tsx) | `http://127.0.0.1:4173/form` |
+| 识别路径、返回上级与展开中间层级 | [029-breadcrumb.tsx](examples/basic/029-breadcrumb.tsx) | `http://127.0.0.1:4173/breadcrumb` |
+| 分区阅读、键盘导航与保留编辑草稿 | [030-tabs.tsx](examples/basic/030-tabs.tsx) | `http://127.0.0.1:4173/tabs` |
+| 翻阅结果、更改页大小与恢复越界页 | [031-pagination.tsx](examples/basic/031-pagination.tsx) | `http://127.0.0.1:4173/pagination` |
 
 先执行 `pnpm install`、`pnpm demo`；示例不会联网处理业务。独立复制到其他 TSX 网页的方法与运行前提见[示例索引](examples/basic/README.md)。
 

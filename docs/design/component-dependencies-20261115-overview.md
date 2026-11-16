@@ -176,3 +176,7 @@ SearchField 的默认功能限定为文本输入和触发搜索，通过回调�
 真实包消费测得 Button 1,711 bytes、Input 1,103 bytes、组合 2,264 bytes（JS+CSS gzip，React peer 外置）；新增 Input 后 Button 单入口体积不变，组合模块/CSS 输入唯一。测量代码见 `scripts/verify-consumer.mjs:57`、第 72 行；环境与结果见[阶段 006](../plans/PLAN-20261115-006-model-unknown-input-and-delivery-OUTCOME.md)。
 
 这还没有验证 SearchField 的 L3 组合入口和静态子组件 CSS 引用，后续范围见[TODO 索引](../TODOS.md)。CSS 复制、元数据和消费夹具提供继续扩展的起点，不声明全部 92 项已实现。
+
+## 2026-11-17 03:17 导航批次增量
+
+Codex，基于GPT-6，完整模型ID未提供；WORKTREE基准 `bf6ffceaa179ace6233d895ed704dc68801ddcc8`。Breadcrumb→Link、Pagination→Button，两条既定直接依赖已实现，Tabs无视觉组件依赖；仅Tabs引入独立私有L1 `packages/core/src/internal/behavior/use-roving-focus.ts:4`。实际源码图31组件/132模块/181边，构建与真实安装闭包/组合去重通过；JS+CSS gzip分别2252/3145/3502 bytes。新增内容不使Button或Link反向依赖导航，也没有全局监听。验证范围按用户最新要求仅为review与基本必要检查，详见[结果](../plans/PLAN-20261117-001-model-unknown-navigation-foundations-OUTCOME.md)。

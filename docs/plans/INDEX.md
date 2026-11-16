@@ -76,3 +76,5 @@
 | 2026-11-16 21:33 | [表单基础四组件](PLAN-20261116-021-model-unknown-form-foundations.md)；[NumberInput设计](../design/number-input-20261116-api.md)；[TimeInput设计](../design/time-input-20261116-api.md)；[FormField设计](../design/form-field-20261116-api.md)；[Form设计](../design/form-20261116-api.md) | 实施中 | 计划020已提交3c129ba；本批次四功能分别计0.0.27至0.0.30，精确草稿/原生时间/字段关联/表单提交；保留用户文件，不执行auto系列skill |
 | 2026-11-16 22:57 | [PasswordInput、DateInput](PLAN-20261116-020-model-unknown-password-date-input.md)；[结果](PLAN-20261116-020-model-unknown-password-date-input-OUTCOME.md) | 已提交 | 本地提交3c129ba3e5fceea4badf34e62eca3bd0dad00fb3，v0.0.26；未推送 |
 | 2026-11-16 22:57 | [表单基础四组件](PLAN-20261116-021-model-unknown-form-foundations.md)；[结果](PLAN-20261116-021-model-unknown-form-foundations-OUTCOME.md) | 已完成并验证，收尾后按用户要求暂停 | 四feature计0.0.27至0.0.30；28组件/127组，23工具/147SSR/263全量浏览器、16张三端复核通过；独立提交本批次，不开始后续组件 |
+
+| 2026-11-17 03:17 | [导航基础三组件](PLAN-20261117-001-model-unknown-navigation-foundations.md)；[结果](PLAN-20261117-001-model-unknown-navigation-foundations-OUTCOME.md) | 代码完成并通过必要验证，界面待确认 | 31组件/139组、v0.0.33；review、真实消费与必要焦点复验通过；按用户要求取消全量/截图/设备矩阵 |

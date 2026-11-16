@@ -1,0 +1,24 @@
+@import '../../actions/button/style.css';
+.bu-pagination {
+  --bu-pagination-gap: initial;
+  --bu-pagination-fg: initial;
+  --bu-pagination-active-bg: initial;
+  --bu-pagination-active-fg: initial;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bu-pagination-gap, 12px);
+  min-width: 0;
+  color: var(--bu-pagination-fg, var(--bu-text, #0f172a));
+  font: 14px/1.5 var(--bu-font-family, system-ui, sans-serif);
+}
+.bu-pagination__pages { display: flex; align-items: center; max-width: 100%; min-width: 0; overflow: auto; gap: 4px; list-style: none; margin: 0; padding: 2px; }
+.bu-pagination__pages > li { flex: none; }
+.bu-pagination__pages .bu-button[aria-current="page"] { --bu-button-bg: var(--bu-pagination-active-bg, var(--bu-primary-solid, #2563eb)); --bu-button-fg: var(--bu-pagination-active-fg, #fff); --bu-button-border: var(--bu-pagination-active-bg, var(--bu-primary-solid, #2563eb)); }
+.bu-pagination__gap { padding: 4px; }
+.bu-pagination__summary { margin: 0; overflow-wrap: anywhere; }
+.bu-pagination__size { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.bu-pagination__size label { overflow-wrap: anywhere; }
+.bu-pagination__size select { box-sizing: border-box; max-width: 100%; min-height: 36px; padding: 4px 8px; font: inherit; color: inherit; background: var(--bu-surface, #fff); border: 1px solid var(--bu-border, #cbd5e1); border-radius: var(--bu-radius-sm, 4px); }
+.bu-pagination__size select:focus-visible { outline: 2px solid var(--bu-focus, #2563eb); outline-offset: 2px; }
+@media (pointer: coarse) { .bu-pagination .bu-button, .bu-pagination__size select { min-height: 44px; min-width: 44px; } }

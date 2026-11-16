@@ -10,7 +10,7 @@ for (const route of ['/', '/index.html']) {
     await expect(page).toHaveTitle('block-ui 使用例子');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('block-ui 使用例子');
     const examples = page.getByRole('navigation', { name: '使用例子' });
-    await expect(examples.getByRole('link')).toHaveCount(28);
+    await expect(examples.getByRole('link')).toHaveCount(31);
     await expect(page.getByRole('button')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
@@ -142,6 +142,10 @@ for (const route of ['/', '/index.html']) {
     await examples.getByRole('link', { name: '原生表单与明确提交' }).click();
     await page.getByRole('button', { name: '保存报告' }).click();
     await expect(page.getByRole('status')).toContainText('"intent":"save"');
+    await page.goBack();await examples.getByRole('link',{name:'路径导航与层级展开'}).click();await page.getByRole('navigation',{name:'研究路径'}).getByRole('button').click();
+    await expect(page.getByRole('navigation',{name:'研究路径'}).getByRole('link')).toHaveCount(5);
+    await page.goBack();await examples.getByRole('link',{name:'面板切换与键盘阅读'}).click();await page.getByRole('tablist',{name:'报告分区'}).getByRole('tab',{name:'明细数据'}).click();await expect(page.getByRole('status')).toHaveText('当前分区：details');
+    await page.goBack();await examples.getByRole('link',{name:'分页意图与结果边界'}).click();await page.getByRole('navigation',{name:'报告分页'}).getByRole('button',{name:'下一页'}).click();await expect(page.getByRole('status')).toHaveText('当前报告页：2');
     expect(errors).toEqual([]);
   });
 }

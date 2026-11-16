@@ -1,3 +1,4 @@
+import { NavigationFixture } from './NavigationFixture.js';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Button } from 'block-ui/button';
 import { Input } from 'block-ui/input';
@@ -151,5 +152,6 @@ export function Fixture() {
     <TimeInputFixture />
     <FormFieldFixture />
     <FormFixture />
+    <NavigationFixture />
   </main>;
 }

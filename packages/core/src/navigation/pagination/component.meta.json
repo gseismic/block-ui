@@ -1,0 +1,10 @@
+{
+  "id": "C037",
+  "name": "Pagination",
+  "layer": 3,
+  "domain": "navigation",
+  "entry": "block-ui/pagination",
+  "css": "block-ui/pagination/style.css",
+  "dependencies": ["Button"],
+  "budgetGzipBytes": 8192
+}

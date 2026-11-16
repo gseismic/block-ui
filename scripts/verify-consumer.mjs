@@ -85,6 +85,9 @@ function exampleIndex(offline=false){
    'number-input':['精确数值与编辑草稿','确认数量草稿，体验精确步长、大整数与金额显示。'],
    'time-input':['一天内时间与原生约束','设置发送时刻，体验秒级精度和跨午夜窗口。'],
    'form-field':['字段标签、说明与纠错','填写报告字段，体验说明关联、错误和分组。'],
+   breadcrumb:['路径导航与层级展开','返回报告上级，体验宿主接管与完整长路径。'],
+   tabs:['面板切换与键盘阅读','切换报告分区，体验焦点导航和草稿挂载策略。'],
+   pagination:['分页意图与结果边界','翻阅报告结果，体验每页条数和越界恢复。'],
    form:['原生表单与明确提交','提交报告设置，体验错误定位、确认和附件。'],
   }[name];
   if(!information)throw new Error(`示例缺少目录说明：${name}`);
@@ -149,6 +152,14 @@ for(const suffix of ['/forms/input/Input.js','/forms/input/style.css','/actions/
  if(numberInputs.filter(input=>input.endsWith(suffix)).length!==1)throw new Error(`NumberInput+Input+Button未唯一复用${suffix}`);
 }
 results.push({scenario:'NumberInput+Input+Button',files:sizes(numberPair.outputFiles),gzipBytes:numberPair.outputFiles.reduce((sum,file)=>sum+gzipSync(file.contents,{level:9}).length,0),inputs:numberInputs});
+// 导航组合单独消费，验证基础实现和CSS不会重复，也不依赖全库入口。
+for(const [name, dependency, suffix] of [['Breadcrumb','Link','actions/link'],['Pagination','Button','actions/button']]){
+ const component=graph.components.find(item=>item.name===name), base=graph.components.find(item=>item.name===dependency);
+ const pair=await build({...common,stdin:{contents:`export {${name}} from '${component.entry}'; export {${dependency}} from '${base.entry}'; import '${component.css}'; import '${base.css}';`,loader:'tsx',resolveDir:consumer},outdir:path.join(consumer,`${name}-pair`),write:false,minify:true,metafile:true,external:['react','react/*','react-dom','react-dom/*']});
+ const inputs=Object.keys(pair.metafile.inputs);
+ for(const ending of [`/${suffix}/${dependency}.js`,`/${suffix}/style.css`])if(inputs.filter(input=>input.endsWith(ending)).length!==1)throw new Error(`${name}+${dependency} 未唯一复用 ${ending}`);
+ results.push({scenario:`${name}+${dependency}`,files:sizes(pair.outputFiles),gzipBytes:pair.outputFiles.reduce((sum,file)=>sum+gzipSync(file.contents,{level:9}).length,0),inputs});
+}
 // 实际应用的 React 基线与库增量另列，不能替代上面的完整闭包门槛。
 const samples={
  Button:'<Button>操作</Button>', Input:'<Input aria-label="输入" />', Card:'<Card title="摘要">内容</Card>',
@@ -176,6 +187,9 @@ const samples={
  NumberInput:'<NumberInput aria-label="数量" defaultValue="3.25" showSteppers />',
  TimeInput:'<TimeInput aria-label="时刻" defaultValue="09:30" />',
  FormField:'<FormField label="名称" controlId="sample-field">{props => <input {...props} />}</FormField>',
+ Breadcrumb:'<Breadcrumb items={[{key:"home",label:"首页",href:"#home"},{key:"report",label:"报告"}]} />',
+ Tabs:'<Tabs label="报告分区" items={[{key:"overview",label:"概览"}]} renderPanel={key=><p>{key}</p>} />',
+ Pagination:'<Pagination page={1} pageSize={20} total={99} onPageChange={()=>{}} />',
  Form:'<Form onValuesSubmit={()=>{}}><input name="title" /></Form>',
 };
 function sample(component){

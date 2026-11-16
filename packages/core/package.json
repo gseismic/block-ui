@@ -1,11 +1,15 @@
 {
   "name": "block-ui",
-  "version": "0.0.30",
+  "version": "0.0.33",
   "description": "独立导入、主题可选的轻量 React 组件样板",
   "license": "UNLICENSED",
   "type": "module",
-  "files": ["dist"],
-  "sideEffects": ["**/*.css"],
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
     "./number-input": {
       "types": "./dist/forms/number-input/index.d.ts",
@@ -148,7 +152,24 @@
     },
     "./button/style.css": "./dist/actions/button/style.css",
     "./theme.css": "./dist/theme/theme.css",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./breadcrumb": {
+      "types": "./dist/navigation/breadcrumb/index.d.ts",
+      "import": "./dist/navigation/breadcrumb/index.js"
+    },
+    "./breadcrumb/style.css": "./dist/navigation/breadcrumb/style.css",
+    "./tabs": {
+      "types": "./dist/navigation/tabs/index.d.ts",
+      "import": "./dist/navigation/tabs/index.js"
+    },
+    "./tabs/style.css": "./dist/navigation/tabs/style.css",
+    "./pagination": {
+      "types": "./dist/navigation/pagination/index.d.ts",
+      "import": "./dist/navigation/pagination/index.js"
+    },
+    "./pagination/style.css": "./dist/navigation/pagination/style.css"
   },
-  "peerDependencies": { "react": "^19.0.0" }
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
 }

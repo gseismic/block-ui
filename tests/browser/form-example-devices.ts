@@ -15,5 +15,5 @@ export async function checkFormExampleLayout(page: Page, component: string, widt
     else expect(a.y + a.height).toBeLessThanOrEqual(b.y);
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  if (touch) for (const input of await page.locator('.example-preview .bu-input, .example-preview .bu-time-input, .example-preview .bu-button').all()) expect((await input.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  if (touch) for (const input of await page.locator('.example-preview .bu-input:visible, .example-preview .bu-time-input:visible, .example-preview .bu-button:visible').all()) expect((await input.boundingBox())!.height).toBeGreaterThanOrEqual(44);
 }

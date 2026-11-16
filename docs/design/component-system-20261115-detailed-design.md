@@ -998,3 +998,9 @@ Codex，基于GPT-6，完整模型ID未提供。WORKTREE基准 `08c770e0e4254bcc
 Codex，基于GPT-6，完整模型ID未提供。WORKTREE基准 `3c129ba3e5fceea4badf34e62eca3bd0dad00fb3`，本批次分别计NumberInput 0.0.27、TimeInput 0.0.28、FormField 0.0.29、Form 0.0.30，实际安装包0.0.30。NumberInput入口/草稿提交/隐藏值见 `packages/core/src/forms/number-input/NumberInput.tsx:11`、`:71`、`:131`；精确工具见 `packages/core/src/internal/utils/decimal.ts:28`、`:51`、`:69`。TimeInput原生入口见 `packages/core/src/forms/time-input/TimeInput.tsx:13`、`:24`；字段render prop与组分支见 `packages/core/src/forms/form-field/FormField.tsx:18`、`:35`；Form原始事件/submitter见 `packages/core/src/forms/form/Form.tsx:15`、`:23`。
 
 各四组独立Select风格例子在 `examples/basic/025-number-input.tsx:34`、`026-time-input.tsx:34`、`027-form-field.tsx:38`、`028-form.tsx:38`；28组件/127组，源码28/119/161，设计92/92/117一致。23工具、147SSR、真实0.0.30包、263全量浏览器及16张三端可视复核通过；完整gzip分别5475/1583/1411/1370 bytes，组合21813 bytes。见[计划](../plans/PLAN-20261116-021-model-unknown-form-foundations.md)和[结果](../plans/PLAN-20261116-021-model-unknown-form-foundations-OUTCOME.md)。用户要求本组件结束后停止，本批次既有四件收尾后暂停；其余64项与Markdown未完成，不据此宣称整体目标完成。其他组件设备框继续按TD-20261116-1657-001延期。
+
+## 37. 导航基础与验证投入调整（2026-11-17 03:17）
+
+Codex，基于GPT-6，完整模型ID未提供。WORKTREE基准 `bf6ffceaa179ace6233d895ed704dc68801ddcc8`，Breadcrumb/Tabs/Pagination分别计0.0.31至0.0.33，当前31组件/139组，剩余61项与Markdown未实现。路径导航见 `packages/core/src/navigation/breadcrumb/Breadcrumb.tsx:30`；Tabs选中/焦点与面板见 `packages/core/src/navigation/tabs/Tabs.tsx:16`、`:21`、`:75`；分页窗口和意图见 `packages/core/src/navigation/pagination/Pagination.tsx:35`、`:52`。API见[breadcrumb](breadcrumb-20261117-api.md)、[tabs](tabs-20261117-api.md)、[pagination](pagination-20261117-api.md)。
+
+用户最新要求界面留待本人确认，当前只做review和基本必要测试，不再默认全量回归、设备矩阵或截图验收。最终构建、真实安装/32项新增非法接口SSR及7项语义、依赖/预算与两项焦点复验通过；首轮25专项21通过4测试假设失败，修正后仅做必要代表复验，未宣称全量通过。闭包gzip 2252/3145/3502 bytes；细节及未执行范围见[本批结果](../plans/PLAN-20261117-001-model-unknown-navigation-foundations-OUTCOME.md)。界面确认跟踪[TD-20261117-0317-001](../todos/TD-20261117-0317-001-interface-confirmation.md)。

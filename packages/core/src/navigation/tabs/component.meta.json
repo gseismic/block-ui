@@ -1,0 +1,10 @@
+{
+  "id": "C036",
+  "name": "Tabs",
+  "layer": 3,
+  "domain": "navigation",
+  "entry": "block-ui/tabs",
+  "css": "block-ui/tabs/style.css",
+  "dependencies": [],
+  "budgetGzipBytes": 8192
+}

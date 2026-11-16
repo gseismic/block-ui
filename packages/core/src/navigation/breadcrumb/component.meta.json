@@ -1,0 +1,10 @@
+{
+  "id": "C035",
+  "name": "Breadcrumb",
+  "layer": 3,
+  "domain": "navigation",
+  "entry": "block-ui/breadcrumb",
+  "css": "block-ui/breadcrumb/style.css",
+  "dependencies": ["Link"],
+  "budgetGzipBytes": 8192
+}

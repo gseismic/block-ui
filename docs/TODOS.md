@@ -10,3 +10,4 @@
 | TD-20261115-2154-001 | 补齐 Card/SearchField 并验证跨层组合 | 进行中 | 2026-11-15 23:46 | [条目](todos/TD-20261115-2154-001-composite-samples.md) |
 | TD-20261115-2154-002 | 实现可选 Markdown 适配并接入真实读写器 | 待评估 | 2026-11-15 21:54 | [条目](todos/TD-20261115-2154-002-markdown-integration.md) |
 | TD-20261116-1657-001 | 其他组件的 PC、移动端、PAD 切换预览 | 待实施 | 2026-11-16 17:31 | [条目](todos/TD-20261116-1657-001-component-device-previews.md) |
+| TD-20261117-0317-001 | 界面设计经用户确认后定稿 | 待实施 | 2026-11-17 03:17 | [条目](todos/TD-20261117-0317-001-interface-confirmation.md) |
