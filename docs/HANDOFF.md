@@ -1,5 +1,31 @@
 # block-ui 开发交接
 
+## 当前交接：高优组件完成，下一步建议已保存
+
+- 更新：2026-11-17 07:58（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供，使用 model-unknown。代码基线/当前 HEAD：`dd77bbc333c5a77f429fc51b535519132f53937c`，分支 main，包版本 v0.0.61；58/92组件、208组例子。代码和历史实施结果已提交，本次交接文档为 WORKTREE；另有用户文档与未跟踪内容，不将 HEAD 描述为全部工作区的固定版本。
+- 用户本轮先要求“下一步工作”，随后要求“交接”。当前只整理交接；下列四组件属于建议范围，未开始实现，也未新建实施计划或递增版本。后续若用户按此建议要求继续，直接按该范围建立具体计划并推进；用户选择其他主线时按其新指令执行。
+
+### 已完成工作与验证依据
+
+- 11件高优组件已完成：Popover、Dialog、Tooltip、DataTable、Combobox、MultiSelect、Menu、Drawer、ConfirmDialog、FileUpload、ToastRegion，各有独立入口与例子；完整项目仍余34件及Markdown runtime未实现。实现概况见[本批结果](plans/PLAN-20261117-012-model-unknown-toast-region-OUTCOME.md)。
+- 最新 main 已合并浮层复核修复，保留后续组件与0.0.61。合并后的类型/架构/设计、32项工具、构建、实际0.0.61安装消费（严格类型/SSR/隔离/预算）及46项相关浏览器用例通过（52.6秒）。本次交接仅核对已有日志，未重跑功能测试；[合并验证结果](plans/PLAN-20261117-010-model-unknown-overlay-review-fixes-OUTCOME.md)，本机证据 .artifacts/merge-overlay-20261117/merge-{check,consumer,browser}.log。没有完整跨浏览器、设备矩阵或读屏认证的结论。
+- 既有已确认浮层问题已经修复，未发现需要新建长期缺陷条目的未解决问题；历史测试不足不能当成已确认产品缺陷。
+
+### 建议下一步及尚未解决的输入
+
+- 建议 P1：FilterBar → DataListPanel → DetailPanel → EditFormPanel，加一个本地数据综合流程示例；四件直接依赖均已就绪。范围、依据、价值和完成标准集中见[TD-20261117-0758-001](todos/TD-20261117-0758-001-generic-page-compositions.md)，当前状态为“待评估”，不把建议写成已承诺开发。
+- Markdown最小接入为另一个P1，继续沿用[TD-20261115-2154-002](todos/TD-20261115-2154-002-markdown-integration.md)。实际读写器路径、准确包/版本、围栏/流式及写回事务接口尚未确认；接手先核对可用工程事实，再确定最小接入范围。
+- 界面待用户确认：[TD-20261117-0317-001](todos/TD-20261117-0317-001-interface-confirmation.md)；扩展测试按实际场景评估：[TD-20261117-0611-001](todos/TD-20261117-0611-001-component-test-gaps.md)；真实系统IME与设备外框延期仍见[TODO索引](TODOS.md)。不把界面最终确认当成现在新增的开发审批关卡。
+
+### 工作区、服务与接续约束
+
+- 开始本次交接时暂存区为空。已有未提交编辑：docs/HANDOFF.md、docs/TODOS.md、docs/todos/TD-20261115-2154-002-markdown-integration.md；未跟踪：AGENTS.md、GOAL.md、docs/memo/、docs/reviews/。这些内容保留；提交只包含本节、TODO索引新增行/时间和新建议条目，不夹带原有编辑。
+- 本次2026-11-17 07:58逐端口核实：4173由PID97062监听，原预览服务保持；53999和63537无监听。没有启动、停止或重启服务，也未刷新预览产物；接手查看合并后精确效果时先核对构建版本及端口归属。既有预览入口 http://127.0.0.1:4173 ，离线入口 examples/html/index.html；重新生成沿用 pnpm examples:build 或 pnpm demo，不终止未知归属进程。
+- 下一次任务先全文读取GOAL.md，再核对实际HEAD、工作区、相关TODO和规格；新增组件实施前按已有约定保存计划/API复核，review与必要检查通过后保存OUTCOME并按计划独立中文提交。具体版本与计划编号届时重新检查，本次不预留。
+- 保持最小独立依赖、每组件三端例子；验证投入仍为review和基本必要检查，界面待后续定稿。不修改GOAL，不调用auto系列skill，不推送或发布。当前origin/main显示gone只是本地跟踪信息，本次未fetch或核实远端实际状态。
+
+以下为已完成阶段与历史交接：
+
 ## 最新接续：浮层修复合并 main（v0.0.61）
 
 - 更新：2026-11-17 07:35（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。合并 main 2d4a728defbaaf7808bbed9ab7cf3de0331a01db 与修复 4e1f1d1c1af432c923765a67cf3fc01ffe18fd3b，实际合并版本以包含本节的 merge commit 为准。
