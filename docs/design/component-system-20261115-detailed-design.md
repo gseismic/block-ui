@@ -1,13 +1,13 @@
 # React 组件体系详细设计：场景、分层、组件契约与主题
 
 - 创建时间：2026-11-15 20:08（Asia/Shanghai）；文档时间统一使用该时区。
-- 更新时间：2026-11-16 10:25（Asia/Shanghai）；同步RadioGroup/v0.0.20，保留完整设计目录。
+- 更新时间：2026-11-16 16:25（Asia/Shanghai）；同步Switch/v0.0.21与GOAL三端要求，保留完整设计目录。
 - 模型：Codex，环境说明基于 GPT-6；具体模型 ID 未知。
-- 分析版本：当前WORKTREE，基准完整提交 `638bc1d9030be1cc2d02e38fd89e4779f33f5c0e`；RadioGroup与版本/接线在工作区，其余十九件已提交。初次设计时无源码，双入口设计基于 `d831319c1f48224b5945c25495aa495b21653185`。用户AGENTS.md/GOAL.md保持原样。
+- 分析版本：当前WORKTREE，基准完整提交 `5c2796bfabae75b9a0df68e6f5816e527a6d7e07`；Switch与版本/接线在工作区，其余二十件已提交。用户当前GOAL新增三端自适应/例子要求，文件未跟踪且本次未修改；旧设计基准 `d831319c1f48224b5945c25495aa495b21653185`。
 - 需求依据：`GOAL.md:2`、`GOAL.md:4`；本次用户要求另起详细设计文件，覆盖所有主要场景、逐组件数据/代码职责/绘制偏好，并同时支持统一主题与实例属性覆盖。
 - 对应计划：[初次详细设计](../plans/PLAN-20261115-002-model-unknown-component-system-design.md)、[本次双入口修订与交接](../plans/PLAN-20261115-003-model-unknown-react-markdown-handoff.md)。
 - 配套设计：[分层与依赖设计](component-dependencies-20261115-overview.md)、[Markdown 声明与读写器协议](markdown-components-20261115-protocol.md)。本文定义普通 React 组件；协议文档定义可选声明适配，两者共享 UI 实现。文件中的路径与接口均为拟实施契约。
-- 状态：整体详细设计；C001 Button、C002 IconButton、C003 ButtonGroup、C004 Link、C005 Icon、C006 Text、C007 Heading、C008 Stack、C009 Grid、C010 Divider、C011 Card、C012 Image、C013 Avatar、C014 Badge、C015 Tag、C016 Input、C017 Textarea、C020 Checkbox、C021 RadioGroup、C034 SearchField 已实现并自动化验证，其余 72 项仍是规格。第 9 节保留参考代码，实际源码和结果见第 14–32 节；不能把目录总数当成实现数量。
+- 状态：整体详细设计；C001 Button、C002 IconButton、C003 ButtonGroup、C004 Link、C005 Icon、C006 Text、C007 Heading、C008 Stack、C009 Grid、C010 Divider、C011 Card、C012 Image、C013 Avatar、C014 Badge、C015 Tag、C016 Input、C017 Textarea、C020 Checkbox、C021 RadioGroup、C022 Switch、C034 SearchField 已实现并自动化验证，其余 71 项仍是规格。第 9 节保留参考代码，实际源码和结果见第 14–33 节；不能把目录总数当成实现数量。
 
 ## 1. 设计输入与范围
 
@@ -974,3 +974,9 @@ Button 默认忙碌图形使用覆盖定位保持尺寸；显式 loadingLabel �
 本次WORKTREE基准 `638bc1d9030be1cc2d02e38fd89e4779f33f5c0e`，版本v0.0.20。单一选中key、独立原生默认标志、reset延后/取消/清理和输入事件见 `packages/core/src/forms/radio-group/RadioGroup.tsx:10`、`:14`、`:20`、`:49`、`:51`；类型联合在 `packages/core/src/forms/radio-group/types.ts:8`，卡片与原生状态CSS从 `packages/core/src/forms/radio-group/style.css:1` 起。接口与原生name/空项边界见[RadioGroup设计](radio-group-20261116-api.md)。
 
 四组独立例子 `examples/basic/020-radio-group.tsx:34`；原生键盘/表单/受控、动态项、同步reset/取消、样式/方向/触屏和宽窄屏见 `tests/browser/radio-group.spec.ts:6`、`:16`、`:23`、`:31`、`:56`、`:64`、`:71`、`:81`。164浏览器/15工具/46 SSR与真实版本核验通过；完整gzip2,102 bytes、二十件组合13,982 bytes，见[结果](../plans/PLAN-20261116-015-model-unknown-radio-group-OUTCOME.md)。
+
+## 33. Switch 与三端验收（2026-11-16 16:25）
+
+WORKTREE基准 `5c2796bfabae75b9a0df68e6f5816e527a6d7e07`，版本v0.0.21。原生checked/role/ref、固定名称和隐藏视觉文案见 `packages/core/src/forms/switch/Switch.tsx:6`、`:11`、`:13`、`:14`、`:16`；联合类型在 `packages/core/src/forms/switch/types.ts:7`，CSS状态/焦点/触屏/系统色在 `packages/core/src/forms/switch/style.css:26`、`:30`、`:32`、`:40`、`:41`。见[Switch设计](switch-20261116-api.md)。
+
+四组例子 `examples/basic/021-switch.tsx:33`，按当前 `GOAL.md:7`、`:8` 完成PC、移动、PAD横竖屏；逐组业务与布局见 `tests/browser/switch.spec.ts:77`、`:85`、`:86`。178浏览器（完整集合分批核对）、15工具、51 SSR及真实版本通过；完整gzip1,592 bytes、二十一件组合14,755 bytes，见[结果](../plans/PLAN-20261116-016-model-unknown-switch-OUTCOME.md)。其他20件的三端入口/PAD覆盖由下一独立feature补齐，不回写历史结果冒称已测。

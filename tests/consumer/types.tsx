@@ -319,3 +319,23 @@ export const wrongRadioRef = <RadioGroup label="导出" items={radioItems} ref={
 export const richRadioLabel = <RadioGroup label={<b>导出</b>} items={radioItems} />;
 // @ts-expect-error 不接受任意children作为选项。
 export const radioChildren = <RadioGroup label="导出" items={radioItems}><input /></RadioGroup>;
+import { Switch, type SwitchProps } from 'block-ui/switch';
+export const switchProps: SwitchProps = { label: '报告通知', defaultChecked: true, controlSize: 'sm', tone: 'success', showStateText: true, stateText: { on: 'ON', off: 'OFF' }, style: { '--bu-switch-on-bg': 'purple' } };
+export const switchControl = <Switch {...switchProps} ref={createRef<HTMLInputElement>()} onChange={event => event.currentTarget.checkValidity()} />;
+export const lockedSwitch = <Switch label="锁定" checked disabled />;
+// @ts-expect-error 受控可编辑checked需要onChange。
+export const missingSwitchChange = <Switch label="通知" checked />;
+// @ts-expect-error checked/defaultChecked互斥。
+export const duplicateSwitchChecked = <Switch label="通知" checked defaultChecked onChange={() => {}} />;
+// @ts-expect-error 原生checkbox不支持readOnly。
+export const readonlySwitch = <Switch label="通知" checked readOnly />;
+// @ts-expect-error Switch只有二态。
+export const mixedSwitch = <Switch label="通知" indeterminate />;
+// @ts-expect-error 角色固定为switch。
+export const otherSwitchRole = <Switch label="通知" role="checkbox" />;
+// @ts-expect-error 使用原生checked，不另提供aria-checked。
+export const customSwitchChecked = <Switch label="通知" aria-checked="mixed" />;
+// @ts-expect-error ref指向input。
+export const wrongSwitchRef = <Switch label="通知" ref={createRef<HTMLSpanElement>()} />;
+// @ts-expect-error 状态文案需同时包含两态。
+export const incompleteSwitchText = <Switch label="通知" stateText={{ on: 'ON' }} />;

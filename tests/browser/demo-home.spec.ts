@@ -10,7 +10,7 @@ for (const route of ['/', '/index.html']) {
     await expect(page).toHaveTitle('block-ui 使用例子');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('block-ui 使用例子');
     const examples = page.getByRole('navigation', { name: '使用例子' });
-    await expect(examples.getByRole('link')).toHaveCount(20);
+    await expect(examples.getByRole('link')).toHaveCount(21);
     await expect(page.getByRole('button')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
@@ -103,6 +103,10 @@ for (const route of ['/', '/index.html']) {
     await page.getByRole('radio', { name: 'JSON数据', exact: true }).check();
     await page.getByRole('button', { name: '生成导出', exact: true }).click();
     await expect(page.getByRole('status')).toHaveText('已选择：json');
+    await page.goBack();
+    await examples.getByRole('link', { name: '二态设置与保存确认' }).click();
+    await page.getByRole('switch', { name: '接收报告通知', exact: true }).check();
+    await expect(page.getByTestId('switch-example-enabled')).toHaveText('已开启报告通知');
     expect(errors).toEqual([]);
   });
 }

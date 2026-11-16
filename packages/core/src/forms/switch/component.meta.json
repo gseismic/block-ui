@@ -1,0 +1,10 @@
+{
+  "id": "C022",
+  "name": "Switch",
+  "layer": 2,
+  "domain": "forms",
+  "entry": "block-ui/switch",
+  "css": "block-ui/switch/style.css",
+  "dependencies": [],
+  "budgetGzipBytes": 3072
+}

@@ -19,6 +19,7 @@ import { TagFixture } from './TagFixture.js';
 import { TextareaFixture } from './TextareaFixture.js';
 import { CheckboxFixture } from './CheckboxFixture.js';
 import { RadioGroupFixture } from './RadioGroupFixture.js';
+import { SwitchFixture } from './SwitchFixture.js';
 
 function ControlPair({ id }: { id: string }) {
   return <div data-testid={id}><Button>保存</Button><Input aria-label={id} /></div>;
@@ -135,5 +136,6 @@ export function Fixture() {
     <TextareaFixture />
     <CheckboxFixture />
     <RadioGroupFixture />
+    <SwitchFixture />
   </main>;
 }

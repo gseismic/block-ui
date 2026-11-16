@@ -61,3 +61,5 @@
 | 2026-11-16 08:17 | [Checkbox/v0.0.19](PLAN-20261116-014-model-unknown-checkbox.md)；[结果](PLAN-20261116-014-model-unknown-checkbox-OUTCOME.md)；[设计](../design/checkbox-20261116-api.md) | 已完成并验证 | 四组原生订阅/受控/半选；152浏览器/15工具/35 SSR，gzip1,210 bytes |
 | 2026-11-16 10:03 | [RadioGroup/v0.0.20](PLAN-20261116-015-model-unknown-radio-group.md)；[设计](../design/radio-group-20261116-api.md) | 实施中 | 原生单选/默认重置/动态选项稳定，版本+1 |
 | 2026-11-16 10:25 | [RadioGroup/v0.0.20](PLAN-20261116-015-model-unknown-radio-group.md)；[结果](PLAN-20261116-015-model-unknown-radio-group-OUTCOME.md)；[设计](../design/radio-group-20261116-api.md) | 已完成并验证 | 四组例子；164浏览器/15工具/46 SSR，原生reset/动态键/触屏通过，gzip2,102 bytes |
+| 2026-11-16 10:37 | [Switch/v0.0.21](PLAN-20261116-016-model-unknown-switch.md)；[设计](../design/switch-20261116-api.md) | 实施中 | 原生二态开关、固定名称与宿主异步确认，版本+1 |
+| 2026-11-16 16:25 | [Switch/v0.0.21](PLAN-20261116-016-model-unknown-switch.md)；[结果](PLAN-20261116-016-model-unknown-switch-OUTCOME.md)；[设计](../design/switch-20261116-api.md) | 已完成并验证 | 四组PC/移动/PAD横竖屏；178浏览器分批核对/15工具/51 SSR，gzip1,592 bytes |

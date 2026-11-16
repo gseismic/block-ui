@@ -1,6 +1,6 @@
 # 组件样板与扩展指南
 
-最新补充：2026-11-16 10:25（Asia/Shanghai）；Codex（基于GPT-6，完整模型ID未提供）。当前v0.0.20，RadioGroup为WORKTREE，基准 `638bc1d9030be1cc2d02e38fd89e4779f33f5c0e`。单选key与DOM默认标志、原生reset/清理、结构校验与选择通知见 `packages/core/src/forms/radio-group/RadioGroup.tsx:10`、`:14`、`:20`、`:32`、`:49`、`:51`。严格value/defaultValue联合见 `packages/core/src/forms/radio-group/types.ts:8`。四组例子/164浏览器/15工具/46 SSR见[结果](docs/plans/PLAN-20261116-015-model-unknown-radio-group-OUTCOME.md)。使用feature-versioning，0.0.19→0.0.20，下一feature0.0.21。
+最新补充：2026-11-16 16:25（Asia/Shanghai）；Codex（基于GPT-6，完整模型ID未提供）。当前v0.0.21，Switch为WORKTREE，基准 `5c2796bfabae75b9a0df68e6f5816e527a6d7e07`。原生ref/角色与固定名称、排除视觉状态文案见 `packages/core/src/forms/switch/Switch.tsx:6`、`:11`、`:13`、`:14`、`:16`；checked联合见 `packages/core/src/forms/switch/types.ts:7`。四组三端例子/178浏览器/15工具/51 SSR见[结果](docs/plans/PLAN-20261116-016-model-unknown-switch-OUTCOME.md)。下一featurev0.0.22先统一补齐既有组件三端示例。
 
 当前补充：2026-11-15 23:42（Asia/Shanghai）；Codex（基于 GPT-6，模型 ID 未提供）。Card 已在 `d33c3ba30fe1e577b5454718a435cd6aa4185681` 提交，SearchField 扩展处 WORKTREE，基准为该提交；以下保留原创建背景，实际扩展状态以本补充和代码为准。
 
@@ -49,7 +49,7 @@ examples/basic/                         # 公开、独立、少量的真实用�
 
 源码相对 TS import 写 `.js` 扩展，TypeScript NodeNext 输出可直接解析的 ESM；类型用 `import type`。跨组件引用对方 index.js 或 style.css，不读对方实现文件；跨包只走公开导出。禁止从整个库根入口回引造成隐式聚合。
 
-公开路径在 [packages/core/package.json](packages/core/package.json) 第 9 行声明，目前 button/input/card/search-field/icon-button/button-group/link/icon/text/heading/stack/grid/divider/image/avatar/badge/tag/textarea/checkbox/radio-group/theme.css。没有全库根入口，也不把内部工具变成公开 API。types 声明中的相对内部类型引用随 dist 一并交付；消费方不应直接导入私有路径。
+公开路径在 [packages/core/package.json](packages/core/package.json) 第 9 行声明，目前 button/input/card/search-field/icon-button/button-group/link/icon/text/heading/stack/grid/divider/image/avatar/badge/tag/textarea/checkbox/radio-group/switch/theme.css。没有全库根入口，也不把内部工具变成公开 API。types 声明中的相对内部类型引用随 dist 一并交付；消费方不应直接导入私有路径。
 
 构建流程在 [scripts/build.mjs](scripts/build.mjs) 第 10 行：先查架构，清理固定生成目录，调用 tsc，复制 CSS，再确认 exports 目标存在。构建不 bundle React，也不复制元数据、源码测试或示例到发布包。
 
@@ -103,3 +103,7 @@ consumer 在系统临时目录安装真实 tgz，避免仓库 node_modules 掩�
 用户要求例子可以直接点开。`pnpm examples:build` 从相同 TSX 生成 examples/html/index.html、button.html、input.html、card.html、search-field.html；IIFE 和 CSS 内嵌，无跨文件 module/CDN 请求。生成逻辑在 `scripts/verify-consumer.mjs:50`，结果为可忽略的构建产物；维护源文件而不是手改 HTML。pnpm demo 仍提供本地服务，两种方式均已验证。
 
 新增例子时同步入口命名/索引和服务器白名单，不假设所有组件都能用 children 的同一模板。只为不同使用任务增加例子，避免参数变化导致示例数量膨胀。离线测试在 `tests/browser/offline-examples.spec.ts:5`，目前四件例子以断网 file:// 实际交互通过。
+
+## 当前GOAL的三端门槛（2026-11-16 16:25）
+
+按用户更新的 `GOAL.md:7`、`:8`，所有组件必须自适应PC/移动端/PAD，每组件一组独立例子覆盖三端。新增组件至少验证PC1280×900、移动390×844、PAD820×1180/1180×820；移动/PAD启用浏览器触屏上下文，逐组检查布局、页面溢出和业务操作，以及交互控件的触屏目标。视口为当前代表性验收尺寸，不限制可用宽度。Switch当前已完成，其他20件由下一独立计划逐项补齐；以后不能只写“宽窄屏通过”。示范见 `tests/browser/switch.spec.ts:77`、`:85`、`:86`。

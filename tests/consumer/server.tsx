@@ -8,6 +8,7 @@ import { Tag, type TagProps } from 'block-ui/tag';
 import { Textarea } from 'block-ui/textarea';
 import { Checkbox } from 'block-ui/checkbox';
 import { RadioGroup, type RadioGroupProps } from 'block-ui/radio-group';
+import { Switch } from 'block-ui/switch';
 
 // 真实安装包的 SSR 单元边界：非法 JS 输入不能变成 h7 或静默猜测层级。
 for (const invalid of [undefined, null, 0, 7, -1, 1.5, NaN, Infinity, '2']) {
@@ -65,4 +66,12 @@ for (const props of [
 }
 const radioMarkup = renderToString(<RadioGroup label="原生单选" name="export" items={[{ key: '', label: '空键' }, { key: '0', label: '零键' }]} defaultValue="" required />);
 if (!radioMarkup.startsWith('<fieldset') || !radioMarkup.includes('>原生单选</legend>') || (radioMarkup.match(/checked=""/g) ?? []).length !== 1 || !radioMarkup.includes('value=""')) throw new Error('RadioGroup SSR未保留原生字段组、空字符串键与初始选择。');
+for (const label of [undefined, null, '', '  ']) {
+  let rejected = false;
+  try { renderToString(<Switch label={label as unknown as string} />); }
+  catch (error) { if (!(error instanceof TypeError) || !error.message.includes('Switch.label')) throw error; rejected = true; }
+  if (!rejected) throw new Error('Switch未拒绝缺失或空白可见标签。');
+}
+const switchMarkup = renderToString(<Switch label="原生开关" name="notice" defaultChecked showStateText />);
+if (!switchMarkup.includes('type="checkbox"') || !switchMarkup.includes('role="switch"') || !switchMarkup.includes('checked=""') || !switchMarkup.includes('aria-hidden="true"') || switchMarkup.includes('aria-checked=')) throw new Error('Switch SSR必须保留原生checkbox与checked，不重复ARIA状态。');
 export const markup = renderToString(<Fixture />);

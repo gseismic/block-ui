@@ -78,6 +78,7 @@ function exampleIndex(offline=false){
    textarea:['多行输入与自动高度','编辑报告说明，体验原生表单、受控草稿和自动高度。'],
    checkbox:['复选与原生半选','选择报告订阅，体验原生表单、受控设置和部分选择。'],
    'radio-group':['单选分组与动态选项','选择报告格式，体验原生分组、受控清空和选项变化。'],
+   switch:['二态设置与保存确认','切换报告偏好，体验原生表单、保存确认和状态主题。'],
   }[name];
   if(!information)throw new Error(`示例缺少目录说明：${name}`);
   const [label,description]=information;
@@ -149,6 +150,7 @@ const samples={
  Textarea:'<Textarea aria-label="说明" defaultValue="报告说明" autosize />',
  Checkbox:'<Checkbox label="订阅报告" defaultChecked />',
  RadioGroup:'<RadioGroup label="报告格式" items={[{key:"csv",label:"CSV"}]} defaultValue="csv" />',
+ Switch:'<Switch label="报告通知" defaultChecked showStateText />',
 };
 function sample(component){
  const element=samples[component.name];
