@@ -1,0 +1,9 @@
+@import '../../overlay/popover/style.css';
+@import '../../actions/button/style.css';
+.bu-menu-root { display: inline-block; max-width: 100%; }
+.bu-menu { padding: 8px; min-width: min(200px, calc(100vw - 16px)); }
+.bu-menu__item { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; min-height: 44px; padding: 8px 12px; background: transparent; color: inherit; font: inherit; text-align: start; text-decoration: none; border: 0; border-radius: 4px; cursor: pointer; }
+.bu-menu__item:focus-visible { outline: 2px solid var(--bu-focus, #2563eb); outline-offset: -2px; background: var(--bu-filled, #f1f5f9); }
+.bu-menu__item[aria-disabled="true"] { opacity: .5; cursor: default; }
+.bu-menu__item small { color: var(--bu-muted, #475569); }
+.bu-menu__separator { display: block; margin-block: 8px; border-block-start: 1px solid var(--bu-border, #94a3b8); }

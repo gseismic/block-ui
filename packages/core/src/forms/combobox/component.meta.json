@@ -1,0 +1,5 @@
+{
+  "id": "C024", "name": "Combobox", "layer": 3, "domain": "forms",
+  "entry": "block-ui/combobox", "css": "block-ui/combobox/style.css",
+  "dependencies": ["Input", "Popover"], "budgetGzipBytes": 8192
+}

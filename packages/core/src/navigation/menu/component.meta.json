@@ -1,0 +1,5 @@
+{
+  "id": "C038", "name": "Menu", "layer": 3, "domain": "navigation",
+  "entry": "block-ui/menu", "css": "block-ui/menu/style.css",
+  "dependencies": ["Popover", "Button"], "budgetGzipBytes": 8192
+}

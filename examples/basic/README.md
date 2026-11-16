@@ -160,3 +160,11 @@ PasswordInput和DateInput均从各文件 `:33` 的Example进入，各四组保�
 | 使用任务 | 独立源文件 | 演示入口 |
 | --- | --- | --- |
 | 排序意图与跨页选择 | [051-data-table.tsx](051-data-table.tsx) | `/data-table` |
+
+## 2026-11-17 07:00 高优组件
+
+| 使用任务 | 独立源文件 | 演示入口 |
+| --- | --- | --- |
+| 搜索选择与确认业务值 | [052-combobox.tsx](052-combobox.tsx) | `/combobox` |
+| 搜索多选与移除标签 | [053-multi-select.tsx](053-multi-select.tsx) | `/multi-select` |
+| 更多操作与菜单键盘 | [054-menu.tsx](054-menu.tsx) | `/menu` |

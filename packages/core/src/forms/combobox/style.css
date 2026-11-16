@@ -1,0 +1,12 @@
+@import '../input/style.css';
+@import '../../overlay/popover/style.css';
+.bu-combobox { min-width: 0; display: grid; gap: 8px; }
+.bu-combobox-menu { min-width: min(240px, calc(100vw - 16px)); }
+.bu-combobox__option { box-sizing: border-box; min-height: 44px; padding: 12px; border-radius: 4px; cursor: pointer; }
+.bu-combobox__option[data-active] { background: var(--bu-filled, #f1f5f9); outline: 1px solid var(--bu-focus, #2563eb); outline-offset: -1px; }
+.bu-combobox__option[aria-selected="true"] { font-weight: 600; }
+.bu-combobox__option[aria-disabled="true"] { opacity: .5; cursor: default; }
+.bu-combobox__option small { display: block; color: var(--bu-muted, #475569); }
+.bu-combobox__clear { justify-self: start; min-height: 44px; border: 1px solid var(--bu-border, #94a3b8); border-radius: 4px; background: var(--bu-surface, #fff); color: inherit; font: inherit; padding: 8px 12px; cursor: pointer; }
+.bu-combobox__clear:focus-visible { outline: 2px solid var(--bu-focus, #2563eb); outline-offset: 2px; }
+.bu-combobox__status { font-size: 14px; color: var(--bu-muted, #475569); }

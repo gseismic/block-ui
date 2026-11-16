@@ -1,5 +1,15 @@
 # block-ui 开发交接
 
+## 最新接续：Combobox、MultiSelect、Menu 已完成，v0.0.57，54/92 组件。
+
+- 更新：2026-11-17 07:03（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。WORKTREE 基准 `54efdfc7d6976ad060c564582574ce434cc92b55`，实际提交由包含本节的提交确定。
+- 用户已明确恢复并授权完成交接中的全部 11 件高优组件。本批见[计划](plans/PLAN-20261117-009-model-unknown-choice-and-menu.md)、[结果](plans/PLAN-20261117-009-model-unknown-choice-and-menu-OUTCOME.md)。
+- review、类型/架构/设计、构建、真实 0.0.57 安装消费（严格类型、SSR、隔离/预算）通过；4/4 实际例子浏览器检查通过（4.4 秒），覆盖 query/业务 key、IME/229、required/reset、远端候选、Tag 回焦及菜单键盘/链接。首轮多选用例定位重复按钮，已改为按已选区域定位并通过复验。日志 .artifacts/choice-{build,consumer,browser}.log。未运行全量、设备矩阵或截图。
+- required 按已确认业务值校验，搜索草稿不能提交成选择；跨候选隐藏值保留，reset 只处理非受控状态。六组独立例子已运行。当前已完成本次 7/11 件；尚余 Drawer、ConfirmDialog、FileUpload、ToastRegion。界面确认、真实系统 IME 及扩展测试继续跟踪原 TODO。
+- 原用户编辑保留；只提交本任务的代码、文档新增节与验证。保留 4173 用户服务，测试服务由用例自动清理；不推送、不发布、不改 GOAL、不执行 auto 系列 skill。
+
+以下为此前交接：
+
 ## 最新接续：DataTable 已完成，v0.0.54，51/92 组件。
 
 - 更新：2026-11-17 06:54（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。WORKTREE 基准 `9197fd32e5ade8222f6785f63cff0778a517d41e`，实际提交由包含本节的提交确定。

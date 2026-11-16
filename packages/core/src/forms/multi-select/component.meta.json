@@ -1,0 +1,5 @@
+{
+  "id": "C025", "name": "MultiSelect", "layer": 3, "domain": "forms",
+  "entry": "block-ui/multi-select", "css": "block-ui/multi-select/style.css",
+  "dependencies": ["Input", "Popover", "Tag"], "budgetGzipBytes": 8192
+}
