@@ -2,17 +2,17 @@ import { test, expect } from '@playwright/test';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-for(const name of ['button','input','card','search-field','icon-button','button-group','link','icon','text','heading','stack','grid','divider','image','avatar','badge','tag','textarea','checkbox','radio-group','switch','select','password-input','date-input','number-input','time-input','form-field','form','breadcrumb','tabs','pagination'] as const){
+for(const name of ['button','input','card','search-field','icon-button','button-group','link','icon','text','heading','stack','grid','divider','image','avatar','badge','tag','textarea','checkbox','radio-group','switch','select','password-input','date-input','number-input','time-input','form-field','form','breadcrumb','tabs','pagination','nav-list','accordion','page-header'] as const){
   test(`${name} HTML 可直接离线打开和交互`,async({page,context})=>{
     const errors:string[]=[],network:string[]=[];
     page.on('pageerror',error=>errors.push(error.message));
     page.on('request',request=>{if(/^https?:/.test(request.url()))network.push(request.url());});
     await context.setOffline(true);
     await page.goto(pathToFileURL(resolve('examples/html/index.html')).href);
-    const label={button:'按钮与局部外观',input:'输入与原生表单',card:'卡片与内容分区','search-field':'搜索与表单组合','icon-button':'图标按钮与原生操作','button-group':'按钮组与动作集合',link:'链接与原生导航',icon:'图形与可访问名称',text:'正文与文本显示',heading:'标题语义与视觉层次',stack:'分组布局与响应式排列',grid:'网格列数与自动布局',divider:'分隔线与内容分组',image:'图片与失败恢复',avatar:'头像与姓名缩写',badge:'状态徽章与完整计数',tag:'标签选择与移除',textarea:'多行输入与自动高度',checkbox:'复选与原生半选','radio-group':'单选分组与动态选项',switch:'二态设置与保存确认',select:'原生选择与报告筛选','password-input':'密码输入与显隐核对','date-input':'无时区日期与原生校验','number-input':'精确数值与编辑草稿','time-input':'一天内时间与原生约束','form-field':'字段标签、说明与纠错',form:'原生表单与明确提交',breadcrumb:'路径导航与层级展开',tabs:'面板切换与键盘阅读',pagination:'分页意图与结果边界'}[name];
+    const label={button:'按钮与局部外观',input:'输入与原生表单',card:'卡片与内容分区','search-field':'搜索与表单组合','icon-button':'图标按钮与原生操作','button-group':'按钮组与动作集合',link:'链接与原生导航',icon:'图形与可访问名称',text:'正文与文本显示',heading:'标题语义与视觉层次',stack:'分组布局与响应式排列',grid:'网格列数与自动布局',divider:'分隔线与内容分组',image:'图片与失败恢复',avatar:'头像与姓名缩写',badge:'状态徽章与完整计数',tag:'标签选择与移除',textarea:'多行输入与自动高度',checkbox:'复选与原生半选','radio-group':'单选分组与动态选项',switch:'二态设置与保存确认',select:'原生选择与报告筛选','password-input':'密码输入与显隐核对','date-input':'无时区日期与原生校验','number-input':'精确数值与编辑草稿','time-input':'一天内时间与原生约束','form-field':'字段标签、说明与纠错',form:'原生表单与明确提交',breadcrumb:'路径导航与层级展开',tabs:'面板切换与键盘阅读',pagination:'分页意图与结果边界','nav-list':'普通导航与分组展开',accordion:'折叠阅读与分组草稿','page-header':'页面标题与上下文操作'}[name];
     await page.getByRole('link',{name:label}).click();
     expect(page.url()).toBe(pathToFileURL(resolve(`examples/html/${name}.html`)).href);
-    const groups={button:7,input:7,card:5,'search-field':6,'icon-button':5,'button-group':5,link:5,icon:5,text:5,heading:4,stack:5,grid:4,divider:4,image:4,avatar:4,badge:4,tag:4,textarea:4,checkbox:4,'radio-group':4,switch:4,select:4,'password-input':4,'date-input':4,'number-input':4,'time-input':4,'form-field':4,form:4,breadcrumb:4,tabs:4,pagination:4}[name];
+    const groups={button:7,input:7,card:5,'search-field':6,'icon-button':5,'button-group':5,link:5,icon:5,text:5,heading:4,stack:5,grid:4,divider:4,image:4,avatar:4,badge:4,tag:4,textarea:4,checkbox:4,'radio-group':4,switch:4,select:4,'password-input':4,'date-input':4,'number-input':4,'time-input':4,'form-field':4,form:4,breadcrumb:4,tabs:4,pagination:4,'nav-list':4,accordion:4,'page-header':4}[name];
     const example = name === 'switch' ? page.frameLocator('#switch-device-frame') : page;
     await expect(example.locator(name === 'switch' ? '.example-panel' : '.example-comparison')).toHaveCount(groups);
     for (const code of await page.locator('.example-source code').all()) {
@@ -22,7 +22,14 @@ for(const name of ['button','input','card','search-field','icon-button','button-
       await page.getByLabel('报告数量',{exact:true}).fill('5'); await page.getByRole('button',{name:'应用数量'}).click(); await expect(page.getByRole('status')).toHaveText('数量：5');
     }else if(name==='time-input'){
       await page.getByLabel('发送时间',{exact:true}).fill('10:35'); await page.getByRole('button',{name:'应用时间'}).click(); await expect(page.getByRole('status')).toHaveText('发送时间：10:35');
+    }else if(name==='nav-list'){
+      const nav=page.getByRole('navigation',{name:'报告导航',exact:true});await nav.getByRole('button',{name:'收起 报告中心'}).click();await expect(nav.getByRole('button',{name:'展开 报告中心'})).toBeVisible();
+    }else if(name==='accordion'){
+      await page.getByLabel('报告章节',{exact:true}).getByRole('button',{name:'报告摘要'}).click();await expect(page.getByRole('status')).toHaveText('已展开：summary');
+    }else if(name==='page-header'){
+      await page.getByRole('button',{name:'刷新报告',exact:true}).click();await expect(page.getByRole('status')).toHaveText('刷新意图：1');
     }else if(name==='breadcrumb'){
+
       const nav=page.getByRole('navigation',{name:'研究路径'});await nav.getByRole('button').click();await expect(nav.getByRole('link')).toHaveCount(5);
     }else if(name==='tabs'){
       const nav=page.getByRole('tablist',{name:'报告分区'});await nav.getByRole('tab',{name:'明细数据'}).click();await expect(page.getByRole('status')).toHaveText('当前分区：details');

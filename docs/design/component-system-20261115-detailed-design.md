@@ -1004,3 +1004,7 @@ Codex，基于GPT-6，完整模型ID未提供。WORKTREE基准 `3c129ba3e5fceea4
 Codex，基于GPT-6，完整模型ID未提供。WORKTREE基准 `bf6ffceaa179ace6233d895ed704dc68801ddcc8`，Breadcrumb/Tabs/Pagination分别计0.0.31至0.0.33，当前31组件/139组，剩余61项与Markdown未实现。路径导航见 `packages/core/src/navigation/breadcrumb/Breadcrumb.tsx:30`；Tabs选中/焦点与面板见 `packages/core/src/navigation/tabs/Tabs.tsx:16`、`:21`、`:75`；分页窗口和意图见 `packages/core/src/navigation/pagination/Pagination.tsx:35`、`:52`。API见[breadcrumb](breadcrumb-20261117-api.md)、[tabs](tabs-20261117-api.md)、[pagination](pagination-20261117-api.md)。
 
 用户最新要求界面留待本人确认，当前只做review和基本必要测试，不再默认全量回归、设备矩阵或截图验收。最终构建、真实安装/32项新增非法接口SSR及7项语义、依赖/预算与两项焦点复验通过；首轮25专项21通过4测试假设失败，修正后仅做必要代表复验，未宣称全量通过。闭包gzip 2252/3145/3502 bytes；细节及未执行范围见[本批结果](../plans/PLAN-20261117-001-model-unknown-navigation-foundations-OUTCOME.md)。界面确认跟踪[TD-20261117-0317-001](../todos/TD-20261117-0317-001-interface-confirmation.md)。
+
+## 38. 页面结构批次（2026-11-17 03:36）
+
+Codex，基于GPT-6，完整模型ID未提供；WORKTREE基准 `eb3a887d3d00343f9336cae8fa321ca42670577f`。新增C039 NavList、C041 Accordion、C043 PageHeader，分别计0.0.34至0.0.36，当前34组件/151组。普通链接与独立展开见 `packages/core/src/navigation/nav-list/NavList.tsx:45`、`:47`；Accordion标题及内容策略见 `packages/core/src/navigation/accordion/Accordion.tsx:34`、`:43`、`:47`；页首组合见 `packages/core/src/navigation/page-header/PageHeader.tsx:19`、`:23`、`:26`。源码/元数据直接依赖符合既定目录，无新运行时依赖。代码review、最终构建/真实安装及3项基本用例通过，闭包gzip3313/2692/3514 bytes；[结果](../plans/PLAN-20261117-002-model-unknown-page-structure-OUTCOME.md)。界面仍待用户确认，未运行全量/设备矩阵/截图，其余58项及Markdown未完成。

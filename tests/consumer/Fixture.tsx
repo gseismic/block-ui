@@ -1,3 +1,4 @@
+import { PageStructureFixture } from './PageStructureFixture.js';
 import { NavigationFixture } from './NavigationFixture.js';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Button } from 'block-ui/button';
@@ -153,5 +154,6 @@ export function Fixture() {
     <FormFieldFixture />
     <FormFixture />
     <NavigationFixture />
+    <PageStructureFixture />
   </main>;
 }

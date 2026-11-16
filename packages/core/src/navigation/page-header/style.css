@@ -1,0 +1,18 @@
+@import '../../typography/heading/style.css';
+@import '../breadcrumb/style.css';
+.bu-page-header { --bu-page-header-fg: initial; --bu-page-header-bg: initial; --bu-page-header-border: initial; --bu-page-header-gap: initial; --bu-page-header-padding: initial; --bu-page-header-sticky-offset: initial; box-sizing: border-box; min-width: 0; max-width: 100%; padding: var(--bu-page-header-padding, 16px); color: var(--bu-page-header-fg, var(--bu-text, #0f172a)); background: var(--bu-page-header-bg, var(--bu-surface, #fff)); font: 16px/1.5 var(--bu-font-family, system-ui, sans-serif); text-align: start; }
+.bu-page-header[data-separator] { border-bottom: 1px solid var(--bu-page-header-border, var(--bu-border, #94a3b8)); }
+.bu-page-header[data-sticky] { position: sticky; top: var(--bu-page-header-sticky-offset, 0px); z-index: 10; }
+.bu-page-header__breadcrumbs { margin-bottom: var(--bu-page-header-gap, 16px); min-width: 0; }
+.bu-page-header__body { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--bu-page-header-gap, 16px); min-width: 0; }
+.bu-page-header__text { min-width: 0; flex: 1 1 200px; }
+.bu-page-header__title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.bu-page-header__title-row > .bu-heading { min-width: 0; }
+.bu-page-header__subtitle { margin: 8px 0 0; color: var(--bu-muted, #475569); overflow-wrap: anywhere; }
+.bu-page-header__actions { display: flex; max-width: 100%; min-width: 0; flex-wrap: wrap; gap: 8px; }
+.bu-page-header__status { min-width: 0; overflow-wrap: anywhere; }
+.bu-page-header[data-align="center"] { text-align: center; }
+.bu-page-header[data-align="center"] > .bu-page-header__body > .bu-page-header__text > .bu-page-header__title-row { justify-content: center; }
+.bu-page-header[data-align="end"] { text-align: end; }
+.bu-page-header[data-align="end"] > .bu-page-header__body > .bu-page-header__text > .bu-page-header__title-row { justify-content: end; }
+@media (max-width: 600px) { .bu-page-header__body { flex-direction: column; } .bu-page-header__text { flex-basis: auto; width: 100%; } }

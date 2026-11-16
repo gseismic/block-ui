@@ -1,0 +1,5 @@
+{
+  "id": "C041", "name": "Accordion", "layer": 3, "domain": "navigation",
+  "entry": "block-ui/accordion", "css": "block-ui/accordion/style.css",
+  "dependencies": [], "budgetGzipBytes": 8192
+}

@@ -1,5 +1,7 @@
 # 组件样板与扩展指南
 
+当前实现（2026-11-17 03:36，Asia/Shanghai；Codex，基于GPT-6，完整模型ID未提供）：v0.0.36、34组件/151组。新增NavList/Accordion/PageHeader，两个真实折叠场景共享私有L1，PageHeader只组合Heading/Breadcrumb。已做review、构建、真实消费与三项基本用例；见[结果](docs/plans/PLAN-20261117-002-model-unknown-page-structure-OUTCOME.md)。继续遵守界面待用户确认、基本必要验证的最新约定，不默认全量测试。
+
 当前约定（2026-11-17 03:17，Asia/Shanghai；Codex，基于GPT-6，完整模型ID未提供）：**界面留待用户确认，当前仅进行代码 review 和基本必要测试。** 下文历史完整验收链路为可用工具，不代表每次开发必须全量执行；不默认做完整回归、设备矩阵或截图。当前新增 Breadcrumb/Tabs/Pagination，v0.0.33、31组件/139组；实现与必要验证见[导航批次结果](docs/plans/PLAN-20261117-001-model-unknown-navigation-foundations-OUTCOME.md)。用户“继续”已恢复开发，历史停止记录不再约束当前接续；auto系列skill仍不使用。
 
 当前增量（2026-11-16 22:57，Asia/Shanghai；Codex，基于GPT-6，完整模型ID未知）：四个表单组件按[计划021](docs/plans/PLAN-20261116-021-model-unknown-form-foundations.md)分别计0.0.27至0.0.30，仍采用传统React API、无运行时依赖、独立子路径和Select风格例子。NumberInput纯十进制工具与编辑提交分离；FormField显式render prop，Form保留FormData和原生取消。每个组件各四组例子，实际安装/类型/SSR/依赖与预算已通过，263项完整浏览器回归与16张三端完整页面截图复核已通过，见[结果](docs/plans/PLAN-20261116-021-model-unknown-form-foundations-OUTCOME.md)；交付本批次后按用户要求停止，不能自行开始后续组件。

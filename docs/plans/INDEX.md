@@ -78,3 +78,5 @@
 | 2026-11-16 22:57 | [表单基础四组件](PLAN-20261116-021-model-unknown-form-foundations.md)；[结果](PLAN-20261116-021-model-unknown-form-foundations-OUTCOME.md) | 已完成并验证，收尾后按用户要求暂停 | 四feature计0.0.27至0.0.30；28组件/127组，23工具/147SSR/263全量浏览器、16张三端复核通过；独立提交本批次，不开始后续组件 |
 
 | 2026-11-17 03:17 | [导航基础三组件](PLAN-20261117-001-model-unknown-navigation-foundations.md)；[结果](PLAN-20261117-001-model-unknown-navigation-foundations-OUTCOME.md) | 代码完成并通过必要验证，界面待确认 | 31组件/139组、v0.0.33；review、真实消费与必要焦点复验通过；按用户要求取消全量/截图/设备矩阵 |
+
+| 2026-11-17 03:36 | [页面结构三组件](PLAN-20261117-002-model-unknown-page-structure.md)；[结果](PLAN-20261117-002-model-unknown-page-structure-OUTCOME.md) | 代码完成并通过必要验证，界面待确认 | v0.0.36、34组件/151组；review/真实消费和3项基本浏览器通过，未扩跑 |

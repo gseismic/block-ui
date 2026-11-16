@@ -1,3 +1,4 @@
+import './structure-server.js';
 import './navigation-server.js';
 import { renderToString } from 'react-dom/server';
 import { Fixture } from './Fixture.js';
