@@ -1,12 +1,22 @@
 {
   "name": "block-ui",
-  "version": "0.0.24",
+  "version": "0.0.26",
   "description": "独立导入、主题可选的轻量 React 组件样板",
   "license": "UNLICENSED",
   "type": "module",
   "files": ["dist"],
   "sideEffects": ["**/*.css"],
   "exports": {
+    "./password-input": {
+      "types": "./dist/forms/password-input/index.d.ts",
+      "import": "./dist/forms/password-input/index.js"
+    },
+    "./password-input/style.css": "./dist/forms/password-input/style.css",
+    "./date-input": {
+      "types": "./dist/forms/date-input/index.d.ts",
+      "import": "./dist/forms/date-input/index.js"
+    },
+    "./date-input/style.css": "./dist/forms/date-input/style.css",
     "./select": {
       "types": "./dist/forms/select/index.d.ts",
       "import": "./dist/forms/select/index.js"

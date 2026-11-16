@@ -1,0 +1,10 @@
+{
+  "id": "C019",
+  "name": "PasswordInput",
+  "layer": 3,
+  "domain": "forms",
+  "entry": "block-ui/password-input",
+  "css": "block-ui/password-input/style.css",
+  "dependencies": ["Input", "IconButton"],
+  "budgetGzipBytes": 8192
+}

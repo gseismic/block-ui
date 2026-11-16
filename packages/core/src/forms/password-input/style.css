@@ -1,0 +1,16 @@
+@import '../input/style.css';
+@import '../../actions/icon-button/style.css';
+
+.bu-password-input {
+  --bu-password-input-gap: initial;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bu-password-input-gap, 8px);
+  min-width: 0;
+  max-width: 100%;
+}
+.bu-password-input[data-full-width] { display: flex; width: 100%; }
+.bu-password-input[data-reveal-placement="start"] { flex-direction: row-reverse; }
+.bu-password-input__input { flex: 1 1 8rem; min-width: 0; }
+.bu-password-input__reveal { flex: 0 0 auto; }

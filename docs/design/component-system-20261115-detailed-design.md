@@ -986,3 +986,9 @@ WORKTREE基准 `5c2796bfabae75b9a0df68e6f5816e527a6d7e07`，版本v0.0.21。原�
 Codex，基于GPT-6，完整模型ID未提供。WORKTREE基准 `e0d676f1062e4845341dccc00ab6c9b9b6853b26`，v0.0.23、22组件/103组，其余70规格未实现。原生select/ref/事件与双来源/字符串键约束、空项和受控缺失key映射见 `packages/core/src/forms/select/Select.tsx:6`、`:10`、`:18`、`:21`、`:24`、`:28`；公开类型在同目录 `types.ts:6`、`:14`。独立L2无视觉组件依赖，保留原生size，三档视觉controlSize与主题/粗指针样式见 `packages/core/src/forms/select/style.css:31`、`:33`、`:61`；取舍及列表框required差异见[Select设计](select-20261116-api.md)。
 
 四组真实例子 `examples/basic/022-select.tsx:35`，四视口/行为见 `tests/browser/select.spec.ts:6`、`:15`、`:27`、`:42`、`:52`、`:82`、`:97`。199浏览器/15工具/66SSR、真实安装版本/隔离/预算通过；Select完整gzip1,669 bytes、22件组合15,491 bytes，见[结果](../plans/PLAN-20261116-018-model-unknown-select-OUTCOME.md)。用户已在Switch样板任务中明确其他组件的设备预览延期，跟踪TD-20261116-1657-001；上节历史“下一feature补齐”安排不再适用，本次没有推广设备外框。
+
+## 35. PasswordInput、DateInput 批次（2026-11-16 20:22）
+
+Codex，基于GPT-6，完整模型ID未提供。WORKTREE基准 `08c770e0e4254bcc6e3fccf0ac97cc36e9b60cf8`，两个feature分别计v0.0.25/v0.0.26，实际最终包0.0.26；当前24组件/111组，其余68规格仍未实现。PasswordInput的原生Input/IconButton组合、独立显隐、选区事件与下一帧补偿见 `packages/core/src/forms/password-input/PasswordInput.tsx:8`、`:31`、`:37`、`:57`、`:62`；值来源与显隐联合见同目录 `types.ts:5`、`:6`、`:17`。DateInput原生date及无时区/闰年/非法约束验证见 `packages/core/src/forms/date-input/DateInput.tsx:5`、`:15`、`:19`、`:27`；类型 `types.ts:5`、`:9`、`:17`，尺寸/触屏在 `style.css:33`、`:62`。
+
+两例子入口分别 `examples/basic/023-password-input.tsx:33`、`examples/basic/024-date-input.tsx:33`；按用户新要求沿用Select任务分组，先实现两件再统一补测试，每组验证PC/移动/PAD横竖屏。15工具、103SSR、真实0.0.26安装/隔离、223全量和最终22专项通过，完整gzip3,763/1,590 bytes、24件组合17,003 bytes。原生日期方向对照、失焦密码选区时序和测试夹具隔离记录见[结果](../plans/PLAN-20261116-020-model-unknown-password-date-input-OUTCOME.md)；API边界见[密码设计](password-input-20261116-api.md)、[日期设计](date-input-20261116-api.md)。其他组件设备外框继续延期，本批次未推广。

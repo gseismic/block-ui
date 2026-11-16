@@ -2,7 +2,7 @@
 
 - 创建时间：2026-11-15 21:50（Asia/Shanghai）。
 - 模型：Codex，基于 GPT-6，具体模型 ID 未知。
-- 范围：二十二个组件、103组代码/UI；当前v0.0.24，本次Switch页首密度修正为WORKTREE，基准 `5202ef27c50b248c071223457cb0cbef17c0d651`，更新于2026-11-16 19:16（Asia/Shanghai）。仅使用公开入口。
+- 范围：二十四个组件、111组代码/UI；当前v0.0.26，本批次PasswordInput/DateInput为WORKTREE，基准 `08c770e0e4254bcc6e3fccf0ac97cc36e9b60cf8`，更新于2026-11-16 20:22（Asia/Shanghai）。仅使用公开入口。
 
 当前保留二十二个组件的完整例子；不为每种颜色或尺寸复制文件。每页先提供常用交互，再按外观、尺寸、状态、主题等分组比较样式。每组宽屏左侧关键 JSX、右侧实际 UI，窄屏先代码后 UI；长代码可聚焦并在区内横向滚动。代码片段省略页面样式和重复导入，完整可独立运行的入口就是对应 TSX。各份源码互相独立，只导入本库公开入口及 React/ReactDOM，无需先运行另一例。首页只提供组件链接，页面顶部“全部组件”可返回目录。
 
@@ -32,6 +32,8 @@ Switch为新的设备预览样板：顶部PC/移动端/PAD三按钮；外层代�
 | 20 | [020-radio-group.tsx](020-radio-group.tsx) | 原生分组表单、受控清空、动态项、卡片主题 | 四组代码/UI；同步重置、稳定key与默认项返回 |
 | 21 | [021-switch.tsx](021-switch.tsx) | 即时通知、原生表单、保存确认/失败、主题 | 四组代码独立于三设备预览，PAD横竖同时显示 |
 | 22 | [022-select.tsx](022-select.tsx) | 格式表单、受控周期筛选、动态选项、外观/列表框 | 四组代码/UI，PC/移动/PAD横竖屏；保持原生菜单与空值规则 |
+| 23 | [023-password-input.tsx](023-password-input.tsx) | 凭据表单、受控显隐、选区编辑、外观状态 | 四组 Select 风格代码/UI；仅展示状态/长度，三端四视口 |
+| 24 | [024-date-input.tsx](024-date-input.tsx) | 日期表单、联动范围、闰日、外观状态 | 四组 Select 风格代码/UI；无时区字符串，三端四视口 |
 
 文件名以三位顺序号表示本 basic 组的阅读顺序；尚无其他组，不提前创建空目录。以后新增场景保持现有文件路径，通过索引调整推荐顺序即可。
 
@@ -39,7 +41,7 @@ Switch为新的设备预览样板：顶部PC/移动端/PAD三按钮；外层代�
 
 ### 方式一：直接打开 HTML
 
-当前工作区已生成 `examples/html/index.html`；在文件管理器中双击即可选例子。也可以分别双击 `examples/html/button.html`、`examples/html/input.html`、`examples/html/card.html`、`examples/html/search-field.html`、`examples/html/icon-button.html`、`examples/html/button-group.html`、`examples/html/link.html`、`examples/html/icon.html`、`examples/html/text.html`、`examples/html/heading.html`、`examples/html/stack.html`、`examples/html/grid.html`、`examples/html/divider.html`、`examples/html/image.html`、`examples/html/avatar.html`、`examples/html/badge.html`、`examples/html/tag.html`、`examples/html/textarea.html`、`examples/html/checkbox.html`、`examples/html/radio-group.html`、`examples/html/switch.html`。每个文件内嵌所需 JS/CSS，不依赖服务器、CDN 或网络，复制单个文件到其他目录也能打开。
+当前工作区已生成 `examples/html/index.html`；在文件管理器中双击即可选例子。也可以分别双击 `examples/html/button.html`、`examples/html/input.html`、`examples/html/card.html`、`examples/html/search-field.html`、`examples/html/icon-button.html`、`examples/html/button-group.html`、`examples/html/link.html`、`examples/html/icon.html`、`examples/html/text.html`、`examples/html/heading.html`、`examples/html/stack.html`、`examples/html/grid.html`、`examples/html/divider.html`、`examples/html/image.html`、`examples/html/avatar.html`、`examples/html/badge.html`、`examples/html/tag.html`、`examples/html/textarea.html`、`examples/html/checkbox.html`、`examples/html/radio-group.html`、`examples/html/switch.html`、`examples/html/select.html`、`examples/html/password-input.html`、`examples/html/date-input.html`。每个文件内嵌所需 JS/CSS，不依赖服务器、CDN 或网络，复制单个文件到其他目录也能打开。
 
 新检出或修改源码后，在仓库根执行 `pnpm install`、`pnpm examples:build` 重建。HTML 是由本文二十一份 TSX 自动生成的产物，不要手改 HTML；生成目录已 gitignore。构建实现在 `scripts/verify-consumer.mjs:51`，包含 React 运行时以便独立打开，其文件大小与库单组件增量不是同一口径。
 
@@ -115,3 +117,5 @@ Switch业务例子 `examples/basic/021-switch.tsx:43`，代码/界面分离见 `
 Select入口 `examples/basic/022-select.tsx:35`；原生名称/表单/ref、空值/'0'/禁用提交、同步reset/取消、受控/动态项/原生对照、列表键盘/required、样式/触控及四视口逐组见 `tests/browser/select.spec.ts:6`、`:15`、`:27`、`:35`、`:42`、`:52`、`:60`、`:69`、`:77`、`:82`、`:97`。22份离线HTML及完整199浏览器/15工具/66SSR通过，见[结果](../../docs/plans/PLAN-20261116-018-model-unknown-select-OUTCOME.md)。未新增设备预览外框。
 
 用户最新约定（2026-11-16 19:16）：后续例子默认沿用022-select的简洁分组/左代码右UI风格，允许批量实现组件后统一补测试与回归；每功能保留计划、结果和版本记录。Switch页首已去掉重复说明，外框356→164px、首个代码419.8→164px，密度实现见 `examples/basic/021-switch.tsx:100`、`:106`、`:110`、`:125`，本次43项相关回归通过，见[结果019](../../docs/plans/PLAN-20261116-019-model-unknown-switch-header-OUTCOME.md)。
+
+PasswordInput和DateInput均从各文件 `:33` 的Example进入，各四组保持Select的分组/代码与UI布局。密码原生表单/指针键盘/选区/受控拒绝见 `tests/browser/password-input.spec.ts:6`、`:18`、`:29`、`:37`，三端四视口 `:76`；日期原生表单/约束/reset/方向及三端例子见 `tests/browser/date-input.spec.ts:10`、`:18`、`:28`、`:47`、`:71`。24份离线HTML及223全量浏览器、最终22专项/15工具/103SSR通过；详见[批次结果](../../docs/plans/PLAN-20261116-020-model-unknown-password-date-input-OUTCOME.md)。

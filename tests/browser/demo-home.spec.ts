@@ -10,7 +10,7 @@ for (const route of ['/', '/index.html']) {
     await expect(page).toHaveTitle('block-ui 使用例子');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('block-ui 使用例子');
     const examples = page.getByRole('navigation', { name: '使用例子' });
-    await expect(examples.getByRole('link')).toHaveCount(22);
+    await expect(examples.getByRole('link')).toHaveCount(24);
     await expect(page.getByRole('button')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
@@ -114,6 +114,16 @@ for (const route of ['/', '/index.html']) {
     await page.getByRole('combobox', { name: '报告导出格式' }).selectOption('json');
     await page.getByRole('button', { name: '生成导出' }).click();
     await expect(page.getByRole('status')).toHaveText('已选择格式：json');
+    await page.goBack();
+    await examples.getByRole('link', { name: '密码输入与显隐核对' }).click();
+    await page.getByLabel('演示密码', { exact: true }).fill('home-demo-pass');
+    await page.getByRole('button', { name: '确认凭据' }).click();
+    await expect(page.getByRole('status')).toHaveText('已确认演示凭据');
+    await page.goBack();
+    await examples.getByRole('link', { name: '无时区日期与原生校验' }).click();
+    await page.getByLabel('报告日期', { exact: true }).fill('2026-12-01');
+    await page.getByRole('button', { name: '应用日期' }).click();
+    await expect(page.getByRole('status')).toHaveText('报告日期：2026-12-01');
     expect(errors).toEqual([]);
   });
 }

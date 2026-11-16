@@ -1,0 +1,10 @@
+{
+  "id": "C027",
+  "name": "DateInput",
+  "layer": 2,
+  "domain": "forms",
+  "entry": "block-ui/date-input",
+  "css": "block-ui/date-input/style.css",
+  "dependencies": [],
+  "budgetGzipBytes": 3072
+}

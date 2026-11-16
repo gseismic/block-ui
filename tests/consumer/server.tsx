@@ -10,6 +10,8 @@ import { Checkbox } from 'block-ui/checkbox';
 import { RadioGroup, type RadioGroupProps } from 'block-ui/radio-group';
 import { Switch } from 'block-ui/switch';
 import { Select, type SelectProps } from 'block-ui/select';
+import { PasswordInput, type PasswordInputProps } from 'block-ui/password-input';
+import { DateInput, type DateInputProps } from 'block-ui/date-input';
 
 // 真实安装包的 SSR 单元边界：非法 JS 输入不能变成 h7 或静默猜测层级。
 for (const invalid of [undefined, null, 0, 7, -1, 1.5, NaN, Infinity, '2']) {
@@ -94,4 +96,38 @@ if (!missingSelectMarkup.includes('<option value="" selected="">请选择</optio
 const listSelectMarkup = renderToString(<Select size={4} controlSize="sm" defaultValue="csv" items={[{ key: 'csv', label: 'CSV' }]} />);
 if (!listSelectMarkup.includes('size="4"') || !listSelectMarkup.includes('data-control-size="sm"') || listSelectMarkup.includes('multiple=')) throw new Error('Select原生size和单选语义未保留。');
 console.log(`Select SSR边界通过：${invalidSelectProps.length + 3}项。`);
+const invalidPasswordProps = [
+  { visible: false, defaultVisible: true, onVisibleChange: () => {} }, { visible: false },
+  { visible: 'yes' }, { defaultVisible: null }, { revealLabel: '' }, { revealLabel: null }, { revealPlacement: 'left' },
+];
+for (const props of invalidPasswordProps) {
+  let rejected = false;
+  try { renderToString(<PasswordInput aria-label="测试口令" {...props as unknown as PasswordInputProps} />); }
+  catch (error) { if (!(error instanceof TypeError) || !error.message.includes('PasswordInput')) throw error; rejected = true; }
+  if (!rejected) throw new Error('PasswordInput 未拒绝非法显隐接口。');
+}
+const passwordMarkup = renderToString(<PasswordInput name="credential" defaultValue="ssr-demo" autoComplete="current-password" aria-label="测试口令" />);
+if (!passwordMarkup.includes('type="password"') || !passwordMarkup.includes('type="button"') || !passwordMarkup.includes('aria-pressed="false"') || !passwordMarkup.includes('autoComplete="current-password"') || !passwordMarkup.includes('aria-controls=')) throw new Error('PasswordInput SSR 丢失原生输入/显隐语义。');
+const visiblePasswordMarkup = renderToString(<PasswordInput defaultVisible aria-label="默认显示口令" />);
+if (!visiblePasswordMarkup.includes('type="text"') || !visiblePasswordMarkup.includes('aria-pressed="true"')) throw new Error('PasswordInput SSR 未保留默认显示。');
+renderToString(<PasswordInput visible disabled aria-label="禁用受控口令" />);
+const invalidDateProps = [
+  ...['2023-02-29', '1900-02-29', '2026-04-31', '2026-13-01', '2026-00-01', '2026-01-00', '0000-01-01', '10000-01-01', '2026-1-01', '2026-11-16T00:00:00Z', null, 0].map(value => ({ defaultValue: value })),
+  { value: '2024-02-29', defaultValue: '2024-02-29', readOnly: true },
+  { min: '' }, { max: '2026-02-30' }, { min: '2026-12-01', max: '2026-11-01' },
+  ...[0, -1, NaN, Infinity, '2'].map(step => ({ step })),
+];
+for (const props of invalidDateProps) {
+  let rejected = false;
+  try { renderToString(<DateInput {...props as unknown as DateInputProps} />); }
+  catch (error) { if (!(error instanceof TypeError) || !error.message.includes('DateInput')) throw error; rejected = true; }
+  if (!rejected) throw new Error('DateInput 未拒绝非法日期或约束。');
+}
+for (const value of ['0001-01-01', '2000-02-29', '2024-02-29', '9999-12-31', ''] as const) {
+  const html = renderToString(<DateInput name="date" defaultValue={value} />);
+  if (!html.includes('type="date"') || !html.includes(`value="${value}"`)) throw new Error('DateInput SSR 未保留日期原值。');
+}
+const outOfRange = renderToString(<DateInput value="2026-11-16" min="2026-12-01" readOnly step="any" />);
+if (!outOfRange.includes('value="2026-11-16"') || !outOfRange.includes('min="2026-12-01"')) throw new Error('DateInput 不得裁剪合法越界值。');
+console.log(`PasswordInput SSR边界通过：${invalidPasswordProps.length + 3}项；DateInput SSR边界通过：${invalidDateProps.length + 6}项。`);
 export const markup = renderToString(<Fixture />);

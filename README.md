@@ -1,8 +1,8 @@
 # block-ui
 
-文档更新：2026-11-16 19:16（Asia/Shanghai）；Codex（基于GPT-6，完整模型ID未提供）。当前 **v0.0.24**，Switch页首密度修正为WORKTREE，基准 `5202ef27c50b248c071223457cb0cbef17c0d651`；见[实施结果](docs/plans/PLAN-20261116-019-model-unknown-switch-header-OUTCOME.md)。每feature版本+1，规则见[贡献说明](CONTRIBUTING.md)。
+文档更新：2026-11-16 20:22（Asia/Shanghai）；Codex（基于GPT-6，完整模型ID未提供）。当前 **v0.0.26**，本批次分别完成 PasswordInput（v0.0.25）与 DateInput（v0.0.26），WORKTREE 基准 `08c770e0e4254bcc6e3fccf0ac97cc36e9b60cf8`；每功能版本递增，批次最终包为0.0.26。见[计划与实施结果](docs/plans/PLAN-20261116-020-model-unknown-password-date-input-OUTCOME.md)。
 
-独立导入的 React 组件库。普通网页使用传统 React API；Markdown 声明适配有独立设计，尚未实现。完整设计覆盖 92 项组件，当前已交付 Button、Input、Card、SearchField、IconButton、ButtonGroup、Link、Icon、Text、Heading、Stack、Grid、Divider、Image、Avatar、Badge、Tag、Textarea、Checkbox、RadioGroup、Switch、Select 和可扩展工程结构。
+独立导入的 React 组件库。普通网页使用传统 React API；Markdown 声明适配有独立设计，尚未实现。完整设计覆盖 92 项组件，当前已交付 Button、Input、Card、SearchField、IconButton、ButtonGroup、Link、Icon、Text、Heading、Stack、Grid、Divider、Image、Avatar、Badge、Tag、Textarea、Checkbox、RadioGroup、Switch、Select、PasswordInput、DateInput 和可扩展工程结构。
 
 Switch 的 `/switch` 页面顶部提供 **PC / 移动端 / PAD** 切换，分别套显示器、手机、平板外框；PAD 横竖屏同时显示，宽宿主并排。代码独立于设备视口、按场景展开；窄宿主先看可操作效果，再读代码。离线 `examples/html/switch.html` 使用同一份源码生成。其他组件的三端预览按用户要求延期，见 [TODO](docs/todos/TD-20261116-1657-001-component-device-previews.md)。
 
@@ -74,6 +74,8 @@ import 'block-ui/search-field/style.css';
 | 原生单选表单、受控清空与动态选项 | [020-radio-group.tsx](examples/basic/020-radio-group.tsx) | `http://127.0.0.1:4173/radio-group` |
 | 二态设置、原生偏好与保存确认/失败 | [021-switch.tsx](examples/basic/021-switch.tsx) | `http://127.0.0.1:4173/switch` |
 | 原生格式表单、周期筛选与动态选项 | [022-select.tsx](examples/basic/022-select.tsx) | `http://127.0.0.1:4173/select` |
+| 密码原生表单、受控显隐与选区保留 | [023-password-input.tsx](examples/basic/023-password-input.tsx) | `http://127.0.0.1:4173/password-input` |
+| 日期原生表单、范围联动与闰日 | [024-date-input.tsx](examples/basic/024-date-input.tsx) | `http://127.0.0.1:4173/date-input` |
 
 先执行 `pnpm install`、`pnpm demo`；示例不会联网处理业务。独立复制到其他 TSX 网页的方法与运行前提见[示例索引](examples/basic/README.md)。
 
@@ -109,8 +111,10 @@ pnpm check
 
 ## 当前验证与扩展入口
 
-v0.0.23基线已通过15项工具、199项Chrome浏览器、66项SSR边界、真实tgz安装/版本、消费类型、SSR/hydration与依赖检查，见[实施结果](docs/plans/PLAN-20261116-018-model-unknown-select-OUTCOME.md)。当前22件与103组场景；Select完整JS+CSS gzip **1,669 bytes**，二十二件组合 **15,491 bytes**。Select四组在PC/移动/PAD横竖屏均验收，原生表单/reset/键盘与空值边界见[设计](docs/design/select-20261116-api.md)。其他组件的设备切换预览继续延期，不能用新组件结果替代旧组件未验收范围。默认4173及用户服务保留，本次使用自己的53999。
+v0.0.23基线已通过15项工具、199项Chrome浏览器、66项SSR边界、真实tgz安装/版本、消费类型、SSR/hydration与依赖检查，见[实施结果](docs/plans/PLAN-20261116-018-model-unknown-select-OUTCOME.md)。该基线22件与103组场景；Select完整JS+CSS gzip **1,669 bytes**，二十二件组合 **15,491 bytes**。Select四组在PC/移动/PAD横竖屏均验收，原生表单/reset/键盘与空值边界见[设计](docs/design/select-20261116-api.md)。其他组件的设备切换预览继续延期，不能用新组件结果替代旧组件未验收范围。默认4173及用户服务保留，本次使用自己的53999。
 
 当前仅验证 React 19.3.1/TypeScript 5.9.3/Chrome 150；peer 范围为 React 19，其他版本及浏览器尚无测试矩阵。SearchField 的 composition/229 路径已模拟验证，真实操作系统输入法全过程尚未验证。Markdown runtime、其余主要组件、图表和高层区块尚未完成。新增组件请从[扩展指南](CONTRIBUTING.md)和已有样板开始，不要求为未用的层创建框架。
 
 v0.0.24仅收紧Switch示例页首，15工具/66SSR及43项相关浏览器回归通过，核心体积不变；见[本次结果](docs/plans/PLAN-20261116-019-model-unknown-switch-header-OUTCOME.md)。
+
+本批次当前为24件/111组：PasswordInput、DateInput的四组例子分别从 `examples/basic/023-password-input.tsx:33`、`examples/basic/024-date-input.tsx:33` 进入，继续沿用Select风格。15工具、103SSR、真实0.0.26安装、223全量浏览器和最终22专项通过；最后只调整日期测试隔离与指针命中。PasswordInput/DateInput完整gzip分别3,763/1,590 bytes，24件组合17,003 bytes；验证过程、边界与原生选区修复见[批次结果](docs/plans/PLAN-20261116-020-model-unknown-password-date-input-OUTCOME.md)。

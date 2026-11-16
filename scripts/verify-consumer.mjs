@@ -80,6 +80,8 @@ function exampleIndex(offline=false){
    'radio-group':['单选分组与动态选项','选择报告格式，体验原生分组、受控清空和选项变化。'],
    switch:['二态设置与保存确认','切换报告偏好，体验原生表单、保存确认和状态主题。'],
    select:['原生选择与报告筛选','选择报告格式，体验空值筛选、动态选项与原生列表框。'],
+   'password-input':['密码输入与显隐核对','输入演示口令，体验原生表单、显隐控制与选区保留。'],
+   'date-input':['无时区日期与原生校验','选择报告日期，体验范围约束、闰日与原生表单。'],
   }[name];
   if(!information)throw new Error(`示例缺少目录说明：${name}`);
   const [label,description]=information;
@@ -131,6 +133,12 @@ function sizes(outputFiles){
  return outputFiles.map(file=>({kind:path.extname(file.path),minifiedBytes:file.contents.length,gzipBytes:gzipSync(file.contents,{level:9}).length}));
 }
 results.push({scenario:'SearchField+Input',files:sizes(searchPair.outputFiles),gzipBytes:searchPair.outputFiles.reduce((sum,file)=>sum+gzipSync(file.contents,{level:9}).length,0),inputs:pairInputs});
+const passwordPair=await build({...common,stdin:{contents:`export {PasswordInput} from 'block-ui/password-input'; export {Input} from 'block-ui/input'; export {IconButton} from 'block-ui/icon-button'; import 'block-ui/password-input/style.css'; import 'block-ui/input/style.css'; import 'block-ui/icon-button/style.css';`,loader:'tsx',resolveDir:consumer},outdir:path.join(consumer,'password-pair'),write:false,minify:true,metafile:true,external:['react','react/*','react-dom','react-dom/*']});
+const passwordInputs=Object.keys(passwordPair.metafile.inputs);
+for(const suffix of ['/forms/input/Input.js','/forms/input/style.css','/actions/icon-button/IconButton.js','/actions/icon-button/style.css','/actions/button/Button.js','/actions/button/style.css','/internal/utils/class-names.js']){
+ if(passwordInputs.filter(input=>input.endsWith(suffix)).length!==1)throw new Error(`PasswordInput+Input+IconButton 未唯一复用 ${suffix}`);
+}
+results.push({scenario:'PasswordInput+Input+IconButton',files:sizes(passwordPair.outputFiles),gzipBytes:passwordPair.outputFiles.reduce((sum,file)=>sum+gzipSync(file.contents,{level:9}).length,0),inputs:passwordInputs});
 // 实际应用的 React 基线与库增量另列，不能替代上面的完整闭包门槛。
 const samples={
  Button:'<Button>操作</Button>', Input:'<Input aria-label="输入" />', Card:'<Card title="摘要">内容</Card>',
@@ -153,6 +161,8 @@ const samples={
  RadioGroup:'<RadioGroup label="报告格式" items={[{key:"csv",label:"CSV"}]} defaultValue="csv" />',
  Switch:'<Switch label="报告通知" defaultChecked showStateText />',
  Select:'<Select aria-label="报告格式" items={[{key:"csv",label:"CSV"}]} defaultValue="csv" />',
+ PasswordInput:'<PasswordInput aria-label="演示口令" autoComplete="current-password" />',
+ DateInput:'<DateInput aria-label="报告日期" defaultValue="2026-11-16" />',
 };
 function sample(component){
  const element=samples[component.name];

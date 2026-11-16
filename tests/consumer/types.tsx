@@ -6,6 +6,8 @@ import { Heading, type HeadingProps } from 'block-ui/heading';
 import { Stack, type StackProps, type ResponsiveValue } from 'block-ui/stack';
 import { Button, type ButtonProps } from 'block-ui/button';
 import { Input } from 'block-ui/input';
+import { PasswordInput, type PasswordInputProps, type PasswordInputStyle } from 'block-ui/password-input';
+import { DateInput, type DateInputStyle, type LocalDate } from 'block-ui/date-input';
 import { Card, type CardProps } from 'block-ui/card';
 import { SearchField, type SearchFieldProps } from 'block-ui/search-field';
 import { IconButton, type IconButtonProps } from 'block-ui/icon-button';
@@ -366,3 +368,65 @@ export const selectHtml = <Select items={selectItems} dangerouslySetInnerHTML={{
 export const badSelectRef = <Select items={selectItems} ref={createRef<HTMLInputElement>()} />;
 // @ts-expect-error 原生select没有readOnly。
 export const readonlySelect = <Select items={selectItems} readOnly />;
+
+export const passwordNative = <PasswordInput ref={createRef<HTMLDivElement>()} inputRef={createRef<HTMLInputElement>()} name="password" autoComplete="new-password" value="demo" onChange={event => event.currentTarget.select()} />;
+export const passwordDisabled = <PasswordInput value="demo" disabled visible />;
+export const passwordReadonly = <PasswordInput value="demo" readOnly />;
+export const passwordVisible = <PasswordInput visible={false} onVisibleChange={() => {}} defaultValue="demo" />;
+export const passwordStyle: PasswordInputStyle = { '--bu-password-input-gap': '12px', width: 300 };
+export const passwordParts: PasswordInputProps = { partStyles: { input: { '--bu-input-radius': '4px' }, reveal: { '--bu-button-fg': 'purple' } } };
+// @ts-expect-error 受控值仍需原生回调，不能在组合 Omit 中丢掉约束。
+export const passwordNoChange = <PasswordInput value="demo" />;
+// @ts-expect-error 值不能同时受控与非受控。
+export const passwordDuplicate = <PasswordInput value="demo" defaultValue="other" onChange={() => {}} />;
+// @ts-expect-error 显隐受控需要对应回调。
+export const passwordNoVisibleChange = <PasswordInput visible={false} />;
+// @ts-expect-error 只读输入不等于禁用显隐按钮。
+export const passwordReadonlyVisible = <PasswordInput readOnly visible={false} />;
+// @ts-expect-error 两种显隐来源互斥。
+export const passwordVisibleDuplicate = <PasswordInput visible={false} defaultVisible onVisibleChange={() => {}} />;
+// @ts-expect-error 根 ref 不是输入引用。
+export const passwordWrongRef = <PasswordInput ref={createRef<HTMLButtonElement>()} />;
+// @ts-expect-error inputRef 指实际输入。
+export const passwordWrongInputRef = <PasswordInput inputRef={createRef<HTMLDivElement>()} />;
+// @ts-expect-error type 由显隐管理。
+export const passwordWrongType = <PasswordInput type="email" />;
+// @ts-expect-error 不能注入 void 输入内容。
+export const passwordHtml = <PasswordInput dangerouslySetInnerHTML={{ __html: '内容' }} />;
+// @ts-expect-error 密码字符串不接受数值。
+export const passwordNumber = <PasswordInput defaultValue={123} />;
+// @ts-expect-error 原生 change 不替代显隐回调。
+export const passwordWrongCallback = <PasswordInput visible={false} onVisibleChange={(_value: string) => {}} />;
+// @ts-expect-error 输入部位不能接收按钮变量。
+export const passwordWrongPart = <PasswordInput partStyles={{ input: { '--bu-button-fg': 'red' } }} />;
+
+export const localDate: LocalDate = '2024-02-29';
+export const dateControlled = <DateInput value={localDate} onChange={event => event.currentTarget.focus()} ref={createRef<HTMLInputElement>()} />;
+export const dateUncontrolled = <DateInput defaultValue="2000-02-29" min="0001-01-01" max="9999-12-31" step="any" size={12} controlSize="sm" />;
+export const dateReadonly = <DateInput value="2026-11-16" readOnly />;
+export const dateDisabled = <DateInput value="2026-11-16" disabled />;
+export const dateStyle: DateInputStyle = { '--bu-date-input-hover-bg': 'purple', borderRadius: 8 };
+// @ts-expect-error 受控编辑需要回调。
+export const dateNoChange = <DateInput value="2026-11-16" />;
+// @ts-expect-error 值来源互斥。
+export const dateDuplicate = <DateInput value="2026-11-16" defaultValue="2026-11-16" onChange={() => {}} />;
+// @ts-expect-error 数字日期被拒绝。
+export const dateNumber = <DateInput defaultValue={20261116} />;
+// @ts-expect-error 不接受 Date 对象和隐式时区。
+export const dateObject = <DateInput defaultValue={new Date()} />;
+// @ts-expect-error 格式提示排除任意文本。
+export const dateFormat = <DateInput defaultValue="tomorrow" />;
+// @ts-expect-error 不接管原生类型。
+export const dateType = <DateInput type="text" />;
+// @ts-expect-error min 不能为时间戳。
+export const dateMin = <DateInput min={123} />;
+// @ts-expect-error step 数字或 any，数字字符串不作为第二种写法。
+export const dateStep = <DateInput step="2" />;
+// @ts-expect-error 原生 size 是数值。
+export const dateSize = <DateInput size="sm" />;
+// @ts-expect-error 引用指实际输入。
+export const dateRef = <DateInput ref={createRef<HTMLDivElement>()} />;
+// @ts-expect-error 不能注入 HTML。
+export const dateHtml = <DateInput dangerouslySetInnerHTML={{ __html: '内容' }} />;
+// @ts-expect-error 独立变量前缀限制实例覆盖。
+export const dateWrongStyle: DateInputStyle = { '--bu-input-fg': 'red' };

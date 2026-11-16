@@ -1,0 +1,62 @@
+/* 主题继承；实例覆盖在每个根上重新开始，避免同名变量从父区域泄漏。 */
+.bu-date-input {
+  --bu-date-input-fg: initial; --bu-date-input-bg: initial; --bu-date-input-border: initial;
+  --bu-date-input-radius: initial; --bu-date-input-shadow: initial;
+  --bu-date-input-hover-fg: initial; --bu-date-input-hover-bg: initial; --bu-date-input-hover-border: initial;
+  --bu-date-input-hover-radius: initial; --bu-date-input-hover-shadow: initial;
+  --bu-date-input-active-fg: initial; --bu-date-input-active-bg: initial; --bu-date-input-active-border: initial;
+  --bu-date-input-active-radius: initial; --bu-date-input-active-shadow: initial;
+  --bu-date-input-disabled-fg: initial; --bu-date-input-disabled-bg: initial; --bu-date-input-disabled-border: initial;
+  --bu-date-input-disabled-radius: initial; --bu-date-input-disabled-shadow: initial; --bu-date-input-focus: initial;
+  --_fg: var(--bu-text, #0f172a);
+  --_bg: var(--bu-surface, #ffffff);
+  --_border: var(--bu-border, #94a3b8);
+  --_radius: var(--bu-radius-md, 8px);
+  --_height: var(--bu-control-height, 40px);
+  --_focus: var(--bu-focus, #2563eb);
+  box-sizing: border-box;
+  appearance: auto;
+  min-width: 0;
+  min-height: var(--_height);
+  padding: 0 var(--bu-control-padding, 16px);
+  font: inherit;
+  line-height: 1.25;
+  color: var(--bu-date-input-fg, var(--_fg));
+  background: var(--bu-date-input-bg, var(--_bg));
+  border: 1px solid var(--bu-date-input-border, var(--_border));
+  border-radius: var(--bu-date-input-radius, var(--_radius));
+  box-shadow: var(--bu-date-input-shadow, none);
+}
+.bu-date-input[data-full-width] { width: 100%; }
+.bu-date-input[data-variant="filled"] { --_bg: var(--bu-filled, #f1f5f9); --_border: transparent; }
+.bu-date-input[data-variant="unstyled"] { --_bg: transparent; --_border: transparent; }
+.bu-date-input[data-control-size="sm"] { --_height: 32px; }
+.bu-date-input[data-control-size="md"] { --_height: 40px; }
+.bu-date-input[data-control-size="lg"] { --_height: 48px; }
+.bu-date-input[data-invalid] { --_border: var(--bu-danger-text, #b91c1c); --_focus: var(--bu-danger-text, #b91c1c); }
+.bu-date-input::placeholder { color: var(--bu-muted, #475569); opacity: 1; }
+.bu-date-input:hover:not(:disabled) {
+  color: var(--bu-date-input-hover-fg, var(--bu-date-input-fg, var(--_fg)));
+  background: var(--bu-date-input-hover-bg, var(--bu-date-input-bg, var(--_bg)));
+  border-color: var(--bu-date-input-hover-border, var(--bu-date-input-border, var(--_border)));
+  border-radius: var(--bu-date-input-hover-radius, var(--bu-date-input-radius, var(--_radius)));
+  box-shadow: var(--bu-date-input-hover-shadow, var(--bu-date-input-shadow, none));
+}
+.bu-date-input:active:not(:disabled) {
+  color: var(--bu-date-input-active-fg, var(--bu-date-input-fg, var(--_fg)));
+  background: var(--bu-date-input-active-bg, var(--bu-date-input-bg, var(--_bg)));
+  border-color: var(--bu-date-input-active-border, var(--bu-date-input-border, var(--_border)));
+  border-radius: var(--bu-date-input-active-radius, var(--bu-date-input-radius, var(--_radius)));
+  box-shadow: var(--bu-date-input-active-shadow, var(--bu-date-input-shadow, none));
+}
+.bu-date-input:disabled {
+  color: var(--bu-date-input-disabled-fg, var(--bu-disabled-fg, #64748b));
+  background: var(--bu-date-input-disabled-bg, var(--bu-disabled-bg, #e2e8f0));
+  border-color: var(--bu-date-input-disabled-border, transparent);
+  border-radius: var(--bu-date-input-disabled-radius, var(--bu-date-input-radius, var(--_radius)));
+  box-shadow: var(--bu-date-input-disabled-shadow, none);
+  cursor: not-allowed;
+  opacity: 1;
+}
+.bu-date-input:focus-visible { outline: 2px solid var(--bu-date-input-focus, var(--_focus)); outline-offset: 2px; }
+@media (pointer: coarse) { .bu-date-input { min-height: max(44px, var(--_height)); } }
