@@ -59,3 +59,5 @@
 | 2026-11-16 06:26 | [Textarea/v0.0.18](PLAN-20261116-013-model-unknown-textarea.md)；[结果](PLAN-20261116-013-model-unknown-textarea-OUTCOME.md)；[设计](../design/textarea-20261116-api.md) | 已完成并验证 | 四组原生表单/草稿/自动高度；142浏览器/15工具/31 SSR通过，gzip2,547 bytes |
 | 2026-11-16 06:30 | [Checkbox/v0.0.19](PLAN-20261116-014-model-unknown-checkbox.md)；[设计](../design/checkbox-20261116-api.md) | 实施中 | 原生复选/半选与label，目录ID为C020，版本+1 |
 | 2026-11-16 08:17 | [Checkbox/v0.0.19](PLAN-20261116-014-model-unknown-checkbox.md)；[结果](PLAN-20261116-014-model-unknown-checkbox-OUTCOME.md)；[设计](../design/checkbox-20261116-api.md) | 已完成并验证 | 四组原生订阅/受控/半选；152浏览器/15工具/35 SSR，gzip1,210 bytes |
+| 2026-11-16 10:03 | [RadioGroup/v0.0.20](PLAN-20261116-015-model-unknown-radio-group.md)；[设计](../design/radio-group-20261116-api.md) | 实施中 | 原生单选/默认重置/动态选项稳定，版本+1 |
+| 2026-11-16 10:25 | [RadioGroup/v0.0.20](PLAN-20261116-015-model-unknown-radio-group.md)；[结果](PLAN-20261116-015-model-unknown-radio-group-OUTCOME.md)；[设计](../design/radio-group-20261116-api.md) | 已完成并验证 | 四组例子；164浏览器/15工具/46 SSR，原生reset/动态键/触屏通过，gzip2,102 bytes |

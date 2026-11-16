@@ -301,3 +301,21 @@ export const wrongCheckboxRef = <Checkbox label="订阅" ref={createRef<HTMLText
 export const numericCheckboxValue = <Checkbox label="订阅" value={0} />;
 // @ts-expect-error checkbox不接受编辑式defaultValue。
 export const editingCheckboxValue = <Checkbox label="订阅" defaultValue="weekly" />;
+import { RadioGroup, type RadioGroupProps, type RadioGroupItem } from 'block-ui/radio-group';
+export const radioItems: readonly RadioGroupItem[] = [{ key: '', label: '空键' }, { key: '0', label: '零键' }];
+export const radioProps: RadioGroupProps = { label: '导出格式', items: radioItems, defaultValue: '', orientation: 'horizontal', variant: 'cards', controlSize: 'sm', gap: 0, style: { '--bu-radio-group-accent': 'purple' } };
+export const radioGroup = <RadioGroup {...radioProps} ref={createRef<HTMLFieldSetElement>()} onChange={event => event.currentTarget.checkValidity()} />;
+export const clearedRadioGroup = <RadioGroup label="空选" items={radioItems} value={null} onValueChange={key => key.toUpperCase()} />;
+export const disabledRadioGroup = <RadioGroup label="锁定" items={radioItems} value="0" disabled />;
+// @ts-expect-error 可编辑受控value要求业务回调。
+export const missingRadioCallback = <RadioGroup label="导出" items={radioItems} value="0" />;
+// @ts-expect-error value与defaultValue互斥。
+export const duplicateRadioValue = <RadioGroup label="导出" items={radioItems} value="0" defaultValue="" onValueChange={() => {}} />;
+// @ts-expect-error 选项key使用字符串业务ID。
+export const numericRadioKey = <RadioGroup label="导出" items={[{ key: 0, label: '零' }]} />;
+// @ts-expect-error root ref指向fieldset。
+export const wrongRadioRef = <RadioGroup label="导出" items={radioItems} ref={createRef<HTMLInputElement>()} />;
+// @ts-expect-error 组名必须使用字符串可见legend。
+export const richRadioLabel = <RadioGroup label={<b>导出</b>} items={radioItems} />;
+// @ts-expect-error 不接受任意children作为选项。
+export const radioChildren = <RadioGroup label="导出" items={radioItems}><input /></RadioGroup>;

@@ -1,6 +1,6 @@
 # 组件样板与扩展指南
 
-最新补充：2026-11-16 08:17（Asia/Shanghai）；Codex（基于GPT-6，完整模型ID未提供）。当前v0.0.19，Checkbox为WORKTREE，基准 `3726a222e7e159db045bca20c7a205d92d93ed24`。原生ref/半选同步、label/input归属与change后最新已提交属性见 `packages/core/src/forms/checkbox/Checkbox.tsx:6`、`:11`、`:12`、`:14`、`:16`、`:17`；互斥checked与明确禁止重复aria-checked见 `packages/core/src/forms/checkbox/types.ts:5`、`:14`。四组例子/152浏览器/15工具/35 SSR见[结果](docs/plans/PLAN-20261116-014-model-unknown-checkbox-OUTCOME.md)。目录ID为C020，发布版本独立递增；下一featurev0.0.20。
+最新补充：2026-11-16 10:25（Asia/Shanghai）；Codex（基于GPT-6，完整模型ID未提供）。当前v0.0.20，RadioGroup为WORKTREE，基准 `638bc1d9030be1cc2d02e38fd89e4779f33f5c0e`。单选key与DOM默认标志、原生reset/清理、结构校验与选择通知见 `packages/core/src/forms/radio-group/RadioGroup.tsx:10`、`:14`、`:20`、`:32`、`:49`、`:51`。严格value/defaultValue联合见 `packages/core/src/forms/radio-group/types.ts:8`。四组例子/164浏览器/15工具/46 SSR见[结果](docs/plans/PLAN-20261116-015-model-unknown-radio-group-OUTCOME.md)。使用feature-versioning，0.0.19→0.0.20，下一feature0.0.21。
 
 当前补充：2026-11-15 23:42（Asia/Shanghai）；Codex（基于 GPT-6，模型 ID 未提供）。Card 已在 `d33c3ba30fe1e577b5454718a435cd6aa4185681` 提交，SearchField 扩展处 WORKTREE，基准为该提交；以下保留原创建背景，实际扩展状态以本补充和代码为准。
 
@@ -49,7 +49,7 @@ examples/basic/                         # 公开、独立、少量的真实用�
 
 源码相对 TS import 写 `.js` 扩展，TypeScript NodeNext 输出可直接解析的 ESM；类型用 `import type`。跨组件引用对方 index.js 或 style.css，不读对方实现文件；跨包只走公开导出。禁止从整个库根入口回引造成隐式聚合。
 
-公开路径在 [packages/core/package.json](packages/core/package.json) 第 9 行声明，目前 button/input/card/search-field/icon-button/button-group/link/icon/text/heading/stack/grid/divider/image/avatar/badge/tag/textarea/checkbox/theme.css。没有全库根入口，也不把内部工具变成公开 API。types 声明中的相对内部类型引用随 dist 一并交付；消费方不应直接导入私有路径。
+公开路径在 [packages/core/package.json](packages/core/package.json) 第 9 行声明，目前 button/input/card/search-field/icon-button/button-group/link/icon/text/heading/stack/grid/divider/image/avatar/badge/tag/textarea/checkbox/radio-group/theme.css。没有全库根入口，也不把内部工具变成公开 API。types 声明中的相对内部类型引用随 dist 一并交付；消费方不应直接导入私有路径。
 
 构建流程在 [scripts/build.mjs](scripts/build.mjs) 第 10 行：先查架构，清理固定生成目录，调用 tsc，复制 CSS，再确认 exports 目标存在。构建不 bundle React，也不复制元数据、源码测试或示例到发布包。
 

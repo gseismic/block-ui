@@ -2,9 +2,9 @@
 
 - 创建时间：2026-11-15 21:50（Asia/Shanghai）。
 - 模型：Codex，基于 GPT-6，具体模型 ID 未知。
-- 范围：十九个组件、91组代码/UI；当前v0.0.19，本次Checkbox为WORKTREE，基准 `3726a222e7e159db045bca20c7a205d92d93ed24`，更新于2026-11-16 08:17（Asia/Shanghai）。仅使用公开入口。
+- 范围：二十个组件、95组代码/UI；当前v0.0.20，本次RadioGroup为WORKTREE，基准 `638bc1d9030be1cc2d02e38fd89e4779f33f5c0e`，更新于2026-11-16 10:25（Asia/Shanghai）。仅使用公开入口。
 
-当前保留十七个不同任务的完整例子；不为每种颜色或尺寸复制文件。每页先提供常用交互，再按外观、尺寸、状态、主题等分组比较样式。每组宽屏左侧关键 JSX、右侧实际 UI，窄屏先代码后 UI；长代码可聚焦并在区内横向滚动。代码片段省略页面样式和重复导入，完整可独立运行的入口就是对应 TSX。各份源码互相独立，只导入本库公开入口及 React/ReactDOM，无需先运行另一例。首页只提供组件链接，页面顶部“全部组件”可返回目录。
+当前保留二十个组件的完整例子；不为每种颜色或尺寸复制文件。每页先提供常用交互，再按外观、尺寸、状态、主题等分组比较样式。每组宽屏左侧关键 JSX、右侧实际 UI，窄屏先代码后 UI；长代码可聚焦并在区内横向滚动。代码片段省略页面样式和重复导入，完整可独立运行的入口就是对应 TSX。各份源码互相独立，只导入本库公开入口及 React/ReactDOM，无需先运行另一例。首页只提供组件链接，页面顶部“全部组件”可返回目录。
 
 | 顺序 | 任务与入口 | 关键用法 | 预期结果 |
 | --- | --- | --- | --- |
@@ -27,6 +27,7 @@
 | 17 | [017-tag.tsx](017-tag.tsx) | children/itemKey、选择/移除/禁用、原生按钮与主题 | 四组代码/UI；真正删除筛选条件并恢复焦点，两能力同级/隔离 |
 | 18 | [018-textarea.tsx](018-textarea.tsx) | 原生多行值/表单、受控草稿、autosize与状态 | 四组代码/UI；保存/重置换行、增长收缩与局部样式 |
 | 19 | [019-checkbox.tsx](019-checkbox.tsx) | 订阅表单、受控通知、全选半选、主题状态 | 四组代码/UI；真实FormData/半选DOM，宿主管理列表 |
+| 20 | [020-radio-group.tsx](020-radio-group.tsx) | 原生分组表单、受控清空、动态项、卡片主题 | 四组代码/UI；同步重置、稳定key与默认项返回 |
 
 文件名以三位顺序号表示本 basic 组的阅读顺序；尚无其他组，不提前创建空目录。以后新增场景保持现有文件路径，通过索引调整推荐顺序即可。
 
@@ -34,9 +35,9 @@
 
 ### 方式一：直接打开 HTML
 
-当前工作区已生成 `examples/html/index.html`；在文件管理器中双击即可选例子。也可以分别双击 `examples/html/button.html`、`examples/html/input.html`、`examples/html/card.html`、`examples/html/search-field.html`、`examples/html/icon-button.html`、`examples/html/button-group.html`、`examples/html/link.html`、`examples/html/icon.html`、`examples/html/text.html`、`examples/html/heading.html`、`examples/html/stack.html`、`examples/html/grid.html`、`examples/html/divider.html`、`examples/html/image.html`、`examples/html/avatar.html`、`examples/html/badge.html`、`examples/html/tag.html`、`examples/html/textarea.html`、`examples/html/checkbox.html`。每个文件内嵌所需 JS/CSS，不依赖服务器、CDN 或网络，复制单个文件到其他目录也能打开。
+当前工作区已生成 `examples/html/index.html`；在文件管理器中双击即可选例子。也可以分别双击 `examples/html/button.html`、`examples/html/input.html`、`examples/html/card.html`、`examples/html/search-field.html`、`examples/html/icon-button.html`、`examples/html/button-group.html`、`examples/html/link.html`、`examples/html/icon.html`、`examples/html/text.html`、`examples/html/heading.html`、`examples/html/stack.html`、`examples/html/grid.html`、`examples/html/divider.html`、`examples/html/image.html`、`examples/html/avatar.html`、`examples/html/badge.html`、`examples/html/tag.html`、`examples/html/textarea.html`、`examples/html/checkbox.html`、`examples/html/radio-group.html`。每个文件内嵌所需 JS/CSS，不依赖服务器、CDN 或网络，复制单个文件到其他目录也能打开。
 
-新检出或修改源码后，在仓库根执行 `pnpm install`、`pnpm examples:build` 重建。HTML 是由本文十九份 TSX 自动生成的产物，不要手改 HTML；生成目录已 gitignore。构建实现在 `scripts/verify-consumer.mjs:51`，包含 React 运行时以便独立打开，其文件大小与库单组件增量不是同一口径。
+新检出或修改源码后，在仓库根执行 `pnpm install`、`pnpm examples:build` 重建。HTML 是由本文二十份 TSX 自动生成的产物，不要手改 HTML；生成目录已 gitignore。构建实现在 `scripts/verify-consumer.mjs:51`，包含 React 运行时以便独立打开，其文件大小与库单组件增量不是同一口径。
 
 ### 方式二：pnpm 启动本地例子
 
@@ -47,7 +48,7 @@ pnpm install
 pnpm demo
 ```
 
-默认打开 `http://127.0.0.1:4173/`，首页列出十九个组件入口；也可以直接打开 `/button`、`/input`、`/card`、`/search-field`、`/icon-button`、`/button-group`、`/link`、`/icon`、`/text`、`/heading`、`/stack`、`/grid`、`/divider`、`/image`、`/avatar`、`/badge`、`/tag`、`/textarea` 或 `/checkbox`。端口被占用时自动选择空闲端口，请打开终端打印的“示例入口”实际地址。`/fixture` 是自动化消费测试页，包含边界与状态回归用例，不作为使用例子展示。这个命令构建库、生成 tgz，并在系统临时目录安装该文件，再分别构建例子；没有使用指向库源码的 alias。终端 Ctrl+C 停止本次启动的服务器，已有服务不受影响。业务操作只使用本地内容，不需要账号、后端或密钥。
+默认打开 `http://127.0.0.1:4173/`，首页列出二十个组件入口；也可以直接打开 `/button`、`/input`、`/card`、`/search-field`、`/icon-button`、`/button-group`、`/link`、`/icon`、`/text`、`/heading`、`/stack`、`/grid`、`/divider`、`/image`、`/avatar`、`/badge`、`/tag`、`/textarea`、`/checkbox` 或 `/radio-group`。端口被占用时自动选择空闲端口，请打开终端打印的“示例入口”实际地址。`/fixture` 是自动化消费测试页，包含边界与状态回归用例，不作为使用例子展示。这个命令构建库、生成 tgz，并在系统临时目录安装该文件，再分别构建例子；没有使用指向库源码的 alias。终端 Ctrl+C 停止本次启动的服务器，已有服务不受影响。业务操作只使用本地内容，不需要账号、后端或密钥。
 
 例子各自在入口检查 `#root` 是否存在，缺失会给出可读错误；没有额外环境变量，不添加空的“环境检查”框架。脚本生成的 HTML 已提供 root。安装与样例构建依据 `scripts/verify-consumer.mjs:19`、`scripts/verify-consumer.mjs:46`；在线与离线索引分别生成，见 `scripts/verify-consumer.mjs:56`。服务器只绑定 127.0.0.1，见 `scripts/serve-fixture.mjs:9`、`scripts/serve-fixture.mjs:41`；示例及测试路由见 `scripts/serve-fixture.mjs:12`，最新入口调整见[实施计划](../../docs/plans/PLAN-20261115-011-model-unknown-demo-home.md)。
 
@@ -102,3 +103,5 @@ Tag入口 `examples/basic/017-tag.tsx:33`，静态/自动名称、键值/事件�
 Textarea入口 `examples/basic/018-textarea.tsx:33`；原生表单/ref/输入法事件、尺寸/宽度/字体、reset/清理/回退、样式与四组宽窄屏见 `tests/browser/textarea.spec.ts:6`、`:25`、`:35`、`:54`、`:62`、`:74`、`:81`、`:93`。十八个离线入口通过；v0.0.18完整142浏览器/15工具/31 SSR见[结果](../../docs/plans/PLAN-20261116-013-model-unknown-textarea-OUTCOME.md)。
 
 Checkbox入口 `examples/basic/019-checkbox.tsx:33`；原生标签/表单/ref、reset/取消/禁用、受控/半选/flushSync、样式/RTL/高对比/触屏和四组宽窄屏见 `tests/browser/checkbox.spec.ts:6`、`:17`、`:26`、`:32`、`:42`、`:52`、`:60`、`:72`。十九个离线入口通过，v0.0.19完整验收见[结果](../../docs/plans/PLAN-20261116-014-model-unknown-checkbox-OUTCOME.md)。
+
+RadioGroup入口 `examples/basic/020-radio-group.tsx:34`；原生键盘/ref、受控、动态项、同步reset/取消、必填/空键/隔离、卡片/方向/触屏及四组宽窄屏见 `tests/browser/radio-group.spec.ts:6`、`:16`、`:23`、`:31`、`:39`、`:56`、`:64`、`:71`、`:81`。二十个离线入口通过；完整验收见[结果](../../docs/plans/PLAN-20261116-015-model-unknown-radio-group-OUTCOME.md)。

@@ -10,7 +10,7 @@ for (const route of ['/', '/index.html']) {
     await expect(page).toHaveTitle('block-ui 使用例子');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('block-ui 使用例子');
     const examples = page.getByRole('navigation', { name: '使用例子' });
-    await expect(examples.getByRole('link')).toHaveCount(19);
+    await expect(examples.getByRole('link')).toHaveCount(20);
     await expect(page.getByRole('button')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
@@ -98,6 +98,11 @@ for (const route of ['/', '/index.html']) {
     await page.getByRole('checkbox', { name: '异常提醒', exact: true }).check();
     await page.getByRole('button', { name: '保存订阅', exact: true }).click();
     await expect(page.getByRole('status')).toHaveText('已保存订阅：weekly、alerts');
+    await page.goBack();
+    await examples.getByRole('link', { name: '单选分组与动态选项' }).click();
+    await page.getByRole('radio', { name: 'JSON数据', exact: true }).check();
+    await page.getByRole('button', { name: '生成导出', exact: true }).click();
+    await expect(page.getByRole('status')).toHaveText('已选择：json');
     expect(errors).toEqual([]);
   });
 }

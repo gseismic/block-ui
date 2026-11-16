@@ -7,6 +7,7 @@ import { Badge, type BadgeProps } from 'block-ui/badge';
 import { Tag, type TagProps } from 'block-ui/tag';
 import { Textarea } from 'block-ui/textarea';
 import { Checkbox } from 'block-ui/checkbox';
+import { RadioGroup, type RadioGroupProps } from 'block-ui/radio-group';
 
 // 真实安装包的 SSR 单元边界：非法 JS 输入不能变成 h7 或静默猜测层级。
 for (const invalid of [undefined, null, 0, 7, -1, 1.5, NaN, Infinity, '2']) {
@@ -52,4 +53,16 @@ for (const label of [undefined, null, '', '  ']) {
   catch (error) { if (!(error instanceof TypeError) || !error.message.includes('Checkbox.label')) throw error; rejected = true; }
   if (!rejected) throw new Error('Checkbox未拒绝缺失或空白可见标签。');
 }
+for (const props of [
+  { label: undefined }, { label: '  ' }, { items: null }, { items: [{ key: 0, label: '数字键' }] },
+  { items: [{ key: 'a', label: '甲' }, { key: 'a', label: '乙' }] }, { items: [{ key: 'a', label: '' }] },
+  { value: 0 }, { value: 'a' }, { value: 'a', defaultValue: 'a', onValueChange: () => {} }, { name: '' },
+]) {
+  let rejected = false;
+  try { renderToString(<RadioGroup {...{ label: '单选边界', items: [{ key: 'a', label: '甲' }], ...props } as unknown as RadioGroupProps} />); }
+  catch (error) { if (!(error instanceof TypeError) || !error.message.includes('RadioGroup')) throw error; rejected = true; }
+  if (!rejected) throw new Error('RadioGroup未拒绝非法接口边界。');
+}
+const radioMarkup = renderToString(<RadioGroup label="原生单选" name="export" items={[{ key: '', label: '空键' }, { key: '0', label: '零键' }]} defaultValue="" required />);
+if (!radioMarkup.startsWith('<fieldset') || !radioMarkup.includes('>原生单选</legend>') || (radioMarkup.match(/checked=""/g) ?? []).length !== 1 || !radioMarkup.includes('value=""')) throw new Error('RadioGroup SSR未保留原生字段组、空字符串键与初始选择。');
 export const markup = renderToString(<Fixture />);

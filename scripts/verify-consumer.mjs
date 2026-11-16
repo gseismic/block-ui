@@ -77,6 +77,7 @@ function exampleIndex(offline=false){
    tag:['标签选择与移除','管理筛选条件，体验受控选择、独立删除和主题。'],
    textarea:['多行输入与自动高度','编辑报告说明，体验原生表单、受控草稿和自动高度。'],
    checkbox:['复选与原生半选','选择报告订阅，体验原生表单、受控设置和部分选择。'],
+   'radio-group':['单选分组与动态选项','选择报告格式，体验原生分组、受控清空和选项变化。'],
   }[name];
   if(!information)throw new Error(`示例缺少目录说明：${name}`);
   const [label,description]=information;
@@ -147,6 +148,7 @@ const samples={
  Tag:'<Tag removable onRemove={()=>{}}>已选条件</Tag>',
  Textarea:'<Textarea aria-label="说明" defaultValue="报告说明" autosize />',
  Checkbox:'<Checkbox label="订阅报告" defaultChecked />',
+ RadioGroup:'<RadioGroup label="报告格式" items={[{key:"csv",label:"CSV"}]} defaultValue="csv" />',
 };
 function sample(component){
  const element=samples[component.name];

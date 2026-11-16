@@ -1,0 +1,10 @@
+{
+  "id": "C021",
+  "name": "RadioGroup",
+  "layer": 2,
+  "domain": "forms",
+  "entry": "block-ui/radio-group",
+  "css": "block-ui/radio-group/style.css",
+  "dependencies": [],
+  "budgetGzipBytes": 3072
+}
