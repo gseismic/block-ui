@@ -31,3 +31,13 @@
 
 - 模型：Codex，基于GPT-6，完整模型ID未提供。状态仍为进行中，未获得整体界面定稿确认。前一事件的焦点实现已提交为 `3107c519e24c0700c0425fedf871abd23626e3d1`；该hash固定计划005实现，不代替用户确认。
 - 本批新增List/DescriptionList/Table及041–043例子，版本WORKTREE/0.0.46、基准同上，三个基本用例和真实消费通过。其界面继续待用户后续查看，未扩跑全量/设备矩阵/截图；[结果](../plans/PLAN-20261117-004-model-unknown-data-foundations-OUTCOME.md)。
+
+## 2026-11-17 05:59（Asia/Shanghai）：数值链路待确认范围
+
+- 模型：Codex，基于GPT-6，完整模型ID未提供。状态保持进行中，用户尚未确认整套界面。上一批基础数据展示已固定于 `91a5ca9250494b36cb32c8d6a7df5b737091170a`，本次WORKTREE以该提交为基准。
+- 新增NumberText/PriceText/TrendIndicator/Statistic及044–047例子，0.0.50、47组件/186组；必要检查与局部复验通过，未扩跑全量/设备矩阵/截图。上述新界面继续待用户后续查看；[结果](../plans/PLAN-20261117-006-model-unknown-numeric-display-OUTCOME.md)。
+
+## 2026-11-17 06:11（Asia/Shanghai）：固定本批代码与暂停
+
+- 模型：Codex，基于GPT-6，完整模型ID未提供。状态仍为进行中，用户未确认整体界面。数值四件及必要检查已固定于 `370f95cb498df9b35ef3ba04e20888dbbe8ba641`，当前v0.0.50。
+- 用户要求阶段收尾后写交接并暂停，并指出金额展示不应被视为紧急下一任务；恢复后先系统比较高优先级工作。扩展测试缺口见[TD-20261117-0611-001](TD-20261117-0611-001-component-test-gaps.md)，本批必要检查不再欠缺。
