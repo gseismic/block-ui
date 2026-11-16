@@ -1,0 +1,10 @@
+{
+  "id": "C020",
+  "name": "Checkbox",
+  "layer": 2,
+  "domain": "forms",
+  "entry": "block-ui/checkbox",
+  "css": "block-ui/checkbox/style.css",
+  "dependencies": [],
+  "budgetGzipBytes": 3072
+}

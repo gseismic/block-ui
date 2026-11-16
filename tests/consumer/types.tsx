@@ -277,3 +277,27 @@ export const wrongTextareaRef = <Textarea ref={createRef<SVGSVGElement>()} />;
 export const childrenTextarea = <Textarea>内容</Textarea>;
 // @ts-expect-error 不接收原始HTML。
 export const htmlTextarea = <Textarea dangerouslySetInnerHTML={{ __html: '内容' }} />;
+import { Checkbox, type CheckboxProps } from 'block-ui/checkbox';
+export const checkboxProps: CheckboxProps = { label: '订阅', defaultChecked: true, value: 'weekly', indeterminate: true, controlSize: 'sm', labelPosition: 'start', style: { '--bu-checkbox-accent': 'purple' }, inputStyle: { width: 24 } };
+export const checkbox = <Checkbox {...checkboxProps} ref={createRef<HTMLInputElement>()} onChange={event => event.currentTarget.checkValidity()} />;
+export const disabledCheckbox = <Checkbox label="锁定" checked disabled />;
+// @ts-expect-error 必须有可见文本label。
+export const missingCheckboxLabel = <Checkbox />;
+// @ts-expect-error label不接收交互富文本。
+export const richCheckboxLabel = <Checkbox label={<a href="#">订阅</a>} />;
+// @ts-expect-error 可编辑受控checked要求onChange。
+export const missingCheckboxChange = <Checkbox label="订阅" checked />;
+// @ts-expect-error checked与defaultChecked互斥。
+export const duplicateCheckboxChecked = <Checkbox label="订阅" checked defaultChecked onChange={() => {}} />;
+// @ts-expect-error checkbox不支持原生readOnly。
+export const readonlyCheckbox = <Checkbox label="订阅" checked readOnly />;
+// @ts-expect-error 不能覆盖真实input类型。
+export const otherCheckboxType = <Checkbox label="订阅" type="radio" />;
+// @ts-expect-error 半选使用indeterminate，不覆盖原生checked的ARIA。
+export const customCheckboxAria = <Checkbox label="订阅" aria-checked="mixed" />;
+// @ts-expect-error ref指向真实input。
+export const wrongCheckboxRef = <Checkbox label="订阅" ref={createRef<HTMLTextAreaElement>()} />;
+// @ts-expect-error checkbox值只接受字符串。
+export const numericCheckboxValue = <Checkbox label="订阅" value={0} />;
+// @ts-expect-error checkbox不接受编辑式defaultValue。
+export const editingCheckboxValue = <Checkbox label="订阅" defaultValue="weekly" />;

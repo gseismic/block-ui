@@ -1,0 +1,39 @@
+.bu-checkbox {
+  --bu-checkbox-accent: initial; --bu-checkbox-label: initial; --bu-checkbox-focus: initial;
+  --_accent: var(--bu-primary-solid, #1d4ed8); --_size: 20px;
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 100%;
+  min-width: 0;
+  font: inherit;
+  line-height: 1.5;
+  color: var(--bu-checkbox-label, var(--bu-text, #0f172a));
+  cursor: pointer;
+}
+.bu-checkbox[data-tone="neutral"] { --_accent: var(--bu-neutral-solid, #334155); }
+.bu-checkbox[data-tone="success"] { --_accent: var(--bu-success-solid, #15803d); }
+.bu-checkbox[data-tone="warning"] { --_accent: var(--bu-warning-solid, #92400e); }
+.bu-checkbox[data-tone="danger"] { --_accent: var(--bu-danger-solid, #b91c1c); }
+.bu-checkbox[data-control-size="sm"] { --_size: 16px; }
+.bu-checkbox[data-control-size="lg"] { --_size: 24px; }
+.bu-checkbox[data-label-position="start"] { flex-direction: row-reverse; }
+.bu-checkbox__input {
+  appearance: auto;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  margin: max(0px, calc((1.5em - var(--_size)) / 2)) 0 0;
+  font: inherit;
+  accent-color: var(--bu-checkbox-accent, var(--_accent));
+  cursor: inherit;
+}
+.bu-checkbox__input:focus-visible { outline: 2px solid var(--bu-checkbox-focus, var(--bu-focus, #2563eb)); outline-offset: 2px; }
+.bu-checkbox__label { min-width: 0; overflow-wrap: anywhere; }
+.bu-checkbox:has(> :disabled) { color: var(--bu-disabled-fg, #64748b); cursor: not-allowed; }
+@media (pointer: coarse) {
+  .bu-checkbox { min-width: 44px; min-height: 44px; align-items: center; }
+  .bu-checkbox__input { margin-top: 0; }
+}

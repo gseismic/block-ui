@@ -57,3 +57,5 @@
 | 2026-11-16 05:49 | [Tag/v0.0.17](PLAN-20261116-012-model-unknown-tag.md)；[结果](PLAN-20261116-012-model-unknown-tag-OUTCOME.md)；[设计](../design/tag-20261116-api.md) | 已完成并验证 | 四组例子与真实删除焦点；131浏览器/15工具/29 SSR通过，gzip1,873 bytes |
 | 2026-11-16 06:11 | [Textarea/v0.0.18](PLAN-20261116-013-model-unknown-textarea.md)；[设计](../design/textarea-20261116-api.md) | 实施中 | 原生多行输入与可选自动高度，版本+1 |
 | 2026-11-16 06:26 | [Textarea/v0.0.18](PLAN-20261116-013-model-unknown-textarea.md)；[结果](PLAN-20261116-013-model-unknown-textarea-OUTCOME.md)；[设计](../design/textarea-20261116-api.md) | 已完成并验证 | 四组原生表单/草稿/自动高度；142浏览器/15工具/31 SSR通过，gzip2,547 bytes |
+| 2026-11-16 06:30 | [Checkbox/v0.0.19](PLAN-20261116-014-model-unknown-checkbox.md)；[设计](../design/checkbox-20261116-api.md) | 实施中 | 原生复选/半选与label，目录ID为C020，版本+1 |
+| 2026-11-16 08:17 | [Checkbox/v0.0.19](PLAN-20261116-014-model-unknown-checkbox.md)；[结果](PLAN-20261116-014-model-unknown-checkbox-OUTCOME.md)；[设计](../design/checkbox-20261116-api.md) | 已完成并验证 | 四组原生订阅/受控/半选；152浏览器/15工具/35 SSR，gzip1,210 bytes |

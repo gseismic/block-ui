@@ -18,6 +18,7 @@ import 'block-ui/avatar/style.css';
 import 'block-ui/badge/style.css';
 import 'block-ui/tag/style.css';
 import 'block-ui/textarea/style.css';
+import 'block-ui/checkbox/style.css';
 import 'block-ui/theme.css';
 
 hydrateRoot(document.getElementById('root')!, <Fixture />, {

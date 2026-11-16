@@ -1,13 +1,13 @@
 # React 组件体系详细设计：场景、分层、组件契约与主题
 
 - 创建时间：2026-11-15 20:08（Asia/Shanghai）；文档时间统一使用该时区。
-- 更新时间：2026-11-16 06:26（Asia/Shanghai）；同步Textarea/v0.0.18，保留完整设计目录。
+- 更新时间：2026-11-16 08:17（Asia/Shanghai）；同步Checkbox/v0.0.19，保留完整设计目录。
 - 模型：Codex，环境说明基于 GPT-6；具体模型 ID 未知。
-- 分析版本：当前WORKTREE，基准完整提交 `84e41e9a88f60bc2b6ac10134d81caecf8da9118`；Textarea与版本/接线在工作区，其余十七件已提交。初次设计时无源码，双入口设计基于 `d831319c1f48224b5945c25495aa495b21653185`。用户AGENTS.md/GOAL.md保持原样。
+- 分析版本：当前WORKTREE，基准完整提交 `3726a222e7e159db045bca20c7a205d92d93ed24`；Checkbox与版本/接线在工作区，其余十八件已提交。初次设计时无源码，双入口设计基于 `d831319c1f48224b5945c25495aa495b21653185`。用户AGENTS.md/GOAL.md保持原样。
 - 需求依据：`GOAL.md:2`、`GOAL.md:4`；本次用户要求另起详细设计文件，覆盖所有主要场景、逐组件数据/代码职责/绘制偏好，并同时支持统一主题与实例属性覆盖。
 - 对应计划：[初次详细设计](../plans/PLAN-20261115-002-model-unknown-component-system-design.md)、[本次双入口修订与交接](../plans/PLAN-20261115-003-model-unknown-react-markdown-handoff.md)。
 - 配套设计：[分层与依赖设计](component-dependencies-20261115-overview.md)、[Markdown 声明与读写器协议](markdown-components-20261115-protocol.md)。本文定义普通 React 组件；协议文档定义可选声明适配，两者共享 UI 实现。文件中的路径与接口均为拟实施契约。
-- 状态：整体详细设计；C001 Button、C002 IconButton、C003 ButtonGroup、C004 Link、C005 Icon、C006 Text、C007 Heading、C008 Stack、C009 Grid、C010 Divider、C011 Card、C012 Image、C013 Avatar、C014 Badge、C015 Tag、C016 Input、C017 Textarea、C034 SearchField 已实现并自动化验证，其余 74 项仍是规格。第 9 节保留参考代码，实际源码和结果见第 14–30 节；不能把目录总数当成实现数量。
+- 状态：整体详细设计；C001 Button、C002 IconButton、C003 ButtonGroup、C004 Link、C005 Icon、C006 Text、C007 Heading、C008 Stack、C009 Grid、C010 Divider、C011 Card、C012 Image、C013 Avatar、C014 Badge、C015 Tag、C016 Input、C017 Textarea、C020 Checkbox、C034 SearchField 已实现并自动化验证，其余 73 项仍是规格。第 9 节保留参考代码，实际源码和结果见第 14–31 节；不能把目录总数当成实现数量。
 
 ## 1. 设计输入与范围
 
@@ -962,3 +962,9 @@ Button 默认忙碌图形使用覆盖定位保持尺寸；显式 loadingLabel �
 本次WORKTREE基准 `84e41e9a88f60bc2b6ac10134d81caecf8da9118`，版本v0.0.18。原生textarea/ref、有效行数/手动style优先和单一值源见 `packages/core/src/forms/textarea/Textarea.tsx:9`、`:15`、`:16`、`:19`、`:23`；联合类型在 `packages/core/src/forms/textarea/types.ts:12`。私有隐藏测量/行高/盒模型、宽度/字体、外部表单reset与资源清理见 `packages/core/src/forms/textarea/use-textarea-autosize.ts:9`、`:22`、`:31`、`:43`、`:50`、`:56`；取舍见[Textarea设计](textarea-20261116-api.md)。
 
 四组独立例子 `examples/basic/018-textarea.tsx:33`，原生表单/选区/受控、自动尺寸与reset、清理/回退和宽窄屏见 `tests/browser/textarea.spec.ts:6`、`:25`、`:35`、`:44`、`:54`、`:62`、`:74`、`:93`。142浏览器/15工具/31 SSR及真实安装版本核验通过；完整gzip2,547 bytes，十八件组合12,423 bytes，详见[结果](../plans/PLAN-20261116-013-model-unknown-textarea-OUTCOME.md)。
+
+## 31. Checkbox 扩展（2026-11-16 08:17）
+
+本次WORKTREE基准 `3726a222e7e159db045bca20c7a205d92d93ed24`，版本v0.0.19、目录C020。原生ref、真实半选与最新已提交属性同步、label/input边界见 `packages/core/src/forms/checkbox/Checkbox.tsx:6`、`:11`、`:12`、`:14`、`:16`、`:17`；checked联合与aria-checked约束在 `packages/core/src/forms/checkbox/types.ts:5`、`:14`。采用原生appearance/accent-color及三实例变量，CSS从 `packages/core/src/forms/checkbox/style.css:1` 起；取舍见[Checkbox设计](checkbox-20261116-api.md)。
+
+四组公开API例子 `examples/basic/019-checkbox.tsx:33`；表单/键盘/半选/flushSync/主题/方向/高对比/触屏和宽窄屏见 `tests/browser/checkbox.spec.ts:6`、`:17`、`:32`、`:42`、`:52`、`:60`、`:72`。152浏览器/15工具/35 SSR及真实版本核验通过；Checkbox完整gzip1,210 bytes，十九件组合12,925 bytes，见[结果](../plans/PLAN-20261116-014-model-unknown-checkbox-OUTCOME.md)。

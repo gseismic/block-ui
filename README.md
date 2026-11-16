@@ -1,8 +1,8 @@
 # block-ui
 
-文档更新：2026-11-16 06:26（Asia/Shanghai）；Codex（基于GPT-6，完整模型ID未提供）。当前 **v0.0.18**，Textarea为WORKTREE，基准 `84e41e9a88f60bc2b6ac10134d81caecf8da9118`；见[实施结果](docs/plans/PLAN-20261116-013-model-unknown-textarea-OUTCOME.md)。每feature版本+1，规则见[贡献说明](CONTRIBUTING.md)。
+文档更新：2026-11-16 08:17（Asia/Shanghai）；Codex（基于GPT-6，完整模型ID未提供）。当前 **v0.0.19**，Checkbox为WORKTREE，基准 `3726a222e7e159db045bca20c7a205d92d93ed24`；见[实施结果](docs/plans/PLAN-20261116-014-model-unknown-checkbox-OUTCOME.md)。每feature版本+1，规则见[贡献说明](CONTRIBUTING.md)。
 
-独立导入的 React 组件库。普通网页使用传统 React API；Markdown 声明适配有独立设计，尚未实现。完整设计覆盖 92 项组件，当前已交付 Button、Input、Card、SearchField、IconButton、ButtonGroup、Link、Icon、Text、Heading、Stack、Grid、Divider、Image、Avatar、Badge、Tag、Textarea 和可扩展工程结构。
+独立导入的 React 组件库。普通网页使用传统 React API；Markdown 声明适配有独立设计，尚未实现。完整设计覆盖 92 项组件，当前已交付 Button、Input、Card、SearchField、IconButton、ButtonGroup、Link、Icon、Text、Heading、Stack、Grid、Divider、Image、Avatar、Badge、Tag、Textarea、Checkbox 和可扩展工程结构。
 
 Button 普通用法（refreshReport 由网页提供）：
 
@@ -15,7 +15,7 @@ import 'block-ui/button/style.css';
   onClick={refreshReport}>刷新报告</Button>
 ```
 
-`pnpm demo` 会构建、打包并在外部临时项目安装本库，在 `http://127.0.0.1:4173/` 提供示例首页，分别进入 `/button`、`/input`、`/card`、`/search-field`、`/icon-button`、`/button-group`、`/link`、`/icon`、`/text`、`/heading`、`/stack`、`/grid`、`/divider`、`/image`、`/avatar`、`/badge`、`/tag` 和 `/textarea` 例子；`/fixture` 是自动化测试页。若 4173 已被占用，会自动选择空闲端口，打开终端打印的“示例入口”即可；已有服务继续运行。`pnpm verify` 包含源码检查、真实安装/类型/SSR/体积和 Playwright 浏览器回归，测试仍固定使用 4173，运行前需释放该端口。当前浏览器测试使用系统 Google Chrome；需已安装 Chrome，运行环境实测为 macOS 12/Chrome 150。没有公开发布 npm；接入其他网页时先 `pnpm build`、`pnpm --dir packages/core pack --pack-destination ../../.artifacts`，在网页项目用 pnpm 安装生成的 tgz。
+`pnpm demo` 会构建、打包并在外部临时项目安装本库，在 `http://127.0.0.1:4173/` 提供示例首页，分别进入 `/button`、`/input`、`/card`、`/search-field`、`/icon-button`、`/button-group`、`/link`、`/icon`、`/text`、`/heading`、`/stack`、`/grid`、`/divider`、`/image`、`/avatar`、`/badge`、`/tag`、`/textarea` 和 `/checkbox` 例子；`/fixture` 是自动化测试页。若 4173 已被占用，会自动选择空闲端口，打开终端打印的“示例入口”即可；已有服务继续运行。`pnpm verify` 包含源码检查、真实安装/类型/SSR/体积和 Playwright 浏览器回归，测试仍固定使用 4173，运行前需释放该端口。当前浏览器测试使用系统 Google Chrome；需已安装 Chrome，运行环境实测为 macOS 12/Chrome 150。没有公开发布 npm；接入其他网页时先 `pnpm build`、`pnpm --dir packages/core pack --pack-destination ../../.artifacts`，在网页项目用 pnpm 安装生成的 tgz。
 
 Input 使用原生标签、值和事件；视觉尺寸叫 controlSize，原生 size 仍为数字：
 
@@ -66,6 +66,7 @@ import 'block-ui/search-field/style.css';
 | 状态文字、未读清零与完整计数 | [016-badge.tsx](examples/basic/016-badge.tsx) | `http://127.0.0.1:4173/badge` |
 | 受控筛选与独立移除、焦点恢复 | [017-tag.tsx](examples/basic/017-tag.tsx) | `http://127.0.0.1:4173/tag` |
 | 原生多行表单、受控草稿与自动高度 | [018-textarea.tsx](examples/basic/018-textarea.tsx) | `http://127.0.0.1:4173/textarea` |
+| 订阅表单、受控选择与真实半选 | [019-checkbox.tsx](examples/basic/019-checkbox.tsx) | `http://127.0.0.1:4173/checkbox` |
 
 先执行 `pnpm install`、`pnpm demo`；示例不会联网处理业务。独立复制到其他 TSX 网页的方法与运行前提见[示例索引](examples/basic/README.md)。
 
@@ -76,7 +77,7 @@ pnpm install
 pnpm examples:build
 ```
 
-生成目录为 `examples/html/`，不提交构建产物；TSX 是唯一维护来源。离线构建依据 `scripts/verify-consumer.mjs:51`，十八个 file:// 例子已经在断网模式下验证交互，见 `tests/browser/offline-examples.spec.ts:5`。
+生成目录为 `examples/html/`，不提交构建产物；TSX 是唯一维护来源。离线构建依据 `scripts/verify-consumer.mjs:51`，十九个 file:// 例子已经在断网模式下验证交互，见 `tests/browser/offline-examples.spec.ts:5`。
 
 ## 开发
 
@@ -101,6 +102,6 @@ pnpm check
 
 ## 当前验证与扩展入口
 
-当前v0.0.18完整检查集合通过：15项工具、142项Chrome浏览器、31项SSR边界、真实tgz安装与版本核验、消费类型、SSR/hydration和依赖检查。Button/Input/Card/SearchField/IconButton/ButtonGroup/Link/Icon/Text/Heading/Stack/Grid/Divider/Image/Avatar/Badge/Tag/Textarea完整JS+CSS gzip分别为 **1,727/1,103/1,243/3,263/1,963/2,489/911/683/741/701/1,111/994/1,068/1,196/1,723/1,376/1,873/2,547 bytes**，十八件组合 **12,423 bytes**；React peer外置，gzip level9。默认4173保留其他服务，本轮使用自己的53999；Textarea自动高度与原生表单验收见[结果](docs/plans/PLAN-20261116-013-model-unknown-textarea-OUTCOME.md)。
+当前v0.0.19完整检查集合通过：15项工具、152项Chrome浏览器、35项SSR边界、真实tgz安装与版本核验、消费类型、SSR/hydration和依赖检查。Button/Input/Card/SearchField/IconButton/ButtonGroup/Link/Icon/Text/Heading/Stack/Grid/Divider/Image/Avatar/Badge/Tag/Textarea/Checkbox完整JS+CSS gzip分别为 **1,727/1,103/1,243/3,263/1,963/2,489/911/683/741/701/1,111/994/1,068/1,196/1,723/1,376/1,873/2,547/1,210 bytes**，十九件组合 **12,925 bytes**；React peer外置，gzip level9。默认4173保留其他服务，本轮使用自己的53999；Checkbox半选/原生表单验收见[结果](docs/plans/PLAN-20261116-014-model-unknown-checkbox-OUTCOME.md)。
 
 当前仅验证 React 19.3.1/TypeScript 5.9.3/Chrome 150；peer 范围为 React 19，其他版本及浏览器尚无测试矩阵。SearchField 的 composition/229 路径已模拟验证，真实操作系统输入法全过程尚未验证。Markdown runtime、其余主要组件、图表和高层区块尚未完成。新增组件请从[扩展指南](CONTRIBUTING.md)和已有样板开始，不要求为未用的层创建框架。

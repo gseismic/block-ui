@@ -10,7 +10,7 @@ const port=Number(requestedPort),host='127.0.0.1';
 let allowPortFallback=process.argv.includes('--fallback-port');
 const directory=new URL('../.artifacts/site/',import.meta.url);
 const allowed=new Map([['/','index.html'],['/index.html','index.html'],['/fixture','fixture.html'],['/client.js','client.js'],['/client.css','client.css']]);
-for(const name of ['button','input','card','search-field','icon-button','button-group','link','icon','text','heading','stack','grid','divider','image','avatar','badge','tag','textarea']){
+for(const name of ['button','input','card','search-field','icon-button','button-group','link','icon','text','heading','stack','grid','divider','image','avatar','badge','tag','textarea','checkbox']){
   allowed.set(`/${name}`,`${name}.html`);
   allowed.set(`/${name}-demo.js`,`${name}-demo.js`);
   allowed.set(`/${name}-demo.css`,`${name}-demo.css`);
@@ -36,7 +36,7 @@ server.on('error',error=>{
 });
 server.on('listening',()=>{
   const address=`http://${host}:${server.address().port}`;
-  console.log(`示例入口：${address}\n按钮示例：${address}/button\n表单示例：${address}/input\n卡片示例：${address}/card\n搜索示例：${address}/search-field\n图标按钮示例：${address}/icon-button\n按钮组示例：${address}/button-group\n链接示例：${address}/link\n图形示例：${address}/icon\n文字示例：${address}/text\n标题示例：${address}/heading\n布局示例：${address}/stack\n网格示例：${address}/grid\n分隔示例：${address}/divider\n图片示例：${address}/image\n头像示例：${address}/avatar\n徽章示例：${address}/badge\n标签示例：${address}/tag\n多行输入示例：${address}/textarea\n消费验证（自动化测试页）：${address}/fixture`);
+  console.log(`示例入口：${address}\n按钮示例：${address}/button\n表单示例：${address}/input\n卡片示例：${address}/card\n搜索示例：${address}/search-field\n图标按钮示例：${address}/icon-button\n按钮组示例：${address}/button-group\n链接示例：${address}/link\n图形示例：${address}/icon\n文字示例：${address}/text\n标题示例：${address}/heading\n布局示例：${address}/stack\n网格示例：${address}/grid\n分隔示例：${address}/divider\n图片示例：${address}/image\n头像示例：${address}/avatar\n徽章示例：${address}/badge\n标签示例：${address}/tag\n多行输入示例：${address}/textarea\n复选示例：${address}/checkbox\n消费验证（自动化测试页）：${address}/fixture`);
 });
 server.listen(port,host);
 for(const signal of ['SIGTERM','SIGINT'])process.on(signal,()=>server.close(()=>process.exit(0)));

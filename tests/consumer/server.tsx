@@ -6,6 +6,7 @@ import { Avatar } from 'block-ui/avatar';
 import { Badge, type BadgeProps } from 'block-ui/badge';
 import { Tag, type TagProps } from 'block-ui/tag';
 import { Textarea } from 'block-ui/textarea';
+import { Checkbox } from 'block-ui/checkbox';
 
 // 真实安装包的 SSR 单元边界：非法 JS 输入不能变成 h7 或静默猜测层级。
 for (const invalid of [undefined, null, 0, 7, -1, 1.5, NaN, Infinity, '2']) {
@@ -45,4 +46,10 @@ const nativeTextarea = renderToString(<Textarea name="report" defaultValue={'一
 if (!nativeTextarea.includes('rows="3"') || !nativeTextarea.includes('一\n二') || nativeTextarea.includes('height:')) throw new Error('Textarea SSR应保留原生值/默认行数，不读取DOM尺寸。');
 const autoTextarea = renderToString(<Textarea autosize minRows={2} defaultValue="摘要" />);
 if (!autoTextarea.includes('rows="2"') || !autoTextarea.includes('data-autosize=""') || autoTextarea.includes('height:')) throw new Error('Textarea自动模式SSR应以minRows预留，不创建测量布局。');
+for (const label of [undefined, null, '', '  ']) {
+  let rejected = false;
+  try { renderToString(<Checkbox label={label as unknown as string} />); }
+  catch (error) { if (!(error instanceof TypeError) || !error.message.includes('Checkbox.label')) throw error; rejected = true; }
+  if (!rejected) throw new Error('Checkbox未拒绝缺失或空白可见标签。');
+}
 export const markup = renderToString(<Fixture />);
