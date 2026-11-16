@@ -95,3 +95,6 @@
 | 2026-11-17 07:13 | [PLAN-20261117-011-model-unknown-file-upload](PLAN-20261117-011-model-unknown-file-upload.md)；[结果](PLAN-20261117-011-model-unknown-file-upload-OUTCOME.md) | 已完成 | FileUpload 已完成，v0.0.60，57/92 组件。 |
 | 2026-11-17 07:26 | [PLAN-20261117-012-model-unknown-toast-region](PLAN-20261117-012-model-unknown-toast-region.md)；[结果](PLAN-20261117-012-model-unknown-toast-region-OUTCOME.md) | 已完成 | ToastRegion 与全部 11 件高优组件已完成，v0.0.61，58/92 组件。 |
 | 2026-11-17 07:29 | [本次高优组件交付结果](PLAN-20261117-012-model-unknown-toast-region-OUTCOME.md) | 本次11件全部完成，界面待确认 | 代码 `ff8feb35`，v0.0.61，58/92组件、208组；32项工具与20项浏览器通过，尚余34件及Markdown runtime |
+
+| 2026-11-17 07:18 | [五组件复核与浮层修复](PLAN-20261117-010-model-unknown-overlay-review-fixes.md)；[结果](PLAN-20261117-010-model-unknown-overlay-review-fixes-OUTCOME.md) | 已完成并验证 | 报告四项与独立 review 的两项 Dialog 缺陷均已修复；v0.0.58，29 工具、真实消费与 36 项相关浏览器通过。 |
+| 2026-11-17 07:35 | [浮层修复合并 main](PLAN-20261117-010-model-unknown-overlay-review-fixes.md)；[结果](PLAN-20261117-010-model-unknown-overlay-review-fixes-OUTCOME.md) | 合并验证通过 | 保留main后续组件与v0.0.61；32工具、真实消费及双方46项浏览器通过，用户文档保留 |

@@ -32,6 +32,7 @@ import { NumberInputFixture } from './NumberInputFixture.js';
 import { TimeInputFixture } from './TimeInputFixture.js';
 import { FormFieldFixture } from './FormFieldFixture.js';
 import { FormFixture } from './FormFixture.js';
+import { OverlayFixture } from './OverlayFixture.js';
 
 function ControlPair({ id }: { id: string }) {
   return <div data-testid={id}><Button>保存</Button><Input aria-label={id} /></div>;
@@ -160,6 +161,7 @@ export function Fixture() {
     <PageStructureFixture />
     <NumericFixture />
     <DataFixture />
+    <OverlayFixture />
       <FeedbackFixture />
   </main>;
 }

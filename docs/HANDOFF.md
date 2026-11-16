@@ -1,5 +1,13 @@
 # block-ui 开发交接
 
+## 最新接续：浮层修复合并 main（v0.0.61）
+
+- 更新：2026-11-17 07:35（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。合并 main 2d4a728defbaaf7808bbed9ab7cf3de0331a01db 与修复 4e1f1d1c1af432c923765a67cf3fc01ffe18fd3b，实际合并版本以包含本节的 merge commit 为准。
+- 四项报告问题与独立 review 的两项 Dialog 修复均纳入；保留 main 后续四组件、原生表单取消提交、共享指针协调及全部进度文档，版本继续 0.0.61。当前58/92组件，未新增功能或回退版本。
+- 32 工具、类型/架构/设计、构建、实际 0.0.61 消费验证通过；双方用例及共享消费者共46项浏览器通过（52.6秒）。结果追加在[复核结果](plans/PLAN-20261117-010-model-unknown-overlay-review-fixes-OUTCOME.md)，日志 .artifacts/merge-overlay-20261117/。主目录用户文档保持未提交，原4173服务保留；不推送。
+
+以下为此前交接：
+
 ## 本次任务已完成：全部11件高优组件
 
 - 更新：2026-11-17 07:29（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。当前组件代码提交 `ff8feb352f4653deca13a9152e6afc27787d5c19`，v0.0.61，58/92组件、208组例子；本文和TODO为随后整理的文档，不代表用户整个工作区均已提交。
@@ -18,6 +26,15 @@
 - 最终 review、类型/架构/设计、32/32 工具测试、构建、真实 0.0.61 安装消费（严格类型、SSR、隔离/完整闭包预算）通过；本批 20/20 必要浏览器用例通过（16.6 秒）。覆盖通知暂停/剩余计时/单次超时，以及全部11件实际例子；收尾补测并修复 Tooltip 触屏/悬停、Popover 外部交互去重/箭头及 Dialog 内部表单取消提交。日志 .artifacts/high-priority-final-{check,consumer,browser}.log。未运行旧全库回归、完整设备矩阵或截图。
 - 无新增长期确认缺陷；上述五项收尾问题均在本次交付内解决。11件各两组独立例子，共新增22组；各完整闭包 gzip 为2709–7862bytes，React 仍是唯一 peer。组件界面、实际读屏/跨浏览器扩展仍待用户后续确认；完整92项尚余34项及 Markdown runtime，本次不继续扩展。原有及任务中外部新增 Review/备忘录保持未跟踪。当前4173已确认空闲后启动本任务新版预览，供用户查看，未终止其他服务。
 - 原用户编辑保留；只提交本任务的代码、文档新增节与验证。保留 4173 用户服务，测试服务由用例自动清理；不推送、不发布、不改 GOAL、不执行 auto 系列 skill。
+
+以下为此前交接：
+
+## 并行复核记录：五组件独立复核与浮层修复，v0.0.58
+
+- 更新：2026-11-17 07:18（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。WORKTREE 基准 `955af24f52fa299d640c6b483c23249a295e31db`，修复固定版本以包含本节的提交为准。
+- 按用户要求逐条核实指定报告，并独立 review Card、SearchField、Popover、Dialog、Tooltip 及共享行为。报告四项均复现并修复；另修复内层禁止 Esc 时误关外层 Dialog、嵌套 method=dialog 表单被外层抢先处理两项问题。Card/SearchField 未发现新缺陷，原 IME 缺口保留。
+- [计划](plans/PLAN-20261117-010-model-unknown-overlay-review-fixes.md)、[结果](plans/PLAN-20261117-010-model-unknown-overlay-review-fixes-OUTCOME.md)记录逐条依据、原实现 12 失败/1 对照通过与最终回归。最终类型/架构/设计、29 工具、构建、真实 0.0.58 安装/类型/SSR/隔离/预算和 36 项相关浏览器全部通过；日志 `.artifacts/overlay-review-final-{check,consumer,browser}.log`。
+- 公开 props 保持兼容，没有新增运行时依赖；54/92 组件。未运行全库浏览器回归或设备矩阵，界面确认和真实系统 IME 仍沿用原 TODO。按本计划单独本地提交，不推送、不发布，不开始其他组件。
 
 以下为此前交接：
 
