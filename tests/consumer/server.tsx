@@ -131,3 +131,39 @@ const outOfRange = renderToString(<DateInput value="2026-11-16" min="2026-12-01"
 if (!outOfRange.includes('value="2026-11-16"') || !outOfRange.includes('min="2026-12-01"')) throw new Error('DateInput 不得裁剪合法越界值。');
 console.log(`PasswordInput SSR边界通过：${invalidPasswordProps.length + 3}项；DateInput SSR边界通过：${invalidDateProps.length + 6}项。`);
 export const markup = renderToString(<Fixture />);
+
+// 表单基础批次：实际安装包的接口拒绝与SSR语义。
+const foundations = await Promise.all([import('block-ui/number-input'), import('block-ui/time-input'), import('block-ui/form-field'), import('block-ui/form')]);
+const [{NumberInput}, {TimeInput}, {FormField}, {Form}] = foundations;
+import type { ReactNode } from 'react';
+import type { NumberInputProps } from 'block-ui/number-input';
+import type { TimeInputProps } from 'block-ui/time-input';
+import type { FormFieldProps, FormFieldControlProps } from 'block-ui/form-field';
+import type { FormProps } from 'block-ui/form';
+const invalidFoundations: [string, (props: object) => ReactNode, object[]][] = [
+  ['NumberInput', props => <NumberInput {...props as NumberInputProps} />, [
+    {defaultValue: 1}, {defaultValue: '1e3'}, {value: '1'}, {value: '1',defaultValue:'2',onValueChange(){}}, {min:'2',max:'1'}, {step:'0'}, {step:'-0.1'}, {max:Infinity}, {fractionDigits:-1}, {fractionDigits:21}, {fractionDigits:1.5}, {incrementLabel:''}, {defaultValue:'9'.repeat(1001)},
+  ]],
+  ['TimeInput', props => <TimeInput {...props as TimeInputProps} />, [
+    {defaultValue:'24:00'}, {defaultValue:'23:59:60'}, {defaultValue:'9:30'}, {defaultValue:'09:30:00.1'}, {defaultValue:null}, {value:'09:30',defaultValue:'10:00',readOnly:true}, {min:'22:00',max:'06:00'}, {stepSeconds:0}, {stepSeconds:0.5}, {stepSeconds:86401}, {stepSeconds:'60'}, {min:''}, {allowOvernight:'yes'},
+  ]],
+  ['FormField', props => <FormField {...{label:'名称',controlId:'ssr-field',children:(control:FormFieldControlProps)=><input {...control} />,...props} as FormFieldProps} />, [{label:''},{controlId:'含 空白'},{controlId:''},{children:'节点'},{as:'section'},{labelPosition:'bottom'}]],
+  ['Form', props => <Form {...props as FormProps} />, [{errorSummary:[{fieldId:'x',message:''}]}, {errorSummary:[{fieldId:'x',message:'错'},{fieldId:'x',message:'错'}]}, {summaryTitle:''}, {layout:'unknown'}]],
+];
+let foundationRejected = 0;
+for (const [name, render, invalid] of invalidFoundations) for (const props of invalid) {
+  let rejected = false;
+  try { renderToString(render(props)); } catch(error) { if (!(error instanceof TypeError) || !error.message.includes(name)) throw error; rejected = true; }
+  if (!rejected) throw new Error(name+'没有拒绝非法接口'); foundationRejected++;
+}
+const numberSSR = renderToString(<NumberInput name="exact" defaultValue="9007199254740993.995" grouping fractionDigits={2} showSteppers />);
+if (!numberSSR.includes('value="9,007,199,254,740,994.00"') || !numberSSR.includes('name="exact" value="9007199254740993.995"') || !numberSSR.includes('inputMode="decimal"')) throw new Error('NumberInput显示格式改变了提交精度或原生输入');
+for (const time of ['00:00','23:59:59',''] as const) if (!renderToString(<TimeInput defaultValue={time} stepSeconds={1} />).includes(`value="${time}"`)) throw new Error('TimeInput SSR丢失值');
+renderToString(<TimeInput min="22:00" max="06:00" allowOvernight defaultValue="23:00" />);
+const fieldSSR = renderToString(<FormField label="名称" controlId="ssr-linked" required description="说明" error="错误">{control => <input {...control} />}</FormField>);
+if (!fieldSSR.includes('for="ssr-linked"') || !fieldSSR.includes('aria-describedby="ssr-linked-description ssr-linked-error"') || !fieldSSR.includes('aria-invalid="true"')) throw new Error('FormField SSR关联丢失');
+const groupSSR = renderToString(<FormField as="fieldset" label="组" controlId="ssr-group" disabled>{control => <div {...control} />}</FormField>);
+if (!groupSSR.includes('<legend') || !groupSSR.includes('aria-labelledby="ssr-group-label"')) throw new Error('FormField组语义丢失');
+const formSSR=renderToString(<Form submitting action="/native" method="post" errorSummary={[{fieldId:'名称:x',message:'修正名称'}]}><input name="name" /></Form>);
+if (!formSSR.includes('aria-busy="true"') || !formSSR.includes('method="post"') || !formSSR.includes('href="#%E5%90%8D%E7%A7%B0%3Ax"')) throw new Error('Form SSR丢失原生属性或摘要');
+console.log(`表单基础SSR：${foundationRejected}项非法接口拒绝及8项语义检查通过。`);

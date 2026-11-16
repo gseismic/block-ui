@@ -1,0 +1,5 @@
+{
+  "id": "C030", "name": "TimeInput", "layer": 2, "domain": "forms",
+  "entry": "block-ui/time-input", "css": "block-ui/time-input/style.css",
+  "dependencies": [], "budgetGzipBytes": 3072
+}

@@ -1,8 +1,8 @@
 # block-ui
 
-文档更新：2026-11-16 20:22（Asia/Shanghai）；Codex（基于GPT-6，完整模型ID未提供）。当前 **v0.0.26**，本批次分别完成 PasswordInput（v0.0.25）与 DateInput（v0.0.26），WORKTREE 基准 `08c770e0e4254bcc6e3fccf0ac97cc36e9b60cf8`；每功能版本递增，批次最终包为0.0.26。见[计划与实施结果](docs/plans/PLAN-20261116-020-model-unknown-password-date-input-OUTCOME.md)。
+文档更新：2026-11-16 22:57（Asia/Shanghai）；Codex，基于GPT-6，完整模型ID未提供。当前 **v0.0.30**，本批次补齐NumberInput（0.0.27）、TimeInput（0.0.28）、FormField（0.0.29）、Form（0.0.30），WORKTREE基准 `3c129ba3e5fceea4badf34e62eca3bd0dad00fb3`。接口、23工具、真实消费/147SSR及263全量浏览器均已通过，三端四视口例子已验收；见[批次结果](docs/plans/PLAN-20261116-021-model-unknown-form-foundations-OUTCOME.md)。
 
-独立导入的 React 组件库。普通网页使用传统 React API；Markdown 声明适配有独立设计，尚未实现。完整设计覆盖 92 项组件，当前已交付 Button、Input、Card、SearchField、IconButton、ButtonGroup、Link、Icon、Text、Heading、Stack、Grid、Divider、Image、Avatar、Badge、Tag、Textarea、Checkbox、RadioGroup、Switch、Select、PasswordInput、DateInput 和可扩展工程结构。
+独立导入的 React 组件库。普通网页使用传统 React API；Markdown 声明适配有独立设计，尚未实现。完整设计覆盖 92 项组件，当前已交付 Button、Input、Card、SearchField、IconButton、ButtonGroup、Link、Icon、Text、Heading、Stack、Grid、Divider、Image、Avatar、Badge、Tag、Textarea、Checkbox、RadioGroup、Switch、Select、PasswordInput、DateInput、NumberInput、TimeInput、FormField、Form 和可扩展工程结构。
 
 Switch 的 `/switch` 页面顶部提供 **PC / 移动端 / PAD** 切换，分别套显示器、手机、平板外框；PAD 横竖屏同时显示，宽宿主并排。代码独立于设备视口、按场景展开；窄宿主先看可操作效果，再读代码。离线 `examples/html/switch.html` 使用同一份源码生成。其他组件的三端预览按用户要求延期，见 [TODO](docs/todos/TD-20261116-1657-001-component-device-previews.md)。
 
@@ -19,7 +19,7 @@ import 'block-ui/button/style.css';
   onClick={refreshReport}>刷新报告</Button>
 ```
 
-`pnpm demo` 会构建、打包并在外部临时项目安装本库，在 `http://127.0.0.1:4173/` 提供示例首页，分别进入 `/button`、`/input`、`/card`、`/search-field`、`/icon-button`、`/button-group`、`/link`、`/icon`、`/text`、`/heading`、`/stack`、`/grid`、`/divider`、`/image`、`/avatar`、`/badge`、`/tag`、`/textarea`、`/checkbox`、`/radio-group`、`/switch` 和 `/select` 例子；`/fixture` 是自动化测试页。若 4173 已被占用，会自动选择空闲端口，打开终端打印的“示例入口”即可；已有服务继续运行。`pnpm verify` 包含源码检查、真实安装/类型/SSR/体积和 Playwright 浏览器回归，测试仍固定使用 4173，运行前需释放该端口。当前浏览器测试使用系统 Google Chrome；需已安装 Chrome，运行环境实测为 macOS 12/Chrome 150。没有公开发布 npm；接入其他网页时先 `pnpm build`、`pnpm --dir packages/core pack --pack-destination ../../.artifacts`，在网页项目用 pnpm 安装生成的 tgz。
+`pnpm demo` 会构建、打包并在外部临时项目安装本库，在 `http://127.0.0.1:4173/` 提供示例首页，分别进入 `/button`、`/input`、`/card`、`/search-field`、`/icon-button`、`/button-group`、`/link`、`/icon`、`/text`、`/heading`、`/stack`、`/grid`、`/divider`、`/image`、`/avatar`、`/badge`、`/tag`、`/textarea`、`/checkbox`、`/radio-group`、`/switch`、`/select`、`/password-input`、`/date-input`、`/number-input`、`/time-input`、`/form-field` 和 `/form` 例子；`/fixture` 是自动化测试页。若 4173 已被占用，会自动选择空闲端口，打开终端打印的“示例入口”即可；已有服务继续运行。`pnpm verify` 包含源码检查、真实安装/类型/SSR/体积和 Playwright 浏览器回归，测试仍固定使用 4173，运行前需释放该端口。当前浏览器测试使用系统 Google Chrome；需已安装 Chrome，运行环境实测为 macOS 12/Chrome 150。没有公开发布 npm；接入其他网页时先 `pnpm build`、`pnpm --dir packages/core pack --pack-destination ../../.artifacts`，在网页项目用 pnpm 安装生成的 tgz。
 
 Input 使用原生标签、值和事件；视觉尺寸叫 controlSize，原生 size 仍为数字：
 
@@ -76,6 +76,10 @@ import 'block-ui/search-field/style.css';
 | 原生格式表单、周期筛选与动态选项 | [022-select.tsx](examples/basic/022-select.tsx) | `http://127.0.0.1:4173/select` |
 | 密码原生表单、受控显隐与选区保留 | [023-password-input.tsx](examples/basic/023-password-input.tsx) | `http://127.0.0.1:4173/password-input` |
 | 日期原生表单、范围联动与闰日 | [024-date-input.tsx](examples/basic/024-date-input.tsx) | `http://127.0.0.1:4173/date-input` |
+| 精确数量、编辑草稿和金额原值 | [025-number-input.tsx](examples/basic/025-number-input.tsx) | `http://127.0.0.1:4173/number-input` |
+| 发送时间、秒级与跨午夜窗口 | [026-time-input.tsx](examples/basic/026-time-input.tsx) | `http://127.0.0.1:4173/time-input` |
+| 字段标签、说明、纠错与组 | [027-form-field.tsx](examples/basic/027-form-field.tsx) | `http://127.0.0.1:4173/form-field` |
+| 原生数据、错误定位、确认与附件 | [028-form.tsx](examples/basic/028-form.tsx) | `http://127.0.0.1:4173/form` |
 
 先执行 `pnpm install`、`pnpm demo`；示例不会联网处理业务。独立复制到其他 TSX 网页的方法与运行前提见[示例索引](examples/basic/README.md)。
 
@@ -117,4 +121,8 @@ v0.0.23基线已通过15项工具、199项Chrome浏览器、66项SSR边界、真
 
 v0.0.24仅收紧Switch示例页首，15工具/66SSR及43项相关浏览器回归通过，核心体积不变；见[本次结果](docs/plans/PLAN-20261116-019-model-unknown-switch-header-OUTCOME.md)。
 
-本批次当前为24件/111组：PasswordInput、DateInput的四组例子分别从 `examples/basic/023-password-input.tsx:33`、`examples/basic/024-date-input.tsx:33` 进入，继续沿用Select风格。15工具、103SSR、真实0.0.26安装、223全量浏览器和最终22专项通过；最后只调整日期测试隔离与指针命中。PasswordInput/DateInput完整gzip分别3,763/1,590 bytes，24件组合17,003 bytes；验证过程、边界与原生选区修复见[批次结果](docs/plans/PLAN-20261116-020-model-unknown-password-date-input-OUTCOME.md)。
+v0.0.26批次为24件/111组：PasswordInput、DateInput的四组例子分别从 `examples/basic/023-password-input.tsx:33`、`examples/basic/024-date-input.tsx:33` 进入，继续沿用Select风格。15工具、103SSR、真实0.0.26安装、223全量浏览器和最终22专项通过；最后只调整日期测试隔离与指针命中。PasswordInput/DateInput完整gzip分别3,763/1,590 bytes，24件组合17,003 bytes；验证过程、边界与原生选区修复见[批次结果](docs/plans/PLAN-20261116-020-model-unknown-password-date-input-OUTCOME.md)。
+
+当前28件/127组，四个表单组件各四组Select风格独立例子。NumberInput草稿与完整十进制业务值分开，显示格式不改提交值；TimeInput不推断日期/时区，FormField显式应用关联属性，Form保留原生FormData与提交来源。接口与边界见[NumberInput](docs/design/number-input-20261116-api.md)、[TimeInput](docs/design/time-input-20261116-api.md)、[FormField](docs/design/form-field-20261116-api.md)、[Form](docs/design/form-20261116-api.md)。本批次交付后按用户要求暂停，不继续新组件。
+
+本批次完整JS+CSS gzip：NumberInput 5,475、TimeInput 1,583、FormField 1,411、Form 1,370 bytes；28组件组合21,813 bytes。所有结果仍限定于项目已验证的React/TS/Chrome环境。

@@ -10,7 +10,7 @@ for (const route of ['/', '/index.html']) {
     await expect(page).toHaveTitle('block-ui 使用例子');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('block-ui 使用例子');
     const examples = page.getByRole('navigation', { name: '使用例子' });
-    await expect(examples.getByRole('link')).toHaveCount(24);
+    await expect(examples.getByRole('link')).toHaveCount(28);
     await expect(page.getByRole('button')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
@@ -124,6 +124,24 @@ for (const route of ['/', '/index.html']) {
     await page.getByLabel('报告日期', { exact: true }).fill('2026-12-01');
     await page.getByRole('button', { name: '应用日期' }).click();
     await expect(page.getByRole('status')).toHaveText('报告日期：2026-12-01');
+    await page.goBack();
+    await examples.getByRole('link', { name: '精确数值与编辑草稿' }).click();
+    await page.getByLabel('报告数量', { exact: true }).fill('5');
+    await page.getByRole('button', { name: '应用数量' }).click();
+    await expect(page.getByRole('status')).toHaveText('数量：5');
+    await page.goBack();
+    await examples.getByRole('link', { name: '一天内时间与原生约束' }).click();
+    await page.getByLabel('发送时间', { exact: true }).fill('10:35');
+    await page.getByRole('button', { name: '应用时间' }).click();
+    await expect(page.getByRole('status')).toHaveText('发送时间：10:35');
+    await page.goBack();
+    await examples.getByRole('link', { name: '字段标签、说明与纠错' }).click();
+    await page.getByRole('button', { name: '应用名称' }).click();
+    await expect(page.getByRole('status')).toHaveText('报告名称：每周报告');
+    await page.goBack();
+    await examples.getByRole('link', { name: '原生表单与明确提交' }).click();
+    await page.getByRole('button', { name: '保存报告' }).click();
+    await expect(page.getByRole('status')).toContainText('"intent":"save"');
     expect(errors).toEqual([]);
   });
 }

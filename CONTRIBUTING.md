@@ -1,5 +1,7 @@
 # 组件样板与扩展指南
 
+当前增量（2026-11-16 22:57，Asia/Shanghai；Codex，基于GPT-6，完整模型ID未知）：四个表单组件按[计划021](docs/plans/PLAN-20261116-021-model-unknown-form-foundations.md)分别计0.0.27至0.0.30，仍采用传统React API、无运行时依赖、独立子路径和Select风格例子。NumberInput纯十进制工具与编辑提交分离；FormField显式render prop，Form保留FormData和原生取消。每个组件各四组例子，实际安装/类型/SSR/依赖与预算已通过，263项完整浏览器回归与16张三端完整页面截图复核已通过，见[结果](docs/plans/PLAN-20261116-021-model-unknown-form-foundations-OUTCOME.md)；交付本批次后按用户要求停止，不能自行开始后续组件。
+
 最新样板（2026-11-16 20:22，Asia/Shanghai；Codex，基于GPT-6，完整模型ID未提供）：本批次为每个feature分别拟定实施/验收要求，统一计划020与OUTCOME，先实现PasswordInput/DateInput和各四组Select风格例子，再统一补测试，按本计划单独提交一次；版本计数0.0.24→0.0.25→0.0.26，实际包0.0.26。PasswordInput复用Input/IconButton、原生属性联合完整透传，选区监听与可取消补偿在 `packages/core/src/forms/password-input/PasswordInput.tsx:31`、`:37`，输入/按钮入口 `:57`、`:62`。DateInput无时区校验与原生属性在 `packages/core/src/forms/date-input/DateInput.tsx:5`、`:15`、`:27`。取舍和原生边界见[密码设计](docs/design/password-input-20261116-api.md)、[日期设计](docs/design/date-input-20261116-api.md)；24/102/137源码图与完整消费/223浏览器证据见[结果](docs/plans/PLAN-20261116-020-model-unknown-password-date-input-OUTCOME.md)。
 
 用户补充（2026-11-16 18:56，Asia/Shanghai）：后续例子默认沿用 `http://127.0.0.1:4173/select` 的简洁任务分组、左代码右UI风格（源码 `examples/basic/022-select.tsx:14`、`:32`），保持既有tokens，窄屏上下排列。Switch设备框仅为既有样板，其他组件预览继续延期。允许一批实现多个组件，再统一编写测试、review/修复与回归；每个功能仍先保存计划、记录实施结果并逐个累加版本，批次验证须覆盖每组件/每组真实例子，提交仍按计划与Git范围规则执行。

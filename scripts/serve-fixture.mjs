@@ -10,7 +10,7 @@ const port=Number(requestedPort),host='127.0.0.1';
 let allowPortFallback=process.argv.includes('--fallback-port');
 const directory=new URL('../.artifacts/site/',import.meta.url);
 const allowed=new Map([['/','index.html'],['/index.html','index.html'],['/fixture','fixture.html'],['/client.js','client.js'],['/client.css','client.css']]);
-for(const name of ['button','input','card','search-field','icon-button','button-group','link','icon','text','heading','stack','grid','divider','image','avatar','badge','tag','textarea','checkbox','radio-group','switch','select','password-input','date-input']){
+for(const name of ['button','input','card','search-field','icon-button','button-group','link','icon','text','heading','stack','grid','divider','image','avatar','badge','tag','textarea','checkbox','radio-group','switch','select','password-input','date-input','number-input','time-input','form-field','form']){
   allowed.set(`/${name}`,`${name}.html`);
   allowed.set(`/${name}-demo.js`,`${name}-demo.js`);
   allowed.set(`/${name}-demo.css`,`${name}-demo.css`);

@@ -1,0 +1,15 @@
+@import '../input/style.css';
+@import '../../actions/button/style.css';
+.bu-number-input {
+  --bu-number-input-gap: initial;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bu-number-input-gap, 8px);
+  min-width: 0;
+  max-width: 100%;
+}
+.bu-number-input[data-full-width] { display: flex; width: 100%; }
+.bu-number-input__input { flex: 1 1 4rem; min-width: 0; text-align: end; }
+.bu-number-input__step { flex: 0 0 auto; min-width: 40px; padding-inline: 8px; }
+@media (pointer: coarse) { .bu-number-input__step { min-width: 44px; } }

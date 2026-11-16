@@ -430,3 +430,60 @@ export const dateRef = <DateInput ref={createRef<HTMLDivElement>()} />;
 export const dateHtml = <DateInput dangerouslySetInnerHTML={{ __html: '内容' }} />;
 // @ts-expect-error 独立变量前缀限制实例覆盖。
 export const dateWrongStyle: DateInputStyle = { '--bu-input-fg': 'red' };
+
+import { NumberInput, type NumberInputStyle } from 'block-ui/number-input';
+import { TimeInput, type TimeInputStyle } from 'block-ui/time-input';
+import { FormField, type FormFieldControlProps } from 'block-ui/form-field';
+import { Form } from 'block-ui/form';
+export const numberControlled = <NumberInput value="9007199254740993.1" onValueChange={value => value?.trim()} inputRef={createRef<HTMLInputElement>()} ref={createRef<HTMLDivElement>()} min="0" step="0.01" />;
+export const numberReadonly = <NumberInput value={null} readOnly />;
+export const numberStyle: NumberInputStyle = { '--bu-number-input-gap': '16px', width: 300 };
+// @ts-expect-error 精确数值不接受JS number。
+export const numberNumeric = <NumberInput defaultValue={0.1} />;
+// @ts-expect-error 受控编辑必须提供业务值回调。
+export const numberNoCallback = <NumberInput value="1" />;
+// @ts-expect-error 值来源互斥。
+export const numberDuplicate = <NumberInput value="1" defaultValue="2" onValueChange={() => {}} />;
+// @ts-expect-error 精确约束也是字符串。
+export const numberBadStep = <NumberInput step={0.1} />;
+// @ts-expect-error 不暴露会误解为已提交的原生change。
+export const numberNativeChange = <NumberInput onChange={() => {}} />;
+// @ts-expect-error type由组件负责。
+export const numberBadType = <NumberInput type="number" />;
+// @ts-expect-error 组合根与输入ref分开。
+export const numberBadRef = <NumberInput ref={createRef<HTMLButtonElement>()} />;
+// @ts-expect-error inputRef指实际输入。
+export const numberBadInputRef = <NumberInput inputRef={createRef<HTMLDivElement>()} />;
+// @ts-expect-error Input部位不接收Button变量。
+export const numberBadPart = <NumberInput partStyles={{ input: { '--bu-button-fg': 'red' } }} />;
+export const timeControlled = <TimeInput value="23:59:59" onChange={event => event.currentTarget.focus()} stepSeconds={1} ref={createRef<HTMLInputElement>()} />;
+export const timeOvernight = <TimeInput defaultValue="23:30" min="22:00" max="06:00" allowOvernight />;
+export const timeStyle: TimeInputStyle = { '--bu-time-input-hover-bg': 'purple' };
+// @ts-expect-error 受控编辑必须有回调。
+export const timeNoCallback = <TimeInput value="09:30" />;
+// @ts-expect-error 不能有两个值来源。
+export const timeDuplicate = <TimeInput value="09:30" defaultValue="09:30" onChange={() => {}} />;
+// @ts-expect-error 秒为数字，不接受字符串。
+export const timeStringStep = <TimeInput stepSeconds="60" />;
+// @ts-expect-error 格式提示排除没有分隔符的字符串。
+export const timeBadFormat = <TimeInput defaultValue="tomorrow" />;
+// @ts-expect-error step由明确的秒数映射。
+export const timeNativeStep = <TimeInput step={1} />;
+// @ts-expect-error 引用指实际输入。
+export const timeBadRef = <TimeInput ref={createRef<HTMLDivElement>()} />;
+export const field = <FormField label="名称" controlId="typed-field">{control => <Input {...control} />}</FormField>;
+export const fieldset = <FormField as="fieldset" label="组" controlId="typed-group" disabled ref={createRef<HTMLFieldSetElement>()}>{control => <div {...control} role="group" />}</FormField>;
+export const fieldControl: FormFieldControlProps = { id: 'test', 'aria-invalid': true };
+// @ts-expect-error 禁止克隆任意children。
+export const fieldNode = <FormField label="名称" controlId="typed-node"><input /></FormField>;
+// @ts-expect-error controlId用于明确关联。
+export const fieldNoId = <FormField label="名称">{control => <Input {...control} />}</FormField>;
+// @ts-expect-error 只有fieldset支持原生disabled。
+export const fieldDisabledDiv = <FormField label="名称" controlId="disabled-div" disabled>{control => <Input {...control} />}</FormField>;
+export const typedForm = <Form ref={createRef<HTMLFormElement>()} summaryRef={createRef<HTMLDivElement>()} onValuesSubmit={(data, event) => { data.getAll('name'); event.currentTarget.reset(); }} />;
+// @ts-expect-error 不能把FormData回调伪装成原生change。
+export const formBadCallback = <Form onValuesSubmit={(_value: string) => {}} />;
+// @ts-expect-error 摘要必须有明确字段目标。
+export const formBadSummary = <Form errorSummary={[{ message: '无目标' }]} />;
+// @ts-expect-error ref不是div。
+export const formBadRef = <Form ref={createRef<HTMLDivElement>()} />;

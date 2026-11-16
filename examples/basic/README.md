@@ -2,11 +2,11 @@
 
 - 创建时间：2026-11-15 21:50（Asia/Shanghai）。
 - 模型：Codex，基于 GPT-6，具体模型 ID 未知。
-- 范围：二十四个组件、111组代码/UI；当前v0.0.26，本批次PasswordInput/DateInput为WORKTREE，基准 `08c770e0e4254bcc6e3fccf0ac97cc36e9b60cf8`，更新于2026-11-16 20:22（Asia/Shanghai）。仅使用公开入口。
+- 范围：二十八个组件、127组代码/UI；当前v0.0.30，本批次四个表单组件为WORKTREE，基准 `3c129ba3e5fceea4badf34e62eca3bd0dad00fb3`，更新于2026-11-16 22:57（Asia/Shanghai）。仅使用公开入口。
 
-当前保留二十二个组件的完整例子；不为每种颜色或尺寸复制文件。每页先提供常用交互，再按外观、尺寸、状态、主题等分组比较样式。每组宽屏左侧关键 JSX、右侧实际 UI，窄屏先代码后 UI；长代码可聚焦并在区内横向滚动。代码片段省略页面样式和重复导入，完整可独立运行的入口就是对应 TSX。各份源码互相独立，只导入本库公开入口及 React/ReactDOM，无需先运行另一例。首页只提供组件链接，页面顶部“全部组件”可返回目录。
+当前保留二十八个组件的完整例子；不为每种颜色或尺寸复制文件。每页先提供常用交互，再按外观、尺寸、状态、主题等分组比较样式。每组宽屏左侧关键 JSX、右侧实际 UI，窄屏先代码后 UI；长代码可聚焦并在区内横向滚动。代码片段省略页面样式和重复导入，完整可独立运行的入口就是对应 TSX。各份源码互相独立，只导入本库公开入口及 React/ReactDOM，无需先运行另一例。首页只提供组件链接，页面顶部“全部组件”可返回目录。
 
-Switch为新的设备预览样板：顶部PC/移动端/PAD三按钮；外层代码按场景展开，设备内只显示实际UI，PAD横竖屏同时展示。宽宿主保持左代码右效果，窄宿主优先效果、代码在后；切换不会改变代码展开状态。原始自适应对照页由顶部链接进入。其他20件的预览推广已延期到[TODO](../../docs/todos/TD-20261116-1657-001-component-device-previews.md)，本轮不修改。
+Switch为新的设备预览样板：顶部PC/移动端/PAD三按钮；外层代码按场景展开，设备内只显示实际UI，PAD横竖屏同时展示。宽宿主保持左代码右效果，窄宿主优先效果、代码在后；切换不会改变代码展开状态。原始自适应对照页由顶部链接进入。其他组件的预览推广已延期到[TODO](../../docs/todos/TD-20261116-1657-001-component-device-previews.md)，本轮不修改。
 
 | 顺序 | 任务与入口 | 关键用法 | 预期结果 |
 | --- | --- | --- | --- |
@@ -34,6 +34,10 @@ Switch为新的设备预览样板：顶部PC/移动端/PAD三按钮；外层代�
 | 22 | [022-select.tsx](022-select.tsx) | 格式表单、受控周期筛选、动态选项、外观/列表框 | 四组代码/UI，PC/移动/PAD横竖屏；保持原生菜单与空值规则 |
 | 23 | [023-password-input.tsx](023-password-input.tsx) | 凭据表单、受控显隐、选区编辑、外观状态 | 四组 Select 风格代码/UI；仅展示状态/长度，三端四视口 |
 | 24 | [024-date-input.tsx](024-date-input.tsx) | 日期表单、联动范围、闰日、外观状态 | 四组 Select 风格代码/UI；无时区字符串，三端四视口 |
+| 25 | [025-number-input.tsx](025-number-input.tsx) | 数量表单、精确步长、金额显示/草稿与状态 | 四组代码/UI；草稿保留，原值不经浮点数，三端四视口 |
+| 26 | [026-time-input.tsx](026-time-input.tsx) | 发送时刻、秒级、跨午夜与状态 | 四组代码/UI；原生时间与显式跨午夜，三端四视口 |
+| 27 | [027-form-field.tsx](027-form-field.tsx) | 字段说明、纠错、fieldset与标签布局 | 四组代码/UI；明确id/aria关联，三端四视口 |
+| 28 | [028-form.tsx](028-form.tsx) | FormData、错误摘要、忙碌确认与文件 | 四组代码/UI；保留重复字段/File和提交按钮，三端四视口 |
 
 文件名以三位顺序号表示本 basic 组的阅读顺序；尚无其他组，不提前创建空目录。以后新增场景保持现有文件路径，通过索引调整推荐顺序即可。
 
@@ -41,7 +45,7 @@ Switch为新的设备预览样板：顶部PC/移动端/PAD三按钮；外层代�
 
 ### 方式一：直接打开 HTML
 
-当前工作区已生成 `examples/html/index.html`；在文件管理器中双击即可选例子。也可以分别双击 `examples/html/button.html`、`examples/html/input.html`、`examples/html/card.html`、`examples/html/search-field.html`、`examples/html/icon-button.html`、`examples/html/button-group.html`、`examples/html/link.html`、`examples/html/icon.html`、`examples/html/text.html`、`examples/html/heading.html`、`examples/html/stack.html`、`examples/html/grid.html`、`examples/html/divider.html`、`examples/html/image.html`、`examples/html/avatar.html`、`examples/html/badge.html`、`examples/html/tag.html`、`examples/html/textarea.html`、`examples/html/checkbox.html`、`examples/html/radio-group.html`、`examples/html/switch.html`、`examples/html/select.html`、`examples/html/password-input.html`、`examples/html/date-input.html`。每个文件内嵌所需 JS/CSS，不依赖服务器、CDN 或网络，复制单个文件到其他目录也能打开。
+当前工作区已生成 `examples/html/index.html`；在文件管理器中双击即可选例子。也可以分别双击 `examples/html/button.html`、`examples/html/input.html`、`examples/html/card.html`、`examples/html/search-field.html`、`examples/html/icon-button.html`、`examples/html/button-group.html`、`examples/html/link.html`、`examples/html/icon.html`、`examples/html/text.html`、`examples/html/heading.html`、`examples/html/stack.html`、`examples/html/grid.html`、`examples/html/divider.html`、`examples/html/image.html`、`examples/html/avatar.html`、`examples/html/badge.html`、`examples/html/tag.html`、`examples/html/textarea.html`、`examples/html/checkbox.html`、`examples/html/radio-group.html`、`examples/html/switch.html`、`examples/html/select.html`、`examples/html/password-input.html`、`examples/html/date-input.html`、`examples/html/number-input.html`、`examples/html/time-input.html`、`examples/html/form-field.html`、`examples/html/form.html`。每个文件内嵌所需 JS/CSS，不依赖服务器、CDN 或网络，复制单个文件到其他目录也能打开。
 
 新检出或修改源码后，在仓库根执行 `pnpm install`、`pnpm examples:build` 重建。HTML 是由本文二十一份 TSX 自动生成的产物，不要手改 HTML；生成目录已 gitignore。构建实现在 `scripts/verify-consumer.mjs:51`，包含 React 运行时以便独立打开，其文件大小与库单组件增量不是同一口径。
 

@@ -1,12 +1,32 @@
 {
   "name": "block-ui",
-  "version": "0.0.26",
+  "version": "0.0.30",
   "description": "独立导入、主题可选的轻量 React 组件样板",
   "license": "UNLICENSED",
   "type": "module",
   "files": ["dist"],
   "sideEffects": ["**/*.css"],
   "exports": {
+    "./number-input": {
+      "types": "./dist/forms/number-input/index.d.ts",
+      "import": "./dist/forms/number-input/index.js"
+    },
+    "./number-input/style.css": "./dist/forms/number-input/style.css",
+    "./time-input": {
+      "types": "./dist/forms/time-input/index.d.ts",
+      "import": "./dist/forms/time-input/index.js"
+    },
+    "./time-input/style.css": "./dist/forms/time-input/style.css",
+    "./form-field": {
+      "types": "./dist/forms/form-field/index.d.ts",
+      "import": "./dist/forms/form-field/index.js"
+    },
+    "./form-field/style.css": "./dist/forms/form-field/style.css",
+    "./form": {
+      "types": "./dist/forms/form/index.d.ts",
+      "import": "./dist/forms/form/index.js"
+    },
+    "./form/style.css": "./dist/forms/form/style.css",
     "./password-input": {
       "types": "./dist/forms/password-input/index.d.ts",
       "import": "./dist/forms/password-input/index.js"

@@ -24,6 +24,10 @@ import 'block-ui/switch/style.css';
 import 'block-ui/select/style.css';
 import 'block-ui/password-input/style.css';
 import 'block-ui/date-input/style.css';
+import 'block-ui/number-input/style.css';
+import 'block-ui/time-input/style.css';
+import 'block-ui/form-field/style.css';
+import 'block-ui/form/style.css';
 import 'block-ui/theme.css';
 
 hydrateRoot(document.getElementById('root')!, <Fixture />, {

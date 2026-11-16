@@ -82,6 +82,10 @@ function exampleIndex(offline=false){
    select:['原生选择与报告筛选','选择报告格式，体验空值筛选、动态选项与原生列表框。'],
    'password-input':['密码输入与显隐核对','输入演示口令，体验原生表单、显隐控制与选区保留。'],
    'date-input':['无时区日期与原生校验','选择报告日期，体验范围约束、闰日与原生表单。'],
+   'number-input':['精确数值与编辑草稿','确认数量草稿，体验精确步长、大整数与金额显示。'],
+   'time-input':['一天内时间与原生约束','设置发送时刻，体验秒级精度和跨午夜窗口。'],
+   'form-field':['字段标签、说明与纠错','填写报告字段，体验说明关联、错误和分组。'],
+   form:['原生表单与明确提交','提交报告设置，体验错误定位、确认和附件。'],
   }[name];
   if(!information)throw new Error(`示例缺少目录说明：${name}`);
   const [label,description]=information;
@@ -139,6 +143,12 @@ for(const suffix of ['/forms/input/Input.js','/forms/input/style.css','/actions/
  if(passwordInputs.filter(input=>input.endsWith(suffix)).length!==1)throw new Error(`PasswordInput+Input+IconButton 未唯一复用 ${suffix}`);
 }
 results.push({scenario:'PasswordInput+Input+IconButton',files:sizes(passwordPair.outputFiles),gzipBytes:passwordPair.outputFiles.reduce((sum,file)=>sum+gzipSync(file.contents,{level:9}).length,0),inputs:passwordInputs});
+const numberPair=await build({...common,stdin:{contents:`export {NumberInput} from 'block-ui/number-input'; export {Input} from 'block-ui/input'; export {Button} from 'block-ui/button'; import 'block-ui/number-input/style.css'; import 'block-ui/input/style.css'; import 'block-ui/button/style.css';`,loader:'tsx',resolveDir:consumer},outdir:path.join(consumer,'number-pair'),write:false,minify:true,metafile:true,external:['react','react/*','react-dom','react-dom/*']});
+const numberInputs=Object.keys(numberPair.metafile.inputs);
+for(const suffix of ['/forms/input/Input.js','/forms/input/style.css','/actions/button/Button.js','/actions/button/style.css','/internal/utils/decimal.js','/internal/utils/class-names.js']){
+ if(numberInputs.filter(input=>input.endsWith(suffix)).length!==1)throw new Error(`NumberInput+Input+Button未唯一复用${suffix}`);
+}
+results.push({scenario:'NumberInput+Input+Button',files:sizes(numberPair.outputFiles),gzipBytes:numberPair.outputFiles.reduce((sum,file)=>sum+gzipSync(file.contents,{level:9}).length,0),inputs:numberInputs});
 // 实际应用的 React 基线与库增量另列，不能替代上面的完整闭包门槛。
 const samples={
  Button:'<Button>操作</Button>', Input:'<Input aria-label="输入" />', Card:'<Card title="摘要">内容</Card>',
@@ -163,6 +173,10 @@ const samples={
  Select:'<Select aria-label="报告格式" items={[{key:"csv",label:"CSV"}]} defaultValue="csv" />',
  PasswordInput:'<PasswordInput aria-label="演示口令" autoComplete="current-password" />',
  DateInput:'<DateInput aria-label="报告日期" defaultValue="2026-11-16" />',
+ NumberInput:'<NumberInput aria-label="数量" defaultValue="3.25" showSteppers />',
+ TimeInput:'<TimeInput aria-label="时刻" defaultValue="09:30" />',
+ FormField:'<FormField label="名称" controlId="sample-field">{props => <input {...props} />}</FormField>',
+ Form:'<Form onValuesSubmit={()=>{}}><input name="title" /></Form>',
 };
 function sample(component){
  const element=samples[component.name];

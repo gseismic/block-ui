@@ -23,6 +23,10 @@ import { SwitchFixture } from './SwitchFixture.js';
 import { SelectFixture } from './SelectFixture.js';
 import { PasswordInputFixture } from './PasswordInputFixture.js';
 import { DateInputFixture } from './DateInputFixture.js';
+import { NumberInputFixture } from './NumberInputFixture.js';
+import { TimeInputFixture } from './TimeInputFixture.js';
+import { FormFieldFixture } from './FormFieldFixture.js';
+import { FormFixture } from './FormFixture.js';
 
 function ControlPair({ id }: { id: string }) {
   return <div data-testid={id}><Button>保存</Button><Input aria-label={id} /></div>;
@@ -143,5 +147,9 @@ export function Fixture() {
     <SelectFixture />
     <PasswordInputFixture />
     <DateInputFixture />
+    <NumberInputFixture />
+    <TimeInputFixture />
+    <FormFieldFixture />
+    <FormFixture />
   </main>;
 }
