@@ -2,9 +2,11 @@
 
 - 创建时间：2026-11-15 21:50（Asia/Shanghai）。
 - 模型：Codex，基于 GPT-6，具体模型 ID 未知。
-- 范围：二十一个组件、99组代码/UI；当前v0.0.21，本次Switch为WORKTREE，基准 `5c2796bfabae75b9a0df68e6f5816e527a6d7e07`，更新于2026-11-16 16:25（Asia/Shanghai）。仅使用公开入口。
+- 范围：二十一个组件、99组代码/UI；当前v0.0.22，本次Switch设备预览为WORKTREE，基准 `746fbc6dc40b7a5fea389b5844b104d8e57b6768`，更新于2026-11-16 17:27（Asia/Shanghai）。仅使用公开入口。
 
 当前保留二十一个组件的完整例子；不为每种颜色或尺寸复制文件。每页先提供常用交互，再按外观、尺寸、状态、主题等分组比较样式。每组宽屏左侧关键 JSX、右侧实际 UI，窄屏先代码后 UI；长代码可聚焦并在区内横向滚动。代码片段省略页面样式和重复导入，完整可独立运行的入口就是对应 TSX。各份源码互相独立，只导入本库公开入口及 React/ReactDOM，无需先运行另一例。首页只提供组件链接，页面顶部“全部组件”可返回目录。
+
+Switch为新的设备预览样板：顶部PC/移动端/PAD三按钮；外层代码按场景展开，设备内只显示实际UI，PAD横竖屏同时展示。宽宿主保持左代码右效果，窄宿主优先效果、代码在后；切换不会改变代码展开状态。原始自适应对照页由顶部链接进入。其他20件的预览推广已延期到[TODO](../../docs/todos/TD-20261116-1657-001-component-device-previews.md)，本轮不修改。
 
 | 顺序 | 任务与入口 | 关键用法 | 预期结果 |
 | --- | --- | --- | --- |
@@ -28,7 +30,7 @@
 | 18 | [018-textarea.tsx](018-textarea.tsx) | 原生多行值/表单、受控草稿、autosize与状态 | 四组代码/UI；保存/重置换行、增长收缩与局部样式 |
 | 19 | [019-checkbox.tsx](019-checkbox.tsx) | 订阅表单、受控通知、全选半选、主题状态 | 四组代码/UI；真实FormData/半选DOM，宿主管理列表 |
 | 20 | [020-radio-group.tsx](020-radio-group.tsx) | 原生分组表单、受控清空、动态项、卡片主题 | 四组代码/UI；同步重置、稳定key与默认项返回 |
-| 21 | [021-switch.tsx](021-switch.tsx) | 即时通知、原生表单、保存确认/失败、主题 | 四组代码/UI，PC/移动/PAD横竖屏均验证 |
+| 21 | [021-switch.tsx](021-switch.tsx) | 即时通知、原生表单、保存确认/失败、主题 | 四组代码独立于三设备预览，PAD横竖同时显示 |
 
 文件名以三位顺序号表示本 basic 组的阅读顺序；尚无其他组，不提前创建空目录。以后新增场景保持现有文件路径，通过索引调整推荐顺序即可。
 
@@ -107,4 +109,4 @@ Checkbox入口 `examples/basic/019-checkbox.tsx:33`；原生标签/表单/ref、
 
 RadioGroup入口 `examples/basic/020-radio-group.tsx:34`；原生键盘/ref、受控、动态项、同步reset/取消、必填/空键/隔离、卡片/方向/触屏及四组宽窄屏见 `tests/browser/radio-group.spec.ts:6`、`:16`、`:23`、`:31`、`:39`、`:56`、`:64`、`:71`、`:81`。二十个离线入口通过；完整验收见[结果](../../docs/plans/PLAN-20261116-015-model-unknown-radio-group-OUTCOME.md)。
 
-Switch入口 `examples/basic/021-switch.tsx:33`；角色/固定名称/原生表单/二态/RTL/高对比/异步确认与触屏见 `tests/browser/switch.spec.ts:6`、`:16`、`:32`、`:46`、`:56`、`:64`、`:71`。第77、85、86行覆盖PC、移动端、PAD横竖屏四组完整例子。21个离线入口通过，178项完整回归分批核对通过，见[结果](../../docs/plans/PLAN-20261116-016-model-unknown-switch-OUTCOME.md)。按当前GOAL，其他20件将统一补齐三端预览入口与PAD覆盖，旧结果保留原验收范围。
+Switch业务例子 `examples/basic/021-switch.tsx:43`，代码/界面分离见 `:31`，场景代码展开见 `:37`，预览外层见 `:163`。原生行为与四视口回归仍在 `tests/browser/switch.spec.ts:6`、`:16`、`:32`、`:46`、`:56`、`:64`、`:71`、`:77`；新设备视口、代码不随切换变化、PAD同时展示与离线/重试见 `tests/browser/switch-preview.spec.ts:7`、`:23`。最终184浏览器、15工具、51SSR及真实安装通过，见[实施结果](../../docs/plans/PLAN-20261116-017-model-unknown-switch-device-preview-OUTCOME.md)。其他20件保持原验收范围，按用户最新要求延期。

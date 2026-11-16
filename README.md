@@ -1,8 +1,10 @@
 # block-ui
 
-文档更新：2026-11-16 16:25（Asia/Shanghai）；Codex（基于GPT-6，完整模型ID未提供）。当前 **v0.0.21**，Switch为WORKTREE，基准 `5c2796bfabae75b9a0df68e6f5816e527a6d7e07`；见[实施结果](docs/plans/PLAN-20261116-016-model-unknown-switch-OUTCOME.md)。每feature版本+1，规则见[贡献说明](CONTRIBUTING.md)。
+文档更新：2026-11-16 17:42（Asia/Shanghai）；Codex（基于GPT-6，完整模型ID未提供）。当前 **v0.0.22**，Switch三端切换样板为WORKTREE，基准 `746fbc6dc40b7a5fea389b5844b104d8e57b6768`；见[实施结果](docs/plans/PLAN-20261116-017-model-unknown-switch-device-preview-OUTCOME.md)。每feature版本+1，规则见[贡献说明](CONTRIBUTING.md)。
 
 独立导入的 React 组件库。普通网页使用传统 React API；Markdown 声明适配有独立设计，尚未实现。完整设计覆盖 92 项组件，当前已交付 Button、Input、Card、SearchField、IconButton、ButtonGroup、Link、Icon、Text、Heading、Stack、Grid、Divider、Image、Avatar、Badge、Tag、Textarea、Checkbox、RadioGroup、Switch 和可扩展工程结构。
+
+Switch 的 `/switch` 页面顶部提供 **PC / 移动端 / PAD** 切换，分别套显示器、手机、平板外框；PAD 横竖屏同时显示，宽宿主并排。代码独立于设备视口、按场景展开；窄宿主先看可操作效果，再读代码。离线 `examples/html/switch.html` 使用同一份源码生成。其他组件的三端预览按用户要求延期，见 [TODO](docs/todos/TD-20261116-1657-001-component-device-previews.md)。
 
 Button 普通用法（refreshReport 由网页提供）：
 
@@ -104,6 +106,6 @@ pnpm check
 
 ## 当前验证与扩展入口
 
-当前v0.0.21完整检查通过：15项工具、178项Chrome浏览器（4批串行，完整集合核对无遗漏）、51项SSR边界、真实tgz安装/版本、消费类型、SSR/hydration与依赖检查。Switch完整JS+CSS gzip **1,592 bytes**，二十一件组合 **14,755 bytes**；React peer外置/gzip level9，旧入口体积见各结果。Switch四组例子已覆盖PC、移动端、PAD横竖屏；其余20件的三端入口和PAD验收正在按当前GOAL补齐，不能用Switch结果替代。默认4173及用户服务保留，本次使用自己的53999；见[结果](docs/plans/PLAN-20261116-016-model-unknown-switch-OUTCOME.md)。
+v0.0.22已通过15项工具、184项Chrome浏览器、51项SSR边界、真实tgz安装/版本、消费类型、SSR/hydration与依赖检查，见[实施结果](docs/plans/PLAN-20261116-017-model-unknown-switch-device-preview-OUTCOME.md)。本次仅完善Switch预览，核心21件与99组场景不增加；Switch完整JS+CSS gzip **1,592 bytes**，二十一件组合 **14,755 bytes**。其他20件的三端预览及PAD补测明确延期，不能用Switch结果替代。默认4173及用户服务保留，本次使用自己的53999。
 
 当前仅验证 React 19.3.1/TypeScript 5.9.3/Chrome 150；peer 范围为 React 19，其他版本及浏览器尚无测试矩阵。SearchField 的 composition/229 路径已模拟验证，真实操作系统输入法全过程尚未验证。Markdown runtime、其余主要组件、图表和高层区块尚未完成。新增组件请从[扩展指南](CONTRIBUTING.md)和已有样板开始，不要求为未用的层创建框架。

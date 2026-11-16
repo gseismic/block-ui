@@ -1,5 +1,13 @@
 # block-ui：持续开发的最新交接
 
+最新交接（2026-11-16 17:42，Asia/Shanghai；Codex，基于GPT-6，完整模型ID未提供）：目标active，核心工作继续，当前21组件/99组，其余71规格和Markdown尚未完成。本次v0.0.22仅完善Switch三端切换样板，已完成并验证，计划017及[结果](plans/PLAN-20261116-017-model-unknown-switch-device-preview-OUTCOME.md)齐全；WORKTREE基准 `746fbc6dc40b7a5fea389b5844b104d8e57b6768`，最终独立本地提交hash用git log查询，不为记录自身hash重复amend。未推送/发布。
+
+用户最新范围优先：其他组件三端预览先不做，登记 [TD-20261116-1657-001](todos/TD-20261116-1657-001-component-device-previews.md)，不得按旧安排全面推广。Switch外层PC/移动/PAD三按钮，代码不进设备视口、按场景展开；PAD横竖同时显示，宽宿主并列；套显示器/手机/平板外框，主预览切换和独立横屏隐藏恢复均保留状态。用户指定参考huffman-ui-philosophy-zh，窄宿主优先实际预览、源码在后、三按钮滚动可达；设计/假设见 `docs/design/switch-preview-20261116-devices.md`，实现入口 `examples/basic/021-switch.tsx:163`。
+
+最终184浏览器（26spec、单次全量2.8分钟）、15工具、51SSR边界、真实0.0.22tgz安装/严格类型/预算通过。Switch gzip1,592、21件组合14,755、tgz34,446 bytes；核心无新依赖。四张最终headed截图已查看，触屏390px真实tap通过；自己的sw22/子context已关闭。初次折叠源码专项3项因隐藏pre几何缓存误判失败，已用可见details/打开代码几何和全部文字/open状态验证，原失败日志保留，最终通过；勿拿旧初稿184结果替代最终日志 `.artifacts/switch-preview-regression-final.log`。自己的53999服务保留 `http://127.0.0.1:53999/switch`，4173/用户服务不停止。自动化和headed串行。
+
+GOAL已读取且未修改；用户Markdown备忘录/详情事件、AGENTS.md、GOAL.md继续保留。TODO索引只暂存本次新条目和索引更新时间，旧Markdown行的用户改动不随本功能提交。后续feature从v0.0.23继续，每feature先PLAN/自查、验证/复核、OUTCOME/索引后单独中文提交。既有核心组件持续授权不变；其他组件预览明确延期。以下均为历史记录，以本节为准，不重复执行历史暂停或全量推广安排。
+
 最新状态（2026-11-16 16:25，Asia/Shanghai；Codex，基于GPT-6，完整模型ID未提供）：目标active，继续核心工作。当前v0.0.21，21组件/99组，其余71规格未实现。用户新增GOAL第7/8行要求所有组件自适应PC/移动/PAD、每组件三端例子；已读取用户修改文件，勿覆盖Goal或其编辑临时文件。Switch计划/结果016已完成三端四视口与最终复核，下一featurev0.0.22优先统一补齐全部21件三端预览入口/逐组矩阵，之后Select等核心组件；其他20件PAD尚未完整验收。Switch WORKTREE基准RadioGroup固定提交 `5c2796bfabae75b9a0df68e6f5816e527a6d7e07`，最终hash查git log；21/90/117源码图、178浏览器4批逐ID核对/15工具/51 SSR/真实安装与版本通过，gzip1,592、组合14,755 bytes。中断运行6项超时、追加全量143终止均保留；最终4批完整通过，无断言/超时降级。Switch固定名称/原生checked/表单/reset/RTL/高对比/异步确认失败/44px、四组PC1280×900/移动390×844/PAD820×1180及1180×820通过，headed四视口也已查看并关闭。自己的53999服务保留，用户另开的demo/fallback与4173不停止；自动与headed串行，真实触控测试用独立例子。用户Markdown备忘录/TODO/AGENTS.md/GOAL.md及编辑临时文件不纳入提交。以后每feature先计划/结果/测试再独立中文提交并patch+1（feature-versioning），三端例子为必备；不以历史双视口结果代替PAD，不因旧暂停段落停止。以下旧记录以本段为准。
 
 最新增量与暂停要求（2026-11-16 00:29，Asia/Shanghai；Codex，基于 GPT-6，完整模型 ID 未提供）：用户明确要求完成当前 ButtonGroup 后先暂停讨论，本功能完整提交后暂停目标，恢复前不开发后续组件。IconButton 已在 `ba8f8685285d3e97563718477dffbc8335428ca2` 提交；ButtonGroup 与必要 IconButton CSS 顺序修复处 WORKTREE，基准为该提交，随计划 20261116-001 及 OUTCOME 单独提交，最终 hash 用 Git 查询。当前六件组件、35 组演示，其余 86 项规格仍未完成。48 项全量浏览器与 12 项工具通过，ButtonGroup/IconButton gzip 2,489/1,963 bytes；六件组合 4,936 bytes。下面四件 W0 数字为上一轮基线；不要重复实现 ButtonGroup，也不要因旧的持续开发说明忽略本次用户暂停要求。预览服务暂留 `http://127.0.0.1:53999/button-group`（暂停前核验，后续先检查活性），4173 的既有服务保持运行。计划/结果见[计划索引](plans/INDEX.md)。

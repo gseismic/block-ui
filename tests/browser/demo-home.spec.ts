@@ -105,8 +105,10 @@ for (const route of ['/', '/index.html']) {
     await expect(page.getByRole('status')).toHaveText('已选择：json');
     await page.goBack();
     await examples.getByRole('link', { name: '二态设置与保存确认' }).click();
-    await page.getByRole('switch', { name: '接收报告通知', exact: true }).check();
-    await expect(page.getByTestId('switch-example-enabled')).toHaveText('已开启报告通知');
+    await expect(page.getByRole('group', { name: '预览设备' })).toBeVisible();
+    const switchPreview = page.frameLocator('#switch-device-frame');
+    await switchPreview.getByRole('switch', { name: '接收报告通知', exact: true }).check();
+    await expect(switchPreview.getByTestId('switch-example-enabled')).toHaveText('已开启报告通知');
     expect(errors).toEqual([]);
   });
 }

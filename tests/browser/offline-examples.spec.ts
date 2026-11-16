@@ -13,7 +13,8 @@ for(const name of ['button','input','card','search-field','icon-button','button-
     await page.getByRole('link',{name:label}).click();
     expect(page.url()).toBe(pathToFileURL(resolve(`examples/html/${name}.html`)).href);
     const groups={button:7,input:7,card:5,'search-field':6,'icon-button':5,'button-group':5,link:5,icon:5,text:5,heading:4,stack:5,grid:4,divider:4,image:4,avatar:4,badge:4,tag:4,textarea:4,checkbox:4,'radio-group':4,switch:4}[name];
-    await expect(page.locator('.example-comparison')).toHaveCount(groups);
+    const example = name === 'switch' ? page.frameLocator('#switch-device-frame') : page;
+    await expect(example.locator(name === 'switch' ? '.example-panel' : '.example-comparison')).toHaveCount(groups);
     for (const code of await page.locator('.example-source code').all()) {
       await expect(code).not.toBeEmpty();
     }
@@ -66,11 +67,11 @@ for(const name of ['button','input','card','search-field','icon-button','button-
       await page.getByRole('button',{name:'展开标题'}).click();
       await expect(page.getByRole('button',{name:'收起标题'})).toHaveAttribute('aria-expanded','true');
     }else if(name==='switch'){
-      await page.getByRole('switch',{name:'接收报告通知',exact:true}).check();
-      await expect(page.getByTestId('switch-example-enabled')).toHaveText('已开启报告通知');
-      await page.getByRole('switch',{name:'自动归档报告',exact:true}).click();
-      await expect(page.getByTestId('switch-example-save')).toHaveText('设置已保存');
-      await expect(page.getByRole('switch',{name:'自动归档报告',exact:true})).toBeChecked();
+      await example.getByRole('switch',{name:'接收报告通知',exact:true}).check();
+      await expect(example.getByTestId('switch-example-enabled')).toHaveText('已开启报告通知');
+      await example.getByRole('switch',{name:'自动归档报告',exact:true}).click();
+      await expect(example.getByTestId('switch-example-save')).toHaveText('设置已保存');
+      await expect(example.getByRole('switch',{name:'自动归档报告',exact:true})).toBeChecked();
     }else if(name==='radio-group'){
 
       await page.getByRole('radio',{name:'JSON数据',exact:true}).check();

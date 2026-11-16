@@ -62,7 +62,7 @@ test.describe('Switch 原生二态与固定名称', () => {
   });
 
   test('宿主异步确认前保持原值，失败后仍保留上次确认值', async ({ page }) => {
-    await page.goto('/switch'); const control = page.getByRole('switch', { name: '自动归档报告', exact: true });
+    await page.goto('/switch?preview=content'); const control = page.getByRole('switch', { name: '自动归档报告', exact: true });
     await control.click(); await expect(control).toBeDisabled(); await expect(control).toHaveAttribute('aria-busy', 'true'); await expect(control).not.toBeChecked(); await expect(page.getByTestId('switch-example-save')).toHaveText('正在保存，保持上次确认值');
     await expect(page.getByTestId('switch-example-save')).toHaveText('设置已保存'); await expect(control).toBeChecked(); await expect(control).toBeEnabled();
     await page.getByRole('checkbox', { name: '模拟保存失败' }).check(); await control.click(); await expect(control).toBeDisabled(); await expect(control).toBeChecked(); await expect(page.getByTestId('switch-example-save')).toHaveText('保存失败，保持原设置'); await expect(control).toBeChecked(); await expect(control).toBeEnabled();
@@ -70,7 +70,7 @@ test.describe('Switch 原生二态与固定名称', () => {
 
   test('触屏完整label/input目标至少44px并可真实点击', async ({ page, browser }) => {
     const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
-    try { const mobile = await context.newPage(); await mobile.goto(new URL('/switch', page.url()).href); const control = mobile.getByRole('switch', { name: '接收报告通知', exact: true }), root = control.locator('..'), box = (await control.boundingBox())!; expect(box.width).toBeGreaterThanOrEqual(44); expect(box.height).toBeGreaterThanOrEqual(44); await root.tap(); await expect(control).toBeChecked(); await expect(mobile.getByTestId('switch-example-enabled')).toHaveText('已开启报告通知'); }
+    try { const mobile = await context.newPage(); await mobile.goto(new URL('/switch?preview=content', page.url()).href); const control = mobile.getByRole('switch', { name: '接收报告通知', exact: true }), root = control.locator('..'), box = (await control.boundingBox())!; expect(box.width).toBeGreaterThanOrEqual(44); expect(box.height).toBeGreaterThanOrEqual(44); await root.tap(); await expect(control).toBeChecked(); await expect(mobile.getByTestId('switch-example-enabled')).toHaveText('已开启报告通知'); }
     finally { await context.close(); }
   });
 });
@@ -86,7 +86,7 @@ for (const device of [
     test(`Switch 四组代码/UI、通知/表单/确认/外观 ${device.name}`, async ({ page }) => {
       const width = device.width;
       const errors: string[] = []; page.on('pageerror', error => errors.push(error.message)); page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
-      await page.goto('/switch'); const comparisons = page.locator('.example-comparison'); await expect(comparisons).toHaveCount(4);
+      await page.goto('/switch?preview=content'); const comparisons = page.locator('.example-comparison'); await expect(comparisons).toHaveCount(4);
       for (const comparison of await comparisons.all()) { const source = comparison.locator('.example-source'), preview = comparison.locator('.example-preview'); await expect(source).toContainText('<Switch'); await expect(preview).toBeVisible(); const a = (await source.boundingBox())!, b = (await preview.boundingBox())!; if (width > 760) { expect(a.x + a.width).toBeLessThanOrEqual(b.x); expect(Math.abs(a.y - b.y)).toBeLessThan(1); } else expect(a.y + a.height).toBeLessThanOrEqual(b.y); }
       const notice = page.getByRole('switch', { name: '接收报告通知', exact: true });
       if (device.touch) { const box = (await notice.boundingBox())!; expect(box.width).toBeGreaterThanOrEqual(44); expect(box.height).toBeGreaterThanOrEqual(44); await notice.tap(); } else await notice.press('Space');

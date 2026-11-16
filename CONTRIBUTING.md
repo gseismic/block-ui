@@ -1,6 +1,6 @@
 # 组件样板与扩展指南
 
-最新补充：2026-11-16 16:25（Asia/Shanghai）；Codex（基于GPT-6，完整模型ID未提供）。当前v0.0.21，Switch为WORKTREE，基准 `5c2796bfabae75b9a0df68e6f5816e527a6d7e07`。原生ref/角色与固定名称、排除视觉状态文案见 `packages/core/src/forms/switch/Switch.tsx:6`、`:11`、`:13`、`:14`、`:16`；checked联合见 `packages/core/src/forms/switch/types.ts:7`。四组三端例子/178浏览器/15工具/51 SSR见[结果](docs/plans/PLAN-20261116-016-model-unknown-switch-OUTCOME.md)。下一featurev0.0.22先统一补齐既有组件三端示例。
+最新补充：2026-11-16 17:27（Asia/Shanghai）；Codex（基于GPT-6，完整模型ID未提供）。当前v0.0.22，Switch设备预览为WORKTREE，基准 `746fbc6dc40b7a5fea389b5844b104d8e57b6768`。本次只做Switch样板，其他组件三端预览按用户要求延期至 [TD-20261116-1657-001](docs/todos/TD-20261116-1657-001-component-device-previews.md)。代码/界面分别呈现、真实视口和预览外层见 `examples/basic/021-switch.tsx:31`、`:126`、`:163`；沿用原生Switch，未增加核心运行时依赖。原组件行为/178浏览器/15工具/51 SSR基线见[结果016](docs/plans/PLAN-20261116-016-model-unknown-switch-OUTCOME.md)，本次见[计划017](docs/plans/PLAN-20261116-017-model-unknown-switch-device-preview.md)。
 
 当前补充：2026-11-15 23:42（Asia/Shanghai）；Codex（基于 GPT-6，模型 ID 未提供）。Card 已在 `d33c3ba30fe1e577b5454718a435cd6aa4185681` 提交，SearchField 扩展处 WORKTREE，基准为该提交；以下保留原创建背景，实际扩展状态以本补充和代码为准。
 
@@ -104,6 +104,6 @@ consumer 在系统临时目录安装真实 tgz，避免仓库 node_modules 掩�
 
 新增例子时同步入口命名/索引和服务器白名单，不假设所有组件都能用 children 的同一模板。只为不同使用任务增加例子，避免参数变化导致示例数量膨胀。离线测试在 `tests/browser/offline-examples.spec.ts:5`，目前四件例子以断网 file:// 实际交互通过。
 
-## 当前GOAL的三端门槛（2026-11-16 16:25）
+## 当前GOAL的三端门槛（2026-11-16 17:42）
 
-按用户更新的 `GOAL.md:7`、`:8`，所有组件必须自适应PC/移动端/PAD，每组件一组独立例子覆盖三端。新增组件至少验证PC1280×900、移动390×844、PAD820×1180/1180×820；移动/PAD启用浏览器触屏上下文，逐组检查布局、页面溢出和业务操作，以及交互控件的触屏目标。视口为当前代表性验收尺寸，不限制可用宽度。Switch当前已完成，其他20件由下一独立计划逐项补齐；以后不能只写“宽窄屏通过”。示范见 `tests/browser/switch.spec.ts:77`、`:85`、`:86`。
+按用户更新的 `GOAL.md:7`、`:8`，所有组件必须自适应PC/移动端/PAD，每组件一组独立例子覆盖三端。新增组件至少验证PC1280×900、移动390×844、PAD820×1180/1180×820；移动/PAD启用浏览器触屏上下文，逐组检查布局、页面溢出和业务操作，以及交互控件的触屏目标。视口为当前代表性验收尺寸，不限制可用宽度。Switch原始内容示范见 `tests/browser/switch.spec.ts:77`、`:85`、`:86`；设备外框仅包UI、代码保持宿主布局，PAD两向同时显示，见 `examples/basic/021-switch.tsx:181`、`:185`。参考 huffman-ui-philosophy-zh 后，窄宿主预览优先、源码按需展开；设备预览不能替代真实输入环境验证。其他20件预览及PAD补测明确延期，参见TODO，不自动全量推广。本次184浏览器/15工具/51SSR及实际页面检查见[结果017](docs/plans/PLAN-20261116-017-model-unknown-switch-device-preview-OUTCOME.md)。
