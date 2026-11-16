@@ -1,5 +1,16 @@
 # block-ui 开发交接
 
+## 本次任务已完成：全部11件高优组件
+
+- 更新：2026-11-17 07:29（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。当前组件代码提交 `ff8feb352f4653deca13a9152e6afc27787d5c19`，v0.0.61，58/92组件、208组例子；本文和TODO为随后整理的文档，不代表用户整个工作区均已提交。
+- 已完成 Popover、Dialog、DataTable、Combobox、MultiSelect、Menu、ConfirmDialog、Drawer、FileUpload、ToastRegion、Tooltip；6个功能计划独立提交，新增048–058共22组例子，无新增运行时依赖，React仍为唯一peer。全部完整闭包gzip为2709–7862bytes。见[最终结果](plans/PLAN-20261117-012-model-unknown-toast-region-OUTCOME.md)及[示例索引](../examples/basic/README.md)。
+- 最终类型/架构/设计、32项工具、真实0.0.61安装/严格类型/SSR/隔离/预算与20项本批浏览器用例通过（16.6秒）。收尾修正Dialog取消原生表单提交、Tooltip悬停/触屏，以及Popover外部关闭去重/箭头；没有未处理的必要验证失败。日志.artifacts/high-priority-final-{check,consumer,browser}.log。没有旧全库、完整设备矩阵或截图结果。
+- 当前预览 http://127.0.0.1:4173 （本任务PID97062），启动前4173/4174均无监听；首页及全部11个新增路由返回200。53999测试服务已自动结束，离线examples/html同步生成。未停止其他服务。
+- 界面尚待用户确认，扩展测试按实际宿主风险评估，均已追加原TODO事件；仍有34件及Markdown runtime未实现，但它们不属于本次高优组件交付。用户没有指定下一任务，本次完成后结束，不自动扩展。
+- 原用户HANDOFF/TODO/Markdown编辑、未跟踪AGENTS.md/GOAL.md/docs/memo及任务中外部新增Review均保留，不混入提交；不改GOAL、不调用auto系列skill、不推送/发布。
+
+以下为本次逐批交付与此前历史：
+
 ## 最新接续：ToastRegion 与全部 11 件高优组件已完成，v0.0.61，58/92 组件。
 
 - 更新：2026-11-17 07:26（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。WORKTREE 基准 `f191e24fae06a3702cdb0c7ea0ebcfd953a68532`，实际提交由包含本节的提交确定。

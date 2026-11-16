@@ -91,3 +91,24 @@
 ## 2026-11-17 06:11：阶段暂停
 
 模型：Codex，基于GPT-6，完整模型ID未提供。状态保持待评估。用户要求本批必要测试收尾后写交接并暂停；已完成本批6/6格式化和4/4浏览器最终检查，构建/真实消费通过。本条是后续覆盖记录，不继续执行其他组件补测。
+
+## 2026-11-17 07:29（Asia/Shanghai）：本次11件高优组件的验证边界
+
+- 模型：Codex，基于 GPT-6，完整模型 ID 未提供；状态保持“待评估”，没有承诺立即扩大验证。来源为本次开发与收尾 review；代码和最终必要验证对应 `ff8feb352f4653deca13a9152e6afc27787d5c19`（v0.0.61）。本条事件文档为后续整理，不将WORKTREE文档当作代码新增版本。
+- 所有新增组件的本阶段必要检查均已通过：32项工具（包含3项文件约束）、20项浏览器、真实安装/严格类型/SSR/独立闭包预算；没有未处理的必要测试失败。当前只扩充后续验证清单，不表示组件必然存在缺陷。
+
+| 组件 | 已执行的代表证据 | 按真实消费场景再评估的扩展项 |
+| --- | --- | --- |
+| Popover | tests/browser/overlay-foundations.spec.ts:3、:64、:70，受控关闭、单次外部意图、箭头/避让 | 更多滚动/缩放/RTL/复杂嵌套与Safari实现差异 |
+| Dialog | tests/browser/overlay-foundations.spec.ts:17、:31，初焦/Tab、取消提交、拒绝关闭、卸载与嵌套锁 | 同时初始打开的嵌套、更多动态内容/原生表单组合及实际辅助技术 |
+| Tooltip | tests/browser/overlay-foundations.spec.ts:40、:48、:57，焦点/悬停/Esc和触屏来源模拟 | 混合输入设备、真实手机/读屏及更复杂描述关联 |
+| DataTable | tests/browser/data-table.spec.ts:2、:9，排序意图、半选/禁用/跨页/加载 | 多列排序、page策略、动态列/大数据和复杂单元格焦点 |
+| Combobox | tests/browser/choice-and-menu.spec.ts:3、:13，搜索/IME229、业务值、required/reset和宿主候选 | 真实系统IME、动态异步更新、更多受控/错误/表单组合与读屏 |
+| MultiSelect | tests/browser/choice-and-menu.spec.ts:20，多选、Tag回焦、重复字段/reset与隐藏业务值保留 | 折叠标签/大量选择、动态候选、真实IME和辅助技术 |
+| Menu | tests/browser/choice-and-menu.spec.ts:29，跳过禁用、方向/Home、链接和回焦 | 自定义trigger、首字定位、Tab/动态项/主题与真实触控 |
+| Drawer | tests/browser/modal-compositions.spec.ts:3，start/end/bottom、保存/回焦和清理 | 长内容/安全区、RTL、嵌套模态和真实移动设备 |
+| ConfirmDialog | tests/browser/modal-compositions.spec.ts:12，取消初焦、等待保护、错误重试与宿主关闭 | 受控拒绝、长错误、卸载/不同业务节奏与辅助技术 |
+| FileUpload | tests/browser/file-upload.spec.ts:2、:13；tests/tooling/file-selection.test.mjs，选择/重选/拒绝/拖放与宿主进度 | 各OS文件选择器、更多MIME/拖放/取消组合和移除后的焦点 |
+| ToastRegion | tests/browser/toast-region.spec.ts:3、:12，队列/live region、回焦、剩余计时/暂停与单次超时 | 真实读屏播报、模态内宿主、动态改时长、卸载和队列高负载 |
+
+- 上述为新增11件的基本证据，不重写前面的47件历史结果。所有组件仍没有完整真实平台矩阵的证明；界面确认与其他设备框继续沿用既有条目，不重复建单。关联[本次收尾结果](../plans/PLAN-20261117-012-model-unknown-toast-region-OUTCOME.md)。

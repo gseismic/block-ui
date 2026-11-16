@@ -1,8 +1,24 @@
 # block-ui
 
-文档更新：2026-11-17 07:16（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。当前 **v0.0.61**，59/92 组件。WORKTREE 基准 `f191e24fae06a3702cdb0c7ea0ebcfd953a68532`；高优组件按计划逐批交付，界面继续待用户确认，仅做 review 与基本必要测试。
+文档更新：2026-11-17 07:29（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。当前 **v0.0.61，58/92 组件、208 组例子**。本次全部 11 件高优组件和 22 组独立例子已完成，代码依据提交 `ff8feb352f4653deca13a9152e6afc27787d5c19`；32 项工具检查、20 项必要浏览器用例与真实安装消费通过。**界面继续待用户确认，未进行旧全库回归或完整平台矩阵。** 工作区另有用户文档改动。
 
 独立导入的 React 组件库。普通网页使用传统 React API；Markdown 声明适配有独立设计，尚未实现。完整设计覆盖 92 项组件，当前已交付 Button、Input、Card、SearchField、IconButton、ButtonGroup、Link、Icon、Text、Heading、Stack、Grid、Divider、Image、Avatar、Badge、Tag、Textarea、Checkbox、RadioGroup、Switch、Select、PasswordInput、DateInput、NumberInput、TimeInput、FormField、Form、Breadcrumb、Tabs、Pagination、NavList、Accordion、PageHeader、Spinner、Skeleton、Progress、Alert、EmptyState、ErrorState、List、DescriptionList、Table、NumberText、PriceText、TrendIndicator、Statistic、Popover、Dialog、Tooltip、DataTable、Combobox、MultiSelect、Menu、Drawer、ConfirmDialog、FileUpload、ToastRegion 和可扩展工程结构。
+
+本次高优组件可直接查看；`pnpm demo` 启动全部示例，离线 HTML 由同一份 TSX 生成。原生浮层需要支持 Popover API/dialog 的现代浏览器；普通组件继续独立导入。
+
+| 高优组件 | 独立源文件 | 演示入口 |
+| --- | --- | --- |
+| Popover | [048-popover.tsx](examples/basic/048-popover.tsx) | [预览](http://127.0.0.1:4173/popover) |
+| Dialog | [049-dialog.tsx](examples/basic/049-dialog.tsx) | [预览](http://127.0.0.1:4173/dialog) |
+| Tooltip | [050-tooltip.tsx](examples/basic/050-tooltip.tsx) | [预览](http://127.0.0.1:4173/tooltip) |
+| DataTable | [051-data-table.tsx](examples/basic/051-data-table.tsx) | [预览](http://127.0.0.1:4173/data-table) |
+| Combobox | [052-combobox.tsx](examples/basic/052-combobox.tsx) | [预览](http://127.0.0.1:4173/combobox) |
+| MultiSelect | [053-multi-select.tsx](examples/basic/053-multi-select.tsx) | [预览](http://127.0.0.1:4173/multi-select) |
+| Menu | [054-menu.tsx](examples/basic/054-menu.tsx) | [预览](http://127.0.0.1:4173/menu) |
+| Drawer | [055-drawer.tsx](examples/basic/055-drawer.tsx) | [预览](http://127.0.0.1:4173/drawer) |
+| ConfirmDialog | [056-confirm-dialog.tsx](examples/basic/056-confirm-dialog.tsx) | [预览](http://127.0.0.1:4173/confirm-dialog) |
+| FileUpload | [057-file-upload.tsx](examples/basic/057-file-upload.tsx) | [预览](http://127.0.0.1:4173/file-upload) |
+| ToastRegion | [058-toast-region.tsx](examples/basic/058-toast-region.tsx) | [预览](http://127.0.0.1:4173/toast-region) |
 
 Switch 的 `/switch` 页面顶部提供 **PC / 移动端 / PAD** 切换，分别套显示器、手机、平板外框；PAD 横竖屏同时显示，宽宿主并排。代码独立于设备视口、按场景展开；窄宿主先看可操作效果，再读代码。离线 `examples/html/switch.html` 使用同一份源码生成。其他组件的三端预览按用户要求延期，见 [TODO](docs/todos/TD-20261116-1657-001-component-device-previews.md)。
 

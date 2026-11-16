@@ -41,3 +41,10 @@
 
 - 模型：Codex，基于GPT-6，完整模型ID未提供。状态仍为进行中，用户未确认整体界面。数值四件及必要检查已固定于 `370f95cb498df9b35ef3ba04e20888dbbe8ba641`，当前v0.0.50。
 - 用户要求阶段收尾后写交接并暂停，并指出金额展示不应被视为紧急下一任务；恢复后先系统比较高优先级工作。扩展测试缺口见[TD-20261117-0611-001](TD-20261117-0611-001-component-test-gaps.md)，本批必要检查不再欠缺。
+
+## 2026-11-17 07:29（Asia/Shanghai）：全部高优组件界面继续待确认
+
+- 模型：Codex，基于 GPT-6，完整模型 ID 未提供。状态保持“进行中”；用户恢复并要求完成高优组件，没有对新界面定稿。
+- 代码版本：`ff8feb352f4653deca13a9152e6afc27787d5c19`，v0.0.61；新增 Popover、Dialog、Tooltip、DataTable、Combobox、MultiSelect、Menu、Drawer、ConfirmDialog、FileUpload、ToastRegion 与048–058独立例子。原有以及这些界面均不标记为已确认。
+- 本次32项工具与20项必要浏览器、真实安装消费通过；局部触屏和390px箭头检查用于复核已发现交互边界，不代替完整设备/平台认证。
+- 实际页面：新版 http://127.0.0.1:4173，离线 examples/html/index.html 同步生成；源文件见项目根相对 examples/basic/048-popover.tsx 至058-toast-region.tsx。关联[高优收尾结果](../plans/PLAN-20261117-012-model-unknown-toast-region-OUTCOME.md)。
