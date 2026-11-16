@@ -1,0 +1,11 @@
+.bu-trend-indicator {
+  --bu-trend-indicator-up: initial; --bu-trend-indicator-down: initial; --bu-trend-indicator-flat: initial;
+  --_up: var(--bu-market-up, #b91c1c); --_down: var(--bu-market-down, #15803d);
+  font: inherit; font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+  color: var(--bu-trend-indicator-flat, var(--bu-market-flat, var(--bu-muted, #475569)));
+}
+.bu-trend-indicator[data-color-convention="red-up"] { --_up: var(--bu-market-red, #b91c1c); --_down: var(--bu-market-green, #15803d); }
+.bu-trend-indicator[data-color-convention="green-up"] { --_up: var(--bu-market-green, #15803d); --_down: var(--bu-market-red, #b91c1c); }
+.bu-trend-indicator[data-direction="up"] { color: var(--bu-trend-indicator-up, var(--_up)); }
+.bu-trend-indicator[data-direction="down"] { color: var(--bu-trend-indicator-down, var(--_down)); }
+.bu-trend-indicator[data-variant="badge"] { padding: 2px 6px; border: 1px solid currentColor; border-radius: var(--bu-radius-sm, 4px); background: color-mix(in srgb, currentColor 8%, transparent); }

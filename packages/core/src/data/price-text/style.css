@@ -1,0 +1,2 @@
+@import '../number-text/style.css';
+.bu-price-text { --bu-price-text-fg: initial; --bu-number-text-fg: var(--bu-price-text-fg, inherit); }

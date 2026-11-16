@@ -53,6 +53,10 @@ Switch为新的设备预览样板：顶部PC/移动端/PAD三按钮；外层代�
 | 41 | [041-list.tsx](041-list.tsx) | 内容动作、稳定业务key、原生ul/ol | 3组：报告操作、重排草稿、有序步骤 |
 | 42 | [042-description-list.tsx](042-description-list.tsx) | 原生定义、零/缺失、业务解释、响应式 | 3组：补齐来源、业务解释、长内容主题 |
 | 43 | [043-table.tsx](043-table.tsx) | 泛型列、原生表头/行头、草稿与滚动 | 3组：阅读明细、稳定草稿、空体与宽内容 |
+| 44 | [044-number-text.tsx](044-number-text.tsx) | 精确数值、摘要与完整值、地区/数据状态 | 3组：完整精度、摘要、地区与零空异常 |
+| 45 | [045-price-text.tsx](045-price-text.tsx) | 币种、精度覆盖、未知code与缺失报价 | 3组：币种名称、业务精度、未知与缺失 |
+| 46 | [046-trend-indicator.tsx](046-trend-indicator.tsx) | 方向/比例/未知与市场颜色 | 3组：变化、市场惯例、简化符号 |
+| 47 | [047-statistic.tsx](047-statistic.tsx) | 指标、前后缀、零/缺失与宿主加载 | 3组：零值、补齐数据、加载确认 |
 
 文件名以三位顺序号表示本 basic 组的阅读顺序；尚无其他组，不提前创建空目录。以后新增场景保持现有文件路径，通过索引调整推荐顺序即可。
 
@@ -140,3 +144,5 @@ Select入口 `examples/basic/022-select.tsx:35`；原生名称/表单/ref、空�
 PasswordInput和DateInput均从各文件 `:33` 的Example进入，各四组保持Select的分组/代码与UI布局。密码原生表单/指针键盘/选区/受控拒绝见 `tests/browser/password-input.spec.ts:6`、`:18`、`:29`、`:37`，三端四视口 `:76`；日期原生表单/约束/reset/方向及三端例子见 `tests/browser/date-input.spec.ts:10`、`:18`、`:28`、`:47`、`:71`。24份离线HTML及223全量浏览器、最终22专项/15工具/103SSR通过；详见[批次结果](../../docs/plans/PLAN-20261116-020-model-unknown-password-date-input-OUTCOME.md)。
 
 2026-11-17 04:55（Asia/Shanghai）；Codex，基于GPT-6，完整模型ID未提供：三份数据展示例子沿用Select分组风格，宽屏代码/UI并列，窄屏上下。真实0.0.46安装及三个基本用例通过，未扩跑全量/设备矩阵/截图；[结果](../../docs/plans/PLAN-20261117-004-model-unknown-data-foundations-OUTCOME.md)。
+
+2026-11-17 05:59（Asia/Shanghai）；Codex，基于GPT-6，完整模型ID未提供：数值链路四份独立例子沿用Select分组风格，宽屏代码/UI并列，窄屏上下。必要格式化、真实安装和四项基本浏览器通过，末轮只复验修改后的Statistic；未扩跑全量/设备矩阵/截图。[结果](../../docs/plans/PLAN-20261117-006-model-unknown-numeric-display-OUTCOME.md)。

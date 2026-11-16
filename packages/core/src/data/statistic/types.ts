@@ -1,0 +1,23 @@
+import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
+import type { NumberTextProps } from '../number-text/index.js';
+import type { MarketColorConvention } from '../trend-indicator/index.js';
+export type StatisticPart = 'label' | 'value' | 'delta';
+export type StatisticStyle = CSSProperties & { '--bu-statistic-value-fg'?: string | undefined };
+export type StatisticProps = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'style' | 'prefix' | 'dangerouslySetInnerHTML'> & Pick<NumberTextProps, 'value' | 'locale' | 'unit' | 'notation' | 'grouping' | 'accessibleText' | 'emptyText' | 'invalidText'> & {
+  label: string;
+  prefix?: ReactNode;
+  suffix?: ReactNode;
+  precision?: number | undefined;
+  size?: 'sm' | 'md' | 'lg' | undefined;
+  align?: 'start' | 'center' | 'end' | undefined;
+  valueTone?: 'default' | 'primary' | 'muted' | undefined;
+  deltaRatio?: number | null | undefined;
+  deltaLabel?: string | undefined;
+  showDelta?: boolean | undefined;
+  colorConvention?: MarketColorConvention | undefined;
+  loading?: boolean | undefined;
+  loadingText?: string | undefined;
+  style?: StatisticStyle | undefined;
+  partClassNames?: Partial<Record<StatisticPart, string>> | undefined;
+  partStyles?: Partial<Record<StatisticPart, CSSProperties>> | undefined;
+};

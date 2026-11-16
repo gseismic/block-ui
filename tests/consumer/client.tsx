@@ -43,6 +43,10 @@ import 'block-ui/error-state/style.css';
 import 'block-ui/list/style.css';
 import 'block-ui/description-list/style.css';
 import 'block-ui/table/style.css';
+import 'block-ui/number-text/style.css';
+import 'block-ui/price-text/style.css';
+import 'block-ui/trend-indicator/style.css';
+import 'block-ui/statistic/style.css';
 import 'block-ui/theme.css';
 
 hydrateRoot(document.getElementById('root')!, <Fixture />, {

@@ -1,0 +1,1 @@
+{ "id": "C062", "name": "Statistic", "layer": 3, "domain": "data", "entry": "block-ui/statistic", "css": "block-ui/statistic/style.css", "dependencies": ["NumberText", "TrendIndicator"], "budgetGzipBytes": 8192 }

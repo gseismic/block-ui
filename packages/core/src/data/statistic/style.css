@@ -1,0 +1,15 @@
+@import '../number-text/style.css';
+@import '../trend-indicator/style.css';
+.bu-statistic { --bu-statistic-value-fg: initial; display: grid; gap: 8px; min-width: 0; color: var(--bu-text, #0f172a); font: inherit; text-align: start; overflow-wrap: anywhere; }
+.bu-statistic > .bu-statistic__label { font-size: var(--bu-font-size-body, 16px); color: var(--bu-muted, #475569); }
+.bu-statistic > .bu-statistic__value { font-size: 28px; line-height: 1.25; font-weight: 600; color: var(--bu-statistic-value-fg, inherit); }
+.bu-statistic > .bu-statistic__delta { font-size: 14px; }
+.bu-statistic__value > :is(.bu-statistic__prefix, .bu-statistic__suffix) { font-size: 0.65em; font-weight: 400; }
+.bu-statistic__value > .bu-statistic__prefix { margin-inline-end: 4px; }
+.bu-statistic__value > .bu-statistic__suffix { margin-inline-start: 4px; }
+.bu-statistic[data-size="sm"] > .bu-statistic__value { font-size: 22px; }
+.bu-statistic[data-size="lg"] > .bu-statistic__value { font-size: 36px; }
+.bu-statistic[data-align="center"] { text-align: center; }
+.bu-statistic[data-align="end"] { text-align: end; }
+.bu-statistic[data-value-tone="primary"] > .bu-statistic__value { color: var(--bu-statistic-value-fg, var(--bu-primary-text, #1d4ed8)); }
+.bu-statistic[data-value-tone="muted"] > .bu-statistic__value { color: var(--bu-statistic-value-fg, var(--bu-muted, #475569)); }

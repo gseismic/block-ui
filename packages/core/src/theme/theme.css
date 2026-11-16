@@ -27,6 +27,11 @@
   --bu-danger-soft: #fef2f2;
   --bu-focus: #2563eb;
   --bu-field-focus: #4779b5;
+  --bu-market-red: #b91c1c;
+  --bu-market-green: #15803d;
+  --bu-market-up: var(--bu-market-red);
+  --bu-market-down: var(--bu-market-green);
+  --bu-market-flat: var(--bu-muted);
   --bu-disabled-bg: #e2e8f0;
   --bu-disabled-fg: #64748b;
   --bu-radius-none: 0px;
@@ -59,6 +64,8 @@
   --bu-danger-soft: #450a0a;
   --bu-focus: #93c5fd;
   --bu-field-focus: #93b8e8;
+  --bu-market-red: #fca5a5;
+  --bu-market-green: #86efac;
   --bu-disabled-bg: #334155;
   --bu-disabled-fg: #94a3b8;
   color-scheme: dark;
@@ -67,3 +74,5 @@
 [data-bu-density="compact"] { --bu-control-height: 32px; --bu-control-padding: 12px; --bu-radius-md: 4px; --bu-font-size-body: 14px; }
 [data-bu-density="comfortable"] { --bu-control-height: 40px; --bu-control-padding: 16px; --bu-radius-md: 8px; --bu-font-size-body: 16px; }
 [data-bu-style="soft"] { --bu-control-height: 48px; --bu-radius-md: 12px; }
+[data-bu-market-colors="red-up"] { --bu-market-up: var(--bu-market-red, #b91c1c); --bu-market-down: var(--bu-market-green, #15803d); }
+[data-bu-market-colors="green-up"] { --bu-market-up: var(--bu-market-green, #15803d); --bu-market-down: var(--bu-market-red, #b91c1c); }

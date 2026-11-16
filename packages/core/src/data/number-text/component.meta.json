@@ -1,0 +1,1 @@
+{ "id": "C063", "name": "NumberText", "layer": 2, "domain": "data", "entry": "block-ui/number-text", "css": "block-ui/number-text/style.css", "dependencies": [], "budgetGzipBytes": 8192 }

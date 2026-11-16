@@ -94,6 +94,10 @@ function exampleIndex(offline=false){
    list:['内容列表与稳定草稿','打开报告、重排草稿并保留有序步骤。'],
    'description-list':['对象详情与业务值','阅读零值、补齐来源并解释业务结果。'],
    table:['明细表格与行内草稿','阅读表头、编辑稳定行并横向查看宽内容。'],
+   'number-text':['完整数值与阅读摘要','保留精确数值，切换摘要和地区格式。'],
+   'price-text':['币种与精确金额','阅读币种精度，确认缺失报价。'],
+   'trend-indicator':['方向与市场颜色','阅读涨跌及未知变化，切换市场颜色。'],
+   statistic:['指标与明确数据状态','补齐指标，由宿主确认加载。'],
    'nav-list':['普通导航与分组展开','沿业务路径导航，独立控制子列表展开。'],
    accordion:['折叠阅读与分组草稿','按段阅读报告，比较展开模式和草稿挂载。'],
    'page-header':['页面标题与上下文操作','组织页面标题、路径、状态和主要操作。'],
@@ -164,8 +168,8 @@ for(const suffix of ['/forms/input/Input.js','/forms/input/style.css','/actions/
  if(numberInputs.filter(input=>input.endsWith(suffix)).length!==1)throw new Error(`NumberInput+Input+Button未唯一复用${suffix}`);
 }
 results.push({scenario:'NumberInput+Input+Button',files:sizes(numberPair.outputFiles),gzipBytes:numberPair.outputFiles.reduce((sum,file)=>sum+gzipSync(file.contents,{level:9}).length,0),inputs:numberInputs});
-// 导航组合单独消费，验证基础实现和CSS不会重复，也不依赖全库入口。
-for(const [name, dependency, suffix] of [['Breadcrumb','Link','actions/link'],['Pagination','Button','actions/button']]){
+// 实际组合单独消费，验证基础实现和CSS不会重复，也不依赖全库入口。
+for(const [name, dependency, suffix] of [['Breadcrumb','Link','actions/link'],['Pagination','Button','actions/button'],['PriceText','NumberText','data/number-text'],['Statistic','NumberText','data/number-text'],['Statistic','TrendIndicator','data/trend-indicator']]){
  const component=graph.components.find(item=>item.name===name), base=graph.components.find(item=>item.name===dependency);
  const pair=await build({...common,stdin:{contents:`export {${name}} from '${component.entry}'; export {${dependency}} from '${base.entry}'; import '${component.css}'; import '${base.css}';`,loader:'tsx',resolveDir:consumer},outdir:path.join(consumer,`${name}-pair`),write:false,minify:true,metafile:true,external:['react','react/*','react-dom','react-dom/*']});
  const inputs=Object.keys(pair.metafile.inputs);
@@ -205,6 +209,10 @@ const samples={
  Alert:'<Alert severity="info">报告已就绪</Alert>',
  EmptyState:'<EmptyState title="尚无报告" />',
  ErrorState:'<ErrorState title="读取失败" message="请稍后重试" />',
+ NumberText:'<NumberText value="9007199254740993.005" locale="en-US" />',
+ PriceText:'<PriceText amount="1.005" currency="USD" locale="en-US" />',
+ TrendIndicator:'<TrendIndicator direction="up" ratio={0.1} />',
+ Statistic:'<Statistic label="报告条数" value={0} locale="zh-CN" />',
  List:'<List items={[{key:"report",label:"报告"}]} />',
  DescriptionList:'<DescriptionList items={[{key:"count",label:"条数",value:0}]} />',
  Table:'<Table rows={[{key:"report",count:0}]} columns={[{key:"count",title:"条数",field:"count"}]} caption="报告明细" />',

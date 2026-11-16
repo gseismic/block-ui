@@ -1,6 +1,6 @@
 {
   "name": "block-ui",
-  "version": "0.0.46",
+  "version": "0.0.50",
   "description": "独立导入、主题可选的轻量 React 组件样板",
   "license": "UNLICENSED",
   "type": "module",
@@ -227,7 +227,27 @@
       "types": "./dist/data/table/index.d.ts",
       "import": "./dist/data/table/index.js"
     },
-    "./table/style.css": "./dist/data/table/style.css"
+    "./table/style.css": "./dist/data/table/style.css",
+    "./number-text": {
+      "types": "./dist/data/number-text/index.d.ts",
+      "import": "./dist/data/number-text/index.js"
+    },
+    "./number-text/style.css": "./dist/data/number-text/style.css",
+    "./price-text": {
+      "types": "./dist/data/price-text/index.d.ts",
+      "import": "./dist/data/price-text/index.js"
+    },
+    "./price-text/style.css": "./dist/data/price-text/style.css",
+    "./trend-indicator": {
+      "types": "./dist/data/trend-indicator/index.d.ts",
+      "import": "./dist/data/trend-indicator/index.js"
+    },
+    "./trend-indicator/style.css": "./dist/data/trend-indicator/style.css",
+    "./statistic": {
+      "types": "./dist/data/statistic/index.d.ts",
+      "import": "./dist/data/statistic/index.js"
+    },
+    "./statistic/style.css": "./dist/data/statistic/style.css"
   },
   "peerDependencies": {
     "react": "^19.0.0"

@@ -1,0 +1,1 @@
+{ "id": "C065", "name": "TrendIndicator", "layer": 2, "domain": "data", "entry": "block-ui/trend-indicator", "css": "block-ui/trend-indicator/style.css", "dependencies": [], "budgetGzipBytes": 8192 }
