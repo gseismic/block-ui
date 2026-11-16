@@ -19,6 +19,26 @@
 
 金额扩展、更多金融展示、图表与交易区块排后；目前没有已确认的阻断产品缺陷，不虚构紧急P0。上述为有依据的建议顺序，不代表已获新的开发/发布授权。恢复后先完成第一项优先级评审，再按明确主线推进。
 
+### 未完成通用组件的优先级（2026-11-17 06:33补充）
+
+- 来源：用户询问高优组件缺口后，要求将本轮建议写入交接。记录模型：Codex，基于GPT-6，完整模型ID未提供；核对基准提交为 6981011eb21bd8bbe72997b6b696f5d21897f7c7，当前仍为47/92组件、v0.0.50。本节是后续建议，不表示用户已经恢复开发；前文真实消费主线评审仍有效。
+- 排序依据：跨场景通用价值、当前能力缺口和可解锁的后续依赖。进入组件实现时，建议下一批范围限定为 **Popover、Dialog、DataTable**。
+
+| 优先组件（均未实现） | 选择理由 | 现有依赖与后续作用 |
+| --- | --- | --- |
+| Popover | 补齐非模态浮层的定位、关闭与关联基础 | 设计无视觉组件依赖；支撑Menu、Combobox、MultiSelect和DatePicker |
+| Dialog | 补齐模态编辑、查看与确认操作的基础 | IconButton已有；支撑ConfirmDialog和Drawer，Drawer进一步支撑ActionSheet |
+| DataTable | 现有Table只有基础展示，通用列表仍缺排序意图和行选择能力 | Table、Checkbox、Button均已有；支撑后续数据列表与业务表格，排序/请求继续由宿主决定 |
+
+随后按实际主线选择：
+
+1. **Combobox、MultiSelect**：可搜索单选与多选，先具备Popover。
+2. **Menu**：行操作与更多操作，先具备Popover。
+3. **ConfirmDialog、Drawer**：确认删除/放弃修改及详情/编辑面板，先具备Dialog。
+4. **FileUpload、ToastRegion、Tooltip**：附件选择、操作反馈和辅助说明，在首批基础能力之后按真实需求安排；Tooltip设计不依赖Popover组件，不为顺序安排增加无必要的依赖。
+
+设计依据：[完整组件规格](design/component-system-20261115-detailed-design.md)，具体条目位于项目根相对路径docs/design/component-system-20261115-detailed-design.md:273、:274、:280、:292、:307、:308、:309、:310、:311、:314、:325。Markdown最小接入属于实际消费链路目标，与本节组件补齐顺序分层考虑；金额、金融展示、图表和交易类扩展继续后排。恢复后仍只做review和基本必要验证，界面最终确认留给用户。
+
 ### 工作区、服务和接续约束
 
 - 当前组件/例子/验证已提交；本次暂停交接和TODO随后独立文档提交，最终文档commit见任务结束回复。原用户未提交编辑仍保留：docs/HANDOFF.md、docs/TODOS.md、Markdown TODO详情；AGENTS.md、GOAL.md、docs/memo/仍未跟踪。提交只暂存本次交接新增节和索引新增行/事件时间，不夹带用户原编辑。
