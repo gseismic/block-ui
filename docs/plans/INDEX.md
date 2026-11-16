@@ -94,3 +94,5 @@
 | 2026-11-17 06:54 | [PLAN-20261117-008-model-unknown-data-table](PLAN-20261117-008-model-unknown-data-table.md)；[结果](PLAN-20261117-008-model-unknown-data-table-OUTCOME.md) | 已完成 | DataTable 已完成，v0.0.54，51/92 组件。 |
 
 | 2026-11-17 07:03 | [PLAN-20261117-009-model-unknown-choice-and-menu](PLAN-20261117-009-model-unknown-choice-and-menu.md)；[结果](PLAN-20261117-009-model-unknown-choice-and-menu-OUTCOME.md) | 已完成 | Combobox、MultiSelect、Menu 已完成，v0.0.57，54/92 组件。 |
+
+| 2026-11-17 07:18 | [五组件复核与浮层修复](PLAN-20261117-010-model-unknown-overlay-review-fixes.md)；[结果](PLAN-20261117-010-model-unknown-overlay-review-fixes-OUTCOME.md) | 已完成并验证 | 报告四项与独立 review 的两项 Dialog 缺陷均已修复；v0.0.58，29 工具、真实消费与 36 项相关浏览器通过。 |

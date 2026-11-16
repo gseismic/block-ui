@@ -22,3 +22,14 @@
 沿用项目 surface/text/border/focus/radius tokens、触摸控件最小高度、宽屏两栏/窄屏单栏，不新增页面布局系统。Popover 暴露 panel/arrow，Dialog 暴露 panel/header/body/footer/overlay 部位；主体 CSS 变量每实例重置，普通 style 直达面板。浮层长内容局部滚动，模态正文与页脚分开。默认、关闭、受控拒绝、长内容和主题场景纳入实现及必要检查，界面仍待用户确认。
 
 定稿前复核：不引入反向视觉依赖，Tooltip 只依赖 L1；不把原生 open 属性当作模态打开；不同时允许 defaultOpen/open；外部关闭不抢业务焦点；原 DOM 主题和嵌套模态可共同工作。后续新增可选能力保持兼容，不公开内部层栈。
+
+## 复核修正（2026-11-17 07:17，Asia/Shanghai）
+
+Codex（基于 GPT-6，完整模型 ID 未提供）；WORKTREE 基准 `955af24f52fa299d640c6b483c23249a295e31db`，本次修复版本 v0.0.58。公开 props 保持兼容，细化以下行为：
+
+- Tooltip 的 blur 结合当前 hover 决定关闭，共享 focus-out 不覆盖仍有效的悬停。用文档捕获阶段记录 touch/键盘来源，触屏引起的 focus 不自动打开，后续键盘 focus 仍即时打开；显式 open/defaultOpen 不受影响。
+- 一次外部指针操作中的 pointerdown/focusin 只报告 outside，受控拒绝后仍可重复请求；未启用 closeOnOutside 时仍报告 focus-out。指针释放/取消及键盘操作结束该次合并，后续独立 focus 不被吞掉。
+- 定位后按实际触发器中心计算箭头横/纵偏移，随尺寸变化、RTL、翻转和视口避让更新；中心在面板之外时限制在边缘内，避免穿出圆角。
+- 最上层禁止 Esc 时拦截原生 cancel，不关闭下方 Dialog。method=dialog 提交仅由 form 最近的 dialog 处理，宿主仍可拒绝 native 关闭。
+
+方案复核：没有新增公开状态或事件包装，没有全局去重所有关闭请求；使用原有 L1 定位和关闭层，避免增加运行时依赖。具体复现与验证见本次计划及对应结果。

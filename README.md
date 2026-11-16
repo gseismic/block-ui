@@ -1,6 +1,6 @@
 # block-ui
 
-文档更新：2026-11-17 07:00（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。当前 **v0.0.57**，55/92 组件。WORKTREE 基准 `54efdfc7d6976ad060c564582574ce434cc92b55`；高优组件按计划逐批交付，界面继续待用户确认，仅做 review 与基本必要测试。
+文档更新：2026-11-17 07:17（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。当前 **v0.0.58**，54/92 组件。WORKTREE 基准 `955af24f52fa299d640c6b483c23249a295e31db`；本次复核并修复 Tooltip、Popover 与嵌套 Dialog 的交互问题，见[计划](docs/plans/PLAN-20261117-010-model-unknown-overlay-review-fixes.md)。界面继续待用户确认，仅做 review 与基本必要测试。
 
 独立导入的 React 组件库。普通网页使用传统 React API；Markdown 声明适配有独立设计，尚未实现。完整设计覆盖 92 项组件，当前已交付 Button、Input、Card、SearchField、IconButton、ButtonGroup、Link、Icon、Text、Heading、Stack、Grid、Divider、Image、Avatar、Badge、Tag、Textarea、Checkbox、RadioGroup、Switch、Select、PasswordInput、DateInput、NumberInput、TimeInput、FormField、Form、Breadcrumb、Tabs、Pagination、NavList、Accordion、PageHeader、Spinner、Skeleton、Progress、Alert、EmptyState、ErrorState、List、DescriptionList、Table、NumberText、PriceText、TrendIndicator、Statistic、Popover、Dialog、Tooltip、DataTable、Combobox、MultiSelect、Menu 和可扩展工程结构。
 

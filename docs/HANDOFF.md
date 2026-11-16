@@ -1,5 +1,14 @@
 # block-ui 开发交接
 
+## 最新接续：五组件独立复核与浮层修复，v0.0.58
+
+- 更新：2026-11-17 07:18（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。WORKTREE 基准 `955af24f52fa299d640c6b483c23249a295e31db`，修复固定版本以包含本节的提交为准。
+- 按用户要求逐条核实指定报告，并独立 review Card、SearchField、Popover、Dialog、Tooltip 及共享行为。报告四项均复现并修复；另修复内层禁止 Esc 时误关外层 Dialog、嵌套 method=dialog 表单被外层抢先处理两项问题。Card/SearchField 未发现新缺陷，原 IME 缺口保留。
+- [计划](plans/PLAN-20261117-010-model-unknown-overlay-review-fixes.md)、[结果](plans/PLAN-20261117-010-model-unknown-overlay-review-fixes-OUTCOME.md)记录逐条依据、原实现 12 失败/1 对照通过与最终回归。最终类型/架构/设计、29 工具、构建、真实 0.0.58 安装/类型/SSR/隔离/预算和 36 项相关浏览器全部通过；日志 `.artifacts/overlay-review-final-{check,consumer,browser}.log`。
+- 公开 props 保持兼容，没有新增运行时依赖；54/92 组件。未运行全库浏览器回归或设备矩阵，界面确认和真实系统 IME 仍沿用原 TODO。按本计划单独本地提交，不推送、不发布，不开始其他组件。
+
+以下为此前交接：
+
 ## 最新接续：Combobox、MultiSelect、Menu 已完成，v0.0.57，54/92 组件。
 
 - 更新：2026-11-17 07:03（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。WORKTREE 基准 `54efdfc7d6976ad060c564582574ce434cc92b55`，实际提交由包含本节的提交确定。

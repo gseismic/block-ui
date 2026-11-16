@@ -47,6 +47,9 @@ import 'block-ui/number-text/style.css';
 import 'block-ui/price-text/style.css';
 import 'block-ui/trend-indicator/style.css';
 import 'block-ui/statistic/style.css';
+import 'block-ui/popover/style.css';
+import 'block-ui/dialog/style.css';
+import 'block-ui/tooltip/style.css';
 import 'block-ui/theme.css';
 
 hydrateRoot(document.getElementById('root')!, <Fixture />, {

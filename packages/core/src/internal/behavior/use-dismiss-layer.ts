@@ -17,20 +17,35 @@ export function useDismissLayer(open: boolean, panel: RefObject<HTMLElement | nu
     layers.set(doc, stack); stack.push(layer);
     const isTop = () => stack.at(-1) === layer;
     const contains = (event: Event) => event.composedPath().some(node => node === element || node === layer.anchor);
-    const pointer = (event: PointerEvent) => { if (outside && isTop() && !contains(event)) latest.current('outside'); };
-    const focus = (event: FocusEvent) => { if (focusOut && isTop() && !contains(event)) latest.current('focus-out'); };
+    const win = doc.defaultView!;
+    let pointerDismissed = false, resetTimer: number | undefined;
+    const resetPointer = () => { win.clearTimeout(resetTimer); resetTimer = undefined; pointerDismissed = false; };
+    const pointer = (event: PointerEvent) => {
+      resetPointer();
+      if (outside && isTop() && !contains(event)) { pointerDismissed = true; latest.current('outside'); }
+    };
+    // touch 的焦点可能晚于 pointerdown；保留到本次释放的默认操作完成。
+    const release = () => {
+      if (pointerDismissed) { win.clearTimeout(resetTimer); resetTimer = win.setTimeout(resetPointer, 0); }
+    };
+    const focus = (event: FocusEvent) => { if (focusOut && !pointerDismissed && isTop() && !contains(event)) latest.current('focus-out'); };
     const key = (event: KeyboardEvent) => {
-      if (escape && isTop() && event.key === 'Escape' && !event.defaultPrevented && !event.isComposing && event.keyCode !== 229) {
-        event.preventDefault(); event.stopPropagation(); latest.current('escape');
+      resetPointer();
+      if (isTop() && event.key === 'Escape' && !event.defaultPrevented && !event.isComposing && event.keyCode !== 229) {
+        // 顶层禁止 Esc 时也拦住原生 cancel，避免误关下方的模态窗口。
+        event.preventDefault(); event.stopPropagation(); if (escape) latest.current('escape');
       }
     };
     doc.addEventListener('pointerdown', pointer);
+    doc.addEventListener('pointerup', release); doc.addEventListener('pointercancel', resetPointer);
     doc.addEventListener('focusin', focus);
     doc.addEventListener('keydown', key);
     return () => {
       stack.splice(stack.indexOf(layer), 1);
       if (!stack.length) layers.delete(doc);
+      resetPointer();
       doc.removeEventListener('pointerdown', pointer); doc.removeEventListener('focusin', focus); doc.removeEventListener('keydown', key);
+      doc.removeEventListener('pointerup', release); doc.removeEventListener('pointercancel', resetPointer);
     };
   }, [open, panel, anchor, outside, focusOut, escape]);
 }
