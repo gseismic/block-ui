@@ -339,3 +339,30 @@ export const customSwitchChecked = <Switch label="通知" aria-checked="mixed" /
 export const wrongSwitchRef = <Switch label="通知" ref={createRef<HTMLSpanElement>()} />;
 // @ts-expect-error 状态文案需同时包含两态。
 export const incompleteSwitchText = <Switch label="通知" stateText={{ on: 'ON' }} />;
+
+import { Select, type SelectItem, type SelectProps } from 'block-ui/select';
+export const selectItems: readonly SelectItem[] = [{ key: '0', label: '零值' }, { key: 'csv', label: 'CSV', disabled: false }];
+export const selectProps: SelectProps = { items: selectItems, defaultValue: '0', placeholder: '全部格式', controlSize: 'sm', style: { '--bu-select-radius': '6px' } };
+export const select = <Select {...selectProps} name="format" size={4} ref={createRef<HTMLSelectElement>()} onChange={event => event.currentTarget.checkValidity()} />;
+export const controlledSelect = <Select items={selectItems} value="csv" onChange={event => event.currentTarget.focus()} />;
+export const disabledSelect = <Select items={selectItems} value="csv" disabled />;
+// @ts-expect-error 编辑受控选择必须有原生onChange。
+export const missingSelectChange = <Select items={selectItems} value="csv" />;
+// @ts-expect-error 值来源互斥。
+export const duplicateSelectValue = <Select items={selectItems} value="csv" defaultValue="0" onChange={() => {}} />;
+// @ts-expect-error 单选业务值为字符串。
+export const numericSelectValue = <Select items={selectItems} defaultValue={0} />;
+// @ts-expect-error 数字key不隐式转换。
+export const numericSelectKey = <Select items={[{ key: 0, label: '零' }]} />;
+// @ts-expect-error size是原生可见行数。
+export const visualSelectSize = <Select items={selectItems} size="sm" />;
+// @ts-expect-error 多选属于独立组件。
+export const multipleSelect = <Select items={selectItems} multiple />;
+// @ts-expect-error 不混用items与children。
+export const selectChildren = <Select items={selectItems}><option>其他</option></Select>;
+// @ts-expect-error 不接受原始HTML注入。
+export const selectHtml = <Select items={selectItems} dangerouslySetInnerHTML={{ __html: '<option>其他</option>' }} />;
+// @ts-expect-error ref指向select。
+export const badSelectRef = <Select items={selectItems} ref={createRef<HTMLInputElement>()} />;
+// @ts-expect-error 原生select没有readOnly。
+export const readonlySelect = <Select items={selectItems} readOnly />;

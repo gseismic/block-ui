@@ -21,6 +21,7 @@ import 'block-ui/textarea/style.css';
 import 'block-ui/checkbox/style.css';
 import 'block-ui/radio-group/style.css';
 import 'block-ui/switch/style.css';
+import 'block-ui/select/style.css';
 import 'block-ui/theme.css';
 
 hydrateRoot(document.getElementById('root')!, <Fixture />, {

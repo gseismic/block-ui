@@ -1,5 +1,7 @@
 # 组件样板与扩展指南
 
+最新补充：2026-11-16 18:20（Asia/Shanghai）；Codex（基于GPT-6，完整模型ID未提供）。当前v0.0.23、22组件/103组，Select为WORKTREE，基准 `e0d676f1062e4845341dccc00ab6c9b9b6853b26`。原生select/ref/事件与空业务值映射见 `packages/core/src/forms/select/Select.tsx:6`、`:21`、`:24`；受控类型见 `packages/core/src/forms/select/types.ts:6`，原生size与视觉controlSize分开。场景、兼容边界和required列表框差异见[Select设计](docs/design/select-20261116-api.md)，四组例子入口 `examples/basic/022-select.tsx:35`。其他组件设备外框仍按用户要求延期，不因新增例子自动推广。
+
 最新补充：2026-11-16 17:27（Asia/Shanghai）；Codex（基于GPT-6，完整模型ID未提供）。当前v0.0.22，Switch设备预览为WORKTREE，基准 `746fbc6dc40b7a5fea389b5844b104d8e57b6768`。本次只做Switch样板，其他组件三端预览按用户要求延期至 [TD-20261116-1657-001](docs/todos/TD-20261116-1657-001-component-device-previews.md)。代码/界面分别呈现、真实视口和预览外层见 `examples/basic/021-switch.tsx:31`、`:126`、`:163`；沿用原生Switch，未增加核心运行时依赖。原组件行为/178浏览器/15工具/51 SSR基线见[结果016](docs/plans/PLAN-20261116-016-model-unknown-switch-OUTCOME.md)，本次见[计划017](docs/plans/PLAN-20261116-017-model-unknown-switch-device-preview.md)。
 
 当前补充：2026-11-15 23:42（Asia/Shanghai）；Codex（基于 GPT-6，模型 ID 未提供）。Card 已在 `d33c3ba30fe1e577b5454718a435cd6aa4185681` 提交，SearchField 扩展处 WORKTREE，基准为该提交；以下保留原创建背景，实际扩展状态以本补充和代码为准。

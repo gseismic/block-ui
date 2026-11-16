@@ -10,7 +10,7 @@ for (const route of ['/', '/index.html']) {
     await expect(page).toHaveTitle('block-ui 使用例子');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('block-ui 使用例子');
     const examples = page.getByRole('navigation', { name: '使用例子' });
-    await expect(examples.getByRole('link')).toHaveCount(21);
+    await expect(examples.getByRole('link')).toHaveCount(22);
     await expect(page.getByRole('button')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
@@ -109,6 +109,11 @@ for (const route of ['/', '/index.html']) {
     const switchPreview = page.frameLocator('#switch-device-frame');
     await switchPreview.getByRole('switch', { name: '接收报告通知', exact: true }).check();
     await expect(switchPreview.getByTestId('switch-example-enabled')).toHaveText('已开启报告通知');
+    await page.goBack();
+    await examples.getByRole('link', { name: '原生选择与报告筛选' }).click();
+    await page.getByRole('combobox', { name: '报告导出格式' }).selectOption('json');
+    await page.getByRole('button', { name: '生成导出' }).click();
+    await expect(page.getByRole('status')).toHaveText('已选择格式：json');
     expect(errors).toEqual([]);
   });
 }

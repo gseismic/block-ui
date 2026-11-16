@@ -9,6 +9,7 @@ import { Textarea } from 'block-ui/textarea';
 import { Checkbox } from 'block-ui/checkbox';
 import { RadioGroup, type RadioGroupProps } from 'block-ui/radio-group';
 import { Switch } from 'block-ui/switch';
+import { Select, type SelectProps } from 'block-ui/select';
 
 // 真实安装包的 SSR 单元边界：非法 JS 输入不能变成 h7 或静默猜测层级。
 for (const invalid of [undefined, null, 0, 7, -1, 1.5, NaN, Infinity, '2']) {
@@ -74,4 +75,23 @@ for (const label of [undefined, null, '', '  ']) {
 }
 const switchMarkup = renderToString(<Switch label="原生开关" name="notice" defaultChecked showStateText />);
 if (!switchMarkup.includes('type="checkbox"') || !switchMarkup.includes('role="switch"') || !switchMarkup.includes('checked=""') || !switchMarkup.includes('aria-hidden="true"') || switchMarkup.includes('aria-checked=')) throw new Error('Switch SSR必须保留原生checkbox与checked，不重复ARIA状态。');
+const invalidSelectProps = [
+  { items: null }, { items: [{ key: 0, label: '数字键' }] }, { items: [{ key: '', label: '占用空键' }] },
+  { items: [{ key: 'csv', label: '甲' }, { key: 'csv', label: '乙' }] }, { items: [{ key: 'csv', label: '  ' }] },
+  { placeholder: '' }, { placeholder: null }, { value: null }, { defaultValue: 0 },
+  { value: 'csv' }, { value: 'csv', defaultValue: 'csv', onChange: () => {} }, { multiple: true },
+];
+for (const props of invalidSelectProps) {
+  let rejected = false;
+  try { renderToString(<Select {...{ items: [{ key: 'csv', label: 'CSV' }], ...props } as unknown as SelectProps} />); }
+  catch (error) { if (!(error instanceof TypeError) || !error.message.includes('Select')) throw error; rejected = true; }
+  if (!rejected) throw new Error('Select未拒绝非法接口边界。');
+}
+const selectMarkup = renderToString(<Select name="format" defaultValue="0" required items={[{ key: '0', label: '零值' }]} />);
+if (!selectMarkup.startsWith('<select') || !selectMarkup.includes('<option value="0" selected="">零值</option>') || !selectMarkup.includes('<option value="">请选择</option>')) throw new Error('Select SSR未保留空项与字符串零默认值。');
+const missingSelectMarkup = renderToString(<Select value="missing" onChange={() => {}} items={[{ key: 'csv', label: 'CSV' }]} />);
+if (!missingSelectMarkup.includes('<option value="" selected="">请选择</option>') || missingSelectMarkup.includes('value="csv" selected')) throw new Error('Select缺失受控键不得暗选其他业务项。');
+const listSelectMarkup = renderToString(<Select size={4} controlSize="sm" defaultValue="csv" items={[{ key: 'csv', label: 'CSV' }]} />);
+if (!listSelectMarkup.includes('size="4"') || !listSelectMarkup.includes('data-control-size="sm"') || listSelectMarkup.includes('multiple=')) throw new Error('Select原生size和单选语义未保留。');
+console.log(`Select SSR边界通过：${invalidSelectProps.length + 3}项。`);
 export const markup = renderToString(<Fixture />);

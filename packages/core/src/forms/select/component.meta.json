@@ -1,0 +1,10 @@
+{
+  "id": "C023",
+  "name": "Select",
+  "layer": 2,
+  "domain": "forms",
+  "entry": "block-ui/select",
+  "css": "block-ui/select/style.css",
+  "dependencies": [],
+  "budgetGzipBytes": 3072
+}

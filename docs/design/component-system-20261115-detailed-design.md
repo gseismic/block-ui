@@ -980,3 +980,9 @@ Button 默认忙碌图形使用覆盖定位保持尺寸；显式 loadingLabel �
 WORKTREE基准 `5c2796bfabae75b9a0df68e6f5816e527a6d7e07`，版本v0.0.21。原生checked/role/ref、固定名称和隐藏视觉文案见 `packages/core/src/forms/switch/Switch.tsx:6`、`:11`、`:13`、`:14`、`:16`；联合类型在 `packages/core/src/forms/switch/types.ts:7`，CSS状态/焦点/触屏/系统色在 `packages/core/src/forms/switch/style.css:26`、`:30`、`:32`、`:40`、`:41`。见[Switch设计](switch-20261116-api.md)。
 
 四组例子 `examples/basic/021-switch.tsx:33`，按当前 `GOAL.md:7`、`:8` 完成PC、移动、PAD横竖屏；逐组业务与布局见 `tests/browser/switch.spec.ts:77`、`:85`、`:86`。178浏览器（完整集合分批核对）、15工具、51 SSR及真实版本通过；完整gzip1,592 bytes、二十一件组合14,755 bytes，见[结果](../plans/PLAN-20261116-016-model-unknown-switch-OUTCOME.md)。其他20件的三端入口/PAD覆盖由下一独立feature补齐，不回写历史结果冒称已测。
+
+## 34. Select 扩展（2026-11-16 18:29）
+
+Codex，基于GPT-6，完整模型ID未提供。WORKTREE基准 `e0d676f1062e4845341dccc00ab6c9b9b6853b26`，v0.0.23、22组件/103组，其余70规格未实现。原生select/ref/事件与双来源/字符串键约束、空项和受控缺失key映射见 `packages/core/src/forms/select/Select.tsx:6`、`:10`、`:18`、`:21`、`:24`、`:28`；公开类型在同目录 `types.ts:6`、`:14`。独立L2无视觉组件依赖，保留原生size，三档视觉controlSize与主题/粗指针样式见 `packages/core/src/forms/select/style.css:31`、`:33`、`:61`；取舍及列表框required差异见[Select设计](select-20261116-api.md)。
+
+四组真实例子 `examples/basic/022-select.tsx:35`，四视口/行为见 `tests/browser/select.spec.ts:6`、`:15`、`:27`、`:42`、`:52`、`:82`、`:97`。199浏览器/15工具/66SSR、真实安装版本/隔离/预算通过；Select完整gzip1,669 bytes、22件组合15,491 bytes，见[结果](../plans/PLAN-20261116-018-model-unknown-select-OUTCOME.md)。用户已在Switch样板任务中明确其他组件的设备预览延期，跟踪TD-20261116-1657-001；上节历史“下一feature补齐”安排不再适用，本次没有推广设备外框。

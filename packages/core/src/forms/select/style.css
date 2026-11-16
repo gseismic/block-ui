@@ -1,0 +1,61 @@
+/* 原生箭头、菜单与列表框保留；实例变量不从同名父节点继承。 */
+.bu-select {
+  --bu-select-fg: initial; --bu-select-bg: initial; --bu-select-border: initial;
+  --bu-select-radius: initial; --bu-select-shadow: initial;
+  --bu-select-hover-fg: initial; --bu-select-hover-bg: initial; --bu-select-hover-border: initial;
+  --bu-select-hover-radius: initial; --bu-select-hover-shadow: initial;
+  --bu-select-active-fg: initial; --bu-select-active-bg: initial; --bu-select-active-border: initial;
+  --bu-select-active-radius: initial; --bu-select-active-shadow: initial;
+  --bu-select-disabled-fg: initial; --bu-select-disabled-bg: initial; --bu-select-disabled-border: initial;
+  --bu-select-disabled-radius: initial; --bu-select-disabled-shadow: initial; --bu-select-focus: initial;
+  --_fg: var(--bu-text, #0f172a);
+  --_bg: var(--bu-surface, #ffffff);
+  --_border: var(--bu-border, #94a3b8);
+  --_radius: var(--bu-radius-md, 8px);
+  --_height: var(--bu-control-height, 40px);
+  --_focus: var(--bu-focus, #2563eb);
+  box-sizing: border-box;
+  appearance: auto;
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--_height);
+  padding: 0 var(--bu-control-padding, 16px);
+  font: inherit;
+  line-height: 1.25;
+  color: var(--bu-select-fg, var(--_fg));
+  background-color: var(--bu-select-bg, var(--_bg));
+  border: 1px solid var(--bu-select-border, var(--_border));
+  border-radius: var(--bu-select-radius, var(--_radius));
+  box-shadow: var(--bu-select-shadow, none);
+}
+.bu-select[data-full-width] { width: 100%; }
+.bu-select[data-variant="filled"] { --_bg: var(--bu-filled, #f1f5f9); --_border: transparent; }
+.bu-select[data-control-size="sm"] { --_height: 32px; }
+.bu-select[data-control-size="md"] { --_height: 40px; }
+.bu-select[data-control-size="lg"] { --_height: 48px; }
+.bu-select[data-invalid] { --_border: var(--bu-danger-text, #b91c1c); --_focus: var(--bu-danger-text, #b91c1c); }
+.bu-select:hover:not(:disabled) {
+  color: var(--bu-select-hover-fg, var(--bu-select-fg, var(--_fg)));
+  background-color: var(--bu-select-hover-bg, var(--bu-select-bg, var(--_bg)));
+  border-color: var(--bu-select-hover-border, var(--bu-select-border, var(--_border)));
+  border-radius: var(--bu-select-hover-radius, var(--bu-select-radius, var(--_radius)));
+  box-shadow: var(--bu-select-hover-shadow, var(--bu-select-shadow, none));
+}
+.bu-select:active:not(:disabled) {
+  color: var(--bu-select-active-fg, var(--bu-select-fg, var(--_fg)));
+  background-color: var(--bu-select-active-bg, var(--bu-select-bg, var(--_bg)));
+  border-color: var(--bu-select-active-border, var(--bu-select-border, var(--_border)));
+  border-radius: var(--bu-select-active-radius, var(--bu-select-radius, var(--_radius)));
+  box-shadow: var(--bu-select-active-shadow, var(--bu-select-shadow, none));
+}
+.bu-select:disabled {
+  color: var(--bu-select-disabled-fg, var(--bu-disabled-fg, #64748b));
+  background-color: var(--bu-select-disabled-bg, var(--bu-disabled-bg, #e2e8f0));
+  border-color: var(--bu-select-disabled-border, transparent);
+  border-radius: var(--bu-select-disabled-radius, var(--bu-select-radius, var(--_radius)));
+  box-shadow: var(--bu-select-disabled-shadow, none);
+  cursor: not-allowed;
+  opacity: 1;
+}
+.bu-select:focus-visible { outline: 2px solid var(--bu-select-focus, var(--_focus)); outline-offset: 2px; }
+@media (pointer: coarse) { .bu-select { min-height: max(44px, var(--_height)); } }

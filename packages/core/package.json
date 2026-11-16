@@ -1,12 +1,17 @@
 {
   "name": "block-ui",
-  "version": "0.0.22",
+  "version": "0.0.23",
   "description": "独立导入、主题可选的轻量 React 组件样板",
   "license": "UNLICENSED",
   "type": "module",
   "files": ["dist"],
   "sideEffects": ["**/*.css"],
   "exports": {
+    "./select": {
+      "types": "./dist/forms/select/index.d.ts",
+      "import": "./dist/forms/select/index.js"
+    },
+    "./select/style.css": "./dist/forms/select/style.css",
     "./switch": {
       "types": "./dist/forms/switch/index.d.ts",
       "import": "./dist/forms/switch/index.js"

@@ -1,5 +1,13 @@
 # block-ui：持续开发的最新交接
 
+最新交接（2026-11-16 18:29，Asia/Shanghai；Codex，基于GPT-6，完整模型ID未提供）：目标active，继续主要功能与组件。v0.0.23完成C023 Select，22组件/103组，其余70规格与Markdown仍未实现，不能标记总目标完成。WORKTREE基准 `e0d676f1062e4845341dccc00ab6c9b9b6853b26`，计划018/设计/结果完整，本feature单独本地提交，最终hash用git log查询，未推送/发布。
+
+Select原生单选、空字符串空业务值、缺失受控key映射空项、不暗选其他项，原生onChange/ref/form/reset/size与主题/44px在 `packages/core/src/forms/select/Select.tsx:6`、`:21`、`:24`；类型 `types.ts:6`。四组独立例子 `examples/basic/022-select.tsx:35`，PC1280×900/移动390×844/PAD820×1180及1180×820逐组通过；原生size>1的空option/required规则与受控reset责任见 `docs/design/select-20261116-api.md`。其他组件设备外框继续延期（TD-20261116-1657-001），没有复制Switch预览层。
+
+最终199浏览器（27spec、3.1分钟）、15工具、66SSR（Select新增15）、22/94/122源码图、真实0.0.23安装/严格类型/导出/去重/预算均通过。Select完整gzip1,669（JS910/CSS759）、22件组合15,491、tgz35,752 bytes。14专项首轮全通过，最后复核无待修复问题；四视口headed截图已实际查看，sel23和子context关闭，证据 `.artifacts/select-regression.log`、`select-consumer.log`、`select-final-*.png`。自己的53999服务已核实原PID后重启以载入Select白名单，当前PID22925/会话28024；入口 `http://127.0.0.1:53999/select`，4173/其他用户服务保持。
+
+用户GOAL.md、AGENTS.md、Markdown备忘录/事件及TODO索引的原有用户改动均保留，不随此feature暂存。后续从v0.0.24、当天计划019起继续（先核实编号）；可以补C019 PasswordInput/C018 NumberInput及常用表单/导航组件，保持92项完整设计范围，每feature计划/复核/测试/结果后独立提交。勿因其他预览延期而停止核心工作。以下为历史记录，以本段为准。
+
 最新交接（2026-11-16 17:42，Asia/Shanghai；Codex，基于GPT-6，完整模型ID未提供）：目标active，核心工作继续，当前21组件/99组，其余71规格和Markdown尚未完成。本次v0.0.22仅完善Switch三端切换样板，已完成并验证，计划017及[结果](plans/PLAN-20261116-017-model-unknown-switch-device-preview-OUTCOME.md)齐全；WORKTREE基准 `746fbc6dc40b7a5fea389b5844b104d8e57b6768`，最终独立本地提交hash用git log查询，不为记录自身hash重复amend。未推送/发布。
 
 用户最新范围优先：其他组件三端预览先不做，登记 [TD-20261116-1657-001](todos/TD-20261116-1657-001-component-device-previews.md)，不得按旧安排全面推广。Switch外层PC/移动/PAD三按钮，代码不进设备视口、按场景展开；PAD横竖同时显示，宽宿主并列；套显示器/手机/平板外框，主预览切换和独立横屏隐藏恢复均保留状态。用户指定参考huffman-ui-philosophy-zh，窄宿主优先实际预览、源码在后、三按钮滚动可达；设计/假设见 `docs/design/switch-preview-20261116-devices.md`，实现入口 `examples/basic/021-switch.tsx:163`。
