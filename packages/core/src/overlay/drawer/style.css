@@ -1,0 +1,5 @@
+@import '../dialog/style.css';
+.bu-drawer.bu-dialog { margin: 0; margin-inline-start: auto; height: 100dvh; max-height: 100dvh; max-width: 100vw; border-radius: 0; }
+.bu-drawer.bu-dialog[data-placement="start"] { margin-inline-start: 0; margin-inline-end: auto; }
+.bu-drawer.bu-dialog[data-placement="bottom"] { margin-block-start: auto; margin-block-end: 0; margin-inline: 0; width: 100%; height: auto; border-start-start-radius: var(--bu-dialog-radius, var(--bu-radius, 8px)); border-start-end-radius: var(--bu-dialog-radius, var(--bu-radius, 8px)); }
+.bu-drawer > .bu-dialog__footer { padding-block-end: max(16px, env(safe-area-inset-bottom)); }

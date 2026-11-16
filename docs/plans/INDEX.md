@@ -94,3 +94,5 @@
 | 2026-11-17 06:54 | [PLAN-20261117-008-model-unknown-data-table](PLAN-20261117-008-model-unknown-data-table.md)；[结果](PLAN-20261117-008-model-unknown-data-table-OUTCOME.md) | 已完成 | DataTable 已完成，v0.0.54，51/92 组件。 |
 
 | 2026-11-17 07:03 | [PLAN-20261117-009-model-unknown-choice-and-menu](PLAN-20261117-009-model-unknown-choice-and-menu.md)；[结果](PLAN-20261117-009-model-unknown-choice-and-menu-OUTCOME.md) | 已完成 | Combobox、MultiSelect、Menu 已完成，v0.0.57，54/92 组件。 |
+
+| 2026-11-17 07:08 | [PLAN-20261117-010-model-unknown-modal-compositions](PLAN-20261117-010-model-unknown-modal-compositions.md)；[结果](PLAN-20261117-010-model-unknown-modal-compositions-OUTCOME.md) | 已完成 | Drawer、ConfirmDialog 已完成，v0.0.59，56/92 组件。 |

@@ -58,6 +58,8 @@ function exampleIndex(offline=false){
  const links=examples.map(example=>{
   const name=example.replace(/^\d+-/,'').replace(/\.tsx$/,'');
   const information={
+   'drawer':["侧栏详情与底部面板","保持原页面上下文，编辑侧栏草稿或阅读底部面板。"],
+   'confirm-dialog':["明确确认与宿主结果","核对破坏性操作，并等待宿主明确结果。"],
    'combobox':["搜索选择与确认业务值","搜索报告并提交确认后的业务 key。"],
    'multi-select':["搜索多选与移除标签","选择多个报告，并独立移除已选项。"],
    'menu':["更多操作与菜单键盘","从更多操作中选择动作或导航。"],
@@ -185,6 +187,8 @@ for(const [name, dependency, suffix] of [['Breadcrumb','Link','actions/link'],['
 }
 // 实际应用的 React 基线与库增量另列，不能替代上面的完整闭包门槛。
 const samples={
+ Drawer:"<Drawer title=\"报告详情\">内容</Drawer>",
+ ConfirmDialog:"<ConfirmDialog title=\"归档报告\" message=\"请确认\" confirmLabel=\"归档\" onConfirm={()=>{}} />",
  Combobox:"<Combobox label=\"报告\" items={[{key:\"a\",label:\"报告\"}]} />",
  MultiSelect:"<MultiSelect label=\"报告\" items={[{key:\"a\",label:\"报告\"}]} />",
  Menu:"<Menu label=\"更多\" items={[{key:\"a\",label:\"打开\"}]} onAction={()=>{}} />",

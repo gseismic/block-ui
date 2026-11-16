@@ -1,0 +1,4 @@
+@import '../dialog/style.css';
+@import '../../actions/button/style.css';
+.bu-confirm-dialog__message { margin: 0; }
+.bu-confirm-dialog__error { color: var(--bu-danger, #b91c1c); margin: 16px 0 0; }

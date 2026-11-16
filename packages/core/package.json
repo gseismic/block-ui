@@ -1,6 +1,6 @@
 {
   "name": "block-ui",
-  "version": "0.0.57",
+  "version": "0.0.59",
   "description": "独立导入、主题可选的轻量 React 组件样板",
   "license": "UNLICENSED",
   "type": "module",
@@ -282,7 +282,17 @@
       "types": "./dist/navigation/menu/index.d.ts",
       "import": "./dist/navigation/menu/index.js"
     },
-    "./menu/style.css": "./dist/navigation/menu/style.css"
+    "./menu/style.css": "./dist/navigation/menu/style.css",
+    "./drawer": {
+      "types": "./dist/overlay/drawer/index.d.ts",
+      "import": "./dist/overlay/drawer/index.js"
+    },
+    "./drawer/style.css": "./dist/overlay/drawer/style.css",
+    "./confirm-dialog": {
+      "types": "./dist/overlay/confirm-dialog/index.d.ts",
+      "import": "./dist/overlay/confirm-dialog/index.js"
+    },
+    "./confirm-dialog/style.css": "./dist/overlay/confirm-dialog/style.css"
   },
   "peerDependencies": {
     "react": "^19.0.0"

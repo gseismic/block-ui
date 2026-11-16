@@ -1,0 +1,5 @@
+{
+  "id": "C055", "name": "ConfirmDialog", "layer": 3, "domain": "overlay",
+  "entry": "block-ui/confirm-dialog", "css": "block-ui/confirm-dialog/style.css",
+  "dependencies": ["Dialog", "Button"], "budgetGzipBytes": 8192
+}

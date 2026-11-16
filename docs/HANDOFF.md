@@ -1,5 +1,15 @@
 # block-ui 开发交接
 
+## 最新接续：Drawer、ConfirmDialog 已完成，v0.0.59，56/92 组件。
+
+- 更新：2026-11-17 07:08（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。WORKTREE 基准 `955af24f52fa299d640c6b483c23249a295e31db`，实际提交由包含本节的提交确定。
+- 用户已明确恢复并授权完成交接中的全部 11 件高优组件。本批见[计划](plans/PLAN-20261117-010-model-unknown-modal-compositions.md)、[结果](plans/PLAN-20261117-010-model-unknown-modal-compositions-OUTCOME.md)。
+- review、类型/架构/设计、构建和真实 0.0.59 安装消费（严格类型、SSR、隔离/预算）通过；2/2 实际例子浏览器检查通过（5.6 秒），覆盖抽屉方向/保存/回焦、底部定位、确认初焦/等待/错误/宿主关闭。日志 .artifacts/modal-{build,consumer,browser}.log。未运行全量、设备矩阵或截图。
+- 两件均复用 Dialog，没有新增模态锁或业务请求。四组独立例子已实际运行；本次已完成 9/11 件，剩余 FileUpload/ToastRegion，界面与扩展测试仍待后续确认。
+- 原用户编辑保留；只提交本任务的代码、文档新增节与验证。保留 4173 用户服务，测试服务由用例自动清理；不推送、不发布、不改 GOAL、不执行 auto 系列 skill。
+
+以下为此前交接：
+
 ## 最新接续：Combobox、MultiSelect、Menu 已完成，v0.0.57，54/92 组件。
 
 - 更新：2026-11-17 07:03（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。WORKTREE 基准 `54efdfc7d6976ad060c564582574ce434cc92b55`，实际提交由包含本节的提交确定。
