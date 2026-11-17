@@ -65,11 +65,15 @@ export function numericPresentation(value: unknown, options: NumericOptions): { 
     const magnitude = BigInt(source.split('.')[0]!);
     // 小值不制造“0”摘要；大值缩写只作绘制，完整精确值另行保留。
     if (magnitude >= 1000n || magnitude <= -1000n) {
-      const compact = new Intl.NumberFormat(options.locale, {
+      const formatter = new Intl.NumberFormat(options.locale, {
       ...currencyOptions(options.currencyFormat), notation: 'compact', useGrouping: options.grouping ?? true, signDisplay: options.signDisplay ?? 'auto',
       ...(options.fractionDigits === undefined ? {} : { minimumFractionDigits: options.fractionDigits, maximumFractionDigits: options.fractionDigits }),
-      }).formatToParts(BigInt(formatDecimal(source, false, 0)));
-      if (compact.some(part => part.type === 'compact')) text = compact.map(part => part.value).join('');
+      }) as Intl.NumberFormat & { formatToParts(value: string): Intl.NumberFormatPart[] };
+      // Intl 接收原始十进制字符串，避免整数预舍入和 Number 的精度损失。
+      const fraction = source.split('.')[1];
+      const compact = fraction && /[1-9]/.test(fraction) ? formatter.formatToParts(source) : formatter.formatToParts(magnitude);
+      // 超出运行时字符串范围时保留精确标准值，不用 Infinity 摘要。
+      if (compact.some(part => part.type === 'compact') && !compact.some(part => part.type === 'infinity')) text = compact.map(part => part.value).join('');
     }
   }
   return { kind: 'value', text, fullText };

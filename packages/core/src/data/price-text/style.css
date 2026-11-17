@@ -1,2 +1,4 @@
 @import '../number-text/style.css';
-.bu-price-text { --bu-price-text-fg: initial; --bu-number-text-fg: var(--bu-price-text-fg, inherit); }
+.bu-price-text { --bu-price-text-fg: initial; }
+/* 派生映射不能被组合消费时后置的基础规则覆盖。 */
+.bu-number-text.bu-price-text { --bu-number-text-fg: var(--bu-price-text-fg, inherit); }

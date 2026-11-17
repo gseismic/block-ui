@@ -5,11 +5,18 @@ export function useChoiceForm(input: RefObject<HTMLInputElement | null>, require
   const latest = useRef(onReset);
   useLayoutEffect(() => { latest.current = onReset; input.current?.setCustomValidity(required && !hasValue ? '请从候选项中选择。' : ''); });
   useEffect(() => {
-    const form = input.current?.form;
-    if (!form) return;
-    let active = true;
-    const reset = (event: Event) => { queueMicrotask(() => { if (active && !event.defaultPrevented) latest.current(); }); };
+    const element = input.current, form = element?.form;
+    if (!element || !form) return;
+    const pending = new Set<ReturnType<typeof setTimeout>>();
+    const reset = (event: Event) => {
+      // 等 React 委托的 onReset 完成后，才能判断重置是否被取消。
+      const task = setTimeout(() => {
+        pending.delete(task);
+        if (!event.defaultPrevented && element.isConnected) latest.current();
+      }, 0);
+      pending.add(task);
+    };
     form.addEventListener('reset', reset);
-    return () => { active = false; form.removeEventListener('reset', reset); };
+    return () => { form.removeEventListener('reset', reset); pending.forEach(clearTimeout); };
   }, [input, formId]);
 }

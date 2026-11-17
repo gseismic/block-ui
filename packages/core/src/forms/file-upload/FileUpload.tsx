@@ -15,21 +15,22 @@ export function FileUpload({ files, onFilesSelect, onFilesReject, onRemove, onRe
   for (const file of files) if (!file.name?.trim() || !Number.isSafeInteger(file.sizeBytes) || file.sizeBytes < 0 || !Object.hasOwn(statusText, file.status) || file.progress !== undefined && (!Number.isFinite(file.progress) || file.progress < 0 || file.progress > 100)) throw new TypeError('FileUpload 文件元数据无效。');
   const input = useRef<HTMLInputElement>(null), depth = useRef(0), id = useId(); useImperativeHandle(ref, () => input.current!, []);
   const [errors, setErrors] = useState<FileRejection[]>([]), [dragging, setDragging] = useState(false);
+  const isDisabled = () => disabled || !input.current || input.current.matches(':disabled');
   const receive = (incoming: File[]) => {
-    if (disabled || !incoming.length) return;
+    if (isDisabled() || !incoming.length) return;
     const result = selectFiles(incoming, { accept, multiple, maxSizeBytes }); setErrors(result.rejected);
     if (result.rejected.length) onFilesReject?.(result.rejected);
     if (result.accepted.length) onFilesSelect(result.accepted);
   };
   return <div {...native} className={classNames('bu-file-upload', className)} role="group" aria-label={label} aria-disabled={disabled || undefined}>
     <div className="bu-file-upload__select" data-variant={variant} data-dragging={dragging || undefined}
-      onDragEnter={event => { if (variant === 'dropzone' && !disabled && event.dataTransfer.types.includes('Files')) { event.preventDefault(); depth.current++; setDragging(true); } }}
+      onDragEnter={event => { if (variant === 'dropzone' && !isDisabled() && event.dataTransfer.types.includes('Files')) { event.preventDefault(); depth.current++; setDragging(true); } }}
       onDragLeave={() => { depth.current = Math.max(0, depth.current - 1); if (!depth.current) setDragging(false); }}
-      onDragOver={event => { if (variant === 'dropzone' && !disabled && event.dataTransfer.types.includes('Files')) { event.preventDefault(); event.dataTransfer.dropEffect = 'copy'; } }}
-      onDrop={event => { if (variant !== 'dropzone' || disabled || !event.dataTransfer.types.includes('Files')) return; event.preventDefault(); depth.current = 0; setDragging(false); receive(Array.from(event.dataTransfer.files)); }}>
+      onDragOver={event => { if (variant === 'dropzone' && !isDisabled() && event.dataTransfer.types.includes('Files')) { event.preventDefault(); event.dataTransfer.dropEffect = 'copy'; } }}
+      onDrop={event => { depth.current = 0; setDragging(false); if (variant !== 'dropzone' || isDisabled() || !event.dataTransfer.types.includes('Files')) return; event.preventDefault(); receive(Array.from(event.dataTransfer.files)); }}>
       <input ref={input} type="file" hidden accept={accept} multiple={multiple} disabled={disabled} aria-label={label}
         onChange={event => { const incoming = Array.from(event.currentTarget.files ?? []); event.currentTarget.value = ''; receive(incoming); }} />
-      <Button disabled={disabled} aria-describedby={`${id}-help`} onClick={() => input.current?.click()}>{selectLabel}</Button>
+      <Button disabled={disabled} aria-describedby={`${id}-help`} onClick={() => { if (!isDisabled()) input.current?.click(); }}>{selectLabel}</Button>
       {variant === 'dropzone' && <p>也可以将文件拖到这里</p>}
       <p id={`${id}-help`} className="bu-file-upload__help">{accept ? `允许：${accept}` : '文件类型不限'}{maxSizeBytes !== undefined ? `；每个文件最多 ${sizeText(maxSizeBytes)}` : ''}{multiple ? '；可选择多个文件' : '；一次选择一个文件'}</p>
     </div>

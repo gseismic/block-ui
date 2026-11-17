@@ -98,3 +98,5 @@
 
 | 2026-11-17 07:18 | [五组件复核与浮层修复](PLAN-20261117-010-model-unknown-overlay-review-fixes.md)；[结果](PLAN-20261117-010-model-unknown-overlay-review-fixes-OUTCOME.md) | 已完成并验证 | 报告四项与独立 review 的两项 Dialog 缺陷均已修复；v0.0.58，29 工具、真实消费与 36 项相关浏览器通过。 |
 | 2026-11-17 07:35 | [浮层修复合并 main](PLAN-20261117-010-model-unknown-overlay-review-fixes.md)；[结果](PLAN-20261117-010-model-unknown-overlay-review-fixes-OUTCOME.md) | 合并验证通过 | 保留main后续组件与v0.0.61；32工具、真实消费及双方46项浏览器通过，用户文档保留 |
+| 2026-11-17 08:25 | [Review 六项边界修复](PLAN-20261117-013-model-unknown-review-boundaries.md) | 进行中 | 已保存 Review；核实选择重置、模态/指针协调、上传禁用、compact 舍入和 CSS 映射并定向修复 |
+| 2026-11-17 08:41 | [Review 六项边界修复](PLAN-20261117-013-model-unknown-review-boundaries.md)；[结果](PLAN-20261117-013-model-unknown-review-boundaries-OUTCOME.md) | 已完成并验证 | 原 6 项及相邻遮罩取消问题已修复；末轮无新待修复问题，33 工具、真实消费和 48 项相关 Chrome 通过，维持 v0.0.61 |

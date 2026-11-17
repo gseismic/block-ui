@@ -13,7 +13,7 @@ export function Dialog({ title, description, children, footer, open, defaultOpen
   const [visible, change] = useOpenState({ open, defaultOpen, onOpenChange }), panel = useRef<HTMLDialogElement>(null), id = useId();
   const outsideStart = useRef(false);
   useImperativeHandle(ref, () => panel.current!, []);
-  useDismissLayer(visible, panel, undefined, reason => { if (reason === 'escape') change(false, reason); }, { outside: false, focusOut: false, escape: closeOnEscape });
+  const isTopLayer = useDismissLayer(visible, panel, undefined, reason => { if (reason === 'escape') change(false, reason); }, { outside: false, focusOut: false, escape: closeOnEscape });
   useModal(visible, panel, initialFocusRef);
   if (typeof title !== 'string' || !title.trim() || !closeLabel.trim()) throw new TypeError('Dialog.title 和 closeLabel 必须非空。');
   if (!['sm', 'md', 'lg', 'full'].includes(size)) throw new TypeError('Dialog.size 无效。');
@@ -26,8 +26,8 @@ export function Dialog({ title, description, children, footer, open, defaultOpen
     onCancel={event => { event.preventDefault(); if (closeOnEscape) change(false, 'escape'); }}
     onSubmit={event => { onSubmit?.(event); const form = event.target as HTMLFormElement, submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
       if (!event.defaultPrevented && form.closest('dialog') === event.currentTarget && (submitter?.formMethod || form.method).toLowerCase() === 'dialog') { event.preventDefault(); change(false, 'native'); } }}
-    onPointerDown={event => { onPointerDown?.(event); outsideStart.current = event.target === event.currentTarget && outside(event.clientX, event.clientY); }}
-    onClick={event => { onClick?.(event); if (!event.defaultPrevented && closeOnOutside && outsideStart.current && event.target === event.currentTarget && outside(event.clientX, event.clientY)) change(false, 'outside'); outsideStart.current = false; }}>
+    onPointerDown={event => { onPointerDown?.(event); outsideStart.current = !event.defaultPrevented && isTopLayer(event.nativeEvent) && event.target === event.currentTarget && outside(event.clientX, event.clientY); }}
+    onClick={event => { onClick?.(event); if (!event.defaultPrevented && closeOnOutside && outsideStart.current && isTopLayer() && event.target === event.currentTarget && outside(event.clientX, event.clientY)) change(false, 'outside'); outsideStart.current = false; }}>
     <header {...part('header')}><div><h2 id={`${id}-title`} className="bu-dialog__title">{title}</h2>{description && <p id={`${id}-description`} className="bu-dialog__description">{description}</p>}</div>
       {showCloseButton && <IconButton aria-label={closeLabel} icon={<span aria-hidden="true">×</span>} onClick={() => change(false, 'close-button')} />}</header>
     <div {...part('body')}>{children}</div>{footer !== undefined && <footer {...part('footer')}>{footer}</footer>}
