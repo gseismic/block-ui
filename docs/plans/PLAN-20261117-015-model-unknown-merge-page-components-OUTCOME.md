@@ -17,3 +17,9 @@
 main 开始时暂存区为空，未提交文件为 `docs/HANDOFF.md`、`docs/TODOS.md` 和 Markdown TODO；另有未跟踪 AGENTS.md、GOAL.md、memo 和旧 Review，共备份 7 个文件及其 SHA-256。两份与合并相交的文档已通过三方恢复预检查；其余文件不需要暂存或修改。保护清单、原始内容、补丁与恢复期望值保存于本机 `.artifacts/merge-main-20261117/preserved-main/` 和同目录 `expected/`，不纳入提交。
 
 本次验证日志为 `.artifacts/merge-main-20261117/{check,consumer,browser}.log`。下一步按计划在核对 main HEAD/文件指纹后，以路径限定的临时 stash 保护两份文档，fast-forward 到 merge commit 并恢复原修改；不会强制重置或夹带用户内容，实际完成事件在下方追加。
+
+## 2026-11-17 09:20：main 更新与用户改动恢复完成
+
+- main 已 fast-forward 到双父合并提交 `8a814b09b83740fa7dc2e42cfd24e48cb0315c6e`，两个父提交与计划一致，四组件及双方评审修复均在 main。
+- 恢复并逐文件核对全部 7 个原有用户文件：HANDOFF/TODOS 的结果与预先计算的三方叠加字节一致，其余 Markdown TODO/未跟踪文件 SHA-256 未变；暂存区为空，原修改继续保持未提交。仅本次创建的保护 stash 已在验证成功后移除，备份保留。
+- main 引用更新未修改任何已验收实现/测试，无需重复运行相同浏览器回归。最终文件保护证据为本机 `.artifacts/merge-main-20261117/promotion-result.json`。本计划全部完成；该完成事件单独文档提交后同样 fast-forward 到 main，不推送或发布。
