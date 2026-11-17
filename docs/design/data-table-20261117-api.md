@@ -3,6 +3,8 @@
 - 创建：2026-11-17 06:50（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。
 - 分析范围：WORKTREE；基准提交 `9197fd32e5ade8222f6785f63cff0778a517d41e`，0.0.53，50/92 组件。已全文读取 GOAL.md。
 
+`DataTable` 的常规 React 接口见下文。同一份数据用于表格和卡片时，可通过 `block-ui/data-table/protocol` 校验行、列和值。[共享数据协议](data-table-20261118-data-protocol.md)
+
 ## 场景与取舍
 
 高频任务：重排报告、勾选一行、本页全选、翻页保留选择；低频任务：禁用行、远端加载与多列排序。继承 Table 的 rows/columns/getKey；列可选 sortable/sortLabel。sort/defaultSort 配合 onSortChange 表达排序，不改变 rows；sortMode 仅 manual。首列用原生 Checkbox，表头使用 Button，不改成 ARIA grid。相比内置排序引擎，此方案不猜复杂字段的业务顺序，避免与服务端排序分歧。

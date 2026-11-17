@@ -22,6 +22,16 @@ const edges=rows.flatMap(row=>row.dependencies.map(dependency=>[row.id,dependenc
 errors.push(...validateGraph(rows,edges));
 const implemented=await inspectSource(path.join(root,'packages/core/src'));
 for(const component of implemented.components){
+  const dataTableView=component.id.match(/^C059-([a-z0-9]+(?:-[a-z0-9]+)*)$/);
+  if(dataTableView){
+    const entry=`block-ui/data-table/${dataTableView[1]}`;
+    const siblingNames=implemented.components.filter(item=>/^C059(?:-|$)/.test(item.id)).map(item=>item.name);
+    if(component.layer!==rows.find(row=>row.catalogId==='C059')?.layer||component.domain!=='data'||
+      component.entry!==entry||component.css!==`${entry}/style.css`||component.dependencies.some(name=>siblingNames.includes(name))){
+      errors.push(`DataTable 视图入口或依赖无效 ${component.name}`);
+    }
+    continue;
+  }
   const declared=rows.find(row=>row.catalogId===component.id);
   if(!declared||declared.id!==component.name||declared.layer!==component.layer||JSON.stringify([...declared.dependencies].sort())!==JSON.stringify([...component.dependencies].sort()))errors.push(`实现元数据与设计不一致 ${component.name}`);
 }

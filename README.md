@@ -1,6 +1,8 @@
 # block-ui
 
-文档更新于 2026-11-18 03:54（Asia/Shanghai）。模型为 Codex，基于 GPT-6，完整模型 ID 未提供。当前 **v0.0.71，67/92 组件**。表格默认样式已改版，运行 `pnpm demo` 即可查看三端报告列表和基础表格，`pnpm examples:build` 生成两份离线示例。[报告列表](http://127.0.0.1:4173/data-table) · [基础表格](http://127.0.0.1:4173/table) · [表格设计](docs/design/table-20261118-redesign.md)
+文档更新于 2026-11-18 04:29（Asia/Shanghai）。模型为 Codex，基于 GPT-6，完整模型 ID 未提供。当前 **v0.0.72，67/92 目录组件**。DataTable 新增共享数据协议和独立卡片视图。运行 `pnpm demo` 后打开终端地址下的 `/data-table-views`，或运行 `pnpm examples:build` 后打开 `examples/html/data-table-views.html`。[数据协议](docs/design/data-table-20261118-data-protocol.md) · [示例源码](examples/basic/070-data-table-views.tsx)
+
+v0.0.71 完成表格默认样式改版，示例覆盖三端报告列表和基础表格。[报告列表](http://127.0.0.1:4173/data-table) · [基础表格](http://127.0.0.1:4173/table) · [表格设计](docs/design/table-20261118-redesign.md)
 
 v0.0.70 交付的 DatePicker、DateRangePicker 支持独立导入、地区输入、ISO 表单和键盘日历。[日期结果](docs/plans/PLAN-20261117-017-model-unknown-date-pickers-OUTCOME.md) · [应用布局与移动导航](docs/plans/PLAN-20261117-016-model-unknown-application-navigation-OUTCOME.md)
 

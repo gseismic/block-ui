@@ -1,0 +1,5 @@
+{
+  "id": "C059-cards", "name": "DataTableCards", "layer": 3, "domain": "data",
+  "entry": "block-ui/data-table/cards", "css": "block-ui/data-table/cards/style.css",
+  "dependencies": [], "budgetGzipBytes": 3072
+}

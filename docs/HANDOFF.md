@@ -1,5 +1,11 @@
 # block-ui 开发交接
 
+## DataTable 数据协议与独立卡片视图
+
+- 更新于 2026-11-18 04:31（Asia/Shanghai）。模型为 Codex，基于 GPT-6，完整模型 ID 未提供。当前 v0.0.72，67/92 目录组件及一款 DataTable 卡片视图。基准为 `990690e2cdd3b64aea8404c2f7ae7f2f117865f4`，实现由包含本节的提交固定。
+- 业务宿主可先用 `parseDataTableData` 校验行、列和值，再把同一份结果展开传给 `DataTable` 或 `DataTableCards`。新增视图按协议添加独立包子路径、CSS 和 `C059-<名称>` 元数据。[协议设计](design/data-table-20261118-data-protocol.md)
+- `pnpm demo` 后打开 `/data-table-views`，同源 HTML 位于 `examples/html/data-table-views.html`。38 项工具、真实包消费及 70 项 Chrome 检查通过。独立卡片的 JS/CSS gzip 合计 933 字节。[验证结果](plans/PLAN-20261118-003-model-unknown-data-table-views-OUTCOME.md)
+
 ## 表格界面改版已交付
 
 - 更新于 2026-11-18 03:58（Asia/Shanghai）。模型为 Codex，基于 GPT-6，完整模型 ID 未提供。当前 v0.0.71，67/92 组件，基准为 `2e089b5a67d80d783f19764763c1a53e41d36285`，实现由包含本节的提交固定。

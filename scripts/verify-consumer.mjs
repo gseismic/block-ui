@@ -77,6 +77,7 @@ function exampleIndex(offline=false){
    'multi-select':["搜索多选与移除标签","选择多个报告，并独立移除已选项。"],
    'menu':["更多操作与菜单键盘","从更多操作中选择动作或导航。"],
    'data-table':["三端报告列表与跨页选择","筛选、排序、选择报告并查看完整详情。"],
+   'data-table-views':['报告的表格与卡片视图','使用同一份报告数据切换视图，保留当前筛选。'],
    'popover':["展开筛选与非模态说明","定位筛选面板，保留主题并明确关闭。"],
    'dialog':["模态编辑与关闭确认","编辑报告，体验模态焦点及受控关闭。"],
    'tooltip':["操作说明与键盘阅读","通过焦点或悬停阅读非交互说明。"],
@@ -138,6 +139,7 @@ await writeFile(path.join(site,'index.html'),exampleIndex());
 await writeFile(path.join(offlineDirectory,'index.html'),exampleIndex(true));
 const graph=await inspectSource(path.join(root,'packages/core/src'));
 const results=[];
+const dataTableViews=new Set(graph.components.filter(component=>/^C059(?:-|$)/.test(component.id)).map(component=>component.name));
 function componentClosure(name, seen=new Set()) {
   if(seen.has(name))return seen;
   seen.add(name);
@@ -153,12 +155,22 @@ for(const component of graph.components){
   const inputs=Object.keys(result.metafile.inputs);
   if(inputs.some(input=>/node_modules\/(react|react-dom)\//.test(input)))throw new Error('React 未外置');
   if(inputs.some(input=>input.includes('/src/')||input.includes('markdown')||input.includes('component.meta')))throw new Error('闭包混入源码或声明运行时');
-  for(const other of graph.components.filter(other=>!componentClosure(component.name).has(other.name))){
+  const closure=componentClosure(component.name);
+  for(const other of graph.components.filter(other=>other.name!==component.name&&
+    (!closure.has(other.name)||(dataTableViews.has(component.name)&&dataTableViews.has(other.name))))){
     const otherDir=path.relative(path.join(root,'packages/core/src'),other.directory).split(path.sep).join('/');
     if(inputs.some(input=>input.includes(`/dist/${otherDir}/`)))throw new Error(`${component.name} 混入 ${other.name}`);
   }
   results.push({name:component.name,gzipBytes,budget:component.budgetGzipBytes,files:entries,inputs});
 }
+const protocol=await build({...common,stdin:{contents:"export { parseDataTableData } from 'block-ui/data-table/protocol';",resolveDir:consumer},
+  outfile:path.join(consumer,'measure','data-table-protocol.js'),write:false,minify:true,metafile:true,external:['react','react/*','react-dom','react-dom/*']});
+const protocolInputs=Object.keys(protocol.metafile.inputs);
+if(protocol.outputFiles.length!==1||Object.values(protocol.metafile.outputs).some(output=>output.imports.length)||
+  protocolInputs.some(input=>input.includes('/dist/')&&!input.includes('/dist/internal/utils/'))){
+  throw new Error('DataTable 协议产物混入组件、CSS 或 React');
+}
+results.push({scenario:'DataTable protocol',files:sizes(protocol.outputFiles),gzipBytes:gzipSync(protocol.outputFiles[0].contents,{level:9}).length,inputs:protocolInputs});
 const combined=await build({...common,stdin:{contents:graph.components.map(component=>`export { ${component.name} } from '${component.entry}'; import '${component.css}';`).join('\n'),resolveDir:consumer,loader:'tsx'},outdir:path.join(consumer,'combined'),write:false,minify:true,metafile:true,external:['react','react/*','react-dom','react-dom/*']});
 const combinedInputs=Object.keys(combined.metafile.inputs);
 if(combinedInputs.filter(input=>input.endsWith('/internal/utils/class-names.js')).length!==1)throw new Error('组合消费未共享唯一的 classNames 模块');
@@ -217,6 +229,7 @@ const samples={
  MultiSelect:"<MultiSelect label=\"报告\" items={[{key:\"a\",label:\"报告\"}]} />",
  Menu:"<Menu label=\"更多\" items={[{key:\"a\",label:\"打开\"}]} onAction={()=>{}} />",
  DataTable:"<DataTable rows={[{key:\"a\",title:\"报告\"}]} columns={[{key:\"title\",title:\"报告\",field:\"title\",sortable:true}]} />",
+ DataTableCards:'<DataTableCards rows={[{key:"a",count:0}]} columns={[{key:"count",title:"条数",field:"count"}]} />',
  Popover:"<Popover trigger={props=><button {...props}>筛选</button>} label=\"筛选\">内容</Popover>",
  Dialog:"<Dialog title=\"编辑报告\">内容</Dialog>",
  Tooltip:"<Tooltip text=\"查看报告\">{props=><button {...props}>报告</button>}</Tooltip>",
