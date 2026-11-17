@@ -1,3 +1,4 @@
+import { CompositionsFixture } from './CompositionsFixture.js';
 import { NumericFixture } from './NumericFixture.js';
 import { DataFixture } from './DataFixture.js';
 import { FeedbackFixture } from './FeedbackFixture.js';
@@ -163,5 +164,6 @@ export function Fixture() {
     <DataFixture />
     <OverlayFixture />
       <FeedbackFixture />
+    <CompositionsFixture />
   </main>;
 }

@@ -1,0 +1,30 @@
+import type { CSSProperties, HTMLAttributes, MouseEvent, ReactNode, Ref } from 'react';
+import type { FormProps, FormError } from '../../forms/form/index.js';
+import type { ButtonProps } from '../../actions/button/index.js';
+import type { PageHeaderProps } from '../../navigation/page-header/index.js';
+
+type Part = 'header' | 'form' | 'fields' | 'actions';
+export type EditFormPanelStyle = CSSProperties & Partial<Record<`--bu-edit-form-panel-${'fg' | 'bg' | 'content-width' | 'gap' | 'padding' | 'sticky-offset'}`, string>>;
+export type EditFormPanelProps = Omit<HTMLAttributes<HTMLElement>, 'children' | 'title' | 'style' | 'onSubmit' | 'dangerouslySetInnerHTML'> & {
+  title: string;
+  subtitle?: string | undefined;
+  headingLevel?: PageHeaderProps['headingLevel'];
+  children: ReactNode;
+  onValuesSubmit?: FormProps['onValuesSubmit'];
+  onCancel?: ((event: MouseEvent<HTMLButtonElement>) => void) | undefined;
+  submitting?: boolean | undefined;
+  submitLabel?: string | undefined;
+  cancelLabel?: string | undefined;
+  errorSummary?: readonly FormError[] | undefined;
+  summaryRef?: FormProps['summaryRef'];
+  formRef?: Ref<HTMLFormElement> | undefined;
+  formProps?: Omit<FormProps, 'children' | 'submitting' | 'onValuesSubmit' | 'errorSummary' | 'summaryRef'> | undefined;
+  submitButtonProps?: Omit<ButtonProps, 'children' | 'type' | 'disabled' | 'loading' | 'loadingLabel'> | undefined;
+  contentWidth?: number | undefined;
+  actionsAlign?: 'start' | 'center' | 'end' | undefined;
+  stickyActions?: boolean | undefined;
+  submitVariant?: ButtonProps['variant'];
+  style?: EditFormPanelStyle | undefined;
+  partStyles?: Partial<Record<Part, CSSProperties>> | undefined;
+  partClassNames?: Partial<Record<Part, string>> | undefined;
+};

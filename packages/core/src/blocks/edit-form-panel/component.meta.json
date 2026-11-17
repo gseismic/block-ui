@@ -1,0 +1,5 @@
+{
+  "id": "C070", "name": "EditFormPanel", "layer": 4, "domain": "blocks",
+  "entry": "block-ui/edit-form-panel", "css": "block-ui/edit-form-panel/style.css",
+  "dependencies": ["PageHeader", "Form", "Button"], "budgetGzipBytes": 12288
+}

@@ -1,10 +1,12 @@
 # block-ui
 
-文档更新：2026-11-17 07:29（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。当前 **v0.0.61，58/92 组件、208 组例子**。本次全部 11 件高优组件和 22 组独立例子已完成，代码依据提交 `ff8feb352f4653deca13a9152e6afc27787d5c19`；32 项工具检查、20 项必要浏览器用例与真实安装消费通过。**界面继续待用户确认，未进行旧全库回归或完整平台矩阵。** 工作区另有用户文档改动。
+文档更新：2026-11-17 08:26（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。当前 **v0.0.65，62/92 组件、217 组例子**。新增 FilterBar、DataListPanel、DetailPanel、EditFormPanel 及本地报告管理流程；每件都有独立 JS/types/CSS 入口。实现与验证见[本批结果](docs/plans/PLAN-20261117-013-model-unknown-page-compositions-OUTCOME.md)。界面最终确认与完整平台矩阵仍沿用既有 TODO。
 
 浮层复核修复已合并，保留本分支全部组件及 v0.0.61；逐条复现和修复依据见[复核结果](docs/plans/PLAN-20261117-010-model-unknown-overlay-review-fixes-OUTCOME.md)。
 
-独立导入的 React 组件库。普通网页使用传统 React API；Markdown 声明适配有独立设计，尚未实现。完整设计覆盖 92 项组件，当前已交付 Button、Input、Card、SearchField、IconButton、ButtonGroup、Link、Icon、Text、Heading、Stack、Grid、Divider、Image、Avatar、Badge、Tag、Textarea、Checkbox、RadioGroup、Switch、Select、PasswordInput、DateInput、NumberInput、TimeInput、FormField、Form、Breadcrumb、Tabs、Pagination、NavList、Accordion、PageHeader、Spinner、Skeleton、Progress、Alert、EmptyState、ErrorState、List、DescriptionList、Table、NumberText、PriceText、TrendIndicator、Statistic、Popover、Dialog、Tooltip、DataTable、Combobox、MultiSelect、Menu、Drawer、ConfirmDialog、FileUpload、ToastRegion 和可扩展工程结构。
+新组件入口：运行 `pnpm demo` 后打开 `/filter-bar`、`/data-list-panel`、`/detail-panel`、`/edit-form-panel`。综合流程在 **`/report-workflow`**，对应 [063-report-workflow.tsx](examples/basic/063-report-workflow.tsx)；离线运行先执行 `pnpm examples:build`，再打开 `examples/html/report-workflow.html`。流程使用本地数据，串起筛选、排序/分页/选择、侧栏详情、编辑、确认保存和结果通知，刷新页面恢复初始状态。接口边界见 [API 说明](docs/design/page-compositions-20261117-api.md)。
+
+独立导入的 React 组件库。普通网页使用传统 React API；Markdown 声明适配有独立设计，尚未实现。完整设计覆盖 92 项组件，当前已交付 Button、Input、Card、SearchField、IconButton、ButtonGroup、Link、Icon、Text、Heading、Stack、Grid、Divider、Image、Avatar、Badge、Tag、Textarea、Checkbox、RadioGroup、Switch、Select、PasswordInput、DateInput、NumberInput、TimeInput、FormField、Form、Breadcrumb、Tabs、Pagination、NavList、Accordion、PageHeader、Spinner、Skeleton、Progress、Alert、EmptyState、ErrorState、List、DescriptionList、Table、NumberText、PriceText、TrendIndicator、Statistic、Popover、Dialog、Tooltip、DataTable、Combobox、MultiSelect、Menu、Drawer、ConfirmDialog、FileUpload、ToastRegion、FilterBar、DataListPanel、DetailPanel、EditFormPanel 和可扩展工程结构。
 
 本次高优组件可直接查看；`pnpm demo` 启动全部示例，离线 HTML 由同一份 TSX 生成。原生浮层需要支持 Popover API/dialog 的现代浏览器；普通组件继续独立导入。
 

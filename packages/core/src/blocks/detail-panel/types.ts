@@ -1,0 +1,30 @@
+import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
+import type { DescriptionListItem, DescriptionListProps, ResponsiveValue } from '../../data/description-list/index.js';
+import type { CardProps } from '../../content/card/index.js';
+import type { PageHeaderProps } from '../../navigation/page-header/index.js';
+import type { ErrorStateProps } from '../../feedback/error-state/index.js';
+
+export type DetailPanelSection = { key: string; title: string; items: readonly DescriptionListItem[] };
+type Part = 'header' | 'sections' | 'section' | 'status';
+export type DetailPanelStyle = CSSProperties & Partial<Record<`--bu-detail-panel-${'fg' | 'bg' | 'section-gap'}`, string>>;
+export type DetailPanelProps = Omit<HTMLAttributes<HTMLElement>, 'title' | 'children' | 'style' | 'dangerouslySetInnerHTML'> & {
+  title: string;
+  subtitle?: string | undefined;
+  headingLevel?: PageHeaderProps['headingLevel'];
+  sections: readonly DetailPanelSection[];
+  actions?: ReactNode;
+  renderSection?: ((section: DetailPanelSection, index: number) => ReactNode) | undefined;
+  columns?: ResponsiveValue<number> | undefined;
+  sectionGap?: number | undefined;
+  labelPlacement?: DescriptionListProps['labelPlacement'];
+  sectionVariant?: CardProps['variant'];
+  emptySections?: 'show' | 'hide' | undefined;
+  emptyText?: string | undefined;
+  loadState?: 'idle' | 'loading' | 'error' | undefined;
+  loadingText?: string | undefined;
+  errorMessage?: string | undefined;
+  onRetry?: ErrorStateProps['onRetry'];
+  style?: DetailPanelStyle | undefined;
+  partStyles?: Partial<Record<Part, CSSProperties>> | undefined;
+  partClassNames?: Partial<Record<Part, string>> | undefined;
+};

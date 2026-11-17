@@ -1,0 +1,5 @@
+{
+  "id": "C067", "name": "FilterBar", "layer": 4, "domain": "blocks",
+  "entry": "block-ui/filter-bar", "css": "block-ui/filter-bar/style.css",
+  "dependencies": ["SearchField", "Tag", "Button"], "budgetGzipBytes": 8192
+}

@@ -1,5 +1,7 @@
 # 组件样板与扩展指南
 
+当前增量（2026-11-17 08:19，Asia/Shanghai；Codex，基于 GPT-6，完整模型 ID 未提供）：v0.0.65、62 组件/217 组例子。新增四个 L4 通用场景区块，各自静态引入直接视觉依赖；DataListPanel 保留 DataTable 单一状态，EditFormPanel 保留原生 FormData。新增组件从 [API](docs/design/page-compositions-20261117-api.md) 与 [059–063 的示例索引](examples/basic/README.md) 接续；实施和必要验证见[结果](docs/plans/PLAN-20261117-013-model-unknown-page-compositions-OUTCOME.md)。保持传统 React API、独立子路径、主题和界面待确认约定。
+
 当前实现（2026-11-17 05:59，Asia/Shanghai；Codex，基于GPT-6，完整模型ID未提供）：v0.0.50、47组件/186组。标准数值保留精确小数，PriceText/Statistic只组合实际依赖，市场色独立于成功/失败色；[结果](docs/plans/PLAN-20261117-006-model-unknown-numeric-display-OUTCOME.md)。沿用review和基本必要验证，界面待用户确认。
 
 当前实现（2026-11-17 04:55，Asia/Shanghai；Codex，基于GPT-6，完整模型ID未提供）：v0.0.46、43组件/174组。新增三个独立L2数据展示组件，List/Table保留业务泛型，缺少字符串key须显式getKey；Table复杂字段使用renderCell。见[本批结果](docs/plans/PLAN-20261117-004-model-unknown-data-foundations-OUTCOME.md)。仅review和基本必要验证，界面待用户确认。
