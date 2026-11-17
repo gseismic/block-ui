@@ -1,0 +1,5 @@
+{
+  "id": "C069", "name": "DetailPanel", "layer": 4, "domain": "blocks",
+  "entry": "block-ui/detail-panel", "css": "block-ui/detail-panel/style.css",
+  "dependencies": ["PageHeader", "Card", "DescriptionList", "ErrorState"], "budgetGzipBytes": 12288
+}

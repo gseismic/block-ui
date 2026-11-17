@@ -1,0 +1,10 @@
+@import '../../navigation/page-header/style.css';
+@import '../../forms/form/style.css';
+@import '../../actions/button/style.css';
+.bu-edit-form-panel { --bu-edit-form-panel-fg: initial; --bu-edit-form-panel-bg: initial; --bu-edit-form-panel-content-width: initial; --bu-edit-form-panel-gap: initial; --bu-edit-form-panel-padding: initial; --bu-edit-form-panel-sticky-offset: initial; box-sizing: border-box; min-width: 0; max-width: 100%; color: var(--bu-edit-form-panel-fg, var(--bu-text, #0f172a)); background: var(--bu-edit-form-panel-bg, var(--bu-surface, #fff)); font: 16px/1.5 var(--bu-font-family, system-ui, sans-serif); }
+.bu-edit-form-panel__form { box-sizing: border-box; width: 100%; max-width: var(--bu-edit-form-panel-content-width, 640px); margin-inline: auto; padding: var(--bu-edit-form-panel-padding, 16px); }
+.bu-edit-form-panel__fields { display: grid; gap: var(--bu-edit-form-panel-gap, 16px); min-width: 0; }
+.bu-edit-form-panel__actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 8px; padding-block: 12px; background: var(--bu-edit-form-panel-bg, var(--bu-surface, #fff)); min-width: 0; }
+.bu-edit-form-panel__actions[data-align="start"] { justify-content: start; }
+.bu-edit-form-panel__actions[data-align="center"] { justify-content: center; }
+.bu-edit-form-panel__actions[data-sticky] { position: sticky; bottom: var(--bu-edit-form-panel-sticky-offset, 0px); z-index: 1; border-top: 1px solid var(--bu-border, #94a3b8); }

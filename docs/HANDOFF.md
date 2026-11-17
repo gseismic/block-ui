@@ -1,6 +1,22 @@
 # block-ui 开发交接
 
-## 当前交接：高优组件完成，下一步建议已保存
+## 当前交接：FilterBar 两条评审问题修复
+
+- 更新：2026-11-17 09:00（Asia/Shanghai）；基线 `f7ea712`，当前实现以包含本节的修复提交为准。用户调用 review-fix-loop，两条 P2 已先复现、再修复，并重新审查四组件与五份示例；最后一轮无实现/测试修改，未发现本次范围内待修复逻辑问题。
+- 异步删除的 loading/中间渲染保留焦点记录，节点真正移除后再接续焦点；用户或宿主主动定位/释放焦点取消旧记录，原生 blur 继续透传。059 示例把已应用名称纳入 activeFilters，草稿清空后仍可移除名称或一键清空全部条件。
+- 保持 v0.0.65、62/92 组件和 217 组例子，属于同一 feature 的评审修复。`pnpm check`（32 工具）、真实 0.0.65 安装/类型/SSR/隔离/预算及最终 21 项浏览器通过（32.6 秒）。FilterBar 完整 gzip 6,085 bytes；[计划014](plans/PLAN-20261117-014-model-unknown-filter-bar-review.md)、[结果](plans/PLAN-20261117-014-model-unknown-filter-bar-review-OUTCOME.md)。
+- 原 4173 服务未停止；新增测试通过独立 53999 端口运行，本工作树 `.artifacts/site` 和离线 HTML 已刷新。查看修复仍使用 http://127.0.0.1:4173/filter-bar 。不推送或发布，现有界面确认/平台矩阵及后续组件 TODO 保持原范围。
+
+## 当前交接：通用场景四组件与报告流程完成
+
+- 更新：2026-11-17 08:26（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。基线 `4d9dd326d58d6946339ff9918dd47e325e3ebf0b`，实现与记录以包含本节的功能提交为准；v0.0.65，62/92 组件、217 组例子。
+- 用户要求继续实施下一步新组件；按上一交接的四组件及综合流程推进，当前范围已全部完成。FilterBar、DataListPanel、DetailPanel、EditFormPanel 独立导出，059–062 各两组任务例子；063-report-workflow.tsx 连接筛选、排序/分页/跨页选择、详情、编辑、保存确认和通知。取消编辑恢复全部草稿，只有确认才更新本地数据。
+- `pnpm check`、实际 0.0.65 tgz 安装与严格类型/SSR/依赖隔离/预算、15 项定向浏览器通过。32 工具、18 新增 SSR 断言，新增五页 PC/移动/PAD 共 20 组基本布局、移动/PAD 两向触屏逐组操作及断网综合流程通过；未扩跑旧全库或完整平台矩阵。结果及体积见 [013 OUTCOME](plans/PLAN-20261117-013-model-unknown-page-compositions-OUTCOME.md)。
+- 运行：`pnpm demo` 后访问 `/filter-bar`、`/data-list-panel`、`/detail-panel`、`/edit-form-panel`、`/report-workflow`；`pnpm examples:build` 生成同名离线 HTML。测试服务器结束后，另用 `node scripts/serve-fixture.mjs --fallback-port` 启动本工作树预览，当前 http://127.0.0.1:4173/report-workflow ，由本轮进程持有；未终止用户服务，后续运行固定端口浏览器测试前需先核对端口归属。
+- 本工作树开始时干净，没有 AGENTS.md 或 GOAL.md；未创建/修改目标、调用 auto 系列 skill、推送或发布。当前交付修改均为本次计划范围，没有夹带旧工作树中提到的未跟踪文件。
+- 下一步仍有 30 件目录组件及 Markdown runtime。新范围需按实际任务建立计划；Markdown 宿主输入、界面最终确认、设备外框推广和扩展矩阵继续在原 [TODO 索引](TODOS.md)，本次四组件条目已完成。
+
+## 上次交接：高优组件完成，下一步建议已保存
 
 - 更新：2026-11-17 07:58（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供，使用 model-unknown。代码基线/当前 HEAD：`dd77bbc333c5a77f429fc51b535519132f53937c`，分支 main，包版本 v0.0.61；58/92组件、208组例子。代码和历史实施结果已提交，本次交接文档为 WORKTREE；另有用户文档与未跟踪内容，不将 HEAD 描述为全部工作区的固定版本。
 - 用户本轮先要求“下一步工作”，随后要求“交接”。当前只整理交接；下列四组件属于建议范围，未开始实现，也未新建实施计划或递增版本。后续若用户按此建议要求继续，直接按该范围建立具体计划并推进；用户选择其他主线时按其新指令执行。

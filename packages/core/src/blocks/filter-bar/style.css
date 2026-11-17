@@ -1,0 +1,10 @@
+@import '../../forms/search-field/style.css';
+@import '../../content/tag/style.css';
+@import '../../actions/button/style.css';
+.bu-filter-bar { --bu-filter-bar-gap: initial; --bu-filter-bar-fg: initial; --bu-filter-bar-bg: initial; --bu-filter-bar-padding: initial; box-sizing: border-box; min-width: 0; max-width: 100%; padding: var(--bu-filter-bar-padding, 0); color: var(--bu-filter-bar-fg, var(--bu-text, #0f172a)); background: var(--bu-filter-bar-bg, transparent); font: 16px/1.5 var(--bu-font-family, system-ui, sans-serif); }
+.bu-filter-bar__controls { display: flex; flex-wrap: wrap; align-items: end; gap: var(--bu-filter-bar-gap, 12px); min-width: 0; }
+.bu-filter-bar__search { flex: 1 1 240px; min-width: 0; max-width: 100%; }
+.bu-filter-bar__filters, .bu-filter-bar__actions { display: flex; flex-wrap: wrap; align-items: end; gap: var(--bu-filter-bar-gap, 12px); min-width: 0; max-width: 100%; }
+.bu-filter-bar__active { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.bu-filter-bar__active > li { min-width: 0; max-width: 100%; }
+@media (min-width: 768px) { .bu-filter-bar[data-layout="inline"] .bu-filter-bar__controls { flex-wrap: nowrap; } }

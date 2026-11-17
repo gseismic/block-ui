@@ -1,0 +1,5 @@
+{
+  "id": "C068", "name": "DataListPanel", "layer": 4, "domain": "blocks",
+  "entry": "block-ui/data-list-panel", "css": "block-ui/data-list-panel/style.css",
+  "dependencies": ["PageHeader", "DataTable", "Pagination", "EmptyState", "ErrorState"], "budgetGzipBytes": 24576
+}

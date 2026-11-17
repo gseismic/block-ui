@@ -1,6 +1,6 @@
 {
   "name": "block-ui",
-  "version": "0.0.61",
+  "version": "0.0.65",
   "description": "独立导入、主题可选的轻量 React 组件样板",
   "license": "UNLICENSED",
   "type": "module",
@@ -302,7 +302,27 @@
       "types": "./dist/feedback/toast-region/index.d.ts",
       "import": "./dist/feedback/toast-region/index.js"
     },
-    "./toast-region/style.css": "./dist/feedback/toast-region/style.css"
+    "./toast-region/style.css": "./dist/feedback/toast-region/style.css",
+    "./filter-bar": {
+      "types": "./dist/blocks/filter-bar/index.d.ts",
+      "import": "./dist/blocks/filter-bar/index.js"
+    },
+    "./filter-bar/style.css": "./dist/blocks/filter-bar/style.css",
+    "./data-list-panel": {
+      "types": "./dist/blocks/data-list-panel/index.d.ts",
+      "import": "./dist/blocks/data-list-panel/index.js"
+    },
+    "./data-list-panel/style.css": "./dist/blocks/data-list-panel/style.css",
+    "./detail-panel": {
+      "types": "./dist/blocks/detail-panel/index.d.ts",
+      "import": "./dist/blocks/detail-panel/index.js"
+    },
+    "./detail-panel/style.css": "./dist/blocks/detail-panel/style.css",
+    "./edit-form-panel": {
+      "types": "./dist/blocks/edit-form-panel/index.d.ts",
+      "import": "./dist/blocks/edit-form-panel/index.js"
+    },
+    "./edit-form-panel/style.css": "./dist/blocks/edit-form-panel/style.css"
   },
   "peerDependencies": {
     "react": "^19.0.0"

@@ -1,4 +1,8 @@
 import { hydrateRoot } from 'react-dom/client';
+import 'block-ui/filter-bar/style.css';
+import 'block-ui/data-list-panel/style.css';
+import 'block-ui/detail-panel/style.css';
+import 'block-ui/edit-form-panel/style.css';
 import { Fixture } from './Fixture.js';
 import 'block-ui/button/style.css';
 import 'block-ui/input/style.css';

@@ -58,6 +58,11 @@ function exampleIndex(offline=false){
  const links=examples.map(example=>{
   const name=example.replace(/^\d+-/,'').replace(/\.tsx$/,'');
   const information={
+   'filter-bar':['搜索与生效条件','搜索报告，移除条件，并由宿主确认筛选结果。'],
+   'data-list-panel':['列表区域与结果恢复','排序、跨页选择和翻页，并恢复空页或载入失败。'],
+   'detail-panel':['分区详情与特殊内容','阅读对象字段，明确处理空节、载入和复杂内容。'],
+   'edit-form-panel':['编辑与原生保存','提交原生字段，定位错误，并等待明确保存结果。'],
+   'report-workflow':['本地报告管理流程','筛选和选择报告，打开详情，编辑并确认保存。'],
    'toast-region':["宿主通知队列与暂停计时","查看操作结果、关闭通知，并在阅读时暂停倒计时。"],
    'file-upload':["选择附件与宿主上传状态","选择符合约束的附件，并查看宿主提供的上传结果。"],
    'drawer':["侧栏详情与底部面板","保持原页面上下文，编辑侧栏草稿或阅读底部面板。"],
@@ -189,6 +194,10 @@ for(const [name, dependency, suffix] of [['Breadcrumb','Link','actions/link'],['
 }
 // 实际应用的 React 基线与库增量另列，不能替代上面的完整闭包门槛。
 const samples={
+ FilterBar:'<FilterBar query="" onQueryChange={()=>{}} onSearch={()=>{}} />',
+ DataListPanel:'<DataListPanel title="报告" rows={[{key:"a",title:"月报"}]} columns={[{key:"title",title:"标题",field:"title"}]} page={1} pageSize={10} total={1} onPageChange={()=>{}} />',
+ DetailPanel:'<DetailPanel title="详情" sections={[{key:"basic",title:"概况",items:[{key:"name",label:"名称",value:"报告"}]}]} />',
+ EditFormPanel:'<EditFormPanel title="编辑" onValuesSubmit={()=>{}}><input name="title" defaultValue="报告" /></EditFormPanel>',
  ToastRegion:"<ToastRegion items={[]} onDismiss={()=>{}} />",
  FileUpload:"<FileUpload files={[]} onFilesSelect={()=>{}} />",
  Drawer:"<Drawer title=\"报告详情\">内容</Drawer>",
