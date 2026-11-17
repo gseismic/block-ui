@@ -250,13 +250,15 @@
 
 以下为接续前的历史交接：
 
-- 更新时间：2026-11-16 22:57（Asia/Shanghai）。
+- 更新时间：2026-11-17 02:44（Asia/Shanghai）。
 - 记录者：Codex，基于GPT-6，完整模型ID未提供。
-- 本文件为计划021提交前快照：WORKTREE，基准及当时HEAD为 `3c129ba3e5fceea4badf34e62eca3bd0dad00fb3`。本文件将随计划021本批次独立提交；实际交付提交以包含本文件的Git提交为准，不能把基准当作整个WORKTREE的固定版本。
+- 当前HEAD：`bf6ffceaa179ace6233d895ed704dc68801ddcc8`，v0.0.30。组件、例子、测试及工程实现均已纳入该提交。
+- 分析范围：上述已提交实现及WORKTREE中的交接、用户原有文档。五项用户内容尚未提交，不能把HEAD描述为整个工作区的固定版本。
+- 本次仅按用户“写交接文档”更新本文件；未修改组件、重跑功能验收、暂存、提交、推送或重启服务。
 
-## 1. 当前用户要求：本批次完成后停止
+## 1. 当前用户要求：开发保持暂停
 
-最新指令为“本组件完成后，先停止”。当时NumberInput及同批TimeInput/FormField/Form均已写好，剩余仅验收、文档和提交。当前本批次实现与验证已完成，提交收尾后必须暂停，不开始新组件或计划；恢复须等用户新指令。整体92项核心目标尚未完成，不能标为完成。
+用户此前要求“本组件完成后，先停止”，计划021已完成验收并提交，开发已停止。此次“写交接文档”只授权整理交接，不代表恢复开发；未获用户明确恢复指令前，不开始新组件或计划。整体92项核心目标尚未完成，不能标为完成。
 
 **今后不再主动调用或执行任何auto系列skill。** 不运行流程、不自动写入经验或技能目录。本次未调用或执行这些skill。
 
@@ -270,15 +272,17 @@
 
 ## 3. 已完成与版本
 
-- 本轮先收口上一批：`3c129ba3e5fceea4badf34e62eca3bd0dad00fb3`，PasswordInput/DateInput与三端例子，v0.0.26；[计划020](plans/PLAN-20261116-020-model-unknown-password-date-input.md)、[结果020](plans/PLAN-20261116-020-model-unknown-password-date-input-OUTCOME.md)。228个构建/例子/消费文件与实际验收快照一致后提交，未推送。
-- 当前计划021：NumberInput→0.0.27、TimeInput→0.0.28、FormField→0.0.29、Form→0.0.30；实际外部安装/验收包0.0.30，无分别发布中间版本。见[计划021](plans/PLAN-20261116-021-model-unknown-form-foundations.md)、[结果021](plans/PLAN-20261116-021-model-unknown-form-foundations-OUTCOME.md)。本计划范围独立提交，不推送或发布。
+- 上一批交付：`3c129ba3e5fceea4badf34e62eca3bd0dad00fb3`，PasswordInput/DateInput与三端例子，v0.0.26；[计划020](plans/PLAN-20261116-020-model-unknown-password-date-input.md)、[结果020](plans/PLAN-20261116-020-model-unknown-password-date-input-OUTCOME.md)。228个构建/例子/消费文件与实际验收快照一致后提交，未推送。
+- 当前计划021：NumberInput→0.0.27、TimeInput→0.0.28、FormField→0.0.29、Form→0.0.30；实际外部安装/验收包0.0.30，无分别发布中间版本。见[计划021](plans/PLAN-20261116-021-model-unknown-form-foundations.md)、[结果021](plans/PLAN-20261116-021-model-unknown-form-foundations-OUTCOME.md)。已独立提交为 `bf6ffceaa179ace6233d895ed704dc68801ddcc8`（2026-11-16 22:59，Asia/Shanghai），56个文件变更；此前会话未执行推送或发布，本次亦未执行。无需重做本批次或重复计版本。
 - 当前28组件、127组逻辑例子，源码图28组件/119模块/161边；完整设计92目录/92API/117边一致。其余64组件及Markdown adapter未实现。
 
 已实现：Button、IconButton、ButtonGroup、Link、Icon、Text、Heading、Stack、Grid、Divider、Card、Image、Avatar、Badge、Tag、Input、Textarea、PasswordInput、NumberInput、Checkbox、RadioGroup、Switch、Select、DateInput、TimeInput、FormField、Form、SearchField。
 
 本批次接口依据：NumberInput草稿/提交/表单值 `packages/core/src/forms/number-input/NumberInput.tsx:11`、`:71`、`:131`，精确十进制 `packages/core/src/internal/utils/decimal.ts:28`、`:51`、`:69`；TimeInput `packages/core/src/forms/time-input/TimeInput.tsx:13`、`:24`；FormField明确关联 `packages/core/src/forms/form-field/FormField.tsx:18`、`:35`；Form事件与submitter `packages/core/src/forms/form/Form.tsx:15`、`:23`。025至028例子各四组且只用公开入口，源码互不依赖。
 
-## 4. 最终验证与证据
+## 4. 已执行的验收与证据
+
+下表为2026-11-16交付前实际执行的验收，结果对应当前已提交实现。本次已核对日志与真实消费报告版本0.0.30，没有重跑功能测试；文档整理完成后只执行文档链接/设计一致性及diff检查。忽略目录中的日志和截图是本机证据，新环境可能需要重新生成。
 
 | 检查 | 结果 | 证据 |
 | --- | --- | --- |
@@ -286,30 +290,38 @@
 | pnpm verify:consumer | 真实0.0.30离线安装、严格类型、147SSR边界、hydration、导出/隔离/预算及组合去重通过 | .artifacts/forms-consumer-final.log、.artifacts/consumer-result.json |
 | 最终全量浏览器 | 263/263通过，4.4分钟；包含本批次36专项、28离线HTML与目录导航 | .artifacts/forms-regression.log |
 | 焦点修复复验 | 10/10通过，10.6秒；此后完整回归通过 | .artifacts/forms-focus-fix.log |
-| 每组三端例子 | PC1280×900、移动390×844触屏、PAD820×1180/1180×820触屏，每组操作/布局/44px与无页面横向溢出通过 | tests/browser/number-input.spec.ts:75、time-input.spec.ts:27、form-field.spec.ts:25、form.spec.ts:32 |
+| 每组三端例子 | PC1280×900、移动390×844触屏、PAD820×1180/1180×820触屏，每组操作/布局/44px与无页面横向溢出通过 | tests/browser/number-input.spec.ts:75、tests/browser/time-input.spec.ts:27、tests/browser/form-field.spec.ts:25、tests/browser/form.spec.ts:32 |
 | 可视复核 | 四组件各四视口共16张完整页面已逐张查看，ff30及其子context已关闭 | .artifacts/{number-input,time-input,form-field,form}-final-*.png |
 
-完整JS+CSS gzip（React peer外置/minify/gzip9）：NumberInput5475、TimeInput1583、FormField1411、Form1370 bytes；NumberInput+Input+Button5491，28件组合21813，实际tgz49725。当前Node24.14.1/pnpm12.3.4、React19.3.1/TS5.9.3、macOS/Chrome150；触屏模拟不是实际iPad/Safari认证。
+完整JS+CSS gzip（React peer外置/minify/gzip9）：NumberInput5475、TimeInput1583、FormField1411、Form1370 bytes；NumberInput+Input+Button5491，28件组合21813，实际tgz49725。上轮验收环境为Node24.14.1/pnpm12.3.4、React19.3.1/TS5.9.3、macOS/Chrome150；触屏模拟不是实际iPad/Safari认证。
 
 ## 5. 需要保留的行为与诊断边界
 
-- NumberInput不经浮点数，最多1000字符；显示位数0–20，只改变失焦显示。直接FormData读取最后已确认值；未确认编辑由可见输入customValidity拦截requestSubmit。reset在事件分发后的任务恢复以尊重取消，受控重置由宿主负责。
-- 原生select先触发focus再设置全选，格式化输入不能立即在focus里改值。当前通过微任务等原生选择完成、映射选区，再于布局阶段恢复；见NumberInput.tsx:97、:102、:84。原始、同步赋值两次失败过程与最终复验保留在结果，不应回退成重新聚焦或删除金额替换断言。
-- NumberInput迟到compositionend在失焦后确认最新草稿，任务会清理；只读字段的原生Enter不因越界显示值被拦截。IME/229有模拟测试，真实系统IME仍需平台验证。
-- TimeInput只表达一天内时间，跨午夜显式allowOvernight，原生UI受浏览器/系统影响；FormField需要调用者实际应用render prop；Form没有schema/网络/自动抢焦点，调用者不得嵌套form。
-- PasswordInput既有失焦改type的下一帧可取消选区补偿保留；普通reset只重置密码值，显隐由宿主按需一起重置。
-- 原日期整库长页面hover瞬态根因仍未知；原测试隔离后通过，本次全量也通过，不据此宣称根因已消除或确认产品CSS缺陷。无新KNOWN-ISSUES条目，不预造空目录。
+- NumberInput不经浮点数，最多1000字符；显示位数0–20，只改变失焦显示。直接FormData读取最后已确认值；未确认编辑由可见输入customValidity拦截requestSubmit。reset在事件分发后的任务恢复以尊重取消，受控重置由宿主负责。依据：`packages/core/src/internal/utils/decimal.ts:2`、`packages/core/src/forms/number-input/NumberInput.tsx:22`、`:32`、`:38`、`:42`、`:131`。
+- 原生select先触发focus再设置全选，格式化输入不能立即在focus里改值。当前通过微任务等原生选择完成、映射选区，再于布局阶段恢复；见`packages/core/src/forms/number-input/NumberInput.tsx:97`、`:102`、`:84`。原始、同步赋值两次失败过程与最终复验保留在结果，不应回退成重新聚焦或删除金额替换断言。
+- NumberInput迟到compositionend在失焦后确认最新草稿，任务会清理；只读字段的原生Enter不因越界显示值被拦截。依据：`packages/core/src/forms/number-input/NumberInput.tsx:59`、`:114`、`:127`；IME/229有模拟测试，真实系统IME仍需平台验证。
+- TimeInput只表达一天内时间，跨午夜显式allowOvernight，原生UI受浏览器/系统影响；FormField需要调用者实际应用render prop；Form没有schema/网络/自动抢焦点，调用者不得嵌套form。依据分别见第3节实现入口及[TimeInput设计](design/time-input-20261116-api.md)、[FormField设计](design/form-field-20261116-api.md)、[Form设计](design/form-20261116-api.md)。
+- PasswordInput既有失焦改type的下一帧可取消选区补偿保留；普通reset只重置密码值，显隐由宿主按需一起重置；依据：`packages/core/src/forms/password-input/PasswordInput.tsx:31`、`:37`、`:48`及[密码设计](design/password-input-20261116-api.md)。
+- 原日期整库长页面hover瞬态根因仍未知；原测试隔离后通过，2026-11-16的263项全量回归也通过，不据此宣称根因已消除或确认产品CSS缺陷。无新KNOWN-ISSUES条目，不预造空目录。
 
 ## 6. 用户内容保护与工作区
 
-下列五项为用户原有内容，已单独校验，必须保留且不随本批次暂存：`AGENTS.md`、`GOAL.md`、`docs/TODOS.md`、`docs/todos/TD-20261115-2154-002-markdown-integration.md`、`docs/memo/20261116-0115-markdown-realtime-styling.md`。前两项及memo为原未跟踪文件，TODO两项有原未提交修改。不要批量暂存、回滚或清理编辑临时文件。
+下列五项为用户原有内容，本次已核对仍与原保护快照一致，必须保留且不随交接整理暂存：`AGENTS.md`、`GOAL.md`、`docs/TODOS.md`、`docs/todos/TD-20261115-2154-002-markdown-integration.md`、`docs/memo/20261116-0115-markdown-realtime-styling.md`。前两项及memo为原未跟踪文件，TODO两项有原未提交修改。不要批量暂存、回滚或清理编辑临时文件。
 
-本计划修改范围：四组件及decimal工具、025至028例子、四消费夹具/严格类型/SSR、四spec与设备布局辅助、首页/离线测试、包入口与版本、serve/verify脚本、四API设计、计划/结果/索引、README/CONTRIBUTING/例子索引/详细设计及本交接。生成物.artifacts、dist、examples/html及测试输出不提交。提交前检查分支与暂存区只含上述范围，提交正文包含计划、结果与四设计路径。
+当前分支为`main`，暂存区为空。本次整理后唯一新增的已跟踪文件改动为`docs/HANDOFF.md`；原有TODO两项修改和三个未跟踪入口（AGENTS.md、GOAL.md、docs/memo/）均保留，组件/例子/测试没有未提交改动。本地跟踪信息显示`origin/main [gone]`，本次未fetch或查询远端，不能据此推断远端实际状态。
+
+计划021的四组件、decimal工具、025至028例子、消费/浏览器/工具测试、包入口/版本、路由及相关文档均已包含在bf6ffce，不再待提交。生成物`.artifacts/`、`packages/core/dist/`、`examples/html/`及测试输出仍为忽略内容，不作为源码提交。本次交接文档更新尚未提交，未推送。
 
 ## 7. 预览、命令和未完成范围
 
-恢复时4173和53999均无监听；本轮只启动自己的服务。最终用户预览保留 `http://127.0.0.1:4173`，PID75323，命令 `node scripts/serve-fixture.mjs --port=4173`；四新页面路径为/number-input、/time-input、/form-field、/form。测试用53999（本轮PID68735）在验收后关闭；再次操作前仍须核实PID/命令，不能停止其他服务。新组件路由需自己服务重新加载。
+2026-11-17 02:43只读核实：`http://127.0.0.1:4173`仍由PID75323监听，命令为`node scripts/serve-fixture.mjs --port=4173`；/number-input、/time-input、/form-field、/form均返回HTTP200。53999无监听，上轮测试服务已关闭。此次没有启动、停止或重启任何服务；再次操作前仍须核实PID和命令归属。
 
 根命令：pnpm check、pnpm verify:consumer、pnpm test:browser；默认测试要求4173空闲。已有预览时可确认后使用53999和忽略目录配置.artifacts/playwright-current.config.ts，不能抢占用户服务。离线HTML从各独立TSX通过pnpm examples:build生成。
 
 保留TODO：TD-20261115-2154-001当前索引仍为进行中，TD-20261115-2154-002 Markdown为待评估，TD-20261116-1657-001其他设备框延期；详情见原索引，不自动覆盖用户状态。Markdown真实宿主/版本/扩展入口和写回事务仍须实际证据，不能按网上同名项目猜接入。当前按照用户指令暂停，未获恢复前不开发余下64项或创建下一计划。
+
+## 8. 用户恢复后如何接续
+
+1. 先确认用户已明确恢复开发，再全文读取GOAL.md与AGENTS.md，核对实际HEAD、工作区、TODO索引和完整规格，保留上述用户内容；此次交接请求不撤销暂停。
+2. 计划020、021均已交付，无需继续其提交收尾或重复升版本。依恢复时实际版本递增；当前0.0.30基线的下一feature为0.0.31。新计划按创建当天检查日期和序号，不直接沿用历史编号。
+3. 从完整规格中选依赖已就绪的未实现W1组件，再按先计划/设计复核、实现、例子、review与测试、OUTCOME、独立提交推进。设备预览延期和Markdown真实宿主接入仍按原TODO及用户后续指令处理，不自行扩大范围。
