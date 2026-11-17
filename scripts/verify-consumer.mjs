@@ -58,6 +58,10 @@ function exampleIndex(offline=false){
  const links=examples.map(example=>{
   const name=example.replace(/^\d+-/,'').replace(/\.tsx$/,'');
   const information={
+   'app-shell':['应用布局与导航折叠','组织页面区域，切换导航并跳转到主内容。'],
+   'bottom-nav':['底部链接与当前页面','在移动导航间切换，并保持当前页面识别。'],
+   'action-sheet':['移动操作与取消回焦','选择报告操作，由宿主确认关闭或保留面板。'],
+   'workspace-workflow':['三端报告工作台','切换应用导航，阅读、编辑报告并使用移动操作。'],
    'filter-bar':['搜索与生效条件','搜索报告，移除条件，并由宿主确认筛选结果。'],
    'data-list-panel':['列表区域与结果恢复','排序、跨页选择和翻页，并恢复空页或载入失败。'],
    'detail-panel':['分区详情与特殊内容','阅读对象字段，明确处理空节、载入和复杂内容。'],
@@ -194,6 +198,9 @@ for(const [name, dependency, suffix] of [['Breadcrumb','Link','actions/link'],['
 }
 // 实际应用的 React 基线与库增量另列，不能替代上面的完整闭包门槛。
 const samples={
+ AppShell:'<AppShell title="工作台" navigation={<a href="#reports">报告</a>}>内容</AppShell>',
+ BottomNav:'<BottomNav currentKey="reports" items={[{key:"reports",label:"报告",href:"#reports"}]} />',
+ ActionSheet:'<ActionSheet title="报告操作" actions={[{key:"archive",label:"归档"}]} />',
  FilterBar:'<FilterBar query="" onQueryChange={()=>{}} onSearch={()=>{}} />',
  DataListPanel:'<DataListPanel title="报告" rows={[{key:"a",title:"月报"}]} columns={[{key:"title",title:"标题",field:"title"}]} page={1} pageSize={10} total={1} onPageChange={()=>{}} />',
  DetailPanel:'<DetailPanel title="详情" sections={[{key:"basic",title:"概况",items:[{key:"name",label:"名称",value:"报告"}]}]} />',

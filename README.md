@@ -1,6 +1,6 @@
 # block-ui
 
-文档更新：2026-11-17 08:26（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。当前 **v0.0.65，62/92 组件、217 组例子**。新增 FilterBar、DataListPanel、DetailPanel、EditFormPanel 及本地报告管理流程；每件都有独立 JS/types/CSS 入口。实现与验证见[本批结果](docs/plans/PLAN-20261117-013-model-unknown-page-compositions-OUTCOME.md)。界面最终确认与完整平台矩阵仍沿用既有 TODO。
+文档更新：2026-11-17 11:46（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。当前 **v0.0.68，65/92 组件、224 组例子**。新增 AppShell、BottomNav、ActionSheet 和三端报告工作台，均有独立 JS/types/CSS；实现与验证见[本批结果](docs/plans/PLAN-20261117-016-model-unknown-application-navigation-OUTCOME.md)。界面最终确认与完整平台矩阵沿用既有 TODO。
 
 浮层复核修复已合并，保留本分支全部组件及 v0.0.61；逐条复现和修复依据见[复核结果](docs/plans/PLAN-20261117-010-model-unknown-overlay-review-fixes-OUTCOME.md)。
 
@@ -8,7 +8,7 @@ v0.0.65 的 FilterBar 评审修复已完成：异步移除条件保留焦点接�
 
 新组件入口：运行 `pnpm demo` 后打开 `/filter-bar`、`/data-list-panel`、`/detail-panel`、`/edit-form-panel`。综合流程在 **`/report-workflow`**，对应 [063-report-workflow.tsx](examples/basic/063-report-workflow.tsx)；离线运行先执行 `pnpm examples:build`，再打开 `examples/html/report-workflow.html`。流程使用本地数据，串起筛选、排序/分页/选择、侧栏详情、编辑、确认保存和结果通知，刷新页面恢复初始状态。接口边界见 [API 说明](docs/design/page-compositions-20261117-api.md)。
 
-独立导入的 React 组件库。普通网页使用传统 React API；Markdown 声明适配有独立设计，尚未实现。完整设计覆盖 92 项组件，当前已交付 Button、Input、Card、SearchField、IconButton、ButtonGroup、Link、Icon、Text、Heading、Stack、Grid、Divider、Image、Avatar、Badge、Tag、Textarea、Checkbox、RadioGroup、Switch、Select、PasswordInput、DateInput、NumberInput、TimeInput、FormField、Form、Breadcrumb、Tabs、Pagination、NavList、Accordion、PageHeader、Spinner、Skeleton、Progress、Alert、EmptyState、ErrorState、List、DescriptionList、Table、NumberText、PriceText、TrendIndicator、Statistic、Popover、Dialog、Tooltip、DataTable、Combobox、MultiSelect、Menu、Drawer、ConfirmDialog、FileUpload、ToastRegion、FilterBar、DataListPanel、DetailPanel、EditFormPanel 和可扩展工程结构。
+独立导入的 React 组件库。普通网页使用传统 React API；Markdown 声明适配有独立设计，尚未实现。完整设计覆盖 92 项组件，当前已交付 Button、Input、Card、SearchField、IconButton、ButtonGroup、Link、Icon、Text、Heading、Stack、Grid、Divider、Image、Avatar、Badge、Tag、Textarea、Checkbox、RadioGroup、Switch、Select、PasswordInput、DateInput、NumberInput、TimeInput、FormField、Form、Breadcrumb、Tabs、Pagination、NavList、Accordion、PageHeader、Spinner、Skeleton、Progress、Alert、EmptyState、ErrorState、List、DescriptionList、Table、NumberText、PriceText、TrendIndicator、Statistic、Popover、Dialog、Tooltip、DataTable、Combobox、MultiSelect、Menu、Drawer、ConfirmDialog、FileUpload、ToastRegion、FilterBar、DataListPanel、DetailPanel、EditFormPanel、AppShell、BottomNav、ActionSheet 和可扩展工程结构。
 
 本次高优组件可直接查看；`pnpm demo` 启动全部示例，离线 HTML 由同一份 TSX 生成。原生浮层需要支持 Popover API/dialog 的现代浏览器；普通组件继续独立导入。
 
@@ -25,6 +25,8 @@ v0.0.65 的 FilterBar 评审修复已完成：异步移除条件保留焦点接�
 | ConfirmDialog | [056-confirm-dialog.tsx](examples/basic/056-confirm-dialog.tsx) | [预览](http://127.0.0.1:4173/confirm-dialog) |
 | FileUpload | [057-file-upload.tsx](examples/basic/057-file-upload.tsx) | [预览](http://127.0.0.1:4173/file-upload) |
 | ToastRegion | [058-toast-region.tsx](examples/basic/058-toast-region.tsx) | [预览](http://127.0.0.1:4173/toast-region) |
+
+运行 `pnpm demo` 后访问 `/app-shell`、`/bottom-nav`、`/action-sheet`，综合例子为 `/workspace-workflow`；离线同名 HTML 使用同一份 TSX 生成。固定 BottomNav 的宿主须预留导航高度和安全区；ActionSheet 的动作只报告意图，异步结果由宿主确认。
 
 Switch 的 `/switch` 页面顶部提供 **PC / 移动端 / PAD** 切换，分别套显示器、手机、平板外框；PAD 横竖屏同时显示，宽宿主并排。代码独立于设备视口、按场景展开；窄宿主先看可操作效果，再读代码。离线 `examples/html/switch.html` 使用同一份源码生成。其他组件的三端预览按用户要求延期，见 [TODO](docs/todos/TD-20261116-1657-001-component-device-previews.md)。
 

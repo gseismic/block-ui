@@ -1,6 +1,6 @@
 {
   "name": "block-ui",
-  "version": "0.0.65",
+  "version": "0.0.68",
   "description": "独立导入、主题可选的轻量 React 组件样板",
   "license": "UNLICENSED",
   "type": "module",
@@ -322,7 +322,22 @@
       "types": "./dist/blocks/edit-form-panel/index.d.ts",
       "import": "./dist/blocks/edit-form-panel/index.js"
     },
-    "./edit-form-panel/style.css": "./dist/blocks/edit-form-panel/style.css"
+    "./edit-form-panel/style.css": "./dist/blocks/edit-form-panel/style.css",
+    "./app-shell": {
+      "types": "./dist/layout/app-shell/index.d.ts",
+      "import": "./dist/layout/app-shell/index.js"
+    },
+    "./app-shell/style.css": "./dist/layout/app-shell/style.css",
+    "./bottom-nav": {
+      "types": "./dist/navigation/bottom-nav/index.d.ts",
+      "import": "./dist/navigation/bottom-nav/index.js"
+    },
+    "./bottom-nav/style.css": "./dist/navigation/bottom-nav/style.css",
+    "./action-sheet": {
+      "types": "./dist/overlay/action-sheet/index.d.ts",
+      "import": "./dist/overlay/action-sheet/index.js"
+    },
+    "./action-sheet/style.css": "./dist/overlay/action-sheet/style.css"
   },
   "peerDependencies": {
     "react": "^19.0.0"

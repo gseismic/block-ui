@@ -1,0 +1,5 @@
+{
+  "id": "C077", "name": "BottomNav", "layer": 3, "domain": "navigation",
+  "entry": "block-ui/bottom-nav", "css": "block-ui/bottom-nav/style.css",
+  "dependencies": ["Link", "Badge"], "budgetGzipBytes": 4096
+}

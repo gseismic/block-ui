@@ -103,3 +103,6 @@
 | 2026-11-17 08:41 | [Review 六项边界修复](PLAN-20261117-013-model-unknown-review-boundaries.md)；[结果](PLAN-20261117-013-model-unknown-review-boundaries-OUTCOME.md) | 已完成并验证 | 原 6 项及相邻遮罩取消问题已修复；末轮无新待修复问题，33 工具、真实消费和 48 项相关 Chrome 通过，维持 v0.0.61 |
 | 2026-11-17 09:00 | [FilterBar 评审修复](PLAN-20261117-014-model-unknown-filter-bar-review.md)；[结果](PLAN-20261117-014-model-unknown-filter-bar-review-OUTCOME.md) | 已完成 | 两条 P2 已复现修复；异步焦点与生效名称/草稿分离，32 工具、真实消费及 21 浏览器通过。v0.0.65 保持，最终复审本次范围无待修复逻辑问题 |
 | 2026-11-17 09:20 | [合并通用场景组件到 main](PLAN-20261117-015-model-unknown-merge-page-components.md)；[结果](PLAN-20261117-015-model-unknown-merge-page-components-OUTCOME.md) | 已合并 main | 合并 8a814b0，v0.0.65；33 工具、真实消费、69 浏览器通过，7 个用户文件完整保留且仍未提交，无推送 |
+| 2026-11-17 11:40 | [应用布局与移动导航](PLAN-20261117-016-model-unknown-application-navigation.md)；[设计](../design/application-navigation-20261117-api.md) | 进行中 | 用户授权全部建议；先完成 AppShell、BottomNav、ActionSheet 与三端工作台，再推进日期与 Markdown，最后统一循环复审 |
+| 2026-11-17 11:47 | [应用布局与移动导航](PLAN-20261117-016-model-unknown-application-navigation.md)；[结果](PLAN-20261117-016-model-unknown-application-navigation-OUTCOME.md) | 已完成 | 三件组件与工作台，v0.0.68、65/92；33 工具、实际包/SSR/隔离/预算和 26 浏览器、最终 11 复验通过；会话继续日期与 Markdown |
+| 2026-11-17 11:49 | [应用导航结果](PLAN-20261117-016-model-unknown-application-navigation-OUTCOME.md) | 已验证、提交收尾 | 依据移动截图将工作台主体提前；重新生成/实际消费与 9 项新组件检查通过，最后复审无修改 |

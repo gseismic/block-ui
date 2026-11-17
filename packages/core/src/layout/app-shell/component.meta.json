@@ -1,0 +1,5 @@
+{
+  "id": "C042", "name": "AppShell", "layer": 4, "domain": "layout",
+  "entry": "block-ui/app-shell", "css": "block-ui/app-shell/style.css",
+  "dependencies": [], "budgetGzipBytes": 4096
+}

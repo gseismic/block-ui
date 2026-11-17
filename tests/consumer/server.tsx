@@ -1,3 +1,4 @@
+import './application-navigation-server.js';
 import './compositions-server.js';
 import './toast-server.js';
 import './file-upload-server.js';

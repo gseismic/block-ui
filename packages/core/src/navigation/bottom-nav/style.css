@@ -1,0 +1,10 @@
+@import '../../actions/link/style.css';
+@import '../../content/badge/style.css';
+.bu-bottom-nav { --bu-bottom-nav-bg: initial; --bu-bottom-nav-fg: initial; --bu-bottom-nav-current-bg: initial; --bu-bottom-nav-height: initial; box-sizing: border-box; position: fixed; inset-inline: 0; bottom: 0; z-index: 1; max-width: 100%; border-block-start: 1px solid var(--bu-border, #cbd5e1); background: var(--bu-bottom-nav-bg, var(--bu-surface, #fff)); color: var(--bu-bottom-nav-fg, var(--bu-text, #0f172a)); font: 14px/1.5 var(--bu-font-family, system-ui, sans-serif); }
+.bu-bottom-nav[data-position="sticky"] { position: sticky; }
+.bu-bottom-nav[data-safe-area] { padding-block-end: env(safe-area-inset-bottom, 0px); }
+.bu-bottom-nav__list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(64px, 1fr); list-style: none; padding: 0; margin: 0; overflow-x: auto; }
+.bu-bottom-nav__item { min-width: 0; display: flex; }
+.bu-bottom-nav .bu-bottom-nav__link { box-sizing: border-box; display: flex; flex: 1; min-width: 44px; min-height: var(--bu-bottom-nav-height, 64px); align-items: center; justify-content: center; flex-direction: column; gap: 4px; padding: 8px; overflow-wrap: anywhere; text-align: center; color: inherit; }
+.bu-bottom-nav__link[aria-current="page"] { background: var(--bu-bottom-nav-current-bg, var(--bu-primary-soft, #eff6ff)); font-weight: 600; }
+.bu-bottom-nav__icon { display: inline-flex; width: 24px; height: 24px; align-items: center; justify-content: center; }

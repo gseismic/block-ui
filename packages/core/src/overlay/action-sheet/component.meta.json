@@ -1,0 +1,5 @@
+{
+  "id": "C078", "name": "ActionSheet", "layer": 3, "domain": "overlay",
+  "entry": "block-ui/action-sheet", "css": "block-ui/action-sheet/style.css",
+  "dependencies": ["Drawer", "Button"], "budgetGzipBytes": 12288
+}

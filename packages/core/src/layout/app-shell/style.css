@@ -1,0 +1,18 @@
+.bu-app-shell { --bu-app-shell-bg: initial; --bu-app-shell-fg: initial; box-sizing: border-box; min-width: 0; max-width: 100%; color: var(--bu-app-shell-fg, var(--bu-text, #0f172a)); background: var(--bu-app-shell-bg, var(--bu-surface, #fff)); font: 16px/1.5 var(--bu-font-family, system-ui, sans-serif); position: relative; }
+.bu-app-shell *, .bu-app-shell *::before, .bu-app-shell *::after { box-sizing: border-box; }
+.bu-app-shell__skip { position: absolute; z-index: 2; inset-inline-start: 8px; inset-block-start: 8px; padding: 8px 16px; background: var(--bu-surface, #fff); color: var(--bu-primary, #2563eb); transform: translateY(-200%); }
+.bu-app-shell__skip:focus { transform: none; }
+.bu-app-shell__header { display: flex; align-items: center; gap: 16px; min-height: var(--bu-app-shell-header-height, 56px); padding: 8px 16px; border-block-end: 1px solid var(--bu-border, #cbd5e1); overflow-wrap: anywhere; }
+.bu-app-shell__title { font-weight: 600; min-width: 0; }
+.bu-app-shell__toggle { flex: none; min-width: 44px; min-height: 44px; border: 1px solid var(--bu-border, #cbd5e1); border-radius: var(--bu-radius, 8px); color: inherit; background: transparent; font: inherit; cursor: pointer; }
+.bu-app-shell__toggle:focus-visible, .bu-app-shell__skip:focus-visible { outline: 2px solid var(--bu-primary, #2563eb); outline-offset: 2px; }
+.bu-app-shell__layout { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.bu-app-shell__navigation { display: none; min-width: 0; padding: 16px; overflow-wrap: anywhere; border-block-end: 1px solid var(--bu-border, #cbd5e1); }
+.bu-app-shell[data-mobile-navigation="collapse"][data-navigation-open] > .bu-app-shell__layout > .bu-app-shell__navigation { display: block; }
+.bu-app-shell__main { width: 100%; min-width: 0; max-width: var(--bu-app-shell-content-max-width, none); margin-inline: auto; padding: 24px; overflow-wrap: anywhere; }
+.bu-app-shell__footer { padding: 16px; border-block-start: 1px solid var(--bu-border, #cbd5e1); }
+@media (min-width: 768px) {
+  .bu-app-shell[data-has-navigation] > .bu-app-shell__layout { grid-template-columns: minmax(0, var(--bu-app-shell-navigation-width, 240px)) minmax(0, 1fr); }
+  .bu-app-shell__navigation { display: block; border-block-end: 0; border-inline-end: 1px solid var(--bu-border, #cbd5e1); }
+  .bu-app-shell__toggle, .bu-app-shell__mobile { display: none; }
+}
