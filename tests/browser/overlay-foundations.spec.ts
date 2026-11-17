@@ -45,10 +45,15 @@ test('Tooltip 焦点即时显示、Esc 关闭且文本可悬停', async ({ page 
   await page.getByRole('heading', { name: '键盘与长说明' }).hover(); await expect(archive).toBeHidden();
 });
 
-test('Tooltip 保留仍有效的鼠标悬停，焦点移走后继续显示', async ({ page }) => {
-  await page.goto('/tooltip'); const trigger = page.getByRole('button', { name: '刷新报告' }); await trigger.hover(); await trigger.focus();
+for (const height of [900, 500]) test(`Tooltip 保留仍有效的鼠标悬停，焦点移走后继续显示（高度${height}）`, async ({ page }) => {
+  await page.setViewportSize({width:1000,height});
+  await page.goto('/tooltip'); await page.evaluate(() => document.fonts.ready);
+  const trigger = page.getByRole('button', { name: '刷新报告' }); await trigger.hover(); await trigger.focus();
   const tip = page.getByRole('tooltip', { name: '按报告日期重新整理结果' }); await expect(tip).toBeVisible();
-  await page.getByRole('button', { name: '归档规则' }).focus(); await expect(tip).toBeVisible();
+  // 保留鼠标位置；原生聚焦第二个说明按钮可能滚动并改变悬停目标。
+  await page.getByRole('link', { name: '← 全部组件' }).evaluate(element => (element as HTMLElement).focus({preventScroll:true}));
+  expect(await trigger.evaluate(element => element.matches(':hover'))).toBe(true);
+  await expect(tip).toBeVisible();
   await page.getByRole('heading', { name: '为明确动作补充说明' }).hover(); await expect(tip).toBeHidden();
 });
 

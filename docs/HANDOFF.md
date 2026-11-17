@@ -1,5 +1,14 @@
 # block-ui 开发交接
 
+## 当前交接：五组件与最终 review-fix-loop 完成
+
+- 更新：2026-11-17 12:53（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。当前v0.0.70、67/92组件、228组例子。AppShell/BottomNav/ActionSheet为 `07b50ede580753e57651df18e46ce2c6e05ba4e8`，日期两件为 `a280bd95ea6c71c396df0d848bcdcacab5e468a6`；最终复审为WORKTREE，基准 `a2fd8198c718b381f804936a1b39f61ed98ed071`，固定实现为包含本节的提交。
+- 用户明确本库保持普通React组件库。未提交的Markdown专用包/协议接线已撤下，旧TODO已取消归档；取消记录已提交a2fd819。注册、包/CSS加载、流式/编辑事务由宿主通用能力负责，真实live-markdown工作区未改，GOAL未改。
+- 五组件及064–069六份独立例子完成，工作台连接导航、设置草稿、报告详情/编辑/确认与移动操作。最终修复主动blur后抢焦点、同步onReset重绘打断恢复、非周一周首的ISO周号；Tooltip仅修正回归测试前提。最后复审无待修复逻辑问题、无实现/测试修改。
+- pnpm check（38工具）、真实v0.0.70安装/严格类型/SSR/依赖隔离/预算及52项相关浏览器通过（53.1秒）。四视口、三种触屏和离线流程均有证据；完整跨浏览器/物理设备/读屏未做，界面最终确认与扩展仍沿用TODO。详细见[结果019](plans/PLAN-20261117-019-model-unknown-five-component-review-OUTCOME.md)。
+- 查看：pnpm demo，/app-shell、/bottom-nav、/action-sheet、/workspace-workflow、/date-picker、/date-range-picker；离线examples/html同名页面由pnpm examples:build生成。最终不留本轮临时测试服务，不推送或发布。
+- 用户原有HANDOFF编辑和Markdown TODO的01:15事件保持未提交；AGENTS、GOAL、memo、旧Review保持未跟踪。提交只包含本轮新增节与本轮文件。剩余25件目录组件未纳入本任务，不自动开新工作。
+
 ## 当前交接：FilterBar 两条评审问题修复
 
 - 更新：2026-11-17 09:00（Asia/Shanghai）；基线 `f7ea712`，当前实现以包含本节的修复提交为准。用户调用 review-fix-loop，两条 P2 已先复现、再修复，并重新审查四组件与五份示例；最后一轮无实现/测试修改，未发现本次范围内待修复逻辑问题。

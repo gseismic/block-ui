@@ -5,6 +5,11 @@ const rendered=renderToString(<DatePicker label="日期" locale="en-GB" name="da
 if(!rendered.includes('value="29/02/2024"') || !rendered.includes('name="date" value="2024-02-29"')) throw new Error('DatePicker 丢失地区显示与标准提交值的区别。');
 const range=renderToString(<DateRangePicker label="范围" locale="zh-CN" nameStart="start" nameEnd="end" defaultValue={{start:'2026-11-17',end:null}} referenceDate="2026-11-17"/>);
 if(!range.includes('name="start" value="2026-11-17"') || !range.includes('name="end" value=""')) throw new Error('DateRangePicker 伪造未完成范围。');
+for(const [locale,date,expected] of [['en-US','2021-02-01',[5,6,7,8,9]],['en-GB','2021-02-01',[5,6,7,8]]] as const){
+  const calendar=renderToString(<DatePicker label="周数" locale={locale} referenceDate={date} showWeekNumbers/>);
+  const weeks=[...calendar.matchAll(/<th scope="row">(\d+)<\/th>/g)].map(match=>Number(match[1]));
+  if(JSON.stringify(weeks)!==JSON.stringify(expected))throw new Error(`${locale} 的 ISO 周行号不符：${weeks}`);
+}
 const invalid=[
  ()=> <DatePicker {...{label:'日期',locale:'zh-CN',value:'2026-11-17'} as unknown as DatePickerProps}/>,
  ()=> <DatePicker label="日期" locale="zh-CN" defaultValue="2026-02-29"/>,

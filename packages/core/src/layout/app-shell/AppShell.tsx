@@ -46,7 +46,11 @@ export const AppShell = forwardRef<HTMLDivElement, AppShellProps>(function AppSh
     data-has-navigation={hasNavigation ? '' : undefined} data-mobile-navigation={mobileNavigation}
     style={{ '--bu-app-shell-navigation-width': dimension(navigationWidth, 'navigationWidth'), '--bu-app-shell-header-height': dimension(headerHeight, 'headerHeight'), '--bu-app-shell-content-max-width': dimension(contentMaxWidth, 'contentMaxWidth'), ...style }}
     onFocusCapture={event => { const target = event.target as HTMLElement; focused.current = navigationRegion.current?.contains(target) || target === toggle.current ? target : null; onFocusCapture?.(event); }}
-    onBlurCapture={event => { if (event.relatedTarget && !root.current?.contains(event.relatedTarget as Node)) focused.current = null; onBlurCapture?.(event); }}>
+    onBlurCapture={event => {
+      const target = event.target as HTMLElement;
+      if (event.relatedTarget ? !root.current?.contains(event.relatedTarget as Node) : target.isConnected && target.getClientRects().length > 0) focused.current = null;
+      onBlurCapture?.(event);
+    }}>
     <a href={`#${contentId}`} className="bu-app-shell__skip" onClick={event => { event.preventDefault(); main.current?.focus(); }}>{skipLabel}</a>
     {(header != null || title || hasNavigation) && <header className="bu-app-shell__header">
       {hasNavigation && mobileNavigation === 'collapse' && <button ref={toggle} type="button" className="bu-app-shell__toggle" aria-label={navigationToggleLabel}

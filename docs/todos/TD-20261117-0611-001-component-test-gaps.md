@@ -112,3 +112,9 @@
 | ToastRegion | tests/browser/toast-region.spec.ts:3、:12，队列/live region、回焦、剩余计时/暂停与单次超时 | 真实读屏播报、模态内宿主、动态改时长、卸载和队列高负载 |
 
 - 上述为新增11件的基本证据，不重写前面的47件历史结果。所有组件仍没有完整真实平台矩阵的证明；界面确认与其他设备框继续沿用既有条目，不重复建单。关联[本次收尾结果](../plans/PLAN-20261117-012-model-unknown-toast-region-OUTCOME.md)。
+
+## 2026-11-17 12:53（Asia/Shanghai）：五组件与最终复审的验证边界
+
+- 模型：Codex，基于 GPT-6，完整模型 ID 未提供；状态保持“待评估”。本批必要验证已完成，扩展矩阵不自动升级为阻塞。代码为WORKTREE，基准 `a2fd8198c718b381f804936a1b39f61ed98ed071`；关联[结果019](../plans/PLAN-20261117-019-model-unknown-five-component-review-OUTCOME.md)。
+- AppShell/BottomNav/ActionSheet 的导航、断点/受控/回焦、动作/取消/禁用及工作台四视口通过；DatePicker/DateRangePicker 的草稿/ISO表单、键盘/闰日/范围、原生与同步reset、取消reset、三种触屏和离线通过。38工具、实际tgz消费/SSR/闭包预算、最终52项相关浏览器全部通过。
+- 当前没有完整Safari/iOS/Firefox、真实物理设备或读屏认证；不把Chrome视口和触屏模拟外推为上述结果，也不重写早期组件的历史缺口。界面最终确认沿用原条目，必要验证无遗留失败。

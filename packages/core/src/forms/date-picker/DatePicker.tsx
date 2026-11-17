@@ -1,8 +1,9 @@
-import { forwardRef, useEffect, useId, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
+import { forwardRef, useId, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
 import { Input } from '../input/index.js';
 import { Button } from '../../actions/button/index.js';
 import { Popover } from '../../overlay/popover/index.js';
 import { useManagedValue } from '../../internal/behavior/use-managed-value.js';
+import { useFormReset } from '../../internal/behavior/use-form-reset.js';
 import { addDateDays, assertLocalDate, calendarDate, dateFormatter, daysInMonth, formatLocalDate, isoWeek, localToday, localeWeekStart, parseLocalDate, shiftDateMonth } from '../../internal/utils/local-date.js';
 import { classNames } from '../../internal/utils/class-names.js';
 import type { DatePickerProps, LocalDate } from './types.js';
@@ -36,14 +37,7 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
   useLayoutEffect(() => { input.current?.setCustomValidity(error || (draft !== format(selected) ? '请先确认日期输入。' : '')); });
   useLayoutEffect(() => { if (disabled || readOnly) setOpen(false); });
   useLayoutEffect(() => { if (open && focusRequested.current) { focusRequested.current = false; dayRef.current?.focus(); } });
-  useEffect(() => {
-    const element = input.current, owner = element?.form;
-    if (!element || !owner) return;
-    const pending = new Set<ReturnType<typeof setTimeout>>();
-    const onReset = (event: Event) => { const task = setTimeout(() => { pending.delete(task); if (!event.defaultPrevented && element.isConnected) { reset(); setDraft(format(value === undefined ? defaultValue ?? null : value)); setBadDraft(false); setOpen(false); } }, 0); pending.add(task); };
-    owner.addEventListener('reset', onReset);
-    return () => { owner.removeEventListener('reset', onReset); pending.forEach(clearTimeout); };
-  }, [form, value, defaultValue, locale, displayFormat]);
+  useFormReset(input, () => { reset(); setDraft(format(value === undefined ? defaultValue ?? null : value)); setBadDraft(false); setOpen(false); }, form);
   function accept(date: LocalDate | null) {
     if (disabled || readOnly || (date !== null && blocked(date))) return false;
     if (date !== selected) change(date);
@@ -82,7 +76,11 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
             const weekday = addDateDays('2026-11-15',(index+startOfWeek)%7)!;
             return <th key={index} scope="col" abbr={dateFormatter(locale,{weekday:'long',year:undefined,month:undefined,day:undefined}).format(calendarDate(weekday))}>{dateFormatter(locale,{weekday:'narrow',year:undefined,month:undefined,day:undefined}).format(calendarDate(weekday))}</th>;
           })}</tr></thead><tbody>{Array.from({length:cells.length/7},(_,row) => <tr key={row}>
-            {showWeekNumbers && <th scope="row">{isoWeek(cells.slice(row*7,row*7+7).find((cell):cell is LocalDate => cell !== null)!)}</th>}
+            {showWeekNumbers && <th scope="row">{(() => {
+              const week=cells.slice(row*7,row*7+7),first=week.findIndex(cell=>cell!==null),firstDate=week[first]!;
+              const thursday=addDateDays(firstDate,(4-startOfWeek+7)%7-first)??firstDate;
+              return isoWeek(thursday);
+            })()}</th>}
             {cells.slice(row*7,row*7+7).map((cell,column) => <td key={column} aria-selected={cell && cell === selected ? true : undefined}>{cell && <Button
               ref={cell === active ? dayRef : undefined} data-date={cell} variant={cell === selected ? 'solid' : 'ghost'} tone={cell === selected ? 'primary' : 'neutral'}
               tabIndex={cell === active ? 0 : -1} aria-label={dateFormatter(locale,{month:'long'}).format(calendarDate(cell))} aria-disabled={blocked(cell) || undefined}

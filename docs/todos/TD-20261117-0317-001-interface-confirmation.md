@@ -48,3 +48,9 @@
 - 代码版本：`ff8feb352f4653deca13a9152e6afc27787d5c19`，v0.0.61；新增 Popover、Dialog、Tooltip、DataTable、Combobox、MultiSelect、Menu、Drawer、ConfirmDialog、FileUpload、ToastRegion 与048–058独立例子。原有以及这些界面均不标记为已确认。
 - 本次32项工具与20项必要浏览器、真实安装消费通过；局部触屏和390px箭头检查用于复核已发现交互边界，不代替完整设备/平台认证。
 - 实际页面：新版 http://127.0.0.1:4173，离线 examples/html/index.html 同步生成；源文件见项目根相对 examples/basic/048-popover.tsx 至058-toast-region.tsx。关联[高优收尾结果](../plans/PLAN-20261117-012-model-unknown-toast-region-OUTCOME.md)。
+
+## 2026-11-17 12:53（Asia/Shanghai）：五组件与工作台的确认范围
+
+- 模型：Codex，基于 GPT-6，完整模型 ID 未提供；状态保持“进行中”，未将自动化检查写成用户视觉定稿。
+- 新增 AppShell、BottomNav、ActionSheet、DatePicker、DateRangePicker 及064–069例子，当前v0.0.70、67/92组件。实现提交 `07b50ede580753e57651df18e46ce2c6e05ba4e8`、`a280bd95ea6c71c396df0d848bcdcacab5e468a6`；最终复审为WORKTREE，基准 `a2fd8198c718b381f804936a1b39f61ed98ed071`。
+- 已执行四种视口和相关触屏、离线流程检查；用户仍可按实际页面反馈样式。入口和复核见[结果019](../plans/PLAN-20261117-019-model-unknown-five-component-review-OUTCOME.md)。设备外框推广继续延期，不新增审批关卡。

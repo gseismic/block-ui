@@ -17,6 +17,6 @@
 
 [假设] 沿用现有 field tokens、44px 日历命中区；窄屏范围上下排列，宽屏并排；日历不能撑破 390px。字段标签、输入格式说明、错误与日历标题明确关联。空值、非法草稿、不可选日期、禁用、只读、长标签和范围未完成均有表达。
 
-键盘和 grid 语义参照 [W3C 日期选择示例](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/)；本组件复用非模态 Popover，未采用示例中的模态 Tab 锁。showWeekNumbers 使用 ISO 周数；日历固定 Gregorian、数字固定 latn，避免显示日历与业务日期不一致。
+键盘和 grid 语义参照 [W3C 日期选择示例](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/)；本组件复用非模态 Popover，未采用示例中的模态 Tab 锁。showWeekNumbers 使用该行周四所属的 ISO 周数（周四超出支持年份时使用该行有效日期），不随周首变化产生重复行号；日历固定 Gregorian、数字固定 latn，避免显示日历与业务日期不一致。
 
 复核：没有输入草稿冒充提交值、没有地区显示写回为非标准值、没有自动补齐范围、没有对受控状态推断成功。纯计算位于 L0，组件交互位于各自入口，普通 Button 导入闭包不增加日期工具。

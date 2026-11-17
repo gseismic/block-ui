@@ -1,3 +1,4 @@
+import { DateResetReviewFixture } from './DateResetReviewFixture.js';
 import { CompositionsFixture } from './CompositionsFixture.js';
 import { NumericFixture } from './NumericFixture.js';
 import { DataFixture } from './DataFixture.js';
@@ -165,5 +166,6 @@ export function Fixture() {
     <OverlayFixture />
       <FeedbackFixture />
     <CompositionsFixture />
+    <DateResetReviewFixture />
   </main>;
 }

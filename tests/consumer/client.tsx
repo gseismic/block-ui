@@ -1,4 +1,6 @@
 import { hydrateRoot } from 'react-dom/client';
+import 'block-ui/date-picker/style.css';
+import 'block-ui/date-range-picker/style.css';
 import 'block-ui/filter-bar/style.css';
 import 'block-ui/data-list-panel/style.css';
 import 'block-ui/detail-panel/style.css';

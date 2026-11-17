@@ -110,3 +110,5 @@
 | 2026-11-17 12:10 | [日期选择与范围](PLAN-20261117-017-model-unknown-date-pickers.md)；[结果](PLAN-20261117-017-model-unknown-date-pickers-OUTCOME.md) | 已完成 | v0.0.70、67/92；38 工具、实际包/SSR/预算、22 浏览器与最终 14 复验通过，日期完整闭包 9121/9918 bytes |
 | 2026-11-17 12:30 | [Markdown M0](PLAN-20261117-018-model-unknown-markdown-m0.md) | 已取消，收尾中 | 用户纠正为普通 React 库；撤下未提交专用适配、恢复 v0.0.70，五组件保留 |
 | 2026-11-17 12:39 | [取消适配结果](PLAN-20261117-018-model-unknown-markdown-m0-OUTCOME.md) | 已取消并清理 | 恢复 v0.0.70 纯组件库，38 工具与真实核心包消费通过，原宿主未改动；最终复审见计划019 |
+| 2026-11-17 12:41 | [五组件最终复审](PLAN-20261117-019-model-unknown-five-component-review.md) | 进行中 | 全面复审五组件、日期工具、六页例子与工作台；先复现主动 blur 和同步 reset 疑点 |
+| 2026-11-17 12:53 | [五组件最终复审](PLAN-20261117-019-model-unknown-five-component-review.md)；[结果](PLAN-20261117-019-model-unknown-five-component-review-OUTCOME.md) | 已完成 | 修复主动blur、同步reset和ISO周号；38工具、真实消费及52浏览器通过，v0.0.70；专用Markdown适配已取消 |
