@@ -112,3 +112,4 @@
 | 2026-11-17 12:39 | [取消适配结果](PLAN-20261117-018-model-unknown-markdown-m0-OUTCOME.md) | 已取消并清理 | 恢复 v0.0.70 纯组件库，38 工具与真实核心包消费通过，原宿主未改动；最终复审见计划019 |
 | 2026-11-17 12:41 | [五组件最终复审](PLAN-20261117-019-model-unknown-five-component-review.md) | 进行中 | 全面复审五组件、日期工具、六页例子与工作台；先复现主动 blur 和同步 reset 疑点 |
 | 2026-11-17 12:53 | [五组件最终复审](PLAN-20261117-019-model-unknown-five-component-review.md)；[结果](PLAN-20261117-019-model-unknown-five-component-review-OUTCOME.md) | 已完成 | 修复主动blur、同步reset和ISO周号；38工具、真实消费及52浏览器通过，v0.0.70；专用Markdown适配已取消 |
+| 2026-11-18 03:36 | [表格 UI 改版](PLAN-20261118-001-model-unknown-table-ui-redesign.md) · [结果](PLAN-20261118-001-model-unknown-table-ui-redesign-OUTCOME.md) | 原型已验证，视觉待确认 | 表格前置、三端列调整、独立交互原型。Chrome 五种视口和原表格 3 项用例通过 |

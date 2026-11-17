@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>报告列表 · Block UI 表格原型</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bu-surface: #fff;
+      --bu-text: #0f172a;
+      --bu-muted: #475569;
+      --bu-filled: #f1f5f9;
+      --bu-primary-solid: #1d4ed8;
+      --bu-primary-soft: #eff6ff;
+      --bu-focus: #2563eb;
+      --bu-success-text: #15803d;
+      --bu-success-soft: #f0fdf4;
+      --bu-warning-text: #92400e;
+      --bu-warning-soft: #fffbeb;
+      --bu-danger-text: #b91c1c;
+      --canvas: #f8fafc;
+      --line: #e2e8f0;
+      --control-line: #7d8da5;
+      --row-hover: #f8fafc;
+      --report-link: #244475;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+      --space-12: 48px;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-full: 9999px;
+      --touch: 44px;
+      --page-gutter: var(--space-8);
+      --cell-gutter: var(--space-5);
+      --table-row: 60px;
+      --table-head: 48px;
+      --text-small: 12px;
+      --text-body: 14px;
+      --text-name: 16px;
+      --text-detail: 24px;
+      --text-title: 36px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--bu-text);
+      font: var(--text-body)/1.5 "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    h1, h2, p, dl, dd { margin: 0; }
+    button, input, select { font: inherit; color: inherit; }
+    button, select { cursor: pointer; }
+    button:disabled, input:disabled, select:disabled { cursor: default; }
+    :is(button, input, select, summary, pre):focus-visible {
+      outline: 2px solid var(--bu-focus);
+      outline-offset: 2px;
+    }
+    .visually-hidden {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .frame {
+      inline-size: min(1120px, calc(100% - 2 * var(--page-gutter)));
+      margin-inline: auto;
+    }
+    .top-bar {
+      background: var(--bu-surface);
+      border-block-end: 1px solid var(--line);
+    }
+    .top-bar .frame {
+      min-block-size: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+    .brand, .preview-setting {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      white-space: nowrap;
+    }
+    .brand strong { font-size: var(--text-name); font-weight: 700; }
+    .brand-mark {
+      position: relative;
+      inline-size: 28px;
+      block-size: 28px;
+      border-radius: var(--radius-md);
+      background: var(--bu-primary-solid);
+    }
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: 7px 6px;
+      border: 1px solid var(--bu-surface);
+      border-radius: 2px;
+      background: linear-gradient(var(--bu-surface), var(--bu-surface)) 0 4px / 100% 1px no-repeat,
+                  linear-gradient(var(--bu-surface), var(--bu-surface)) 4px 0 / 1px 100% no-repeat;
+    }
+    .brand-component {
+      color: var(--bu-muted);
+      padding-inline-start: var(--space-3);
+      border-inline-start: 1px solid var(--line);
+    }
+    .preview-setting > label {
+      color: var(--bu-muted);
+      font-size: var(--text-small);
+    }
+    main.frame { padding-block: var(--space-10) var(--space-12); }
+    h1 {
+      margin-block-end: var(--space-6);
+      font-size: var(--text-title);
+      font-weight: 650;
+      line-height: 1.25;
+    }
+
+    .collection {
+      background: var(--bu-surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-4) var(--cell-gutter);
+    }
+    .search, .select-field { position: relative; }
+    .search { inline-size: min(320px, 100%); }
+    .search input, .select-field select {
+      display: block;
+      inline-size: 100%;
+      min-block-size: var(--touch);
+      background: var(--bu-surface);
+      border: 1px solid var(--control-line);
+      border-radius: var(--radius-md);
+    }
+    .search input { padding: 0 var(--space-3) 0 var(--space-10); }
+    .search input::placeholder { color: var(--bu-muted); opacity: 1; }
+    .search-icon {
+      position: absolute;
+      inset-inline-start: var(--space-4);
+      inset-block-start: 50%;
+      inline-size: 12px;
+      block-size: 12px;
+      border: 1.5px solid var(--bu-muted);
+      border-radius: 50%;
+      transform: translateY(-60%);
+      pointer-events: none;
+    }
+    .search-icon::after {
+      content: "";
+      position: absolute;
+      inset-inline-end: -5px;
+      inset-block-end: -2px;
+      inline-size: 6px;
+      border-block-end: 1.5px solid var(--bu-muted);
+      transform: rotate(45deg);
+    }
+    .select-field select {
+      appearance: none;
+      padding: 0 var(--space-8) 0 var(--space-3);
+    }
+    .select-field::after, .chevron {
+      inline-size: 8px;
+      block-size: 8px;
+      border-inline-end: 1.5px solid currentColor;
+      border-block-end: 1.5px solid currentColor;
+    }
+    .select-field::after {
+      content: "";
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-end: var(--space-3);
+      color: var(--bu-muted);
+      transform: translateY(-75%) rotate(45deg);
+      pointer-events: none;
+    }
+    :is(.search input, .select-field select):disabled {
+      color: var(--bu-muted);
+      background: var(--canvas);
+    }
+    .selection {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-inline-start: auto;
+      color: var(--bu-primary-solid);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .text-button, .sort-button, .report-action, .icon-button {
+      min-block-size: var(--touch);
+      padding: 0;
+      background: transparent;
+      border: 0;
+      border-radius: var(--radius-sm);
+    }
+    .text-button {
+      min-inline-size: var(--touch);
+      padding-inline: var(--space-2);
+      color: var(--report-link);
+    }
+    .text-button:hover { background: var(--bu-primary-soft); }
+
+    table {
+      inline-size: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    :is(th, td) {
+      padding: var(--space-2) var(--cell-gutter);
+      border-block-end: 1px solid var(--line);
+      text-align: start;
+      vertical-align: middle;
+    }
+    thead th {
+      block-size: var(--table-head);
+      padding-block: 0;
+      background: var(--bu-filled);
+      color: var(--bu-muted);
+      font-size: var(--text-small);
+      font-weight: 650;
+    }
+    .col-check { inline-size: 64px; padding: 0 0 0 var(--space-2); }
+    .col-status { inline-size: 128px; }
+    .col-owner { inline-size: 124px; }
+    .col-count { inline-size: 120px; text-align: end; }
+    .col-date { inline-size: 156px; }
+    .report-row { block-size: var(--table-row); }
+    .report-row > th, .report-row > td { padding-block: var(--space-1); }
+    .report-row > .col-check { padding-block: 0; }
+    @media (hover: hover) {
+      .report-row:hover { background: var(--row-hover); }
+    }
+    .report-row:focus-within { background: var(--row-hover); }
+    .report-row[data-selected] { background: var(--bu-primary-soft); }
+    .report-row[data-selected] > .col-check { box-shadow: inset 3px 0 var(--bu-primary-solid); }
+
+    .check-target {
+      display: grid;
+      place-items: center;
+      inline-size: var(--touch);
+      block-size: var(--touch);
+      cursor: pointer;
+    }
+    .check-target:has(:disabled) { cursor: default; }
+    .check-target input {
+      inline-size: 16px;
+      block-size: 16px;
+      margin: 0;
+      accent-color: var(--bu-primary-solid);
+      cursor: inherit;
+    }
+    .report-action {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      min-inline-size: var(--touch);
+      max-inline-size: 100%;
+      padding-block: var(--space-1);
+      text-align: start;
+    }
+    .report-name {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+      color: var(--report-link);
+      font-size: var(--text-name);
+      font-weight: 650;
+      line-height: 1.35;
+    }
+    .report-action:hover .report-name { color: var(--bu-primary-solid); text-decoration: underline; text-underline-offset: 3px; }
+    .report-meta {
+      max-inline-size: 100%;
+      overflow: hidden;
+      color: var(--bu-muted);
+      font-size: var(--text-small);
+      font-weight: 500;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .report-owner-inline { display: none; }
+    .report-count { font-weight: 600; }
+    .report-date, .report-owner { color: var(--bu-muted); }
+    .report-owner { overflow-wrap: anywhere; }
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-1) var(--space-2);
+      gap: var(--space-1);
+      border-radius: var(--radius-full);
+      background: var(--bu-filled);
+      color: var(--bu-muted);
+      font-size: var(--text-small);
+      font-weight: 650;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .status-tag::before {
+      content: "";
+      inline-size: 6px;
+      block-size: 6px;
+      flex: none;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .status-tag[data-status="published"] { background: var(--bu-success-soft); color: var(--bu-success-text); }
+    .status-tag[data-status="review"] { background: var(--bu-warning-soft); color: var(--bu-warning-text); }
+    .status-tag[data-status="draft"] { background: var(--bu-primary-soft); color: var(--report-link); }
+    .sort-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: var(--space-1);
+      white-space: nowrap;
+      font-weight: inherit;
+    }
+    .sort-button:hover, th:is([aria-sort="ascending"], [aria-sort="descending"]) .sort-button {
+      color: var(--bu-primary-solid);
+    }
+    .sort-button:disabled { color: var(--bu-muted); }
+    .sort-indicator {
+      display: inline-block;
+      inline-size: var(--space-3);
+      text-align: end;
+      font-size: var(--text-body);
+    }
+
+    .collection-footer {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-2);
+      min-block-size: 68px;
+      padding: var(--space-2) var(--cell-gutter);
+      color: var(--bu-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .pager { display: flex; align-items: center; gap: var(--space-1); }
+    .icon-button {
+      display: inline-grid;
+      place-items: center;
+      min-inline-size: var(--touch);
+      color: var(--bu-muted);
+    }
+    .pager .icon-button { border: 1px solid var(--line); border-radius: var(--radius-md); }
+    .icon-button:disabled { color: #94a3b8; }
+    .icon-button:hover:not(:disabled) { color: var(--bu-primary-solid); background: var(--bu-primary-soft); }
+    .chevron.forward { transform: rotate(-45deg); }
+    .chevron.back { transform: rotate(135deg); }
+    .page-position { padding-inline: var(--space-2); white-space: nowrap; }
+
+    .panel-state {
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: var(--space-3);
+      min-block-size: 224px;
+      padding: var(--space-6);
+      text-align: center;
+    }
+    .state-message { font-size: var(--text-name); font-weight: 650; }
+    .panel-state[data-kind="error"] .state-message { color: var(--bu-danger-text); }
+    .state-action {
+      min-block-size: var(--touch);
+      padding-inline: var(--space-4);
+      border: 0;
+      border-radius: var(--radius-md);
+      background: var(--bu-primary-solid);
+      color: var(--bu-surface);
+      font-weight: 600;
+    }
+    .state-action:hover { background: var(--report-link); }
+    .skeleton { display: grid; gap: var(--space-3); inline-size: 100%; margin-block-end: var(--space-1); }
+    .skeleton > span {
+      display: block;
+      block-size: var(--space-8);
+      border-radius: var(--radius-sm);
+      background: var(--bu-filled);
+    }
+    .skeleton > span:last-child { inline-size: 75%; }
+
+    .usage { margin-block-start: var(--space-4); }
+    .usage summary {
+      min-block-size: var(--touch);
+      padding: var(--space-3) var(--space-1);
+      color: var(--report-link);
+      cursor: pointer;
+    }
+    .usage pre {
+      margin: 0;
+      padding: var(--space-4);
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--bu-surface);
+    }
+    .usage code { font: var(--text-small)/1.65 ui-monospace, monospace; }
+
+    dialog {
+      inline-size: min(calc(100% - 2 * var(--space-4)), 480px);
+      padding: var(--space-6);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--bu-surface);
+      color: var(--bu-text);
+      box-shadow: 0 12px 28px rgb(15 23 42 / 18%);
+    }
+    dialog::backdrop { background: rgb(15 23 42 / 36%); }
+    .detail-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-2); }
+    .detail-heading h2 { font-size: var(--text-detail); line-height: 1.35; overflow-wrap: anywhere; }
+    .detail-heading button { flex: none; font-size: var(--text-detail); }
+    .detail-fields {
+      display: grid;
+      gap: var(--space-3);
+      margin-block-start: var(--space-4);
+      padding-block-start: var(--space-4);
+      border-block-start: 1px solid var(--line);
+    }
+    .detail-fields > div { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: var(--space-2); }
+    .detail-fields dt { color: var(--bu-muted); }
+    .detail-fields dd { overflow-wrap: anywhere; }
+
+    @media (max-width: 920px) {
+      :root { --page-gutter: var(--space-6); --cell-gutter: var(--space-4); }
+      .col-owner { display: none; }
+      .report-owner-inline { display: inline; }
+    }
+    @media (max-width: 640px) {
+      :root {
+        --page-gutter: var(--space-3);
+        --cell-gutter: var(--space-2);
+        --text-title: 28px;
+      }
+      .top-bar .frame { min-block-size: 56px; }
+      .brand, .preview-setting { gap: var(--space-2); }
+      .brand-component { display: none; }
+      main.frame { padding-block: var(--space-6) var(--space-8); }
+      h1 { margin-block-end: var(--space-4); }
+      .toolbar {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: var(--space-2);
+        padding: var(--space-3);
+      }
+      .search { inline-size: 100%; grid-column: 1 / -1; }
+      :is(.search input, .toolbar select) { font-size: var(--text-name); }
+      .selection { font-size: var(--text-small); gap: 0; }
+      .col-check { inline-size: var(--touch); padding: 0; }
+      .col-title { padding-inline-start: var(--space-1); }
+      .col-status { inline-size: 72px; padding-inline: var(--space-1); }
+      .col-count { inline-size: 76px; padding-inline-end: var(--space-3); }
+      .col-date, .report-owner-inline { display: none; }
+      .status-tag { padding-inline: var(--space-1); }
+      .collection-footer { padding-inline: var(--space-3); font-size: var(--text-small); }
+      dialog {
+        inset-block: auto 0;
+        inline-size: 100%;
+        max-inline-size: 100%;
+        max-block-size: calc(100% - var(--space-4));
+        margin: 0;
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="frame">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <strong>Block UI</strong>
+        <span class="brand-component">DataTable</span>
+      </div>
+      <div class="preview-setting">
+        <label for="preview">状态预览</label>
+        <div class="select-field">
+          <select id="preview">
+            <option value="ready">有数据</option>
+            <option value="empty">空列表</option>
+            <option value="loading">加载中</option>
+            <option value="error">加载失败</option>
+            <option value="boundary">边界数据</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="frame">
+    <h1>报告列表</h1>
+    <div class="collection">
+      <div class="toolbar">
+        <div class="search">
+          <label for="search" class="visually-hidden">搜索报告</label>
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="search" type="search" placeholder="搜索名称、编号或负责人" autocomplete="off">
+        </div>
+        <div class="select-field">
+          <label for="status-filter" class="visually-hidden">筛选报告状态</label>
+          <select id="status-filter">
+            <option value="all">全部状态</option>
+            <option value="published">已发布</option>
+            <option value="review">待审核</option>
+            <option value="draft">草稿</option>
+            <option value="archived">已归档</option>
+          </select>
+        </div>
+        <div class="selection">
+          <span id="selection-status" role="status"></span>
+          <button type="button" id="clear-selection" class="text-button" aria-label="清除选择" hidden>清除</button>
+        </div>
+      </div>
+
+      <p id="list-announcement" class="visually-hidden" role="status"></p>
+      <table id="reports">
+        <caption class="visually-hidden">报告列表</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="col-check">
+              <label class="check-target" title="选择本页可选行">
+                <input id="select-page" type="checkbox" aria-label="选择本页可选行">
+              </label>
+            </th>
+            <th scope="col" class="col-title">报告名称</th>
+            <th scope="col" class="col-status">状态</th>
+            <th scope="col" class="col-owner">负责人</th>
+            <th scope="col" class="col-count" id="count-heading">
+              <button type="button" id="sort-count" class="sort-button" aria-label="按记录数排序">
+                记录数 <span id="sort-indicator" class="sort-indicator" aria-hidden="true">↕</span>
+              </button>
+            </th>
+            <th scope="col" class="col-date">更新日期</th>
+          </tr>
+        </thead>
+        <tbody id="report-rows"></tbody>
+      </table>
+
+      <div id="panel-state" class="panel-state" hidden>
+        <div id="skeleton" class="skeleton" aria-hidden="true" hidden><span></span><span></span><span></span></div>
+        <p id="state-message" class="state-message"></p>
+        <button type="button" id="state-action" class="state-action" hidden></button>
+      </div>
+
+      <footer id="collection-footer" class="collection-footer">
+        <p id="result-range"></p>
+        <nav id="pager" class="pager" aria-label="报告分页">
+          <button type="button" id="previous-page" class="icon-button" aria-label="上一页"><span class="chevron back" aria-hidden="true"></span></button>
+          <span id="page-position" class="page-position"></span>
+          <button type="button" id="next-page" class="icon-button" aria-label="下一页"><span class="chevron forward" aria-hidden="true"></span></button>
+        </nav>
+      </footer>
+    </div>
+
+    <details class="usage">
+      <summary>查看 React 接入示意</summary>
+      <pre tabindex="0" aria-label="DataTable 接入示意"><code>import { DataTable } from 'block-ui/data-table'
+import 'block-ui/data-table/style.css'
+
+&lt;DataTable
+  caption="报告列表"
+  rows={pageRows}
+  columns={columns}
+  sort={sort}
+  onSortChange={setSort}
+  selectionMode="multiple"
+  selectionScope="preserve"
+  selectedKeys={selectedKeys}
+  onSelectionChange={setSelectedKeys}
+  getRowLabel={row =&gt; row.title}
+  isRowSelectable={row =&gt; row.status !== 'archived'}
+/&gt;</code></pre>
+    </details>
+  </main>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="detail-heading">
+      <h2 id="detail-title"></h2>
+      <form method="dialog">
+        <button type="submit" class="icon-button" aria-label="关闭报告详情" autofocus>×</button>
+      </form>
+    </div>
+    <dl class="detail-fields">
+      <div><dt>报告编号</dt><dd id="detail-number"></dd></div>
+      <div><dt>状态</dt><dd id="detail-status"></dd></div>
+      <div><dt>负责人</dt><dd id="detail-owner"></dd></div>
+      <div><dt>记录数</dt><dd id="detail-count"></dd></div>
+      <div><dt>更新日期</dt><dd id="detail-date"></dd></div>
+    </dl>
+  </dialog>
+
+  <template id="report-template">
+    <tr class="report-row">
+      <td class="col-check"><label class="check-target"><input type="checkbox"></label></td>
+      <th scope="row" class="col-title">
+        <button type="button" class="report-action">
+          <span class="report-name"></span>
+          <span class="report-meta"><span class="report-number"></span><span class="report-owner-inline"></span></span>
+        </button>
+      </th>
+      <td class="col-status"><span class="status-tag"></span></td>
+      <td class="col-owner report-owner"></td>
+      <td class="col-count report-count"></td>
+      <td class="col-date report-date"><time></time></td>
+    </tr>
+  </template>
+
+  <script>
+    const reports = [
+      ['RPT-1042', '月度经营报告', 'published', '陈悦', 1248, '2026-11-17'],
+      ['RPT-1041', '华东销售周报', 'review', '周宁', 386, '2026-11-16'],
+      ['RPT-1040', '渠道转化分析', 'published', '林嘉', 962, '2026-11-15'],
+      ['RPT-1039', '季度预算执行报告', 'draft', '许言', 0, '2026-11-14'],
+      ['RPT-1038', '客服质量复盘', 'published', '赵一帆', 214, '2026-11-13'],
+      ['RPT-1037', '用户留存分析', 'review', '林嘉', 2830, '2026-11-12'],
+      ['RPT-1036', '供应商对账明细', 'archived', '陈悦', 78, '2026-11-11'],
+      ['RPT-1035', '存货周转分析', 'published', '周宁', 563, '2026-11-10'],
+      ['RPT-1034', '重点客户跟进', 'draft', '赵一帆', 15, '2026-11-09'],
+      ['RPT-1033', '商品毛利分析', 'published', '许言', 1640, '2026-11-08'],
+      ['RPT-1032', '门店巡检汇总', 'review', '周宁', 104, '2026-11-07'],
+      ['RPT-1031', '费用报销月报', 'archived', '陈悦', 309, '2026-11-06'],
+      ['RPT-1030', '内容运营周报', 'published', '林嘉', 472, '2026-11-05'],
+    ].map(([id, title, status, owner, count, updated]) => ({ id, title, status, owner, count, updated }));
+    const boundaryReports = [{
+      id: 'RPT-3000',
+      title: '跨区域渠道联营项目与重点客户转化、留存以及供应链履约异常情况核对报告',
+      status: 'review',
+      owner: null,
+      count: 12840,
+      updated: '2026-11-17',
+    }, ...Array.from({ length: 999 }, (_, index) => {
+      const sample = reports[index % reports.length];
+      return { ...sample, id: 'RPT-' + (2999 - index) };
+    })];
+    const statusLabels = { published: '已发布', review: '待审核', draft: '草稿', archived: '已归档' };
+    const nextSort = { none: 'ascending', ascending: 'descending', descending: null };
+    const stateCopy = {
+      empty: ['尚无报告', '查看示例数据'],
+      loading: ['正在加载报告…', ''],
+      error: ['报告加载失败', '重试'],
+      'no-match': ['没有符合条件的报告', '清除筛选'],
+    };
+
+    const byId = id => document.getElementById(id);
+    const search = byId('search');
+    const statusFilter = byId('status-filter');
+    const preview = byId('preview');
+    const table = byId('reports');
+    const rows = byId('report-rows');
+    const template = byId('report-template');
+    const selectPage = byId('select-page');
+    const selectionStatus = byId('selection-status');
+    const clearSelection = byId('clear-selection');
+    const sortCount = byId('sort-count');
+    const countHeading = byId('count-heading');
+    const panelState = byId('panel-state');
+    const stateAction = byId('state-action');
+    const previous = byId('previous-page');
+    const next = byId('next-page');
+    const detail = byId('detail');
+
+    const number = new Intl.NumberFormat('zh-CN');
+    const pageSize = 8;
+    const selected = new Set();
+    let page = 1;
+    let pageCount = 1;
+    let pageReports = [];
+    let sortDirection = null;
+    let retryTimer;
+
+    function isSelectable(report) {
+      return report.status !== 'archived';
+    }
+
+    function showDetail(report) {
+      byId('detail-title').textContent = report.title;
+      byId('detail-number').textContent = report.id;
+      byId('detail-status').textContent = statusLabels[report.status];
+      byId('detail-owner').textContent = report.owner ?? '—';
+      byId('detail-count').textContent = number.format(report.count);
+      byId('detail-date').textContent = report.updated;
+      detail.showModal();
+    }
+
+    function renderRow(report) {
+      const row = template.content.firstElementChild.cloneNode(true);
+      row.dataset.id = report.id;
+      const open = row.querySelector('.report-action');
+      const pick = row.querySelector('input');
+      const status = row.querySelector('.status-tag');
+      const updated = row.querySelector('time');
+
+      row.querySelector('.report-name').textContent = report.title;
+      row.querySelector('.report-number').textContent = report.id;
+      row.querySelector('.report-owner').textContent = report.owner ?? '—';
+      row.querySelector('.report-owner-inline').textContent = ' · ' + (report.owner ?? '—');
+      row.querySelector('.report-count').textContent = number.format(report.count);
+      status.dataset.status = report.status;
+      status.textContent = statusLabels[report.status];
+      updated.dateTime = report.updated;
+      updated.textContent = report.updated;
+
+      open.setAttribute('aria-label', '查看 ' + report.title);
+      open.addEventListener('click', () => showDetail(report));
+      pick.setAttribute('aria-label', '选择 ' + report.title);
+      pick.disabled = !isSelectable(report);
+      if (pick.disabled) pick.parentElement.title = '归档报告可查看详情';
+      pick.addEventListener('change', () => {
+        if (pick.checked) selected.add(report.id);
+        else selected.delete(report.id);
+        updateSelection();
+      });
+      return row;
+    }
+
+    function updateSelection() {
+      const eligible = pageReports.filter(isSelectable);
+      const checked = eligible.filter(report => selected.has(report.id)).length;
+      selectPage.disabled = eligible.length === 0;
+      selectPage.checked = checked > 0 && checked === eligible.length;
+      selectPage.indeterminate = checked > 0 && checked < eligible.length;
+
+      for (const row of rows.rows) {
+        const picked = selected.has(row.dataset.id);
+        row.toggleAttribute('data-selected', picked);
+        row.querySelector('input').checked = picked;
+      }
+
+      selectionStatus.textContent = selected.size ? '已选 ' + number.format(selected.size) + ' 项' : '';
+      clearSelection.hidden = selected.size === 0;
+    }
+
+    function getMatchingReports() {
+      const data = preview.value === 'boundary' ? boundaryReports : reports;
+      const query = search.value.trim().toLowerCase();
+      const status = statusFilter.value;
+      const matching = data.filter(report => {
+        const searchable = [report.title, report.id, report.owner ?? ''].join(' ').toLowerCase();
+        return (status === 'all' || status === report.status) && searchable.includes(query);
+      });
+      if (sortDirection) {
+        const direction = sortDirection === 'ascending' ? 1 : -1;
+        matching.sort((left, right) => direction * (left.count - right.count));
+      }
+      return matching;
+    }
+
+    function render() {
+      const canBrowse = preview.value === 'ready' || preview.value === 'boundary';
+      const matching = canBrowse ? getMatchingReports() : [];
+      pageCount = Math.max(1, Math.ceil(matching.length / pageSize));
+      page = Math.min(page, pageCount);
+      const start = (page - 1) * pageSize;
+      pageReports = matching.slice(start, start + pageSize);
+      rows.replaceChildren(...pageReports.map(renderRow));
+      updateSelection();
+
+      search.disabled = !canBrowse;
+      statusFilter.disabled = !canBrowse;
+      sortCount.disabled = pageReports.length === 0;
+      countHeading.setAttribute('aria-sort', sortDirection ?? 'none');
+      byId('sort-indicator').textContent = { ascending: '↑', descending: '↓' }[sortDirection] ?? '↕';
+      table.setAttribute('aria-busy', String(preview.value === 'loading'));
+
+      const state = pageReports.length ? null : canBrowse ? 'no-match' : preview.value;
+      const [message, recovery] = state ? stateCopy[state] : ['', ''];
+      panelState.hidden = state === null;
+      panelState.dataset.kind = state ?? '';
+      byId('skeleton').hidden = state !== 'loading';
+      byId('state-message').textContent = message;
+      stateAction.textContent = recovery;
+      stateAction.hidden = !recovery;
+
+      byId('collection-footer').hidden = pageReports.length === 0;
+      byId('pager').hidden = pageCount === 1;
+      const range = '第 ' + number.format(start + 1) + '–'
+        + number.format(start + pageReports.length) + ' 项，共 ' + number.format(matching.length) + ' 项';
+      byId('result-range').textContent = message ? '' : range;
+      byId('list-announcement').textContent = message || range;
+      byId('page-position').textContent = page + ' / ' + pageCount;
+      previous.disabled = page === 1;
+      next.disabled = page === pageCount;
+    }
+
+    function refreshFirstPage() {
+      page = 1;
+      render();
+    }
+
+    function clearFilters() {
+      search.value = '';
+      statusFilter.value = 'all';
+    }
+
+    function changePage(step, trigger) {
+      page += step;
+      render();
+      if (trigger.disabled) (step > 0 ? previous : next).focus();
+    }
+
+    search.addEventListener('input', refreshFirstPage);
+    statusFilter.addEventListener('change', refreshFirstPage);
+    sortCount.addEventListener('click', () => {
+      sortDirection = nextSort[sortDirection ?? 'none'];
+      refreshFirstPage();
+    });
+    selectPage.addEventListener('change', () => {
+      for (const report of pageReports.filter(isSelectable)) {
+        if (selectPage.checked) selected.add(report.id);
+        else selected.delete(report.id);
+      }
+      updateSelection();
+    });
+    clearSelection.addEventListener('click', () => {
+      selected.clear();
+      updateSelection();
+      (selectPage.disabled ? search : selectPage).focus();
+    });
+    previous.addEventListener('click', () => changePage(-1, previous));
+    next.addEventListener('click', () => changePage(1, next));
+    preview.addEventListener('change', () => {
+      clearTimeout(retryTimer);
+      clearFilters();
+      selected.clear();
+      sortDirection = null;
+      refreshFirstPage();
+    });
+    stateAction.addEventListener('click', () => {
+      if (preview.value === 'error') {
+        preview.value = 'loading';
+        render();
+        preview.focus();
+        retryTimer = setTimeout(() => {
+          preview.value = 'ready';
+          refreshFirstPage();
+        }, 600);
+        return;
+      }
+      if (preview.value === 'empty') preview.value = 'ready';
+      clearFilters();
+      refreshFirstPage();
+      search.focus();
+    });
+
+    render();
+  </script>
+</body>
+</html>

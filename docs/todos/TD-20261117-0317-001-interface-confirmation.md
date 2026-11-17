@@ -54,3 +54,9 @@
 - 模型：Codex，基于 GPT-6，完整模型 ID 未提供；状态保持“进行中”，未将自动化检查写成用户视觉定稿。
 - 新增 AppShell、BottomNav、ActionSheet、DatePicker、DateRangePicker 及064–069例子，当前v0.0.70、67/92组件。实现提交 `07b50ede580753e57651df18e46ce2c6e05ba4e8`、`a280bd95ea6c71c396df0d848bcdcacab5e468a6`；最终复审为WORKTREE，基准 `a2fd8198c718b381f804936a1b39f61ed98ed071`。
 - 已执行四种视口和相关触屏、离线流程检查；用户仍可按实际页面反馈样式。入口和复核见[结果019](../plans/PLAN-20261117-019-model-unknown-five-component-review-OUTCOME.md)。设备外框推广继续延期，不新增审批关卡。
+
+## 2026-11-18 03:36（Asia/Shanghai）表格改版原型
+
+- 模型为 Codex，基于 GPT-6，完整模型 ID 未提供。状态为进行中，已交付独立表格原型供视觉确认。
+- 以 `3a82e743888d4b11a39da11b4b60f01f9216602f` 为评审基准。WORKTREE 中的设计说明和 HTML 原型已通过 Chrome 五种视口验证，原表格 3 项用例也通过。
+- 视觉反馈范围包括表格前置、三端列优先级、行密度及状态表达。详见[原型](../design/table-20261118-prototype.html)和[结果](../plans/PLAN-20261118-001-model-unknown-table-ui-redesign-OUTCOME.md)。
