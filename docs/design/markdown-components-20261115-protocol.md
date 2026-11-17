@@ -1,5 +1,8 @@
 # Markdown 组件声明、React 适配与读写器协议
 
+> 状态更新：2026-11-17 12:30（Asia/Shanghai），Codex（基于 GPT-6，完整模型 ID 未提供），WORKTREE 基准 `a280bd95ea6c71c396df0d848bcdcacab5e468a6`。用户明确本项目保持普通 React 组件库；本 JSON 作者协议与专用适配方向已取消，本文保留为历史设计。Markdown 宿主负责通用 React 接入。见 [取消记录](../plans/PLAN-20261117-018-model-unknown-markdown-m0.md)。
+
+
 - 创建时间：2026-11-15 21:08；更新时间：2026-11-15 21:54（Asia/Shanghai），补充核心已实现、适配未实现的准确状态。
 - 模型：Codex，环境说明基于 GPT-6；具体模型 ID 未知。
 - 分析范围：`WORKTREE`；基准提交 `d831319c1f48224b5945c25495aa495b21653185`。本文为新增设计，配套更新主设计、依赖设计及待实施计划；尚无适配包或读写器代码。

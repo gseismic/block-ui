@@ -108,3 +108,5 @@
 | 2026-11-17 11:49 | [应用导航结果](PLAN-20261117-016-model-unknown-application-navigation-OUTCOME.md) | 已验证、提交收尾 | 依据移动截图将工作台主体提前；重新生成/实际消费与 9 项新组件检查通过，最后复审无修改 |
 | 2026-11-17 11:50 | [日期选择与范围](PLAN-20261117-017-model-unknown-date-pickers.md)；[设计](../design/date-pickers-20261117-api.md) | 进行中 | DatePicker/DateRangePicker，输入草稿、ISO 提交和键盘日历，v0.0.69–0.0.70 |
 | 2026-11-17 12:10 | [日期选择与范围](PLAN-20261117-017-model-unknown-date-pickers.md)；[结果](PLAN-20261117-017-model-unknown-date-pickers-OUTCOME.md) | 已完成 | v0.0.70、67/92；38 工具、实际包/SSR/预算、22 浏览器与最终 14 复验通过，日期完整闭包 9121/9918 bytes |
+| 2026-11-17 12:30 | [Markdown M0](PLAN-20261117-018-model-unknown-markdown-m0.md) | 已取消，收尾中 | 用户纠正为普通 React 库；撤下未提交专用适配、恢复 v0.0.70，五组件保留 |
+| 2026-11-17 12:39 | [取消适配结果](PLAN-20261117-018-model-unknown-markdown-m0-OUTCOME.md) | 已取消并清理 | 恢复 v0.0.70 纯组件库，38 工具与真实核心包消费通过，原宿主未改动；最终复审见计划019 |
