@@ -60,3 +60,8 @@
 - 模型为 Codex，基于 GPT-6，完整模型 ID 未提供。状态为进行中，已交付独立表格原型供视觉确认。
 - 以 `3a82e743888d4b11a39da11b4b60f01f9216602f` 为评审基准。WORKTREE 中的设计说明和 HTML 原型已通过 Chrome 五种视口验证，原表格 3 项用例也通过。
 - 视觉反馈范围包括表格前置、三端列优先级、行密度及状态表达。详见[原型](../design/table-20261118-prototype.html)和[结果](../plans/PLAN-20261118-001-model-unknown-table-ui-redesign-OUTCOME.md)。
+
+## 2026-11-18 03:58（Asia/Shanghai）表格改版已实施
+
+- 模型为 Codex，基于 GPT-6，完整模型 ID 未提供。用户确认表格原型方向并要求实施。表格范围已交付，整套组件界面确认仍为进行中。
+- 版本为 WORKTREE 的 0.0.71，基准提交 `2e089b5a67d80d783f19764763c1a53e41d36285`。两份示例和组件默认样式通过真实包消费和 41 项相关 Chrome 检查。[实施结果](../plans/PLAN-20261118-002-model-unknown-table-ui-implementation-OUTCOME.md)

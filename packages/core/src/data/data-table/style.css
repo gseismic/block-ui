@@ -3,4 +3,42 @@
 @import '../../actions/button/style.css';
 .bu-data-table { --bu-data-table-selected-bg: initial; }
 .bu-data-table > tbody > .bu-table__row[data-selected] > .bu-table__cell { background: var(--bu-data-table-selected-bg, var(--bu-primary-soft, #eff6ff)); }
-.bu-data-table > thead > tr > th > .bu-button { justify-content: start; }
+.bu-data-table > thead > tr > .bu-data-table__selection-heading { inline-size: 64px; padding: 0; }
+.bu-data-table > tbody > tr > .bu-table__cell:has(> .bu-data-table__selection) { padding: 0; }
+.bu-data-table > :is(thead, tbody) > tr > .bu-table__cell > .bu-data-table__selection {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  vertical-align: middle;
+}
+.bu-data-table > :is(thead, tbody) > tr > .bu-table__cell > .bu-data-table__selection > input { margin: 0; }
+.bu-data-table > :is(thead, tbody) > tr > .bu-table__cell > .bu-data-table__selection > .bu-checkbox__label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.bu-data-table > thead > tr > .bu-table__cell > .bu-data-table__sort {
+  --bu-button-fg: var(--bu-table-fg, var(--bu-muted, #475569));
+  --bu-button-hover-fg: var(--bu-primary-text, #1d4ed8);
+  --bu-button-hover-shadow: none;
+  --bu-button-active-shadow: none;
+  --bu-button-disabled-bg: transparent;
+  min-block-size: 44px;
+  padding-inline: 0;
+  border: 0;
+  gap: 4px;
+  max-inline-size: 100%;
+  font-weight: inherit;
+}
+.bu-data-table > thead > tr > .bu-table__cell > .bu-data-table__sort[data-sorted] {
+  --bu-button-fg: var(--bu-primary-text, #1d4ed8);
+}
+.bu-data-table > thead > tr > .bu-table__cell > .bu-data-table__sort > .bu-button__icon {
+  inline-size: 1em;
+  justify-content: end;
+}

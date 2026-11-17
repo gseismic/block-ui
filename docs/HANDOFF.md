@@ -1,5 +1,11 @@
 # block-ui 开发交接
 
+## 表格界面改版已交付
+
+- 更新于 2026-11-18 03:58（Asia/Shanghai）。模型为 Codex，基于 GPT-6，完整模型 ID 未提供。当前 v0.0.71，67/92 组件，基准为 `2e089b5a67d80d783f19764763c1a53e41d36285`，实现由包含本节的提交固定。
+- `/data-table` 使用真实组件实现三端报告列表和状态预览，`/table` 前置明细、草稿和归档内容。两份离线 HTML 已生成。报告数据和列优先级在示例宿主，公共样式覆盖紧凑选择列、数字与排序表头。
+- 38 项工具、真实 0.0.71 包消费与 41 项相关 Chrome 验证通过。另验两个页面离线使用及实例边框覆盖。其他组件的界面确认沿用原事项。[设计](design/table-20261118-redesign.md) · [验证结果](plans/PLAN-20261118-002-model-unknown-table-ui-implementation-OUTCOME.md) · [界面确认](todos/TD-20261117-0317-001-interface-confirmation.md)
+
 ## 当前交接：五组件与最终 review-fix-loop 完成
 
 - 更新：2026-11-17 12:53（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。当前v0.0.70、67/92组件、228组例子。AppShell/BottomNav/ActionSheet为 `07b50ede580753e57651df18e46ce2c6e05ba4e8`，日期两件为 `a280bd95ea6c71c396df0d848bcdcacab5e468a6`；最终复审为WORKTREE，基准 `a2fd8198c718b381f804936a1b39f61ed98ed071`，固定实现为包含本节的提交。

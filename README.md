@@ -1,8 +1,10 @@
 # block-ui
 
-文档更新：2026-11-17 12:07（Asia/Shanghai）；Codex，基于 GPT-6，完整模型 ID 未提供。当前 **v0.0.70，67/92 组件、228 组例子**。新增 DatePicker、DateRangePicker，独立导入并提供地区输入、ISO 表单和键盘日历；见[日期结果](docs/plans/PLAN-20261117-017-model-unknown-date-pickers-OUTCOME.md)。此前应用布局与移动导航见[结果016](docs/plans/PLAN-20261117-016-model-unknown-application-navigation-OUTCOME.md)。界面最终确认与平台矩阵沿用原 TODO。
+文档更新于 2026-11-18 03:54（Asia/Shanghai）。模型为 Codex，基于 GPT-6，完整模型 ID 未提供。当前 **v0.0.71，67/92 组件**。表格默认样式已改版，运行 `pnpm demo` 即可查看三端报告列表和基础表格，`pnpm examples:build` 生成两份离线示例。[报告列表](http://127.0.0.1:4173/data-table) · [基础表格](http://127.0.0.1:4173/table) · [表格设计](docs/design/table-20261118-redesign.md)
 
-本轮五组件与综合示例已完成最终[循环复审](docs/plans/PLAN-20261117-019-model-unknown-five-component-review-OUTCOME.md)：修复导航失焦、同步重置和ISO周号，38项工具、真实包消费及52项相关浏览器通过；版本保持v0.0.70。
+v0.0.70 交付的 DatePicker、DateRangePicker 支持独立导入、地区输入、ISO 表单和键盘日历。[日期结果](docs/plans/PLAN-20261117-017-model-unknown-date-pickers-OUTCOME.md) · [应用布局与移动导航](docs/plans/PLAN-20261117-016-model-unknown-application-navigation-OUTCOME.md)
+
+此前五组件与综合示例修复导航失焦、同步重置和 ISO 周号，通过 38 项工具、真实包消费及 52 项相关浏览器检查。[循环复审](docs/plans/PLAN-20261117-019-model-unknown-five-component-review-OUTCOME.md)
 
 浮层复核修复已合并，保留本分支全部组件及 v0.0.61；逐条复现和修复依据见[复核结果](docs/plans/PLAN-20261117-010-model-unknown-overlay-review-fixes-OUTCOME.md)。
 

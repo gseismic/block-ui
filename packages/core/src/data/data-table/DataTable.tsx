@@ -33,29 +33,43 @@ export function DataTable<Row extends object>({ rows, columns, getKey, sort, def
     const active = ordering.find(item => item.columnKey === column.key), primary = ordering[0]?.columnKey === column.key;
     return { ...column, headerProps: { ...column.headerProps, 'aria-sort': column.sortable ? (primary ? active?.direction === 'asc' ? 'ascending' : 'descending' : 'none') : undefined } };
   });
-  if (selectionMode !== 'none') rendered.unshift({ key: '__bu_selection__', title: '选择', width: 88, renderCell: (row, index) => {
-    const key = keys[index]!, allowed = !disabled && (!isRowSelectable || isRowSelectable(row));
-    return <Checkbox label={`选择 ${getRowLabel?.(row) ?? key}`} checked={selectedSet.has(key)} disabled={!allowed} onChange={event => {
-      const base = baseSelection(); select(selectionMode === 'single' ? event.currentTarget.checked ? [key] : [] : event.currentTarget.checked ? [...base.filter(item => item !== key), key] : base.filter(item => item !== key));
-    }} />;
-  } });
+  if (selectionMode !== 'none') rendered.unshift({
+    key: '__bu_selection__', title: '选择', align: 'center',
+    headerProps: { className: 'bu-data-table__selection-heading' },
+    renderCell: (row, index) => {
+      const key = keys[index]!, allowed = !disabled && (!isRowSelectable || isRowSelectable(row));
+      return <Checkbox className="bu-data-table__selection" controlSize="sm"
+        label={`选择 ${getRowLabel?.(row) ?? key}`} checked={selectedSet.has(key)} disabled={!allowed} onChange={event => {
+          const checked = event.currentTarget.checked;
+          if (selectionMode === 'single') {
+            select(checked ? [key] : []);
+            return;
+          }
+          const remaining = baseSelection().filter(item => item !== key);
+          select(checked ? [...remaining, key] : remaining);
+        }} />;
+    },
+  });
   const tableProps = { ...table, getKey, rows, columns: rendered, className: classNames('bu-data-table', className), 'aria-busy': loadState === 'loading' || undefined,
     emptyContent: loadState === 'loading' ? '正在载入记录…' : loadState === 'error' ? errorContent : emptyContent,
     getRowProps: (row: Row, index: number) => ({ ...getRowProps?.(row, index), 'data-selected': selectedSet.has(keys[index]!) || undefined }),
     renderHeader: (column: TableColumn<Row>) => {
-      if (column.key === '__bu_selection__') return selectionMode === 'multiple' ? <Checkbox label="选择本页可选行" checked={selectable.length > 0 && selectedCount === selectable.length}
+      if (column.key === '__bu_selection__') return selectionMode === 'multiple' ? <Checkbox className="bu-data-table__selection" controlSize="sm"
+        label="选择本页可选行" checked={selectable.length > 0 && selectedCount === selectable.length}
         indeterminate={selectedCount > 0 && selectedCount < selectable.length} disabled={disabled || !selectable.length} onChange={event => {
           const remaining = baseSelection().filter(key => !selectable.includes(key)); select(event.currentTarget.checked ? [...remaining, ...selectable] : remaining);
         }} /> : '选择';
       const configured = columns.find(item => item.key === column.key)!;
       if (!configured.sortable) return column.title;
       const active = ordering.find(item => item.columnKey === column.key);
-      return <Button variant="ghost" disabled={disabled} aria-label={configured.sortLabel ?? (typeof column.title === 'string' ? `按${column.title}排序` : `按${column.key}排序`)} onClick={() => {
+      return <Button className="bu-data-table__sort" variant="ghost" disabled={disabled} data-sorted={active ? '' : undefined}
+        icon={active?.direction === 'asc' ? '↑' : active ? '↓' : '↕'} iconPosition="end"
+        aria-label={configured.sortLabel ?? (typeof column.title === 'string' ? `按${column.title}排序` : `按${column.key}排序`)} onClick={() => {
         const direction = !active ? 'asc' : active.direction === 'asc' ? 'desc' : null;
         const next = multiSort ? ordering.filter(item => item.columnKey !== column.key) : [];
         if (direction) next.push({ columnKey: column.key, direction });
         if (sort === undefined) setSort(next); onSortChange?.(next);
-      }}>{column.title}<span aria-hidden="true">{active?.direction === 'asc' ? ' ↑' : active ? ' ↓' : ' ↕'}</span></Button>;
+      }}>{column.title}</Button>;
     },
   } as TableProps<Row>;
   return <Table<Row> key="table" {...tableProps} />;

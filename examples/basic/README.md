@@ -70,7 +70,7 @@ Switch为新的设备预览样板：顶部PC/移动端/PAD三按钮；外层代�
 | 40 | [040-error-state.tsx](040-error-state.tsx) | 错误恢复、业务编号与宿主重试 | 2组：宿主重试确认、不可重试错误 |
 | 41 | [041-list.tsx](041-list.tsx) | 内容动作、稳定业务key、原生ul/ol | 3组：报告操作、重排草稿、有序步骤 |
 | 42 | [042-description-list.tsx](042-description-list.tsx) | 原生定义、零/缺失、业务解释、响应式 | 3组：补齐来源、业务解释、长内容主题 |
-| 43 | [043-table.tsx](043-table.tsx) | 泛型列、原生表头/行头、草稿与滚动 | 3组：阅读明细、稳定草稿、空体与宽内容 |
+| 43 | [043-table.tsx](043-table.tsx) | 泛型列、原生表头/行头、草稿与滚动 | 报告明细、行内草稿、归档记录，React 用法按需展开 |
 | 44 | [044-number-text.tsx](044-number-text.tsx) | 精确数值、摘要与完整值、地区/数据状态 | 3组：完整精度、摘要、地区与零空异常 |
 | 45 | [045-price-text.tsx](045-price-text.tsx) | 币种、精度覆盖、未知code与缺失报价 | 3组：币种名称、业务精度、未知与缺失 |
 | 46 | [046-trend-indicator.tsx](046-trend-indicator.tsx) | 方向/比例/未知与市场颜色 | 3组：变化、市场惯例、简化符号 |
@@ -177,7 +177,7 @@ PasswordInput和DateInput均从各文件 `:33` 的Example进入，各四组保�
 
 | 使用任务 | 独立源文件 | 演示入口 |
 | --- | --- | --- |
-| 排序意图与跨页选择 | [051-data-table.tsx](051-data-table.tsx) | `/data-table` |
+| 三端报告列表、筛选与跨页选择 | [051-data-table.tsx](051-data-table.tsx) | `/data-table` |
 
 ## 2026-11-17 07:00 高优组件
 

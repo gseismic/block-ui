@@ -7,6 +7,8 @@
 
 ## 现状和依据
 
+本节保留原型创建时的代码行号，按文首的评审基准查看。
+
 - **表格区域偏窄。** 桌面示例把 JSX 和界面等分。1440px 视口中，首个表格的实测宽度约为 499px，768px 时约为 323px。390px 时，代码仍在表格前，两个示例的首个表格分别出现在约 462px 和 457px 处。[Table 示例布局](../../examples/basic/043-table.tsx#L24) · [DataTable 示例布局](../../examples/basic/051-data-table.tsx#L25)
 - **勾选文案拉高了行。** `DataTable` 的选择列固定为 88px，表头「选择本页可选行」与各行的可访问名称由 `Checkbox` 同时显示在界面上。实测表头文案折成四行，报告名称退到了后一列。[选择列](../../packages/core/src/data/data-table/DataTable.tsx#L36) · [全选](../../packages/core/src/data/data-table/DataTable.tsx#L46) · [可见标签](../../packages/core/src/forms/checkbox/Checkbox.tsx#L18)
 - **数字和表头缺少对齐。** 排序示例的数字列取默认左对齐，表头按钮继承 16px 的默认水平内边距，视觉上与条数错位。表体横线使用主题的控件边界色 `#94a3b8`，加重了行分隔的视觉权重。[例子列定义](../../examples/basic/051-data-table.tsx#L37) · [按钮样式](../../packages/core/src/actions/button/style.css#L41) · [表格横线](../../packages/core/src/data/table/style.css#L24) · [主题变量](../../packages/core/src/theme/theme.css#L6)
@@ -53,3 +55,10 @@
 - [假设] 以静态示例数据检验列表设计，筛选、排序、分页和详情归示例宿主管理。后续接入库时，按嵌入容器宽度适配列，先复用 `align`、`renderCell` 和部位样式。内建选择列的宽度与标签呈现需要单独确认。
 
 视觉确认沿用[界面确认事项](../todos/TD-20261117-0317-001-interface-confirmation.md)。
+
+## React 实施
+
+- 2026-11-18 03:54（Asia/Shanghai），Codex，基于 GPT-6，完整模型 ID 未提供。实施范围为 WORKTREE，基准提交 `2e089b5a67d80d783f19764763c1a53e41d36285`。
+- 用户认可原型并要求实施。`DataTable` 采用居中的 44px 选择控件、可访问标签和紧凑排序表头，`Table` 默认水平分隔线更浅，数字统一用等宽字形。完整网格和实例边框继续使用 `border`、`--bu-table-border`。[DataTable 实现](../../packages/core/src/data/data-table/DataTable.tsx) · [Table 样式](../../packages/core/src/data/table/style.css)
+- 报告示例根据容器宽度生成列。宽版选择列为 64px，手机版为 44px。名称和记录数始终保留，现有 `Dialog` 展示完整字段并处理关闭回焦。报告管理由示例宿主持有。[报告列表示例](../../examples/basic/051-data-table.tsx)
+- 基础表格先展示明细、行内草稿和归档记录，每组 React 用法独立折叠。[基础表格示例](../../examples/basic/043-table.tsx)
