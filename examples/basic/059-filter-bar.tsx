@@ -41,11 +41,19 @@ function Example() {
   const [query, setQuery] = useState(''), [applied, setApplied] = useState(''), [status, setStatus] = useState('ready');
   const [held, setHeld] = useState<ActiveFilter[]>([{ key: 'region', label: '地区', displayValue: '北区' }, { key: 'review', label: '审核', displayValue: '已通过' }]);
   const [accept, setAccept] = useState(false), [intent, setIntent] = useState('尚未移除'), [busy, setBusy] = useState(false);
+  const active: ActiveFilter[] = [
+    ...(applied ? [{ key: 'query', label: '名称', displayValue: applied }] : []),
+    ...(status ? [{ key: 'status', label: '状态', displayValue: status === 'ready' ? '已就绪' : '草稿' }] : []),
+  ];
+  function removeFilter(key: string) {
+    if (key === 'query') { setApplied(''); setQuery(''); }
+    else if (key === 'status') setStatus('');
+  }
   const result = reports.filter(row => row.title.includes(applied) && (!status || row.status === status));
   return <Page><section className="example-panel" aria-labelledby="filter-basic"><h2 id="filter-basic">按名称和状态筛选</h2><p className="example-description">搜索应用名称；状态控件由宿主提供，条件标签可单独移除。</p>
-    <Preview code={'<FilterBar query={query} onQueryChange={setQuery} onSearch={setApplied}\n  activeFilters={active} onRemoveFilter={() => setStatus("")}\n  filters={<select value={status} onChange={changeStatus}>…</select>}\n  onClear={() => { setQuery(""); setApplied(""); setStatus(""); }} />'}>
-      <FilterBar label="报告筛选" query={query} onQueryChange={setQuery} onSearch={setApplied} searchLabel="搜索报告" activeFilters={status ? [{ key: 'status', label: '状态', displayValue: status === 'ready' ? '已就绪' : '草稿' }] : []}
-        onRemoveFilter={() => setStatus('')} onClear={() => { setQuery(''); setApplied(''); setStatus(''); }}
+    <Preview code={'// active 包含已应用的名称和状态，query 是尚未搜索的输入草稿。\n<FilterBar query={query} onQueryChange={setQuery} onSearch={setApplied}\n  activeFilters={active} onRemoveFilter={removeFilter}\n  filters={<select value={status} onChange={changeStatus}>…</select>}\n  onClear={() => { setQuery(""); setApplied(""); setStatus(""); }} />'}>
+      <FilterBar label="报告筛选" query={query} onQueryChange={setQuery} onSearch={setApplied} searchLabel="搜索报告" activeFilters={active}
+        onRemoveFilter={removeFilter} onClear={() => { setQuery(''); setApplied(''); setStatus(''); }}
         filters={<label className="example-field">报告状态<select value={status} onChange={event => setStatus(event.currentTarget.value)}><option value="">全部</option><option value="ready">已就绪</option><option value="draft">草稿</option></select></label>} />
       <p className="example-result" data-testid="filter-results">{result.map(row => row.title).join('、') || '没有匹配报告'}</p>
     </Preview></section>

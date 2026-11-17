@@ -4,6 +4,8 @@
 
 浮层复核修复已合并，保留本分支全部组件及 v0.0.61；逐条复现和修复依据见[复核结果](docs/plans/PLAN-20261117-010-model-unknown-overlay-review-fixes-OUTCOME.md)。
 
+v0.0.65 的 FilterBar 评审修复已完成：异步移除条件保留焦点接续，已应用名称作为独立生效条件展示，清空草稿后仍可一键清空筛选。真实消费及 21 项相关浏览器验证通过，见[修复结果](docs/plans/PLAN-20261117-014-model-unknown-filter-bar-review-OUTCOME.md)。
+
 新组件入口：运行 `pnpm demo` 后打开 `/filter-bar`、`/data-list-panel`、`/detail-panel`、`/edit-form-panel`。综合流程在 **`/report-workflow`**，对应 [063-report-workflow.tsx](examples/basic/063-report-workflow.tsx)；离线运行先执行 `pnpm examples:build`，再打开 `examples/html/report-workflow.html`。流程使用本地数据，串起筛选、排序/分页/选择、侧栏详情、编辑、确认保存和结果通知，刷新页面恢复初始状态。接口边界见 [API 说明](docs/design/page-compositions-20261117-api.md)。
 
 独立导入的 React 组件库。普通网页使用传统 React API；Markdown 声明适配有独立设计，尚未实现。完整设计覆盖 92 项组件，当前已交付 Button、Input、Card、SearchField、IconButton、ButtonGroup、Link、Icon、Text、Heading、Stack、Grid、Divider、Image、Avatar、Badge、Tag、Textarea、Checkbox、RadioGroup、Switch、Select、PasswordInput、DateInput、NumberInput、TimeInput、FormField、Form、Breadcrumb、Tabs、Pagination、NavList、Accordion、PageHeader、Spinner、Skeleton、Progress、Alert、EmptyState、ErrorState、List、DescriptionList、Table、NumberText、PriceText、TrendIndicator、Statistic、Popover、Dialog、Tooltip、DataTable、Combobox、MultiSelect、Menu、Drawer、ConfirmDialog、FileUpload、ToastRegion、FilterBar、DataListPanel、DetailPanel、EditFormPanel 和可扩展工程结构。

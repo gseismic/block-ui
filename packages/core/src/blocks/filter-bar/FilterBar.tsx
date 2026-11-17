@@ -17,10 +17,12 @@ export const FilterBar = forwardRef<HTMLElement, FilterBarProps>(function Filter
   useImperativeHandle(ref, () => root.current!, []);
   useLayoutEffect(() => {
     const pending = pendingFocus.current;
-    pendingFocus.current = null;
-    if (!pending || !root.current || pending.button.isConnected) return;
+    if (!pending || !root.current) return;
     const document = root.current.ownerDocument;
-    if (document.activeElement !== document.body && document.activeElement !== pending.button) return;
+    if (document.activeElement !== document.body && document.activeElement !== pending.button) { pendingFocus.current = null; return; }
+    // loading 等中间渲染不表示删除已完成，只有节点实际移除后才消费记录。
+    if (pending.button.isConnected) return;
+    pendingFocus.current = null;
     const buttons = Array.from(root.current.querySelectorAll<HTMLButtonElement>('.bu-filter-bar__tag button:not(:disabled)'));
     const target = buttons[Math.min(pending.index, buttons.length - 1)] ?? (input.current?.matches(':disabled') ? null : input.current) ?? root.current;
     target.focus();
@@ -30,7 +32,18 @@ export const FilterBar = forwardRef<HTMLElement, FilterBarProps>(function Filter
   if ([label, searchLabel, clearLabel].some(value => typeof value !== 'string' || !value.trim()) || activeFilters.some((item, index) => !keys[index]?.trim() || typeof item.label !== 'string' || !item.label.trim() || typeof item.displayValue !== 'string')) throw new TypeError('FilterBar 的名称和条件键必须非空，条件显示值必须是字符串。');
   if (!['inline', 'wrap'].includes(layout)) throw new TypeError('FilterBar.layout 无效。');
   return <section {...native} ref={root} tabIndex={native.tabIndex ?? -1} aria-label={native['aria-label'] ?? (native['aria-labelledby'] ? undefined : label)}
-    className={classNames('bu-filter-bar', className)} data-layout={layout} aria-busy={loading || native['aria-busy']}>
+    className={classNames('bu-filter-bar', className)} data-layout={layout} aria-busy={loading || native['aria-busy']}
+    onBlurCapture={event => {
+      const pending = pendingFocus.current;
+      if (pending?.button === event.target) {
+        if (event.relatedTarget) pendingFocus.current = null;
+        else queueMicrotask(() => {
+          // 删除也可能触发无目标的 blur；提交后仍连接的节点才表示主动失焦。
+          if (pendingFocus.current === pending && pending.button.isConnected && pending.button.ownerDocument.activeElement !== pending.button) pendingFocus.current = null;
+        });
+      }
+      native.onBlurCapture?.(event);
+    }}>
     <div className="bu-filter-bar__controls">
       <div className={classNames('bu-filter-bar__search', partClassNames?.search)} style={partStyles?.search}>
         <SearchField {...searchProps} aria-label={searchProps?.['aria-label'] ?? searchLabel} value={query} onValueChange={onQueryChange} onSearch={onSearch}

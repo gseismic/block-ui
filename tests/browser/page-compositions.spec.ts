@@ -28,8 +28,12 @@ test('FilterBar 应用查询、移除生效条件并恢复搜索焦点', async (
   await expect(page.getByTestId('filter-results')).toHaveText('季度报告');
   await region.getByRole('button', { name: '移除 状态：已就绪' }).focus();
   await page.keyboard.press('Enter');
+  await expect(region.getByRole('button', { name: '移除 名称：季度' })).toBeFocused();
+  await page.keyboard.press('Enter');
   await expect(region.getByRole('list', { name: '已生效条件' })).toHaveCount(0);
   await expect(query).toBeFocused();
+  await expect(region.getByRole('button', { name: '清空条件' })).toBeDisabled();
+  await query.fill('年度');
   await region.getByRole('button', { name: '清空条件' }).click();
   await expect(query).toHaveValue('');
   await expect(page.getByTestId('filter-results')).toContainText('月度报告');
@@ -256,7 +260,11 @@ for (const device of [
     await filter.getByRole('button', { name: '搜索', exact: true }).tap();
     await expect(page.getByTestId('filter-results')).toHaveText('季度报告');
     await filter.getByRole('button', { name: '移除 状态：已就绪' }).tap();
+    await filter.getByRole('searchbox').fill('');
+    await expect(filter.getByRole('button', { name: '移除 名称：季度' })).toBeVisible();
+    await expect(filter.getByRole('button', { name: '清空条件' })).toBeEnabled();
     await filter.getByRole('button', { name: '清空条件' }).tap();
+    await expect(page.getByTestId('filter-results')).toHaveText('月度报告、季度报告、年度总结');
     const held = page.getByRole('region', { name: '受控条件', exact: true });
     await held.getByRole('button', { name: '移除 地区：北区' }).tap();
     await expect(held.getByRole('button', { name: '移除 地区：北区' })).toBeVisible();

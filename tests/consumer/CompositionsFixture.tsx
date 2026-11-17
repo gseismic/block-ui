@@ -3,6 +3,7 @@ import { FilterBar } from 'block-ui/filter-bar';
 import { DataListPanel } from 'block-ui/data-list-panel';
 import { DetailPanel } from 'block-ui/detail-panel';
 import { EditFormPanel } from 'block-ui/edit-form-panel';
+import { FilterBarReviewFixture } from './FilterBarReviewFixture.js';
 
 /** 专用于真实包 SSR/hydration、宿主焦点和页大小/原生 ref 集成。 */
 export function CompositionsFixture() {
@@ -21,5 +22,6 @@ export function CompositionsFixture() {
     </EditFormPanel>
     <button type="button" onClick={() => form.current?.requestSubmit()}>通过表单 ref 提交</button>
     <output data-testid="composition-form-result">{result}</output>
+    <FilterBarReviewFixture />
   </section>;
 }
