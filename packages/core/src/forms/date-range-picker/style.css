@@ -1,0 +1,6 @@
+@import '../date-picker/style.css';
+.bu-date-range-picker { box-sizing: border-box; border: 0; padding: 0; margin: 0; min-width: 0; max-width: 100%; font: 16px/1.5 var(--bu-font-family, system-ui, sans-serif); color: var(--bu-text, #0f172a); }
+.bu-date-range-picker > legend { padding: 0; margin-block-end: 8px; overflow-wrap: anywhere; }
+.bu-date-range-picker__fields { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; align-items: start; }
+.bu-date-range-picker__separator { align-self: center; text-align: center; }
+@media(min-width:768px) { .bu-date-range-picker[data-layout="inline"] > .bu-date-range-picker__fields { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); } }

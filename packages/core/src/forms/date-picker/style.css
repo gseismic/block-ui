@@ -1,0 +1,19 @@
+@import '../input/style.css';
+@import '../../actions/button/style.css';
+@import '../../overlay/popover/style.css';
+.bu-date-picker { --bu-date-picker-gap: initial; --bu-date-picker-calendar-bg: initial; --bu-date-picker-selected-bg: initial; display: grid; gap: var(--bu-date-picker-gap, 8px); min-width: 0; max-width: 100%; color: var(--bu-text, #0f172a); font: 16px/1.5 var(--bu-font-family, system-ui, sans-serif); }
+.bu-date-picker__field { display: flex; gap: 8px; min-width: 0; align-items: center; }
+.bu-date-picker__field > .bu-input { flex: 1; width: 0; min-width: 0; }
+.bu-date-picker__field > .bu-button { min-width: 44px; min-height: 44px; }
+.bu-date-picker__help { color: var(--bu-muted, #475569); font-size: 14px; }
+.bu-date-picker__error { color: var(--bu-danger, #b91c1c); font-size: 14px; }
+.bu-date-picker__popover { padding: 8px; background: var(--bu-date-picker-calendar-bg, var(--bu-surface, #fff)); }
+.bu-date-picker__calendar { max-width: 100%; min-width: 0; }
+.bu-date-picker__month { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.bu-date-picker__month > .bu-button { min-width: 44px; min-height: 44px; }
+.bu-date-picker__month > span { text-align: center; overflow-wrap: anywhere; }
+.bu-date-picker__grid { border-collapse: collapse; width: 100%; table-layout: fixed; }
+.bu-date-picker__grid td, .bu-date-picker__grid th { padding: 0; text-align: center; font-size: 14px; font-weight: 400; }
+.bu-date-picker__grid .bu-button { width: 100%; min-width: 44px; min-height: 44px; padding: 4px; }
+.bu-date-picker__grid [aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.bu-date-picker__grid [aria-selected="true"] .bu-button { --bu-button-bg: var(--bu-date-picker-selected-bg, var(--bu-primary, #2563eb)); }

@@ -1,6 +1,6 @@
 {
   "name": "block-ui",
-  "version": "0.0.68",
+  "version": "0.0.70",
   "description": "独立导入、主题可选的轻量 React 组件样板",
   "license": "UNLICENSED",
   "type": "module",
@@ -337,7 +337,17 @@
       "types": "./dist/overlay/action-sheet/index.d.ts",
       "import": "./dist/overlay/action-sheet/index.js"
     },
-    "./action-sheet/style.css": "./dist/overlay/action-sheet/style.css"
+    "./action-sheet/style.css": "./dist/overlay/action-sheet/style.css",
+    "./date-picker": {
+      "types": "./dist/forms/date-picker/index.d.ts",
+      "import": "./dist/forms/date-picker/index.js"
+    },
+    "./date-picker/style.css": "./dist/forms/date-picker/style.css",
+    "./date-range-picker": {
+      "types": "./dist/forms/date-range-picker/index.d.ts",
+      "import": "./dist/forms/date-range-picker/index.js"
+    },
+    "./date-range-picker/style.css": "./dist/forms/date-range-picker/style.css"
   },
   "peerDependencies": {
     "react": "^19.0.0"

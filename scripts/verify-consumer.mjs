@@ -58,6 +58,8 @@ function exampleIndex(offline=false){
  const links=examples.map(example=>{
   const name=example.replace(/^\d+-/,'').replace(/\.tsx$/,'');
   const information={
+   'date-picker':['日期草稿与键盘日历','输入或选择日期，确认标准日期并提交原生表单。'],
+   'date-range-picker':['未完成范围与明确确认','逐端选择日期，只有完整合法范围才确认。'],
    'app-shell':['应用布局与导航折叠','组织页面区域，切换导航并跳转到主内容。'],
    'bottom-nav':['底部链接与当前页面','在移动导航间切换，并保持当前页面识别。'],
    'action-sheet':['移动操作与取消回焦','选择报告操作，由宿主确认关闭或保留面板。'],
@@ -198,6 +200,8 @@ for(const [name, dependency, suffix] of [['Breadcrumb','Link','actions/link'],['
 }
 // 实际应用的 React 基线与库增量另列，不能替代上面的完整闭包门槛。
 const samples={
+ DatePicker:'<DatePicker label="日期" locale="zh-CN" defaultValue="2026-11-17" referenceDate="2026-11-17" />',
+ DateRangePicker:'<DateRangePicker label="报告范围" locale="zh-CN" referenceDate="2026-11-17" />',
  AppShell:'<AppShell title="工作台" navigation={<a href="#reports">报告</a>}>内容</AppShell>',
  BottomNav:'<BottomNav currentKey="reports" items={[{key:"reports",label:"报告",href:"#reports"}]} />',
  ActionSheet:'<ActionSheet title="报告操作" actions={[{key:"archive",label:"归档"}]} />',

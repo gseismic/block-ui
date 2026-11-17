@@ -1,0 +1,5 @@
+{
+  "id": "C029", "name": "DateRangePicker", "layer": 3, "domain": "forms",
+  "entry": "block-ui/date-range-picker", "css": "block-ui/date-range-picker/style.css",
+  "dependencies": ["DatePicker"], "budgetGzipBytes": 16384
+}

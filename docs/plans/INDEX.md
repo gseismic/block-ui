@@ -106,3 +106,5 @@
 | 2026-11-17 11:40 | [应用布局与移动导航](PLAN-20261117-016-model-unknown-application-navigation.md)；[设计](../design/application-navigation-20261117-api.md) | 进行中 | 用户授权全部建议；先完成 AppShell、BottomNav、ActionSheet 与三端工作台，再推进日期与 Markdown，最后统一循环复审 |
 | 2026-11-17 11:47 | [应用布局与移动导航](PLAN-20261117-016-model-unknown-application-navigation.md)；[结果](PLAN-20261117-016-model-unknown-application-navigation-OUTCOME.md) | 已完成 | 三件组件与工作台，v0.0.68、65/92；33 工具、实际包/SSR/隔离/预算和 26 浏览器、最终 11 复验通过；会话继续日期与 Markdown |
 | 2026-11-17 11:49 | [应用导航结果](PLAN-20261117-016-model-unknown-application-navigation-OUTCOME.md) | 已验证、提交收尾 | 依据移动截图将工作台主体提前；重新生成/实际消费与 9 项新组件检查通过，最后复审无修改 |
+| 2026-11-17 11:50 | [日期选择与范围](PLAN-20261117-017-model-unknown-date-pickers.md)；[设计](../design/date-pickers-20261117-api.md) | 进行中 | DatePicker/DateRangePicker，输入草稿、ISO 提交和键盘日历，v0.0.69–0.0.70 |
+| 2026-11-17 12:10 | [日期选择与范围](PLAN-20261117-017-model-unknown-date-pickers.md)；[结果](PLAN-20261117-017-model-unknown-date-pickers-OUTCOME.md) | 已完成 | v0.0.70、67/92；38 工具、实际包/SSR/预算、22 浏览器与最终 14 复验通过，日期完整闭包 9121/9918 bytes |
