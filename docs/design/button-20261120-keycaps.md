@@ -2,7 +2,7 @@
 
 - 创建于 2026-11-20 04:45（Asia/Shanghai）。
 - 执行模型为 Codex，基于 GPT-6，完整模型 ID 未提供。
-- 分析范围为 WORKTREE，基准提交 `be5d7ae6c2d5032417b185c9a8c32b6d8216ebe2`，包含用户提供的 `docs/ui-design/button/jixie.md` 和同目录三张交互参考图。
+- 分析范围为 WORKTREE，基准提交 `be5d7ae6c2d5032417b185c9a8c32b6d8216ebe2`，包含用户提供的 `docs/ui-design/button/jixie/jixie.md` 和同目录三张交互参考图。
 
 ## 调用方式
 
