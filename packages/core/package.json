@@ -1,6 +1,6 @@
 {
   "name": "block-ui",
-  "version": "0.0.72",
+  "version": "0.0.73",
   "description": "独立导入、主题可选的轻量 React 组件样板",
   "license": "UNLICENSED",
   "type": "module",
@@ -151,6 +151,7 @@
       "import": "./dist/actions/button/index.js"
     },
     "./button/style.css": "./dist/actions/button/style.css",
+    "./button/keycap.css": "./dist/actions/button/keycap.css",
     "./theme.css": "./dist/theme/theme.css",
     "./package.json": "./package.json",
     "./breadcrumb": {

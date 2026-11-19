@@ -1,0 +1,287 @@
+@import './style.css';
+
+/* 侧壁由键面的短投影绘制，按下时收缩。原生按钮的点击区域保持固定。 */
+.bu-button[data-variant^="keycap-"] {
+  --_cap-depth: 5px;
+  --_cap-travel: 0px;
+  --_cap-wall: calc(var(--_cap-depth) - var(--_cap-travel));
+  --_cap-content-y: calc(var(--_cap-travel) - var(--_cap-depth) / 2);
+  --_cap-shadow-y: 4px;
+  --_cap-shadow-blur: 9px;
+  --_cap-shadow-color: #151b2666;
+  --_cap-brightness: 1;
+  --_cap-rail-opacity: .8;
+  --_cap-rail-scale: 1;
+  --_radius: var(--_cap-radius, 10px);
+  --_cap-color: var(--_solid);
+  --_cap-ink: var(--_on-solid);
+  --_cap-material: var(--_cap-color);
+  --_cap-edge: color-mix(in srgb, var(--_cap-color), #131923 26%);
+  --_cap-side: color-mix(in srgb, var(--_cap-color), #131923 45%);
+  --_cap-sheen: radial-gradient(ellipse at 45% 0, #fff4, transparent 70%),
+    linear-gradient(175deg, #fff2, transparent 48%, #18120e14);
+  --_cap-bevel: inset 0 1px 1px #fffd, inset 0 0 0 1px #fff3, inset 0 -2px 3px #151b2638;
+  --_cap-shadow-layers: var(--_cap-bevel), 0 var(--_cap-wall) 0 var(--_cap-side),
+    0 calc(var(--_cap-wall) + var(--_cap-shadow-y)) var(--_cap-shadow-blur) -1px var(--_cap-shadow-color);
+  --_cap-bg: var(--bu-button-bg, var(--_cap-material));
+  --_cap-fg: var(--bu-button-fg, var(--_cap-ink));
+  --_cap-border: var(--bu-button-border, var(--_cap-edge));
+  --_cap-shadow: var(--bu-button-shadow, var(--_cap-shadow-layers));
+  isolation: isolate;
+  font-weight: 650;
+}
+
+/* 基础样式和图标按钮样式可按任意顺序导入。 */
+button.bu-button[data-variant^="keycap-"]:is(:enabled, :disabled) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--_cap-fg);
+}
+
+.bu-button[data-variant^="keycap-"]::before {
+  content: "";
+  position: absolute;
+  inset: -1px -1px calc(var(--_cap-depth) - 1px);
+  z-index: -1;
+  pointer-events: none;
+  border: 1px solid var(--_cap-border);
+  border-radius: inherit;
+  background: var(--_cap-sheen), var(--_cap-bg);
+  box-shadow: var(--_cap-shadow);
+  filter: brightness(var(--_cap-brightness));
+  translate: 0 var(--_cap-travel);
+  transition: translate 95ms ease-out, box-shadow 95ms ease-out, filter 95ms ease-out;
+}
+
+.bu-button[data-variant^="keycap-"] > :is(.bu-button__label, .bu-button__icon) {
+  translate: 0 var(--_cap-content-y);
+  transition: translate 95ms ease-out;
+}
+
+.bu-button[data-variant^="keycap-"][data-tone="primary"] {
+  --_cap-color: var(--_cap-primary, var(--_solid));
+  --_cap-ink: var(--_cap-primary-ink, var(--_on-solid));
+}
+
+.bu-button[data-variant^="keycap-"][data-tone="neutral"] {
+  --_cap-color: var(--_cap-neutral, var(--_solid));
+  --_cap-ink: var(--_cap-neutral-ink, var(--_cap-primary-ink, var(--_on-solid)));
+}
+
+.bu-icon-button[data-variant^="keycap-"][data-tone="primary"] {
+  --_cap-color: var(--_cap-accent, var(--_solid));
+  --_cap-ink: var(--_cap-accent-ink, var(--_cap-primary-ink, var(--_on-solid)));
+}
+
+.bu-button[data-variant="keycap-classic"] {
+  --_cap-primary: #f8eee0;
+  --_cap-neutral: #434a53;
+  --_cap-accent: #92c4f0;
+  --_cap-primary-ink: #171c24;
+  --_cap-neutral-ink: #fff;
+}
+
+.bu-button[data-variant="keycap-classic"][data-tone="primary"]:not(.bu-icon-button) {
+  --_cap-edge: #767576;
+  --_cap-side: #35383d;
+}
+
+.bu-button[data-variant="keycap-retro"] {
+  --_cap-primary: #f5e3cb;
+  --_cap-neutral: #b2a291;
+  --_cap-accent: #ff9950;
+  --_cap-primary-ink: #3e2416;
+  --_cap-side: color-mix(in srgb, var(--_cap-color), #60482e 46%);
+  --_cap-bevel: inset 0 1px 1px #fff9, inset 0 0 0 1px #fff4, inset 0 -3px 4px #68401f38;
+}
+
+.bu-button[data-variant="keycap-rounded"] {
+  --_cap-radius: 16px;
+  --_cap-primary: #ffb9a6;
+  --_cap-neutral: #a9dcb6;
+  --_cap-accent: #ffdc83;
+  --_cap-primary-ink: #382018;
+  --_cap-neutral-ink: #153521;
+  --_cap-side: color-mix(in srgb, var(--_cap-color), #554039 36%);
+  --_cap-sheen: radial-gradient(ellipse at 45% 100%, #fff8, transparent 75%),
+    linear-gradient(180deg, #fff5, transparent 35%, #71472614);
+  --_cap-bevel: inset 0 2px 3px #fff9, inset 0 0 6px #fff6, inset 0 -3px 5px #35210b42;
+}
+
+.bu-button[data-variant="keycap-transparent"] {
+  --_cap-primary: #a5d0ff;
+  --_cap-neutral: #c3dbea;
+  --_cap-accent: #69deef;
+  --_cap-primary-ink: #111e39;
+  --_cap-material: color-mix(in srgb, var(--_cap-color) 78%, transparent);
+  --_cap-side: color-mix(in srgb, var(--_cap-color) 68%, #385f8f80);
+  --_cap-sheen: linear-gradient(125deg, #fffe, transparent 16% 80%, #fffb),
+    linear-gradient(0deg, #fff9, transparent 18% 78%, #fff9);
+  --_cap-bevel: inset 0 0 0 1px #fffd, inset 0 0 0 3px #2259905c,
+    inset 0 0 0 4px #fffb, inset 0 0 8px 4px #2768a654;
+}
+
+.bu-button[data-variant="keycap-rgb"] {
+  --_cap-primary: #343942;
+  --_cap-neutral: #2e343e;
+  --_cap-accent: #383e42;
+  --_cap-primary-ink: #f6f7fd;
+  --_cap-rail: linear-gradient(90deg, #ff29e4, #a34bff 30%, #35a1ff 66%, #20ffcc);
+  --_cap-rail-glow: -4px 2px 8px #c828ec9e, 4px 2px 8px #11d9fb85;
+}
+
+.bu-button[data-variant="keycap-rgb"][data-tone="neutral"] {
+  --_cap-rail: linear-gradient(90deg, #6387ff, #19efff);
+  --_cap-rail-glow: 0 2px 8px #21bdf29e;
+}
+
+.bu-icon-button[data-variant="keycap-rgb"][data-tone="primary"] {
+  --_cap-rail: linear-gradient(90deg, #6cf82b, #ffe850 65%, #ff943c);
+  --_cap-rail-glow: 0 2px 8px #cafa4e9e;
+}
+
+.bu-button[data-variant="keycap-industrial"] {
+  --_cap-primary: #40464e;
+  --_cap-neutral: #373c43;
+  --_cap-accent: #ff892c;
+  --_cap-primary-ink: #fff;
+  --_cap-accent-ink: #331504;
+  --_cap-sheen: linear-gradient(175deg, #fff2, transparent 45%, #0003),
+    radial-gradient(circle, #ffffff14 .4px, transparent .7px) 0 0 / 3px 3px;
+  --_cap-rail: #ff8c2c;
+  --_cap-rail-glow: inset 0 1px 0 #ffe0a26b, 0 1px 4px #250f04a6;
+}
+
+.bu-button[data-variant^="keycap-"]:is([data-tone="success"], [data-tone="warning"], [data-tone="danger"]) {
+  --_cap-color: color-mix(in srgb, var(--_solid) 36%, #fff);
+  --_cap-ink: color-mix(in srgb, var(--_solid) 34%, #121924);
+}
+
+.bu-button:is([data-variant="keycap-rgb"], [data-variant="keycap-industrial"][data-tone="primary"]:not(.bu-icon-button))::after {
+  content: "";
+  position: absolute;
+  inset-inline: 4px;
+  inset-block-end: 0;
+  block-size: 3px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 999px;
+  background: linear-gradient(0deg, #fff4, transparent), var(--_cap-rail);
+  box-shadow: var(--_cap-rail-glow);
+  opacity: var(--_cap-rail-opacity);
+  scale: 1 var(--_cap-rail-scale);
+  transition: opacity 95ms ease-out, scale 95ms ease-out;
+}
+
+@media (hover: hover) {
+  .bu-button[data-variant^="keycap-"]:hover:enabled {
+    --_cap-brightness: 1.08;
+    --_cap-rail-opacity: 1;
+    --_cap-bg: var(--bu-button-hover-bg, var(--bu-button-bg, var(--_cap-material)));
+    --_cap-fg: var(--bu-button-hover-fg, var(--bu-button-fg, var(--_cap-ink)));
+    --_cap-border: var(--bu-button-hover-border, var(--bu-button-border, var(--_cap-edge)));
+    --_cap-shadow: var(--bu-button-hover-shadow, var(--bu-button-shadow, var(--_cap-shadow-layers)));
+  }
+}
+
+.bu-button[data-variant^="keycap-"]:active:enabled {
+  --_cap-travel: calc(var(--_cap-depth) - 2px);
+  --_cap-brightness: .94;
+  --_cap-rail-opacity: .65;
+  --_cap-rail-scale: .7;
+  --_cap-shadow-y: 1px;
+  --_cap-shadow-blur: 4px;
+  --_cap-shadow-color: #151b2647;
+  --_cap-bg: var(--bu-button-active-bg, var(--bu-button-bg, var(--_cap-material)));
+  --_cap-fg: var(--bu-button-active-fg, var(--bu-button-fg, var(--_cap-ink)));
+  --_cap-border: var(--bu-button-active-border, var(--bu-button-border, var(--_cap-edge)));
+  --_cap-shadow: var(--bu-button-active-shadow, var(--bu-button-shadow, var(--_cap-shadow-layers)));
+}
+
+.bu-button[data-variant^="keycap-"]:disabled {
+  --_cap-bg: var(--bu-button-disabled-bg, var(--_cap-disabled-bg, var(--bu-button-bg, var(--_cap-material))));
+  --_cap-fg: var(--bu-button-disabled-fg, var(--_cap-disabled-fg, var(--bu-button-fg, var(--_cap-ink))));
+  --_cap-border: var(--bu-button-disabled-border, var(--_cap-disabled-border, var(--bu-button-border, var(--_cap-edge))));
+  --_cap-shadow: var(--bu-button-disabled-shadow, var(--_cap-disabled-shadow, var(--bu-button-shadow, var(--_cap-shadow-layers))));
+}
+
+.bu-button[data-variant^="keycap-"]:disabled:not([data-loading]) {
+  --_cap-rail-opacity: 0;
+  --_cap-disabled-bg: var(--bu-disabled-bg, #e2e8f0);
+  --_cap-disabled-fg: var(--bu-disabled-fg, #64748b);
+  --_cap-disabled-border: transparent;
+  --_cap-disabled-shadow: inset 0 1px 0 #fff6, 0 var(--_cap-wall) 0 #8693a875;
+}
+
+.bu-button[data-variant^="keycap-"] > .bu-button__busy,
+.bu-button[data-variant^="keycap-"][data-loading] > .bu-button__icon::after {
+  border-style: dotted;
+}
+
+.bu-button[data-variant^="keycap-"] > .bu-button__busy {
+  translate: -50% calc(-50% + var(--_cap-content-y));
+}
+
+/* 图标保留布局尺寸。忙碌指示占据同一个位置，文字继续可见。 */
+.bu-button[data-variant^="keycap-"][data-loading]:has(> .bu-button__icon) > .bu-button__busy {
+  display: none;
+}
+
+.bu-button[data-variant^="keycap-"][data-loading]:has(> .bu-button__icon) > .bu-button__label {
+  opacity: 1;
+}
+
+.bu-button[data-variant^="keycap-"][data-loading] > .bu-button__icon {
+  position: relative;
+  opacity: 1;
+  visibility: hidden;
+}
+
+.bu-button[data-variant^="keycap-"][data-loading] > .bu-button__icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  inline-size: 1em;
+  block-size: 1em;
+  box-sizing: border-box;
+  border-width: 2px;
+  border-color: currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  visibility: visible;
+  animation: bu-button-spin 800ms linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bu-button[data-variant^="keycap-"]::before,
+  .bu-button[data-variant^="keycap-"]::after,
+  .bu-button[data-variant^="keycap-"] > :is(.bu-button__label, .bu-button__icon) {
+    transition: none;
+  }
+  .bu-button[data-variant^="keycap-"][data-loading] > .bu-button__icon::after {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  button.bu-button[data-variant^="keycap-"]:is(:enabled, :disabled) {
+    --_cap-content-y: 0px;
+    color: ButtonText;
+    background: ButtonFace;
+    border-color: ButtonText;
+  }
+  button.bu-button[data-variant^="keycap-"]:disabled {
+    color: GrayText;
+    border-color: GrayText;
+  }
+  .bu-button[data-variant^="keycap-"]::before,
+  .bu-button[data-variant^="keycap-"]::after {
+    content: none;
+  }
+  .bu-button[data-variant^="keycap-"]:focus-visible {
+    outline-color: Highlight;
+  }
+}

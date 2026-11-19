@@ -1,6 +1,8 @@
 # block-ui
 
-文档更新于 2026-11-18 04:29（Asia/Shanghai）。模型为 Codex，基于 GPT-6，完整模型 ID 未提供。当前 **v0.0.72，67/92 目录组件**。DataTable 新增共享数据协议和独立卡片视图。运行 `pnpm demo` 后打开终端地址下的 `/data-table-views`，或运行 `pnpm examples:build` 后打开 `examples/html/data-table-views.html`。[数据协议](docs/design/data-table-20261118-data-protocol.md) · [示例源码](examples/basic/070-data-table-views.tsx)
+文档更新于 2026-11-20 04:50（Asia/Shanghai）。模型为 Codex，基于 GPT-6，完整模型 ID 未提供。当前 **v0.0.73，67/92 目录组件**。Button 和 IconButton 新增六款机械键帽。运行 `pnpm demo` 后打开终端地址下的 `/button-keycaps`，或运行 `pnpm examples:build` 后打开 `examples/html/button-keycaps.html`。[键帽用法](docs/design/button-20261120-keycaps.md) · [独立示例](examples/basic/071-button-keycaps.tsx)
+
+v0.0.72 为 DataTable 增加共享数据协议和独立卡片视图。运行 `pnpm demo` 后打开终端地址下的 `/data-table-views`，或运行 `pnpm examples:build` 后打开 `examples/html/data-table-views.html`。[数据协议](docs/design/data-table-20261118-data-protocol.md) · [示例源码](examples/basic/070-data-table-views.tsx)
 
 v0.0.71 完成表格默认样式改版，示例覆盖三端报告列表和基础表格。[报告列表](http://127.0.0.1:4173/data-table) · [基础表格](http://127.0.0.1:4173/table) · [表格设计](docs/design/table-20261118-redesign.md)
 
@@ -49,6 +51,16 @@ import 'block-ui/button/style.css';
 <Button onClick={refreshReport}>刷新报告</Button>
 <Button variant="outline" style={{ color: '#6d28d9', borderRadius: 14 }}
   onClick={refreshReport}>刷新报告</Button>
+```
+
+机械键帽通过 `variant` 选择。`keycap.css` 已包含按钮基础样式。
+
+```tsx
+import { Button } from 'block-ui/button';
+import 'block-ui/button/keycap.css';
+
+<Button variant="keycap-classic" type="submit">保存</Button>
+<Button variant="keycap-classic" tone="neutral" onClick={cancelEdit}>取消</Button>
 ```
 
 `pnpm demo` 会构建、打包并在外部临时项目安装本库，在 `http://127.0.0.1:4173/` 提供示例首页，分别进入 `/button`、`/input`、`/card`、`/search-field`、`/icon-button`、`/button-group`、`/link`、`/icon`、`/text`、`/heading`、`/stack`、`/grid`、`/divider`、`/image`、`/avatar`、`/badge`、`/tag`、`/textarea`、`/checkbox`、`/radio-group`、`/switch`、`/select`、`/password-input`、`/date-input`、`/number-input`、`/time-input`、`/form-field`、`/form`、`/breadcrumb`、`/tabs`、`/pagination`、`/nav-list`、`/accordion`、`/page-header`、`/spinner`、`/skeleton`、`/progress`、`/alert`、`/empty-state` 和 `/error-state` 例子；`/fixture` 是自动化测试页。若 4173 已被占用，会自动选择空闲端口，打开终端打印的“示例入口”即可；已有服务继续运行。`pnpm verify` 包含源码检查、真实安装/类型/SSR/体积和 Playwright 浏览器回归，测试仍固定使用 4173，运行前需释放该端口。当前浏览器测试使用系统 Google Chrome；需已安装 Chrome，运行环境实测为 macOS 12/Chrome 150。没有公开发布 npm；接入其他网页时先 `pnpm build`、`pnpm --dir packages/core pack --pack-destination ../../.artifacts`，在网页项目用 pnpm 安装生成的 tgz。

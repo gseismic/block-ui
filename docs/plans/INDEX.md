@@ -115,3 +115,4 @@
 | 2026-11-18 03:36 | [表格 UI 改版](PLAN-20261118-001-model-unknown-table-ui-redesign.md) · [结果](PLAN-20261118-001-model-unknown-table-ui-redesign-OUTCOME.md) | 原型已验证，视觉待确认 | 表格前置、三端列调整、独立交互原型。Chrome 五种视口和原表格 3 项用例通过 |
 | 2026-11-18 03:58 | [实施表格改版](PLAN-20261118-002-model-unknown-table-ui-implementation.md) · [结果](PLAN-20261118-002-model-unknown-table-ui-implementation-OUTCOME.md) | 已完成 | v0.0.71，Table 与 DataTable 改版落地，38 项工具、真实包消费及 41 项浏览器检查通过 |
 | 2026-11-18 04:31 | [DataTable 数据协议与卡片视图](PLAN-20261118-003-model-unknown-data-table-views.md) · [结果](PLAN-20261118-003-model-unknown-data-table-views-OUTCOME.md) | 已完成 | v0.0.72，两种视图共享行列数据，38 项工具、独立包消费及 70 项浏览器检查通过 |
+| 2026-11-20 05:04 | [机械键帽按钮](PLAN-20261120-001-model-unknown-button-keycaps.md) · [结果](PLAN-20261120-001-model-unknown-button-keycaps-OUTCOME.md) | 已完成 | v0.0.73，六款键帽与独立交互示例。38 项工具、真实包消费和 426 项浏览器检查通过 |

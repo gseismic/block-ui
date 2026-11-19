@@ -18,6 +18,7 @@ const pageStyles = `
   .example-header h1 { margin: 8px 0; font-size: 32px; line-height: 1.25; }
   .example-kicker { margin: 0; color: #475569; font-size: 12px; }
   .example-description { margin: 8px 0 24px; color: #475569; font-size: 14px; }
+  .example-keycap-link { color: #1d4ed8; font-size: 14px; text-underline-offset: 4px; }
   .example-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
   .example-panel { min-width: 0; padding: 24px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; }
   .example-panel h2 { margin: 0; font-size: 24px; }
@@ -68,6 +69,7 @@ function Example() {
       <p className="example-kicker">Button · 操作</p>
       <h1>按钮与局部外观</h1>
       <p className="example-description">左侧阅读关键 JSX，右侧实际操作；各组按钮共用快速试用中的刷新计数。</p>
+      <a className="example-keycap-link" href={location.protocol === 'file:' ? './button-keycaps.html' : './button-keycaps'}>查看机械键帽按钮</a>
     </header>
 
     <section className="example-panel example-feature" aria-labelledby="button-try">
