@@ -1,28 +1,31 @@
 @import './style.css';
 
-/* 侧壁由键面的短投影绘制，按下时收缩。原生按钮的点击区域保持固定。 */
+/* 从正上方朝使用者偏 15°。键面沿纵向投影，原生按钮的点击区域保持固定。 */
 .bu-button[data-variant^="keycap-"] {
-  --_cap-depth: 5px;
+  --_cap-angle: 15deg;
+  --_cap-face-scale: cos(var(--_cap-angle));
+  --_cap-raised-wall: calc(8px * sin(var(--_cap-angle)));
   --_cap-travel: 0px;
-  --_cap-wall: calc(var(--_cap-depth) - var(--_cap-travel));
-  --_cap-content-y: calc(var(--_cap-travel) - var(--_cap-depth) / 2);
-  --_cap-shadow-y: 4px;
-  --_cap-shadow-blur: 9px;
-  --_cap-shadow-color: #151b2666;
+  --_cap-wall: calc(var(--_cap-raised-wall) - var(--_cap-travel));
+  --_cap-side-offset: calc(var(--_cap-wall) / var(--_cap-face-scale));
+  --_cap-content-y: calc(var(--_cap-travel) - var(--_cap-raised-wall) / 2);
+  --_cap-shadow-y: 1px;
+  --_cap-shadow-blur: 5px;
+  --_cap-shadow-color: #151b2649;
   --_cap-brightness: 1;
   --_cap-rail-opacity: .8;
-  --_cap-rail-scale: 1;
   --_radius: var(--_cap-radius, 10px);
   --_cap-color: var(--_solid);
   --_cap-ink: var(--_on-solid);
   --_cap-material: var(--_cap-color);
   --_cap-edge: color-mix(in srgb, var(--_cap-color), #131923 26%);
   --_cap-side: color-mix(in srgb, var(--_cap-color), #131923 45%);
-  --_cap-sheen: radial-gradient(ellipse at 45% 0, #fff4, transparent 70%),
-    linear-gradient(175deg, #fff2, transparent 48%, #18120e14);
+  --_cap-sheen: radial-gradient(ellipse at 50% 0, #fff4, transparent 70%),
+    linear-gradient(180deg, #fff2, transparent 48%, #18120e14);
   --_cap-bevel: inset 0 1px 1px #fffd, inset 0 0 0 1px #fff3, inset 0 -2px 3px #151b2638;
-  --_cap-shadow-layers: var(--_cap-bevel), 0 var(--_cap-wall) 0 var(--_cap-side),
-    0 calc(var(--_cap-wall) + var(--_cap-shadow-y)) var(--_cap-shadow-blur) -1px var(--_cap-shadow-color);
+  --_cap-shadow-layers: var(--_cap-bevel), 0 var(--_cap-side-offset) 0 var(--_cap-side),
+    0 calc((var(--_cap-wall) + var(--_cap-shadow-y)) / var(--_cap-face-scale))
+    var(--_cap-shadow-blur) -1px var(--_cap-shadow-color);
   --_cap-bg: var(--bu-button-bg, var(--_cap-material));
   --_cap-fg: var(--bu-button-fg, var(--_cap-ink));
   --_cap-border: var(--bu-button-border, var(--_cap-edge));
@@ -42,7 +45,7 @@ button.bu-button[data-variant^="keycap-"]:is(:enabled, :disabled) {
 .bu-button[data-variant^="keycap-"]::before {
   content: "";
   position: absolute;
-  inset: -1px -1px calc(var(--_cap-depth) - 1px);
+  inset: -1px -1px calc(var(--_cap-raised-wall) - 1px);
   z-index: -1;
   pointer-events: none;
   border: 1px solid var(--_cap-border);
@@ -51,11 +54,13 @@ button.bu-button[data-variant^="keycap-"]:is(:enabled, :disabled) {
   box-shadow: var(--_cap-shadow);
   filter: brightness(var(--_cap-brightness));
   translate: 0 var(--_cap-travel);
+  scale: 1 var(--_cap-face-scale);
   transition: translate 95ms ease-out, box-shadow 95ms ease-out, filter 95ms ease-out;
 }
 
 .bu-button[data-variant^="keycap-"] > :is(.bu-button__label, .bu-button__icon) {
   translate: 0 var(--_cap-content-y);
+  scale: 1 var(--_cap-face-scale);
   transition: translate 95ms ease-out;
 }
 
@@ -104,7 +109,7 @@ button.bu-button[data-variant^="keycap-"]:is(:enabled, :disabled) {
   --_cap-primary-ink: #382018;
   --_cap-neutral-ink: #153521;
   --_cap-side: color-mix(in srgb, var(--_cap-color), #554039 36%);
-  --_cap-sheen: radial-gradient(ellipse at 45% 100%, #fff8, transparent 75%),
+  --_cap-sheen: radial-gradient(ellipse at 50% 100%, #fff8, transparent 75%),
     linear-gradient(180deg, #fff5, transparent 35%, #71472614);
   --_cap-bevel: inset 0 2px 3px #fff9, inset 0 0 6px #fff6, inset 0 -3px 5px #35210b42;
 }
@@ -116,7 +121,7 @@ button.bu-button[data-variant^="keycap-"]:is(:enabled, :disabled) {
   --_cap-primary-ink: #111e39;
   --_cap-material: color-mix(in srgb, var(--_cap-color) 78%, transparent);
   --_cap-side: color-mix(in srgb, var(--_cap-color) 68%, #385f8f80);
-  --_cap-sheen: linear-gradient(125deg, #fffe, transparent 16% 80%, #fffb),
+  --_cap-sheen: radial-gradient(ellipse at 50% 0, #fff8, transparent 70%),
     linear-gradient(0deg, #fff9, transparent 18% 78%, #fff9);
   --_cap-bevel: inset 0 0 0 1px #fffd, inset 0 0 0 3px #2259905c,
     inset 0 0 0 4px #fffb, inset 0 0 8px 4px #2768a654;
@@ -128,17 +133,17 @@ button.bu-button[data-variant^="keycap-"]:is(:enabled, :disabled) {
   --_cap-accent: #383e42;
   --_cap-primary-ink: #f6f7fd;
   --_cap-rail: linear-gradient(90deg, #ff29e4, #a34bff 30%, #35a1ff 66%, #20ffcc);
-  --_cap-rail-glow: -4px 2px 8px #c828ec9e, 4px 2px 8px #11d9fb85;
+  --_cap-rail-glow: -4px 1px 6px #c828ec9e, 4px 1px 6px #11d9fb85;
 }
 
 .bu-button[data-variant="keycap-rgb"][data-tone="neutral"] {
   --_cap-rail: linear-gradient(90deg, #6387ff, #19efff);
-  --_cap-rail-glow: 0 2px 8px #21bdf29e;
+  --_cap-rail-glow: 0 1px 6px #21bdf29e;
 }
 
 .bu-icon-button[data-variant="keycap-rgb"][data-tone="primary"] {
   --_cap-rail: linear-gradient(90deg, #6cf82b, #ffe850 65%, #ff943c);
-  --_cap-rail-glow: 0 2px 8px #cafa4e9e;
+  --_cap-rail-glow: 0 1px 6px #cafa4e9e;
 }
 
 .bu-button[data-variant="keycap-industrial"] {
@@ -147,7 +152,7 @@ button.bu-button[data-variant^="keycap-"]:is(:enabled, :disabled) {
   --_cap-accent: #ff892c;
   --_cap-primary-ink: #fff;
   --_cap-accent-ink: #331504;
-  --_cap-sheen: linear-gradient(175deg, #fff2, transparent 45%, #0003),
+  --_cap-sheen: linear-gradient(180deg, #fff2, transparent 45%, #0003),
     radial-gradient(circle, #ffffff14 .4px, transparent .7px) 0 0 / 3px 3px;
   --_cap-rail: #ff8c2c;
   --_cap-rail-glow: inset 0 1px 0 #ffe0a26b, 0 1px 4px #250f04a6;
@@ -158,20 +163,20 @@ button.bu-button[data-variant^="keycap-"]:is(:enabled, :disabled) {
   --_cap-ink: color-mix(in srgb, var(--_solid) 34%, #121924);
 }
 
-.bu-button:is([data-variant="keycap-rgb"], [data-variant="keycap-industrial"][data-tone="primary"]:not(.bu-icon-button))::after {
+.bu-button:where([data-variant="keycap-rgb"], [data-variant="keycap-industrial"][data-tone="primary"]:not(.bu-icon-button))::after {
   content: "";
   position: absolute;
   inset-inline: 4px;
-  inset-block-end: 0;
-  block-size: 3px;
+  /* 边光沿投影后的前沿放置，并随侧壁一起收薄。 */
+  inset-block-end: calc((100% + 2px - var(--_cap-raised-wall)) * (1 - var(--_cap-face-scale)) / 2 - 1px);
+  block-size: max(1px, var(--_cap-wall));
   z-index: -1;
   pointer-events: none;
   border-radius: 999px;
   background: linear-gradient(0deg, #fff4, transparent), var(--_cap-rail);
   box-shadow: var(--_cap-rail-glow);
   opacity: var(--_cap-rail-opacity);
-  scale: 1 var(--_cap-rail-scale);
-  transition: opacity 95ms ease-out, scale 95ms ease-out;
+  transition: opacity 95ms ease-out, block-size 95ms ease-out;
 }
 
 @media (hover: hover) {
@@ -186,13 +191,12 @@ button.bu-button[data-variant^="keycap-"]:is(:enabled, :disabled) {
 }
 
 .bu-button[data-variant^="keycap-"]:active:enabled {
-  --_cap-travel: calc(var(--_cap-depth) - 2px);
+  --_cap-travel: calc(5px * sin(var(--_cap-angle)));
   --_cap-brightness: .94;
   --_cap-rail-opacity: .65;
-  --_cap-rail-scale: .7;
-  --_cap-shadow-y: 1px;
-  --_cap-shadow-blur: 4px;
-  --_cap-shadow-color: #151b2647;
+  --_cap-shadow-y: 0px;
+  --_cap-shadow-blur: 3px;
+  --_cap-shadow-color: #151b2636;
   --_cap-bg: var(--bu-button-active-bg, var(--bu-button-bg, var(--_cap-material)));
   --_cap-fg: var(--bu-button-active-fg, var(--bu-button-fg, var(--_cap-ink)));
   --_cap-border: var(--bu-button-active-border, var(--bu-button-border, var(--_cap-edge)));
@@ -211,7 +215,7 @@ button.bu-button[data-variant^="keycap-"]:is(:enabled, :disabled) {
   --_cap-disabled-bg: var(--bu-disabled-bg, #e2e8f0);
   --_cap-disabled-fg: var(--bu-disabled-fg, #64748b);
   --_cap-disabled-border: transparent;
-  --_cap-disabled-shadow: inset 0 1px 0 #fff6, 0 var(--_cap-wall) 0 #8693a875;
+  --_cap-disabled-shadow: inset 0 1px 0 #fff6, 0 var(--_cap-side-offset) 0 #8693a875;
 }
 
 .bu-button[data-variant^="keycap-"] > .bu-button__busy,
@@ -221,6 +225,7 @@ button.bu-button[data-variant^="keycap-"]:is(:enabled, :disabled) {
 
 .bu-button[data-variant^="keycap-"] > .bu-button__busy {
   translate: -50% calc(-50% + var(--_cap-content-y));
+  scale: 1 var(--_cap-face-scale);
 }
 
 /* 图标保留布局尺寸。忙碌指示占据同一个位置，文字继续可见。 */
@@ -269,6 +274,7 @@ button.bu-button[data-variant^="keycap-"]:is(:enabled, :disabled) {
 @media (forced-colors: active) {
   button.bu-button[data-variant^="keycap-"]:is(:enabled, :disabled) {
     --_cap-content-y: 0px;
+    --_cap-face-scale: 1;
     color: ButtonText;
     background: ButtonFace;
     border-color: ButtonText;

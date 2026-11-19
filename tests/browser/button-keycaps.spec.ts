@@ -10,16 +10,19 @@ function face(button: Locator) {
       shadow: style.boxShadow,
       filter: style.filter,
       offset: style.translate,
+      scale: style.scale,
     };
   });
 }
 
-test('六款键帽保持热区，悬停提亮、按下收缩、释放回弹', async ({ page }) => {
+test('六款键帽以 15° 俯视投影呈现并保持热区、悬停和回弹', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/button-keycaps');
   const samples = page.locator('.keycap-sample');
   await expect(samples).toHaveCount(6);
   const colors = new Set<string>();
+  const angle = Math.PI / 12;
+  const travel = 5 * Math.sin(angle);
 
   for (const sample of await samples.all()) {
     const save = sample.getByRole('button', { name: '保存', exact: true });
@@ -32,6 +35,9 @@ test('六款键帽保持热区，悬停提亮、按下收缩、释放回弹', as
     await page.mouse.move(0, 0);
 
     const rest = await face(save);
+    const [scaleX, scaleY] = rest.scale.split(' ').map(Number);
+    expect(scaleX).toBe(1);
+    expect(scaleY).toBeCloseTo(Math.cos(angle), 5);
     expect(rest.filter).toBe('brightness(1)');
     colors.add(rest.color);
     expect(new Set([rest.color, (await face(cancel)).color, (await face(download)).color]).size).toBe(3);
@@ -40,13 +46,17 @@ test('六款键帽保持热区，悬停提亮、按下收缩、释放回弹', as
     const labelTop = (await label.boundingBox())!.y;
 
     await save.hover();
-    await expect.poll(() => face(save)).toMatchObject({ filter: 'brightness(1.08)', offset: rest.offset });
+    await expect.poll(() => face(save)).toMatchObject({ filter: 'brightness(1.08)', offset: rest.offset, scale: rest.scale });
     await page.mouse.down();
-    await expect.poll(() => face(save)).toMatchObject({ filter: 'brightness(0.94)', offset: '0px 3px' });
+    await expect.poll(() => face(save)).toMatchObject({ filter: 'brightness(0.94)', scale: rest.scale });
+    const pressed = await face(save);
+    const [offsetX, offsetY] = pressed.offset.split(' ').map(value => Number.parseFloat(value));
+    expect(offsetX).toBe(0);
+    expect(offsetY).toBeCloseTo(travel, 2);
     expect(await save.boundingBox()).toEqual(bounds);
-    expect((await icon.boundingBox())!.y).toBeCloseTo(iconTop + 3);
-    expect((await label.boundingBox())!.y).toBeCloseTo(labelTop + 3);
-    expect((await face(save)).shadow).not.toBe(rest.shadow);
+    expect((await icon.boundingBox())!.y).toBeCloseTo(iconTop + travel, 1);
+    expect((await label.boundingBox())!.y).toBeCloseTo(labelTop + travel, 1);
+    expect(pressed.shadow).not.toBe(rest.shadow);
     await page.mouse.up();
     await expect.poll(() => face(save)).toMatchObject({ filter: 'brightness(1.08)', offset: rest.offset });
     await expect(sample.getByRole('status')).toHaveText('已提交示例报告');
@@ -122,10 +132,33 @@ test('离线示例保留样式并尊重减少动效和高对比度设置', async
   const icon = panel.getByRole('button', { name: '保存中' }).locator('.bu-button__icon');
   expect(await save.evaluate(node => getComputedStyle(node, '::before').transitionDuration)).toBe('0s');
   expect(await icon.evaluate(node => getComputedStyle(node, '::after').animationName)).toBe('none');
+  await save.evaluate(node => {
+    node.style.setProperty('--bu-button-bg', 'rgb(165 208 255 / 60%)');
+    node.style.setProperty('--bu-button-shadow', '0 2px 5px rgb(15 23 42 / 22%)');
+  });
+  expect(await face(save)).toMatchObject({
+    color: 'rgba(165, 208, 255, 0.6)',
+    shadow: 'rgba(15, 23, 42, 0.22) 0px 2px 5px 0px',
+  });
   await save.click();
   await expect(panel.getByRole('status')).toHaveText('已提交示例报告');
+
+  const rgb = page.getByRole('region', { name: 'RGB 边光' }).getByRole('button', { name: '保存', exact: true });
+  const rail = () => rgb.evaluate(node => {
+    const style = getComputedStyle(node, '::after');
+    return { size: Number.parseFloat(style.blockSize), bottom: style.insetBlockEnd, duration: style.transitionDuration };
+  });
+  const raised = await rail();
+  expect(raised.duration).toBe('0s');
+  expect(raised.size).toBeCloseTo(8 * Math.sin(Math.PI / 12), 1);
+  await rgb.hover();
+  await page.mouse.down();
+  expect(await rail()).toMatchObject({ size: 1, bottom: raised.bottom });
+  await page.mouse.up();
+
   await page.emulateMedia({ forcedColors: 'active' });
   expect(await save.evaluate(node => getComputedStyle(node, '::before').content)).toBe('none');
+  expect(await rgb.evaluate(node => getComputedStyle(node, '::after').content)).toBe('none');
   await save.press('Space');
   await expect(save).toHaveCSS('outline-style', 'solid');
 });
