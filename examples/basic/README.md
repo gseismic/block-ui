@@ -10,7 +10,7 @@
 
 | 文件 | 服务路径 | 任务与预期 |
 | --- | --- | --- |
-| [071-button-keycaps.tsx](071-button-keycaps.tsx) | `/button-keycaps` | 比较六种键帽的按压回弹，通过主按钮、次按钮和图标按钮操作本地报告示例 |
+| [071-button-keycaps.tsx](071-button-keycaps.tsx) | `/button-keycaps` | 比较六种键帽及配色、透明度、阴影和状态配置，每组提供可复制的 TSX |
 | [070-data-table-views.tsx](070-data-table-views.tsx) | `/data-table-views` | 同一份报告数据切换表格和卡片，保留筛选结果、列顺序和空值语义 |
 | [068-date-picker.tsx](068-date-picker.tsx) | `/date-picker` | 地区草稿、ISO 表单、键盘日历、约束与宿主拒绝 |
 | [069-date-range-picker.tsx](069-date-range-picker.tsx) | `/date-range-picker` | 未完成范围、完整意图、重置与受控接受 |

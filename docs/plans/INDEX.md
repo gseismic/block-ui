@@ -117,3 +117,4 @@
 | 2026-11-18 04:31 | [DataTable 数据协议与卡片视图](PLAN-20261118-003-model-unknown-data-table-views.md) · [结果](PLAN-20261118-003-model-unknown-data-table-views-OUTCOME.md) | 已完成 | v0.0.72，两种视图共享行列数据，38 项工具、独立包消费及 70 项浏览器检查通过 |
 | 2026-11-20 05:04 | [机械键帽按钮](PLAN-20261120-001-model-unknown-button-keycaps.md) · [结果](PLAN-20261120-001-model-unknown-button-keycaps-OUTCOME.md) | 已完成 | v0.0.73，六款键帽与独立交互示例。38 项工具、真实包消费和 426 项浏览器检查通过 |
 | 2026-11-20 05:20 | [机械键帽 15° 视角](PLAN-20261120-002-model-unknown-keycap-angle.md) · [结果](PLAN-20261120-002-model-unknown-keycap-angle-OUTCOME.md) | 已完成 | v0.0.74，近俯视投影及外观设置说明。38 项工具、真实包消费和 67 项相关浏览器检查通过 |
+| 2026-11-20 05:36 | [键帽外观配置示例](PLAN-20261120-003-model-unknown-keycap-configuration-examples.md) · [结果](PLAN-20261120-003-model-unknown-keycap-configuration-examples-OUTCOME.md) | 已完成 | 四组十种可操作配置和完整 TSX。真实包、四段代码编译及 16 项相关浏览器检查通过 |

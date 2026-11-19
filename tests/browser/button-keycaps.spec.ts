@@ -100,6 +100,57 @@ test('松开到控件之外取消，键盘可提交并下载，加载按钮保�
   await expect(status).toHaveText('已发起报告下载');
 });
 
+test('配置区同时显示 JSX 和配色、透明度、阴影及状态效果', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/button-keycaps#keycap-configurations');
+  const configurations = page.getByRole('region', { name: '外观配置与代码' });
+  await expect.poll(() => configurations.evaluate(node => node.getBoundingClientRect().top)).toBeLessThanOrEqual(25);
+  await expect(configurations.getByRole('heading', { level: 3 })).toHaveCount(4);
+
+  for (const [title, variable] of [
+    ['配色', '--bu-button-fg'],
+    ['透明度', 'opacity'],
+    ['阴影', '--bu-button-shadow'],
+    ['交互状态', '--bu-button-active-bg'],
+  ]) {
+    const group = configurations.getByRole('region', { name: title, exact: true });
+    const source = group.getByLabel(`${title} JSX 代码`);
+    await expect(source).toContainText("import 'block-ui/button/keycap.css';");
+    await expect(source).toContainText(variable);
+    const code = (await source.boundingBox())!;
+    const preview = (await group.locator('.keycap-config-preview').boundingBox())!;
+    expect(preview.x).toBeGreaterThanOrEqual(code.x + code.width);
+  }
+
+  const colors = configurations.getByRole('region', { name: '配色', exact: true });
+  const violet = colors.getByRole('button', { name: '雾紫' });
+  expect((await face(colors.getByRole('button', { name: '深靛蓝' }))).color).toBe('rgb(38, 61, 111)');
+  expect((await face(violet)).color).toBe('rgb(214, 201, 244)');
+  await violet.press('Space');
+  await expect(colors.getByRole('status')).toHaveText('已试用 雾紫');
+
+  const opacity = configurations.getByRole('region', { name: '透明度' });
+  expect((await face(opacity.getByRole('button', { name: '键面 40%' }))).color).toBe('rgba(141, 192, 246, 0.4)');
+  expect((await face(opacity.getByRole('button', { name: '键面 80%' }))).color).toBe('rgba(141, 192, 246, 0.8)');
+  await expect(opacity.getByRole('button', { name: '整钮 75%' })).toHaveCSS('opacity', '0.75');
+
+  const shadows = configurations.getByRole('region', { name: '阴影' });
+  expect((await face(shadows.getByRole('button', { name: '贴面阴影' }))).shadow).toContain('0px 2px 3px 0px');
+  expect((await face(shadows.getByRole('button', { name: '深投影' }))).shadow).toContain('0px 5px 10px 0px');
+
+  const states = configurations.getByRole('region', { name: '交互状态' });
+  const enabled = states.getByRole('button', { name: '悬停或按下' });
+  await enabled.hover();
+  expect((await face(enabled)).color).toBe('rgb(218, 235, 255)');
+  await page.mouse.down();
+  expect((await face(enabled)).color).toBe('rgb(173, 202, 238)');
+  await page.mouse.up();
+  await expect(states.getByRole('status')).toHaveText('已试用 悬停或按下');
+  const disabled = states.getByRole('button', { name: '禁用样式' });
+  await expect(disabled).toBeDisabled();
+  expect((await face(disabled)).color).toBe('rgb(231, 224, 236)');
+});
+
 test('窄屏和 PAD 视口支持触控且没有横向溢出', async ({ browser, baseURL }) => {
   for (const viewport of [{ width: 320, height: 780 }, { width: 768, height: 1024 }, { width: 1024, height: 768 }]) {
     const context = await browser.newContext({ baseURL, viewport, hasTouch: true, isMobile: true });
@@ -116,6 +167,14 @@ test('窄屏和 PAD 视口支持触控且没有横向溢出', async ({ browser, 
       await save.tap();
       await expect(panel.getByRole('status')).toHaveText('已提交示例报告');
       await expect.poll(async () => (await face(save)).filter).toBe('brightness(1)');
+      const configuration = page.getByRole('region', { name: '透明度' });
+      const source = (await configuration.getByLabel('透明度 JSX 代码').boundingBox())!;
+      const preview = (await configuration.locator('.keycap-config-preview').boundingBox())!;
+      if (viewport.width <= 860) {
+        expect(preview.y).toBeGreaterThanOrEqual(source.y + source.height);
+      } else {
+        expect(preview.x).toBeGreaterThanOrEqual(source.x + source.width);
+      }
     } finally {
       await context.close();
     }
@@ -127,6 +186,7 @@ test('离线示例保留样式并尊重减少动效和高对比度设置', async
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(pathToFileURL(resolve('examples/html/button.html')).href);
   await page.getByRole('link', { name: '查看机械键帽按钮' }).click();
+  await expect(page.getByLabel('透明度 JSX 代码')).toContainText('rgb(141 192 246 / 40%)');
   const panel = page.getByRole('region', { name: '透明键帽' });
   const save = panel.getByRole('button', { name: '保存', exact: true });
   const icon = panel.getByRole('button', { name: '保存中' }).locator('.bu-button__icon');
