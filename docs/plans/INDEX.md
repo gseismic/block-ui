@@ -122,3 +122,5 @@
 | 2026-11-29 15:39 | [LLM 报告选择与提交示例](PLAN-20261129-001-model-unknown-llm-report-selection.md) · [结果](PLAN-20261129-001-model-unknown-llm-report-selection-OUTCOME.md) | 已完成 | v0.0.75，真实消费、38 项工具和 33 项 Chrome 检查通过，覆盖三端四视口及离线提交 |
 | 2026-12-27 06:15 | [计划 · 数据集合的表格、卡片与列表](PLAN-20261227-001-model-unknown-collection-views.md) · [设计](../design/collection-views-20261227-overview.md) | 进行中 | 让同一批记录可在三种视图间切换，沿用现有协议 |
 | 2026-12-27 06:18 | [计划 · 数据集合的表格、卡片与列表](PLAN-20261227-001-model-unknown-collection-views.md) · [结果](PLAN-20261227-001-model-unknown-collection-views-OUTCOME.md) | 已完成 | v0.0.76，三视图共享筛选和数据，离线与三端验证通过 |
+| 2026-12-27 06:18 | [计划 · 数值集合的表格、折线、柱状和饼图](PLAN-20261227-002-model-unknown-numeric-views.md) · [设计](../design/numeric-views-20261227-overview.md) | 进行中 | 用同一份月度数据展示趋势、绝对量和占比，增加独立可导入的 SVG 数值视图 |
+| 2026-12-27 06:24 | [计划 · 数值集合的表格、折线、柱状和饼图](PLAN-20261227-002-model-unknown-numeric-views.md) · [结果](PLAN-20261227-002-model-unknown-numeric-views-OUTCOME.md) | 已完成 | v0.0.77，四种视图共享月份和选择，三端及离线通过 |

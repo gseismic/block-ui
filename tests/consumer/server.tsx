@@ -1,3 +1,4 @@
+import "./chart-server.js";
 import './date-pickers-server.js';
 import './application-navigation-server.js';
 import './compositions-server.js';

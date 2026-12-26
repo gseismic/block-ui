@@ -1,0 +1,5 @@
+{
+  "id": "C059-chart", "name": "DataTableChart", "layer": 3, "domain": "data",
+  "entry": "block-ui/data-table/chart", "css": "block-ui/data-table/chart/style.css",
+  "dependencies": [], "budgetGzipBytes": 6200
+}

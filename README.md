@@ -1,6 +1,8 @@
 # block-ui
 
-文档更新于 2026-12-27 06:16（Asia/Shanghai）。模型为 Codex，基于 GPT-6，完整模型 ID 未提供。当前 **v0.0.76，67/92 目录组件**。运行 `pnpm demo` 后打开 `/data-table-views`。[同一份数据切换表格、卡片与列表](examples/basic/070-data-table-views.tsx)使用 `parseDataTableData` 校验一次，搜索一次，用 `<DataTableList {...data} />` 展示连续列表。独立导入 `block-ui/data-table/list` 的具名导出和 `block-ui/data-table/list/style.css`。第一列为主字段，缺失值由 `emptyCell` 指定，空集合用 `emptyContent`。
+文档更新于 2026-12-27 06:21（Asia/Shanghai）。模型为 Codex，基于 GPT-6，完整模型 ID 未提供。当前 **v0.0.77，67/92 目录组件**。运行 `pnpm demo` 后打开 `/numeric-views`。[看房量的表格与三种图表](examples/basic/073-numeric-views.tsx)演示了 `block-ui/data-table/chart` 的 `DataTableChart`。导入同路径的 `/style.css`，给同一份表格数据指定 `kind`（`line`、`bar` 或 `pie`）、`labelField` 和 `valueField`。用 `selectedKey` 和 `onSelect(key)` 联动。空值作为缺失保留，饼图只接受非负且有正值的集合。
+
+v0.0.76 运行 `pnpm demo` 后打开 `/data-table-views`。[同一份数据切换表格、卡片与列表](examples/basic/070-data-table-views.tsx)使用 `parseDataTableData` 校验一次，搜索一次，用 `<DataTableList {...data} />` 展示连续列表。独立导入 `block-ui/data-table/list` 的具名导出和 `block-ui/data-table/list/style.css`。第一列为主字段，缺失值由 `emptyCell` 指定，空集合用 `emptyContent`。
 
 v0.0.75 新增报告选择示例，用同一份模拟 LLM JSON 显示表格或卡片、生成选择项并向宿主提交报告 ID。运行 `pnpm demo` 后打开终端地址下的 `/llm-report-selection`，或运行 `pnpm examples:build` 后打开 `examples/html/llm-report-selection.html`。[示例源码](examples/basic/072-llm-report-selection.tsx)
 
