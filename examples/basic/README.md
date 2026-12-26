@@ -2,14 +2,15 @@
 
 - 创建时间：2026-11-15 21:50（Asia/Shanghai）。
 - 模型：Codex，基于 GPT-6，具体模型 ID 未知。
-- 当前包版本为 v0.0.77，更新于 2026-12-27 06:22（Asia/Shanghai）。多视图示例覆盖 PC、移动端和 PAD。
+- 当前包版本为 v0.0.78，更新于 2026-12-27 06:24（Asia/Shanghai）。多视图示例覆盖 PC、移动端和 PAD。
 
-当前保留六十七个组件的完整例子及三个综合流程；不为每种颜色或尺寸复制文件。每页先提供常用交互，再按外观、尺寸、状态、主题等分组比较样式。每组宽屏左侧关键 JSX、右侧实际 UI，窄屏先代码后 UI；长代码可聚焦并在区内横向滚动。代码片段省略页面样式和重复导入，完整可独立运行的入口就是对应 TSX。各份源码互相独立，只导入本库公开入口及 React/ReactDOM，无需先运行另一例。首页只提供组件链接，页面顶部“全部组件”可返回目录。
+当前保留六十七个目录组件的例子和多项综合流程；不为每种颜色或尺寸复制文件。每页先提供常用交互，再按外观、尺寸、状态、主题等分组比较样式。每组宽屏左侧关键 JSX、右侧实际 UI，窄屏先代码后 UI；长代码可聚焦并在区内横向滚动。代码片段省略页面样式和重复导入，完整可独立运行的入口就是对应 TSX。每个入口都能独立运行，只通过公开导出使用本库。部分入口复用 shared 目录的样式和数据。首页只提供组件链接，页面顶部“全部组件”可返回目录。
 
 本次新增的独立入口（先在仓库根执行 `pnpm examples:build`）：
 
 | 文件 | 服务路径 | 任务与预期 |
 | --- | --- | --- |
+| [074-gallery-views.tsx](074-gallery-views.tsx) | `/gallery-views` | 浏览同一组图文，可预览大图并保留收藏。 |
 | [073-numeric-views.tsx](073-numeric-views.tsx) | `/numeric-views` | 切换折线图、柱状图、饼图和表格，保留选中的月份。 |
 | [072-llm-report-selection.tsx](072-llm-report-selection.tsx) | `/llm-report-selection` | 应用模拟 LLM JSON，在表格和卡片中浏览同一批报告，提交所选报告 ID |
 | [071-button-keycaps.tsx](071-button-keycaps.tsx) | `/button-keycaps` | 比较六种键帽及配色、透明度、阴影和状态配置，每组提供可复制的 TSX |
@@ -209,3 +210,34 @@ PasswordInput和DateInput均从各文件 `:33` 的Example进入，各四组保�
 | 使用任务 | 独立源文件 | 演示入口 |
 | --- | --- | --- |
 | 宿主通知队列与暂停计时 | [058-toast-region.tsx](058-toast-region.tsx) | `/toast-region` |
+
+## 复制多视图示例
+
+数值和图文示例使用同目录的 `shared/views.css`。复制带照片的示例时一并复制 `shared/homes.ts` 和 `shared/photos/`，让打包器把 WebP 导入为 URL。本仓库的示例直接内联图片，不依赖在线图片服务。
+
+示例照片来自 Unsplash，按 [Unsplash License](https://unsplash.com/license) 使用。[客厅](https://images.unsplash.com/photo-1600210492486-724fe5c67fb0) · [楼梯](https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea) · [起居室](https://images.unsplash.com/photo-1600607687939-ce8a6c25118c) · [露台](https://images.unsplash.com/photo-1600573472591-ee6b68d14c68) · [餐厅](https://images.unsplash.com/photo-1600607687920-4e2a09cf159d)。房源名称、价格、通勤、环境分与位置均为虚构，图片与实际楼盘无关。
+
+## 从一个数据源组合多个视图
+
+让应用持有原始记录、筛选条件和已选 key。把当前可见的 `rows` 和 `columns` 传给需要的组件。每个入口都有同路径的 `/style.css`，单独导入即可。原始行需要唯一的字符串 `key`，数据字段允许字符串、有限数值、布尔或 null。外部 JSON 先用 `block-ui/data-table/protocol` 的 `parseDataTableData(unknown)` 校验，业务约束和可加载的资源地址由应用检查。
+
+| 需求 | 公开入口与用法 | 可运行示例 |
+| --- | --- | --- |
+| 按列核对 | `block-ui/data-table` 的 `DataTable` 支持 `selectionMode="multiple"`、`selectedKeys`、`onSelectionChange(keys)`、`getRowLabel(row)` | [联动选择](073-numeric-views.tsx) |
+| 逐条看记录 | `block-ui/data-table/cards` 的 `DataTableCards` 与 `block-ui/data-table/list` 的 `DataTableList` 直接接收相同的行列 | [筛选和切换](070-data-table-views.tsx) |
+| 看数值 | `block-ui/data-table/chart` 的 `DataTableChart` 接受 `kind`、`labelField`、`valueField`，用 `selectedKey` 和 `onSelect(key)` 控制当前项 | [折线、柱状、饼图](073-numeric-views.tsx) |
+| 看图片 | `block-ui/data-table/gallery` 的 `DataTableGallery` 接受 `layout`（album、masonry、list）、`imageField`、`titleField`、可选 `altField` 与 `descriptionField`。用 `onPreview(row)` 打开大图，`renderFooter(row)` 加入操作 | [收藏和预览](074-gallery-views.tsx) |
+
+```tsx
+import { DataTableGallery } from 'block-ui/data-table/gallery';
+import 'block-ui/data-table/gallery/style.css';
+
+const rows = [{ key: 'a', name: '朝南卧室', photo: '/room.webp', note: '可看到花园' }];
+const columns = [{ key: 'title', title: '名称', field: 'name' }] as const;
+export function Photos() {
+  return <DataTableGallery rows={rows} columns={columns} imageField="photo"
+    titleField="name" descriptionField="note" layout="album" />;
+}
+```
+
+嵌入聊天消息时，导出可直接渲染的 React 组件。保留已有宿主的 React 根节点，将 `createRoot` 限定在独立示例入口。把应用样式限定到自己的根元素，容器宽度可能远小于浏览器视口。组件收到新的数据或用户切换视图时，请按稳定 key 关联记录。

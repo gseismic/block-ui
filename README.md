@@ -1,6 +1,8 @@
 # block-ui
 
-文档更新于 2026-12-27 06:21（Asia/Shanghai）。模型为 Codex，基于 GPT-6，完整模型 ID 未提供。当前 **v0.0.77，67/92 目录组件**。运行 `pnpm demo` 后打开 `/numeric-views`。[看房量的表格与三种图表](examples/basic/073-numeric-views.tsx)演示了 `block-ui/data-table/chart` 的 `DataTableChart`。导入同路径的 `/style.css`，给同一份表格数据指定 `kind`（`line`、`bar` 或 `pie`）、`labelField` 和 `valueField`。用 `selectedKey` 和 `onSelect(key)` 联动。空值作为缺失保留，饼图只接受非负且有正值的集合。
+文档更新于 2026-12-27 06:24（Asia/Shanghai）。模型为 Codex，基于 GPT-6，完整模型 ID 未提供。当前 **v0.0.78，67/92 目录组件**。运行 `pnpm demo` 后打开 `/gallery-views`。[房源相册、瀑布流与图文列表](examples/basic/074-gallery-views.tsx)通过 `block-ui/data-table/gallery` 的 `DataTableGallery` 和同路径 `/style.css` 展示图文。传入同一份行列数据和 `imageField`、`titleField`，用 `layout` 切换 `album`、`masonry`、`list`。可选 `descriptionField`、`altField`、`onPreview(row)`、`renderFooter(row)`。图片地址应由宿主审核。
+
+v0.0.77 运行 `pnpm demo` 后打开 `/numeric-views`。[看房量的表格与三种图表](examples/basic/073-numeric-views.tsx)演示了 `block-ui/data-table/chart` 的 `DataTableChart`。导入同路径的 `/style.css`，给同一份表格数据指定 `kind`（`line`、`bar` 或 `pie`）、`labelField` 和 `valueField`。用 `selectedKey` 和 `onSelect(key)` 联动。空值作为缺失保留，饼图只接受非负且有正值的集合。
 
 v0.0.76 运行 `pnpm demo` 后打开 `/data-table-views`。[同一份数据切换表格、卡片与列表](examples/basic/070-data-table-views.tsx)使用 `parseDataTableData` 校验一次，搜索一次，用 `<DataTableList {...data} />` 展示连续列表。独立导入 `block-ui/data-table/list` 的具名导出和 `block-ui/data-table/list/style.css`。第一列为主字段，缺失值由 `emptyCell` 指定，空集合用 `emptyContent`。
 

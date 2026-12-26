@@ -31,3 +31,15 @@ body { margin: 0; background: #f4f6f5; }
 .views-demo [role="group"] button[aria-pressed="true"] { background: #175f54; color: white; }
 .views-demo [role="status"] { margin-top: 1rem; font-weight: 600; color: #175f54; }
 .views-demo :focus-visible { outline: 2px solid #17675e; outline-offset: 2px; }
+.gallery-filter, .gallery-save {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  cursor: pointer;
+  font: inherit;
+  min-height: 44px;
+  color: #175f54;
+}
+.gallery-filter input { accent-color: #175f54; width: 1.125rem; height: 1.125rem; }
+.gallery-save { padding: 0; justify-self: start; border: none; background: transparent; }
+.gallery-save[aria-pressed="true"] { font-weight: 650; }

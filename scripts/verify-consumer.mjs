@@ -30,7 +30,7 @@ for(const file of await readdir(path.join(root,'tests/consumer'))) await copyFil
 const examples = (await readdir(path.join(root,'examples/basic'))).filter(file=>file.endsWith('.tsx'));
 await cp(path.join(root,'examples/basic/shared'),path.join(consumer,'shared'),{recursive:true});
 for(const file of examples) await copyFile(path.join(root,'examples/basic',file),path.join(consumer,file));
-await writeFile(path.join(consumer,'assets.d.ts'),'declare module "*.css";\n');
+await writeFile(path.join(consumer,'assets.d.ts'),'declare module "*.css"; declare module "*.webp" { const src: string; export default src; }\n');
 await writeFile(path.join(consumer,'tsconfig.json'),JSON.stringify({compilerOptions:{target:'ES2022',module:'NodeNext',moduleResolution:'NodeNext',jsx:'react-jsx',strict:true,noEmit:true,skipLibCheck:true,exactOptionalPropertyTypes:true},include:['*.ts','*.tsx']},null,2));
 run('pnpm',['exec','tsc','-p',path.join(consumer,'tsconfig.json')]);
 const installed=path.join(consumer,'node_modules/block-ui');
@@ -38,7 +38,7 @@ for(const target of Object.values(pkg.exports).flatMap(value=>typeof value==='st
 const dependencies=JSON.parse(await readFile(path.join(installed,'package.json'),'utf8'));
 if(dependencies.version!==pkg.version)throw new Error(`真实消费包版本不一致：${dependencies.version} / ${pkg.version}`);
 if(Object.keys(dependencies.dependencies??{}).length)throw new Error('核心引入了第三方运行时依赖');
-const common={bundle:true,format:'esm',target:'es2022',absWorkingDir:consumer,define:{'process.env.NODE_ENV':'"production"'},logLevel:'warning'};
+const common={bundle:true,loader:{'.webp':'dataurl'},format:'esm',target:'es2022',absWorkingDir:consumer,define:{'process.env.NODE_ENV':'"production"'},logLevel:'warning'};
 const ssr=path.join(consumer,'server.mjs');
 await build({...common,entryPoints:['server.tsx'],outfile:ssr,platform:'node',packages:'external'});
 const {markup}=await import(pathToFileURL(ssr).href);
@@ -80,6 +80,7 @@ function exampleIndex(offline=false){
    'data-table':["三端报告列表与跨页选择","筛选、排序、选择报告并查看完整详情。"],
    'data-table-views':['报告的表格、卡片与列表视图','使用同一份报告数据切换视图，保留当前筛选。'],
    'numeric-views':['看房量的表格与三种图表','切换折线图、柱状图、饼图和表格，保留选中的月份。'],
+   'gallery-views':['房源相册、瀑布流与图文列表','浏览同一组图文，可预览大图并保留收藏。'],
    'llm-report-selection':['从 LLM 结果选择报告','切换表格和卡片，选择一份报告并向宿主提交报告 ID。'],
    'popover':["展开筛选与非模态说明","定位筛选面板，保留主题并明确关闭。"],
    'dialog':["模态编辑与关闭确认","编辑报告，体验模态焦点及受控关闭。"],
@@ -235,6 +236,7 @@ const samples={
  DataTable:"<DataTable rows={[{key:\"a\",title:\"报告\"}]} columns={[{key:\"title\",title:\"报告\",field:\"title\",sortable:true}]} />",
  DataTableList:'<DataTableList rows={[{key:"a",count:0}]} columns={[{key:"count",title:"条数",field:"count"}]} />',
  DataTableChart:'<DataTableChart kind="bar" labelField="key" valueField="count" rows={[{key:"a",count:8}]} columns={[{key:"count",title:"条数",field:"count"}]} />',
+ DataTableGallery:'<DataTableGallery layout="album" imageField="src" titleField="name" rows={[{key:"a",src:"a.jpg",name:"一居室"}]} columns={[{key:"name",title:"户型",field:"name"}]} />',
  DataTableCards:'<DataTableCards rows={[{key:"a",count:0}]} columns={[{key:"count",title:"条数",field:"count"}]} />',
  Popover:"<Popover trigger={props=><button {...props}>筛选</button>} label=\"筛选\">内容</Popover>",
  Dialog:"<Dialog title=\"编辑报告\">内容</Dialog>",

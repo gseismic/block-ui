@@ -124,3 +124,5 @@
 | 2026-12-27 06:18 | [计划 · 数据集合的表格、卡片与列表](PLAN-20261227-001-model-unknown-collection-views.md) · [结果](PLAN-20261227-001-model-unknown-collection-views-OUTCOME.md) | 已完成 | v0.0.76，三视图共享筛选和数据，离线与三端验证通过 |
 | 2026-12-27 06:18 | [计划 · 数值集合的表格、折线、柱状和饼图](PLAN-20261227-002-model-unknown-numeric-views.md) · [设计](../design/numeric-views-20261227-overview.md) | 进行中 | 用同一份月度数据展示趋势、绝对量和占比，增加独立可导入的 SVG 数值视图 |
 | 2026-12-27 06:24 | [计划 · 数值集合的表格、折线、柱状和饼图](PLAN-20261227-002-model-unknown-numeric-views.md) · [结果](PLAN-20261227-002-model-unknown-numeric-views-OUTCOME.md) | 已完成 | v0.0.77，四种视图共享月份和选择，三端及离线通过 |
+| 2026-12-27 06:24 | [计划 · 图文集合的相册、瀑布流与图文列表](PLAN-20261227-003-model-unknown-gallery-views.md) · [设计](../design/gallery-views-20261227-overview.md) | 进行中 | 让用户用同一组房源照片切换三种视图，查看大图和保留收藏 |
+| 2026-12-27 06:29 | [计划 · 图文集合的相册、瀑布流与图文列表](PLAN-20261227-003-model-unknown-gallery-views.md) · [结果](PLAN-20261227-003-model-unknown-gallery-views-OUTCOME.md) | 已完成 | v0.0.78，图文三视图共享房源，验证收藏、预览和离线图片 |
