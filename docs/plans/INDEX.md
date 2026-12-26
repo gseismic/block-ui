@@ -126,3 +126,5 @@
 | 2026-12-27 06:24 | [计划 · 数值集合的表格、折线、柱状和饼图](PLAN-20261227-002-model-unknown-numeric-views.md) · [结果](PLAN-20261227-002-model-unknown-numeric-views-OUTCOME.md) | 已完成 | v0.0.77，四种视图共享月份和选择，三端及离线通过 |
 | 2026-12-27 06:24 | [计划 · 图文集合的相册、瀑布流与图文列表](PLAN-20261227-003-model-unknown-gallery-views.md) · [设计](../design/gallery-views-20261227-overview.md) | 进行中 | 让用户用同一组房源照片切换三种视图，查看大图和保留收藏 |
 | 2026-12-27 06:29 | [计划 · 图文集合的相册、瀑布流与图文列表](PLAN-20261227-003-model-unknown-gallery-views.md) · [结果](PLAN-20261227-003-model-unknown-gallery-views-OUTCOME.md) | 已完成 | v0.0.78，图文三视图共享房源，验证收藏、预览和离线图片 |
+| 2026-12-27 06:29 | [计划 · 聊天中的五套房源比较应用](PLAN-20261227-004-model-unknown-house-comparison.md) · [设计](../design/house-comparison-20261227-overview.md) | 进行中 | 请独立 Agent 只依据公开组件说明、示例和本次需求编写可嵌入的 React 应用，用户能在聊天里从五套房中筛选、调权、查看排名和比较 |
+| 2026-12-27 06:39 | [计划 · 聊天中的五套房源比较应用](PLAN-20261227-004-model-unknown-house-comparison.md) · [结果](PLAN-20261227-004-model-unknown-house-comparison-OUTCOME.md) | 已完成 | v0.0.79，独立 Agent 依公开资料交付可嵌入房源应用，44 项单元及工具测试和 86 项浏览器验证通过 |

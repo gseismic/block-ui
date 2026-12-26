@@ -1,6 +1,17 @@
 # block-ui
 
-文档更新于 2026-12-27 06:24（Asia/Shanghai）。模型为 Codex，基于 GPT-6，完整模型 ID 未提供。当前 **v0.0.78，67/92 目录组件**。运行 `pnpm demo` 后打开 `/gallery-views`。[房源相册、瀑布流与图文列表](examples/basic/074-gallery-views.tsx)通过 `block-ui/data-table/gallery` 的 `DataTableGallery` 和同路径 `/style.css` 展示图文。传入同一份行列数据和 `imageField`、`titleField`，用 `layout` 切换 `album`、`masonry`、`list`。可选 `descriptionField`、`altField`、`onPreview(row)`、`renderFooter(row)`。图片地址应由宿主审核。
+文档更新于 2026-12-27 06:30（Asia/Shanghai）。模型为 Codex，基于 GPT-6，完整模型 ID 未提供。当前 **v0.0.79，67/92 目录组件**。运行 `pnpm demo` 后打开 `/house-comparison`。[在聊天中比较五套房源](examples/basic/075-house-comparison.tsx)展示了把独立 React 应用放入一条聊天消息的方式。图文、表格、地图和排名共用五条虚构数据，照片已内联到离线页面。[聊天组件接入说明](examples/basic/README.md#将房源比较应用嵌入一条聊天消息)包含独立嵌入代码、数据字段和评分规则。
+
+| 场景 | 入口 | 主要操作 |
+| --- | --- | --- |
+| [聊天内的房源比较](examples/basic/075-house-comparison.tsx) | `/house-comparison` | 看五套房、筛选、定位、调权重和对比 |
+| [数据集合](examples/basic/070-data-table-views.tsx) | `/data-table-views` | 同一查询在表格、卡片和列表间切换 |
+| [数值分析](examples/basic/073-numeric-views.tsx) | `/numeric-views` | 同一月份在表格、折线、柱状和饼图中联动 |
+| [图文集合](examples/basic/074-gallery-views.tsx) | `/gallery-views` | 切换相册、瀑布流、图文列表，保留收藏 |
+
+运行 `pnpm examples:build` 后，可离线打开 `examples/html/index.html`。
+
+v0.0.78 运行 `pnpm demo` 后打开 `/gallery-views`。[房源相册、瀑布流与图文列表](examples/basic/074-gallery-views.tsx)通过 `block-ui/data-table/gallery` 的 `DataTableGallery` 和同路径 `/style.css` 展示图文。传入同一份行列数据和 `imageField`、`titleField`，用 `layout` 切换 `album`、`masonry`、`list`。可选 `descriptionField`、`altField`、`onPreview(row)`、`renderFooter(row)`。图片地址应由宿主审核。
 
 v0.0.77 运行 `pnpm demo` 后打开 `/numeric-views`。[看房量的表格与三种图表](examples/basic/073-numeric-views.tsx)演示了 `block-ui/data-table/chart` 的 `DataTableChart`。导入同路径的 `/style.css`，给同一份表格数据指定 `kind`（`line`、`bar` 或 `pie`）、`labelField` 和 `valueField`。用 `selectedKey` 和 `onSelect(key)` 联动。空值作为缺失保留，饼图只接受非负且有正值的集合。
 

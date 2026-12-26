@@ -2,7 +2,7 @@
 
 - 创建时间：2026-11-15 21:50（Asia/Shanghai）。
 - 模型：Codex，基于 GPT-6，具体模型 ID 未知。
-- 当前包版本为 v0.0.78，更新于 2026-12-27 06:24（Asia/Shanghai）。多视图示例覆盖 PC、移动端和 PAD。
+- 当前包版本为 v0.0.79，更新于 2026-12-27 06:30（Asia/Shanghai）。多视图示例覆盖 PC、移动端和 PAD。
 
 当前保留六十七个目录组件的例子和多项综合流程；不为每种颜色或尺寸复制文件。每页先提供常用交互，再按外观、尺寸、状态、主题等分组比较样式。每组宽屏左侧关键 JSX、右侧实际 UI，窄屏先代码后 UI；长代码可聚焦并在区内横向滚动。代码片段省略页面样式和重复导入，完整可独立运行的入口就是对应 TSX。每个入口都能独立运行，只通过公开导出使用本库。部分入口复用 shared 目录的样式和数据。首页只提供组件链接，页面顶部“全部组件”可返回目录。
 
@@ -10,6 +10,7 @@
 
 | 文件 | 服务路径 | 任务与预期 |
 | --- | --- | --- |
+| [075-house-comparison.tsx](075-house-comparison.tsx) | `/house-comparison` | 在对话里看图、查表、定位、调权重和比较已选房源。 |
 | [074-gallery-views.tsx](074-gallery-views.tsx) | `/gallery-views` | 浏览同一组图文，可预览大图并保留收藏。 |
 | [073-numeric-views.tsx](073-numeric-views.tsx) | `/numeric-views` | 切换折线图、柱状图、饼图和表格，保留选中的月份。 |
 | [072-llm-report-selection.tsx](072-llm-report-selection.tsx) | `/llm-report-selection` | 应用模拟 LLM JSON，在表格和卡片中浏览同一批报告，提交所选报告 ID |
@@ -240,4 +241,28 @@ export function Photos() {
 }
 ```
 
+**相册在窄栏中的布局**　相册自动分列，每列至少 15rem，容器更窄时退为一列。瀑布流按原图比例排布，窄栏从两列减为一列。图文列表按行排列。每个页脚获得本条记录正文的可用宽度，给按钮组预留换行空间。传入 `className` 添加实例样式，可用 `--bu-text`、`--bu-muted`、`--bu-border`、`--bu-radius-md` 调整默认颜色和圆角。传入 `onPreview` 且图片地址非空时，图片成为名为“预览 小区名”的按钮，名称中的小区名取自 `titleField`。无地址时仅显示图片回退内容。
+
 嵌入聊天消息时，导出可直接渲染的 React 组件。保留已有宿主的 React 根节点，将 `createRoot` 限定在独立示例入口。把应用样式限定到自己的根元素，容器宽度可能远小于浏览器视口。组件收到新的数据或用户切换视图时，请按稳定 key 关联记录。
+
+## 将房源比较应用嵌入一条聊天消息
+
+在已安装 React 19 和 block-ui 的应用中，复制 `shared/` 下的四个文件。入口是 [HouseComparison.tsx](shared/HouseComparison.tsx)，它会引用 [house-model.ts](shared/house-model.ts)、[house-types.ts](shared/house-types.ts) 和 [house-comparison.css](shared/house-comparison.css)。打包器需要能处理 CSS 导入。无需复制演示页面、照片、聊天外框或 `createRoot`。本库尚未发布，可在仓库运行 `pnpm examples:build`，再将生成的 `.artifacts/block-ui-0.0.79.tgz` 装入消费项目。
+
+```tsx
+import { HouseComparison } from './shared/HouseComparison.js';
+import type { Home } from './shared/house-types.js';
+
+export function HousingMessage({ messageId, homes }: { messageId: string; homes: readonly Home[] }) {
+  return <article aria-label="房源分析">
+    <HouseComparison key={messageId} homes={homes} />
+  </article>;
+}
+```
+
+- **输入**　传入同一币种、同一通勤目的地的记录。每条记录有唯一稳定的字符串 `key`，另有小区名 `name`、户型 `rooms`、总价 `price`（万元）、面积 `area`（㎡）、通勤 `commute`（分钟）、环境分 `environment`（0 至 100）、周边说明 `nearby`、图片 `photo` 和替代文本 `alt`。示意坐标 `x`、`y` 是从左上角起的横纵百分比，范围为 0 至 100。可参考[五条示例记录](shared/homes.ts)。宿主在传入前检查字段、数值范围、非负有限的时间与价格及可访问的图片地址。
+- **状态**　同一组件在多个视图之间保留筛选、偏好和勾选。筛选外的已选项暂不参与对比，放宽条件后恢复。更换消息时用新的 React key 建立独立状态。不接收或执行模型返回的脚本，聊天系统只需将经检查的数据传给已安装的组件。选择不会自动发送消息。
+- **评分**　价格分采用整批房源最低总价除以当前总价再乘 100，最低价计 100 分。交通分为 100 减通勤分钟，最低 0 分。环境分由记录提供。三项按相对权重计算均值，默认 40、35、25，全零按等权。保留一位小数后降序排列，同分优先低价。面积单独作为筛选条件。调整筛选不会改变剩余房源的分数。
+- **边界**　位置图是离线绘制的虚构街区，仅演示少量点位的相对位置，不能用于真实导航。替换真实数据时应同步替换底图和地标。评分仅演示如何按用户偏好比较记录。
+
+[示例入口](075-house-comparison.tsx)用同一组件在不同消息宽度中预览。运行 `pnpm demo` 后打开 `/house-comparison`，或双击 `examples/html/house-comparison.html`。

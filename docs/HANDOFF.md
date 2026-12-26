@@ -1,5 +1,24 @@
 # block-ui 开发交接
 
+## 三类多视图与聊天房源应用已交付
+
+更新于 2026-12-27 06:39（Asia/Shanghai）。Codex，基于 GPT-6，完整模型 ID 未提供。WORKTREE 基准为 `9002db5805473d33c9587c8dc294a6887e1f88ef`，房源应用、文档与验证由包含本节的提交固定。工作分支 main，用户原有 `GOAL.md` 修改单独保留。未推送或发布。包版本 v0.0.79。
+
+### 查看与复用
+
+运行 `pnpm demo`，根据终端给出的地址打开 `/house-comparison`。本次本地预览使用 127.0.0.1 的 4174 端口，给自动化检查预留 4173。运行 `pnpm examples:build` 后可在 `examples/html/index.html` 断网使用。页面以一条模拟对话承载可直接操作的应用，选择和权重只存在当前组件实例中。
+
+- 数据集合 `/data-table-views` 使用[列表](../packages/core/src/data/data-table-list/DataTableList.tsx#L12)，切换表格、卡片和列表不丢筛选。提交 `200cdb2d633e3d3fd814cf4e3d876a2378d8e663`。[结果](plans/PLAN-20261227-001-model-unknown-collection-views-OUTCOME.md)
+- 数值分析 `/numeric-views` 使用[图表](../packages/core/src/data/data-table-chart/DataTableChart.tsx#L81)，表格、折线、柱状、饼图共用月份。提交 `00b6fa8e3aa5882382e430480b740616eb865903`。[结果](plans/PLAN-20261227-002-model-unknown-numeric-views-OUTCOME.md)
+- 图文集合 `/gallery-views` 使用[图库](../packages/core/src/data/data-table-gallery/DataTableGallery.tsx#L24)，相册、瀑布流和图文列表保留收藏。提交 `9002db5805473d33c9587c8dc294a6887e1f88ef`。[结果](plans/PLAN-20261227-003-model-unknown-gallery-views-OUTCOME.md)
+- [房源应用](../examples/basic/shared/HouseComparison.tsx#L178)由独立 Agent 基于公开示例编写。[数据类型](../examples/basic/shared/house-types.ts#L2)、[评分逻辑](../examples/basic/shared/house-model.ts#L16)和局部样式可随组件复制。聊天页的[挂载位置](../examples/basic/075-house-comparison.tsx#L33)与业务组件分开。[接入说明](../examples/basic/README.md#将房源比较应用嵌入一条聊天消息) · [结果](plans/PLAN-20261227-004-model-unknown-house-comparison-OUTCOME.md)
+
+### 验证与剩余边界
+
+最终版本通过 pnpm check（44 项工具与单元测试）、pnpm verify:consumer 和 86 项定向 Chrome 检查。另在空白消费项目复制四个应用文件做严格类型检查，解压本地分发包后断网逐页验证。源码见 `tests/browser/house-comparison.spec.ts` 和 `tests/tooling/house-model.test.mjs`。本地生成的 `.artifacts/block-ui-0.0.79-housing.zip` 含安装包、应用、四个入口及离线页面，不进版本库。
+
+本次未发现需新增跟踪的未解决缺陷。视口、触屏为模拟，未做实体设备或全浏览器认证。模型生成数据、房源、价格和位置均为演示，不涉及真实楼盘服务、地图服务或消息回传。以后接入具体聊天宿主时，先核对数据来源、坐标和选择去向，参考[选择与提交讨论](reports/20261227-0608-agent-selection-and-chat-apps.md)。既有三端预览与界面事项仍见 [TODOS](TODOS.md)，未扩大其范围。
+
 ## DataTable 数据协议与独立卡片视图
 
 - 更新于 2026-11-18 04:31（Asia/Shanghai）。模型为 Codex，基于 GPT-6，完整模型 ID 未提供。当前 v0.0.72，67/92 目录组件及一款 DataTable 卡片视图。基准为 `990690e2cdd3b64aea8404c2f7ae7f2f117865f4`，实现由包含本节的提交固定。

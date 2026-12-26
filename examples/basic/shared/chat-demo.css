@@ -1,0 +1,51 @@
+body { margin: 0; }
+.chat-demo { min-height: 100dvh; background: #f5f7f6; color: #1a3230; font: 1rem/1.5 system-ui,sans-serif; }
+.chat-bar, .chat-bar > div, .chat-identity, .chat-examples { display: flex; align-items: center; }
+.chat-bar {
+  background: white;
+  border-bottom: 1px solid #e1e7e4;
+  justify-content: space-between;
+  padding: .5rem clamp(.75rem, 4vw, 3rem);
+  gap: .5rem;
+  flex-wrap: wrap;
+  font-size: .875rem;
+}
+.chat-bar > a, .chat-examples > a {
+  display: inline-flex;
+  align-items: center;
+  color: #405d55;
+  gap: .5rem;
+  text-decoration: none;
+  min-height: 44px;
+}
+.chat-bar > a:hover, .chat-examples > a:hover { text-decoration: underline; }
+.chat-bar button {
+  border: 0;
+  font: inherit;
+  color: #536761;
+  background: transparent;
+  cursor: pointer;
+  border-radius: .625rem;
+  min-height: 44px;
+  padding: 0 .75rem;
+}
+.chat-bar button[aria-pressed="true"] { color: #155749; background: #e7f2ed; font-weight: 650; }
+.chat-thread { margin: 0 auto; padding: 1.5rem clamp(.625rem, 3vw, 2rem) 0; }
+.chat-request {
+  padding: .75rem 1rem;
+  background: #ddeee7;
+  border-radius: 1.25rem 1.25rem .25rem 1.25rem;
+  margin: 0 0 1.25rem auto;
+  max-width: 85%;
+  width: fit-content;
+}
+.chat-identity { gap: .5rem; margin: 0 0 .625rem; font-size: .875rem; }
+.chat-identity > span { color: #586b65; font-size: .8125rem; margin-left: .25rem; }
+.chat-embed { background: white; border: 1px solid #dbe4df; border-radius: 1.25rem; padding: clamp(.75rem, 2vw, 1.5rem); }
+.chat-examples { justify-content: center; flex-wrap: wrap; gap: 0 1.5rem; padding: 1rem .5rem 2rem; font-size: .875rem; }
+@media (max-width: 35rem) {
+  .chat-bar > div { display: none; }
+  .chat-thread { padding-top: .75rem; }
+  .chat-request { font-size: .9375rem; margin-bottom: .75rem; }
+  .chat-embed { padding: .5rem; border-radius: 1rem; }
+}

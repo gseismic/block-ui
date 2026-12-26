@@ -1,11 +1,12 @@
 // 演示用虚构房源。坐标为示意图百分比，价格单位为万元，面积为平方米，通勤为分钟。
+import type { Home } from './house-types.js';
 import sunny from './photos/1600210492486-724fe5c67fb0.webp';
 import loft from './photos/1600566753086-00f18fb6b3ea.webp';
 import garden from './photos/1600607687939-ce8a6c25118c.webp';
 import balcony from './photos/1600573472591-ee6b68d14c68.webp';
 import dining from './photos/1600607687920-4e2a09cf159d.webp';
 
-export const homes = [
+export const homes: readonly Home[] = [
   { key: 'pine', name: '松庭里', area: 98, rooms: '三室两厅', price: 420, commute: 32, environment: 92,
     nearby: '社区花园 · 近小学', x: 24, y: 26, photo: sunny, alt: '斜阳照进摆放绿植和棕色沙发的客厅' },
   { key: 'river', name: '滨河公馆', area: 108, rooms: '三室两厅', price: 485, commute: 21, environment: 86,
@@ -17,4 +18,4 @@ export const homes = [
   { key: 'park', name: '青禾里', area: 92, rooms: '两室两厅', price: 448, commute: 16, environment: 74,
     nearby: '商业中心 · 双线地铁', x: 76, y: 71, photo: dining, alt: '黑色餐桌、花艺和通透的开放式餐厅' },
 ];
-export type Home = (typeof homes)[number];
+export type { Home };

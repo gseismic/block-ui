@@ -56,6 +56,8 @@ for(const example of examples){
  await writeFile(path.join(offlineDirectory,`${name}.html`),`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${name} 独立示例</title><style>${css}</style></head><body><div id="root"></div><script>${js}</script></body></html>`);
 }
 function exampleIndex(offline=false){
+ const featured=['house-comparison','data-table-views','numeric-views','gallery-views'];
+ const highlights=[];
  const links=examples.map(example=>{
   const name=example.replace(/^\d+-/,'').replace(/\.tsx$/,'');
   const information={
@@ -81,6 +83,7 @@ function exampleIndex(offline=false){
    'data-table-views':['报告的表格、卡片与列表视图','使用同一份报告数据切换视图，保留当前筛选。'],
    'numeric-views':['看房量的表格与三种图表','切换折线图、柱状图、饼图和表格，保留选中的月份。'],
    'gallery-views':['房源相册、瀑布流与图文列表','浏览同一组图文，可预览大图并保留收藏。'],
+   'house-comparison':['在聊天中比较五套房源','在对话里看图、查表、定位、调权重和比较已选房源。'],
    'llm-report-selection':['从 LLM 结果选择报告','切换表格和卡片，选择一份报告并向宿主提交报告 ID。'],
    'popover':["展开筛选与非模态说明","定位筛选面板，保留主题并明确关闭。"],
    'dialog':["模态编辑与关闭确认","编辑报告，体验模态焦点及受控关闭。"],
@@ -136,9 +139,35 @@ function exampleIndex(offline=false){
   }[name];
   if(!information)throw new Error(`示例缺少目录说明：${name}`);
   const [label,description]=information;
-  return `<li style="margin:24px 0"><a href="${offline?`./${name}.html`:`/${name}`}">${label}</a><p>${description}</p></li>`;
+  const href=offline?`./${name}.html`:`/${name}`;
+  const link=`<li><a href="${href}">${label}</a><p>${description}</p></li>`;
+  const index=featured.indexOf(name);
+  if(index<0)return link;
+  highlights[index]=link;
+  return '';
  }).join('');
- return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>block-ui 使用例子</title></head><body style="font-family:system-ui"><main style="max-width:640px;margin:64px auto;padding:24px"><h1>block-ui 使用例子</h1><p>选择一个常见场景，打开独立的交互例子。</p><nav aria-label="使用例子"><ul>${links}</ul></nav>${offline?'<p>每个例子均可离线打开。重新生成：在仓库根运行 pnpm examples:build。</p>':''}</main></body></html>`;
+ return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>block-ui 使用例子</title>
+ <style>
+ body{margin:0;background:#f5f7f6;color:#182d29;font:1rem/1.5 system-ui,sans-serif}
+ main{max-width:65rem;margin:3rem auto;padding:0 1rem}
+ h1{font-size:clamp(1.6rem,5vw,2rem);margin:0}
+ h2{font-size:1.125rem;margin:2rem 0 .75rem}
+ ul{list-style:none;padding:0;display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
+ li{position:relative;padding:1rem 1.25rem;background:white;border:1px solid #dce4e0;border-radius:12px}
+ li:has(a:focus-visible),li:hover{border-color:#21766a;box-shadow:0 3px 12px #0c403d0d}
+ a{color:#165d50;font-weight:650;text-decoration:none}
+ a:after{content:"";position:absolute;inset:0}
+ p{font-size:.875rem;color:#50605c;margin:.5rem 0 0}
+ .featured{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
+ .featured li:first-child{background:#175f54}
+ .featured li:first-child :is(a,p){color:white}
+ </style></head>
+ <body><main><h1>block-ui 使用例子</h1><nav aria-label="使用例子">
+ <h2>聊天应用与多视图</h2><ul class="featured">${highlights.join('')}</ul>
+ <h2>组件与交互</h2><ul>${links}</ul></nav>
+ ${offline?'<p>每个例子均可离线打开。运行 pnpm examples:build 可以重新生成。</p>':''}
+ </main></body></html>`;
 }
 await writeFile(path.join(site,'index.html'),exampleIndex());
 await writeFile(path.join(offlineDirectory,'index.html'),exampleIndex(true));
