@@ -1,0 +1,31 @@
+.bu-data-table-list {
+  margin: 0;
+  min-inline-size: 0;
+  color: var(--bu-text, #0f172a);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.bu-data-table-list > figcaption { margin-block-end: .75rem; font-weight: 650; }
+.bu-data-table-list > ul { padding: 0; margin: 0; list-style: none; }
+.bu-data-table-list > ul > li {
+  padding-block: 1rem;
+  border-block-start: 1px solid var(--bu-border, #dbe1e8);
+}
+.bu-data-table-list > ul > li > dl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .5rem 1.5rem;
+  margin: 0;
+}
+.bu-data-table-list dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .5rem;
+  min-inline-size: 0;
+}
+.bu-data-table-list dl > div:first-child { flex: 1 1 16rem; }
+.bu-data-table-list dl > div:first-child > dd { font-weight: 650; }
+.bu-data-table-list dt { color: var(--bu-muted, #475569); font-size: .875em; }
+.bu-data-table-list dd { margin: 0; }

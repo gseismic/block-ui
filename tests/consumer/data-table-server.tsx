@@ -1,3 +1,4 @@
+import { DataTableList } from 'block-ui/data-table/list';
 import { renderToString } from 'react-dom/server';
 import { DataTable } from 'block-ui/data-table';
 import { DataTableCards } from 'block-ui/data-table/cards';
@@ -26,8 +27,8 @@ const data = parseDataTableData(raw);
 if (JSON.stringify(raw) !== before || 'width' in data.columns[0]! || 'toString' in data.rows[0]!) {
   throw new Error('DataTable 协议改变原数据或保留非协议字段。');
 }
-const both = [renderToString(<DataTable {...data} />), renderToString(<DataTableCards {...data} />)];
-for (const view of both) {
+const views = [renderToString(<DataTableList {...data} />), renderToString(<DataTable {...data} />), renderToString(<DataTableCards {...data} />)];
+for (const view of views) {
   for (const value of ['报告记录', '记录数', '负责人', '已归档', '备注', '0', 'false', '—']) {
     if (!view.includes(`>${value}<`)) throw new Error(`DataTable 视图缺少协议内容：${value}`);
   }
@@ -55,4 +56,4 @@ for (const [input, path] of invalid) {
   }
   if (!rejected) throw new Error(`DataTable 协议接受了无效字段：${path}`);
 }
-console.log(`DataTable 协议 SSR：两种视图使用同一份数据，${invalid.length} 项无效输入被拒绝。`);
+console.log(`DataTable 协议 SSR：三种视图使用同一份数据，${invalid.length} 项无效输入被拒绝。`);

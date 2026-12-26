@@ -1,6 +1,6 @@
 {
   "name": "block-ui",
-  "version": "0.0.75",
+  "version": "0.0.76",
   "description": "独立导入、主题可选的轻量 React 组件样板",
   "license": "UNLICENSED",
   "type": "module",
@@ -278,6 +278,11 @@
       "import": "./dist/data/data-table-cards/index.js"
     },
     "./data-table/cards/style.css": "./dist/data/data-table-cards/style.css",
+    "./data-table/list": {
+      "types": "./dist/data/data-table-list/index.d.ts",
+      "import": "./dist/data/data-table-list/index.js"
+    },
+    "./data-table/list/style.css": "./dist/data/data-table-list/style.css",
     "./combobox": {
       "types": "./dist/forms/combobox/index.d.ts",
       "import": "./dist/forms/combobox/index.js"

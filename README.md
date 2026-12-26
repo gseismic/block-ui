@@ -1,6 +1,8 @@
 # block-ui
 
-文档更新于 2026-11-29 15:34（Asia/Shanghai）。模型为 Codex，基于 GPT-6，完整模型 ID 未提供。当前 **v0.0.75，67/92 目录组件**。新增报告选择示例，用同一份模拟 LLM JSON 显示表格或卡片、生成选择项并向宿主提交报告 ID。运行 `pnpm demo` 后打开终端地址下的 `/llm-report-selection`，或运行 `pnpm examples:build` 后打开 `examples/html/llm-report-selection.html`。[示例源码](examples/basic/072-llm-report-selection.tsx)
+文档更新于 2026-12-27 06:16（Asia/Shanghai）。模型为 Codex，基于 GPT-6，完整模型 ID 未提供。当前 **v0.0.76，67/92 目录组件**。运行 `pnpm demo` 后打开 `/data-table-views`。[同一份数据切换表格、卡片与列表](examples/basic/070-data-table-views.tsx)使用 `parseDataTableData` 校验一次，搜索一次，用 `<DataTableList {...data} />` 展示连续列表。独立导入 `block-ui/data-table/list` 的具名导出和 `block-ui/data-table/list/style.css`。第一列为主字段，缺失值由 `emptyCell` 指定，空集合用 `emptyContent`。
+
+v0.0.75 新增报告选择示例，用同一份模拟 LLM JSON 显示表格或卡片、生成选择项并向宿主提交报告 ID。运行 `pnpm demo` 后打开终端地址下的 `/llm-report-selection`，或运行 `pnpm examples:build` 后打开 `examples/html/llm-report-selection.html`。[示例源码](examples/basic/072-llm-report-selection.tsx)
 
 v0.0.74 的 Button 和 IconButton 六款机械键帽采用从正上方朝使用者偏 15° 的视角。运行 `pnpm demo` 后打开终端地址下的 `/button-keycaps`，或运行 `pnpm examples:build` 后打开 `examples/html/button-keycaps.html`。[键帽用法](docs/design/button-20261120-keycaps.md) · [独立示例](examples/basic/071-button-keycaps.tsx)
 

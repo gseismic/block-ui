@@ -120,3 +120,5 @@
 | 2026-11-20 05:36 | [键帽外观配置示例](PLAN-20261120-003-model-unknown-keycap-configuration-examples.md) · [结果](PLAN-20261120-003-model-unknown-keycap-configuration-examples-OUTCOME.md) | 已完成 | 四组十种可操作配置和完整 TSX。真实包、四段代码编译及 16 项相关浏览器检查通过 |
 | 2026-11-29 15:32 | [LLM 报告选择与提交示例](PLAN-20261129-001-model-unknown-llm-report-selection.md) | 进行中 | 同一份模型样例数据驱动表格、卡片和选择项，回传报告 ID |
 | 2026-11-29 15:39 | [LLM 报告选择与提交示例](PLAN-20261129-001-model-unknown-llm-report-selection.md) · [结果](PLAN-20261129-001-model-unknown-llm-report-selection-OUTCOME.md) | 已完成 | v0.0.75，真实消费、38 项工具和 33 项 Chrome 检查通过，覆盖三端四视口及离线提交 |
+| 2026-12-27 06:15 | [计划 · 数据集合的表格、卡片与列表](PLAN-20261227-001-model-unknown-collection-views.md) · [设计](../design/collection-views-20261227-overview.md) | 进行中 | 让同一批记录可在三种视图间切换，沿用现有协议 |
+| 2026-12-27 06:18 | [计划 · 数据集合的表格、卡片与列表](PLAN-20261227-001-model-unknown-collection-views.md) · [结果](PLAN-20261227-001-model-unknown-collection-views-OUTCOME.md) | 已完成 | v0.0.76，三视图共享筛选和数据，离线与三端验证通过 |

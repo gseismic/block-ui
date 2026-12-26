@@ -1,8 +1,8 @@
-// 用途为在报告表格和卡片之间切换，比较同一份行、列和值。
+// 用途为在报告表格、卡片和列表之间切换，比较同一份行、列和值。
 // 在仓库根执行 pnpm demo，打开终端所示地址下的 /data-table-views。
 // 执行 pnpm examples:build 后可直接打开 examples/html/data-table-views.html。
 // 独立 TSX 入口需要已安装的 block-ui、React、ReactDOM 及页面中的 #root。
-// 预期为筛选结果保留在两种视图，零条记录数和缺失负责人都可识别。
+// 预期为筛选结果保留在三种视图，零条记录数和缺失负责人都可识别。
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { parseDataTableData } from 'block-ui/data-table/protocol';
@@ -10,6 +10,8 @@ import { DataTable } from 'block-ui/data-table';
 import 'block-ui/data-table/style.css';
 import { DataTableCards } from 'block-ui/data-table/cards';
 import 'block-ui/data-table/cards/style.css';
+import { DataTableList } from 'block-ui/data-table/list';
+import 'block-ui/data-table/list/style.css';
 
 const payload = {
   caption: '报告记录',
@@ -52,14 +54,18 @@ import { DataTable } from 'block-ui/data-table';
 import 'block-ui/data-table/style.css';
 import { DataTableCards } from 'block-ui/data-table/cards';
 import 'block-ui/data-table/cards/style.css';
+import { DataTableList } from 'block-ui/data-table/list';
+import 'block-ui/data-table/list/style.css';
 
 const data = parseDataTableData(${JSON.stringify(payload, null, 2)});
 
-// 两种视图接收同一组属性。
-return useCards ? <DataTableCards {...data} /> : <DataTable {...data} />;`;
+// 三种视图接收同一组属性。
+if (view === 'cards') return <DataTableCards {...data} />;
+if (view === 'list') return <DataTableList {...data} />;
+return <DataTable {...data} />;`;
 
 function Example() {
-  const [view, setView] = useState<'table' | 'cards'>('table');
+  const [view, setView] = useState<'table' | 'cards' | 'list'>('table');
   const [query, setQuery] = useState('');
   const keyword = query.trim().toLocaleLowerCase();
   const rows = reports.rows.filter(row => String(row.name).toLocaleLowerCase().includes(keyword));
@@ -68,7 +74,7 @@ function Example() {
   return <main className="views-page">
     <style>{pageStyles}</style>
     <a className="views-back" href="./index.html">← 全部组件</a>
-    <h1>报告的表格与卡片视图</h1>
+    <h1>报告的表格、卡片与列表视图</h1>
     <section className="views-panel" aria-label="报告浏览">
       <div className="views-controls">
         <label className="views-query">搜索报告名称
@@ -77,10 +83,12 @@ function Example() {
         <div className="views-options" role="group" aria-label="报告视图">
           <button type="button" aria-pressed={view === 'table'} onClick={() => setView('table')}>表格</button>
           <button type="button" aria-pressed={view === 'cards'} onClick={() => setView('cards')}>卡片</button>
+          <button type="button" aria-pressed={view === 'list'} onClick={() => setView('list')}>列表</button>
         </div>
       </div>
       <p className="views-count" role="status">{rows.length} 份报告</p>
-      {view === 'cards' ? <DataTableCards {...data} /> : <DataTable {...data} />}
+      {view === 'cards' ? <DataTableCards {...data} /> :
+        view === 'list' ? <DataTableList {...data} /> : <DataTable {...data} />}
     </section>
     <details className="views-code">
       <summary>查看数据和接入代码</summary>

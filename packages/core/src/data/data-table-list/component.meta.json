@@ -1,0 +1,5 @@
+{
+  "id": "C059-list", "name": "DataTableList", "layer": 3, "domain": "data",
+  "entry": "block-ui/data-table/list", "css": "block-ui/data-table/list/style.css",
+  "dependencies": [], "budgetGzipBytes": 2304
+}
