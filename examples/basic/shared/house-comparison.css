@@ -53,6 +53,13 @@
 .house-comparison .hc-help,
 .house-comparison .hc-note { color: var(--bu-muted); font-size: 13px; }
 .house-comparison .hc-note { font-size: 12px; gap: 4px 12px; }
+.house-comparison .hc-analysis { border-top: 1px solid var(--bu-border); padding-top: 16px; }
+.house-comparison .hc-selection { flex: 1 1 15rem; min-width: 0; }
+.house-comparison .hc-analysis button { min-height: 44px; }
+.house-comparison .hc-analysis [role="alert"] { margin-top: 8px; color: #b91c1c; }
+@container homes (max-width: 480px) {
+  .house-comparison .hc-analysis button { width: 100%; }
+}
 .house-comparison .hc-preferences {
   display: grid;
   gap: 10px;

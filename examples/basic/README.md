@@ -2,7 +2,7 @@
 
 - 创建时间：2026-11-15 21:50（Asia/Shanghai）。
 - 模型：Codex，基于 GPT-6，具体模型 ID 未知。
-- 当前包版本为 v0.0.79，更新于 2026-12-27 06:30（Asia/Shanghai）。多视图示例覆盖 PC、移动端和 PAD。
+- 当前包版本为 v0.0.80，更新于 2026-12-30 07:33（Asia/Shanghai）。多视图示例覆盖 PC、移动端和 PAD。
 
 当前保留六十七个目录组件的例子和多项综合流程；不为每种颜色或尺寸复制文件。每页先提供常用交互，再按外观、尺寸、状态、主题等分组比较样式。每组宽屏左侧关键 JSX、右侧实际 UI，窄屏先代码后 UI；长代码可聚焦并在区内横向滚动。代码片段省略页面样式和重复导入，完整可独立运行的入口就是对应 TSX。每个入口都能独立运行，只通过公开导出使用本库。部分入口复用 shared 目录的样式和数据。首页只提供组件链接，页面顶部“全部组件”可返回目录。
 
@@ -10,7 +10,7 @@
 
 | 文件 | 服务路径 | 任务与预期 |
 | --- | --- | --- |
-| [075-house-comparison.tsx](075-house-comparison.tsx) | `/house-comparison` | 在对话里看图、查表、定位、调权重和比较已选房源。 |
+| [075-house-comparison.tsx](075-house-comparison.tsx) | `/house-comparison` | 勾选房源、调权重，提交给模拟 Agent 分析取舍。 |
 | [074-gallery-views.tsx](074-gallery-views.tsx) | `/gallery-views` | 浏览同一组图文，可预览大图并保留收藏。 |
 | [073-numeric-views.tsx](073-numeric-views.tsx) | `/numeric-views` | 切换折线图、柱状图、饼图和表格，保留选中的月份。 |
 | [072-llm-report-selection.tsx](072-llm-report-selection.tsx) | `/llm-report-selection` | 应用模拟 LLM JSON，在表格和卡片中浏览同一批报告，提交所选报告 ID |
@@ -247,7 +247,7 @@ export function Photos() {
 
 ## 将房源比较应用嵌入一条聊天消息
 
-在已安装 React 19 和 block-ui 的应用中，复制 `shared/` 下的四个文件。入口是 [HouseComparison.tsx](shared/HouseComparison.tsx)，它会引用 [house-model.ts](shared/house-model.ts)、[house-types.ts](shared/house-types.ts) 和 [house-comparison.css](shared/house-comparison.css)。打包器需要能处理 CSS 导入。无需复制演示页面、照片、聊天外框或 `createRoot`。本库尚未发布，可在仓库运行 `pnpm examples:build`，再将生成的 `.artifacts/block-ui-0.0.79.tgz` 装入消费项目。
+在已安装 React 19 和 block-ui 的应用中，复制 `shared/` 下的四个文件。入口是 [HouseComparison.tsx](shared/HouseComparison.tsx)，它会引用 [house-model.ts](shared/house-model.ts)、[house-types.ts](shared/house-types.ts) 和 [house-comparison.css](shared/house-comparison.css)。打包器需要能处理 CSS 导入。无需复制演示页面、照片、聊天外框或 `createRoot`。本库尚未发布，可在仓库运行 `pnpm examples:build`，再将生成的 `.artifacts/block-ui-0.0.80.tgz` 装入消费项目。
 
 ```tsx
 import { HouseComparison } from './shared/HouseComparison.js';
@@ -266,3 +266,37 @@ export function HousingMessage({ messageId, homes }: { messageId: string; homes:
 - **边界**　位置图是离线绘制的虚构街区，仅演示少量点位的相对位置，不能用于真实导航。替换真实数据时应同步替换底图和地标。评分仅演示如何按用户偏好比较记录。
 
 [示例入口](075-house-comparison.tsx)用同一组件在不同消息宽度中预览。运行 `pnpm demo` 后打开 `/house-comparison`，或双击 `examples/html/house-comparison.html`。
+
+### 将选择交给聊天宿主
+
+浏览和本地对比沿用上面的写法。需要继续对话时，给组件传入 [`onRequestAnalysis`](shared/HouseComparison.tsx#L178)。宿主可通过闭包关联原始消息，在回调中追加对话或调用已有的会话接口。下面的 `ask` 由宿主提供。
+
+```tsx
+import { HouseComparison, type HouseAnalysisRequest } from './shared/HouseComparison.js';
+import type { Home } from './shared/house-types.js';
+
+type Props = {
+  messageId: string;
+  homes: readonly Home[];
+  ask: (messageId: string, request: HouseAnalysisRequest) => Promise<void>;
+};
+
+export function InteractiveHousingMessage({ messageId, homes, ask }: Props) {
+  return <HouseComparison key={messageId} homes={homes}
+    onRequestAnalysis={request => ask(messageId, request)} />;
+}
+```
+
+勾选「滨河公馆」和「松庭里」，保留默认设置，点击「让 Agent 进一步分析」。[组件传给宿主的快照](shared/HouseComparison.tsx#L203)如下。
+
+```json
+{
+  "homeIds": ["pine", "river"],
+  "filters": { "budget": 600, "area": 60, "commute": 60 },
+  "weights": { "price": 40, "transit": 35, "environment": 25 }
+}
+```
+
+- **选择范围**　至少两套当前符合条件的已选房源才能提交。`homeIds` 按本轮综合排名排列，不含筛选外的已选项、照片或地址。`budget` 为总价上限（万元），`area` 为面积下限（㎡），`commute` 为通勤上限（分钟）。三项权重为原始滑杆值，全零时仍传三个 0。
+- **等待与重试**　回调可以同步完成，也可以返回 `Promise<void>`。等待期间按钮禁用，用户仍能修改下一轮选择。抛错或拒绝后组件提示失败，用户核对后可再次点击，提交当时的新快照。每次确认都可开始新一轮。接入服务时，宿主负责校验消息归属和房源有效性、超时、重试去重及回复展示。
+- **演示边界**　[聊天宿主](075-house-comparison.tsx#L58)调用[本地模拟分析](shared/house-analysis.ts#L32)，从整批房源计算分数，再对比所选项。第一名领先时，说明相对第二名加权分差最大的指标。前几名同分时说明低价优先。本地示例不请求网络，历史轮次仅保留在当前页面，重新加载后清空。`house-analysis.ts` 仅供示例宿主使用，单独嵌入仍只需前述四个文件。

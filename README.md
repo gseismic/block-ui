@@ -1,10 +1,12 @@
 # block-ui
 
-文档更新于 2026-12-27 06:30（Asia/Shanghai）。模型为 Codex，基于 GPT-6，完整模型 ID 未提供。当前 **v0.0.79，67/92 目录组件**。运行 `pnpm demo` 后打开 `/house-comparison`。[在聊天中比较五套房源](examples/basic/075-house-comparison.tsx)展示了把独立 React 应用放入一条聊天消息的方式。图文、表格、地图和排名共用五条虚构数据，照片已内联到离线页面。[聊天组件接入说明](examples/basic/README.md#将房源比较应用嵌入一条聊天消息)包含独立嵌入代码、数据字段和评分规则。
+文档更新于 2026-12-30 07:33（Asia/Shanghai）。模型为 Codex，基于 GPT-6，完整模型 ID 未提供。当前 **v0.0.80，67/92 目录组件**。运行 `pnpm demo` 后打开 `/house-comparison`，或用浏览器打开生成的 `examples/html/house-comparison.html`。
+
+在[聊天房源应用](examples/basic/075-house-comparison.tsx)中勾选「松庭里」和「滨河公馆」，点击「让 Agent 进一步分析」。默认权重下松庭里领先。将价格和环境权重调到 0，保留交通权重，再次提交，查看两轮结论为何不同。每轮都能展开查看提交数据。五套房源为虚构记录，分析在本地完成，断网可用。见[接入说明](examples/basic/README.md#将房源比较应用嵌入一条聊天消息)和[回调示例](examples/basic/README.md#将选择交给聊天宿主)。
 
 | 场景 | 入口 | 主要操作 |
 | --- | --- | --- |
-| [聊天内的房源比较](examples/basic/075-house-comparison.tsx) | `/house-comparison` | 看五套房、筛选、定位、调权重和对比 |
+| [聊天内的房源比较](examples/basic/075-house-comparison.tsx) | `/house-comparison` | 筛选、对比、提交偏好，查看模拟 Agent 的分析 |
 | [数据集合](examples/basic/070-data-table-views.tsx) | `/data-table-views` | 同一查询在表格、卡片和列表间切换 |
 | [数值分析](examples/basic/073-numeric-views.tsx) | `/numeric-views` | 同一月份在表格、折线、柱状和饼图中联动 |
 | [图文集合](examples/basic/074-gallery-views.tsx) | `/gallery-views` | 切换相册、瀑布流、图文列表，保留收藏 |

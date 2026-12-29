@@ -128,3 +128,5 @@
 | 2026-12-27 06:29 | [计划 · 图文集合的相册、瀑布流与图文列表](PLAN-20261227-003-model-unknown-gallery-views.md) · [结果](PLAN-20261227-003-model-unknown-gallery-views-OUTCOME.md) | 已完成 | v0.0.78，图文三视图共享房源，验证收藏、预览和离线图片 |
 | 2026-12-27 06:29 | [计划 · 聊天中的五套房源比较应用](PLAN-20261227-004-model-unknown-house-comparison.md) · [设计](../design/house-comparison-20261227-overview.md) | 进行中 | 请独立 Agent 只依据公开组件说明、示例和本次需求编写可嵌入的 React 应用，用户能在聊天里从五套房中筛选、调权、查看排名和比较 |
 | 2026-12-27 06:39 | [计划 · 聊天中的五套房源比较应用](PLAN-20261227-004-model-unknown-house-comparison.md) · [结果](PLAN-20261227-004-model-unknown-house-comparison-OUTCOME.md) | 已完成 | v0.0.79，独立 Agent 依公开资料交付可嵌入房源应用，44 项单元及工具测试和 86 项浏览器验证通过 |
+| 2026-12-30 07:27 | [房源分析回传](PLAN-20261230-001-model-unknown-house-analysis.md) | 进行中 | 主动提交所选房源和偏好，在本地模拟下一轮对话 |
+| 2026-12-30 07:36 | [房源分析回传](PLAN-20261230-001-model-unknown-house-analysis.md) · [结果](PLAN-20261230-001-model-unknown-house-analysis-OUTCOME.md) · [设计](../design/house-analysis-20261230-overview.md) | 已完成 | v0.0.80，所选房源与偏好交给本地模拟 Agent，支持多轮分析。46 项工具与单元测试、真实包消费和 76 项浏览器验证通过 |

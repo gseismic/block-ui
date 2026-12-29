@@ -50,6 +50,50 @@ for (const { name, width, height, touch } of formDevices) {
       await expect(app.getByRole('checkbox', { checked: true })).toHaveCount(2);
       expect(errors).toEqual([]);
     });
+
+    test('主动提交并调整权重再次分析，保留前一轮选择与结论', async ({ page }) => {
+      await page.goto('/house-comparison');
+      const submit = button(page, '让 Agent 进一步分析');
+      await expect(submit).toBeDisabled();
+      for (const name of ['滨河公馆', '松庭里']) {
+        await page.getByRole('checkbox', { name: '对比 ' + name }).check();
+      }
+      await button(page, '对比已选').click();
+      await expect(page.getByRole('article', { name: '模拟 Agent 分析' })).toHaveCount(0);
+      if (touch) {
+        expect((await submit.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+        await submit.tap();
+      } else await submit.press('Enter');
+      const first = page.getByRole('region', { name: '第 1 轮房源分析' });
+      await expect(first).toBeFocused();
+      await expect(first.getByRole('heading')).toContainText('松庭里得分最高，81.6 分');
+      await expect(first).toContainText('领先滨河公馆 2.3 分，优势主要来自价格');
+      await expect(first.getByRole('listitem')).toContainText('总价高 65 万，面积大 10 ㎡，通勤少 11 分钟，环境评分低 6 分');
+      await first.getByText('查看提交数据').click();
+      const snapshot = await first.innerText();
+      await fits(page);
+      await first.getByRole('link', { name: /返回房源调整/ }).click();
+      await expect(page.getByRole('article', { name: 'Agent 回复' })).toBeFocused();
+      await expect(page.locator('tbody tr')).toHaveCount(2);
+      await button(page, '筛选与权重').click();
+      await range(page, '价格权重').press('Home');
+      await range(page, '环境权重').press('Home');
+      await range(page, '最小面积').press('ArrowRight');
+      await submit.click();
+      const second = page.getByRole('region', { name: '第 2 轮房源分析' });
+      await expect(second).toBeFocused();
+      await expect(second.getByRole('heading')).toContainText('滨河公馆得分最高，79.0 分');
+      await expect(second).toContainText('领先松庭里 11.0 分，优势主要来自交通');
+      await second.getByText('查看提交数据').click();
+      expect(JSON.parse(await second.locator('pre').innerText())).toEqual({
+        homeIds: ['river', 'pine'], filters: { budget: 600, area: 61, commute: 60 },
+        weights: { price: 0, transit: 35, environment: 0 },
+      });
+      await fits(page);
+      await button(page, '重置').click();
+      expect(await first.innerText()).toBe(snapshot);
+      await expect(submit).toBeDisabled();
+    });
   });
 }
 
@@ -91,6 +135,9 @@ test('断网打开聊天示例，改变消息宽度保留已选项', async ({ pa
     expect(await page.locator('.chat-embed').evaluate(el => el.scrollWidth <= el.clientWidth)).toBeTruthy();
   }
   await expect.poll(() => page.locator('img').first().evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  await page.getByRole('checkbox', { name: '对比 青禾里' }).check();
+  await button(page, '让 Agent 进一步分析').click();
+  await expect(page.getByRole('article', { name: '模拟 Agent 分析' })).toContainText('松庭里得分最高');
   await page.getByRole('link', { name: /数值分析/ }).click();
   await expect(page.getByRole('heading', { name: '上半年看房量' })).toBeVisible();
   expect(network).toEqual([]);

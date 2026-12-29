@@ -49,3 +49,33 @@ body { margin: 0; }
   .chat-request { font-size: .9375rem; margin-bottom: .75rem; }
   .chat-embed { padding: .5rem; border-radius: 1rem; }
 }
+.chat-turn {
+  margin-top: 1.5rem;
+  scroll-margin-top: 1rem;
+  overflow-wrap: anywhere;
+}
+.chat-turn:focus-visible, #comparison:focus-visible { outline: 2px solid #078779; outline-offset: 4px; }
+.chat-turn .chat-request { box-sizing: border-box; max-width: 96%; }
+.chat-turn .chat-request > span { display: block; margin-top: .25rem; color: #405d55; font-size: .875rem; }
+.chat-turn .chat-request span span { white-space: nowrap; }
+.chat-turn :is(h3, p, li) { text-wrap: pretty; }
+.chat-turn h3 { margin: 0; font-size: 1rem; }
+.chat-turn article p { margin: .75rem 0 .25rem; }
+.chat-turn ul { padding-left: 1.25rem; margin: 0 0 .5rem; }
+.chat-turn li { margin-top: .25rem; }
+.chat-turn summary, .chat-turn a {
+  width: fit-content;
+  color: #086459;
+  font-size: .875rem;
+  line-height: 44px;
+  cursor: pointer;
+}
+.chat-turn a { display: inline-block; }
+.chat-turn pre {
+  padding: 1rem;
+  background: white;
+  border-radius: .625rem;
+  font-size: .875rem;
+  margin: 0;
+  white-space: pre-wrap;
+}

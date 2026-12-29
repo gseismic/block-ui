@@ -175,7 +175,61 @@ function Neighborhood({ rows, preview, choice, active, locate }: BrowserProps & 
 
 const galleryColumns = [{ key: 'name', title: '小区', field: 'name' }, { key: 'summary', title: '概况', field: 'summary' }] as const;
 
-export function HouseComparison({ homes }: { homes: readonly Home[] }) {
+/** 点击时符合条件的已选房源，按当时的综合排名排列。 */
+export type HouseAnalysisRequest = {
+  homeIds: string[];
+  filters: Filters;
+  weights: Weights;
+};
+
+type RequestAnalysis = (request: HouseAnalysisRequest) => void | Promise<void>;
+type HouseComparisonProps = {
+  homes: readonly Home[];
+  onRequestAnalysis?: RequestAnalysis;
+};
+
+function AnalysisAction({ chosen, filters, weights, onRequestAnalysis }: {
+  chosen: RankedHome[];
+  filters: Filters;
+  weights: Weights;
+  onRequestAnalysis: RequestAnalysis;
+}) {
+  const hintId = useId();
+  const [status, setStatus] = useState<'idle' | 'failed' | { submitting: string }>('idle');
+  const pending = typeof status === 'object';
+  const ready = chosen.length >= 2;
+  const names = chosen.map(row => row.name).join('、');
+
+  async function requestAnalysis() {
+    if (!ready || pending) return;
+    setStatus({ submitting: names });
+    try {
+      await onRequestAnalysis({
+        homeIds: chosen.map(row => row.key),
+        filters: { ...filters },
+        weights: { ...weights },
+      });
+      setStatus('idle');
+    } catch {
+      setStatus('failed');
+    }
+  }
+
+  return <div className="hc-analysis">
+    <div className="hc-line">
+      <div id={hintId} className="hc-selection">
+        <strong>{pending ? status.submitting : ready ? names : '请勾选至少 2 套符合条件的房源'}</strong>
+        <div className="hc-help">{pending ? '本轮已选定，后续调整用于下一轮' : '提交所选房源的 ID、筛选条件和权重'}</div>
+      </div>
+      <Button type="button" aria-describedby={hintId} disabled={!ready}
+        loading={pending} loadingLabel="正在提交…" onClick={requestAnalysis}
+        icon={symbol('M3 4l18 8-18 8 3-8-3-8z M6 12h15')}>让 Agent 进一步分析</Button>
+    </div>
+    {status === 'failed' && <div role="alert">上次分析未能完成，请核对当前选择后再试。</div>}
+  </div>;
+}
+
+export function HouseComparison({ homes, onRequestAnalysis }: HouseComparisonProps) {
   const panelId = useId();
   const [expanded, expand] = useState(false);
   const [limits, changeLimits] = useState<Partial<Filters>>({});
@@ -283,6 +337,8 @@ export function HouseComparison({ homes }: { homes: readonly Home[] }) {
       <span>虚构房源 · 图片仅供示意</span>
       <span>价格 / 交通 / 环境权重　{weights.price} / {weights.transit} / {weights.environment}</span>
     </div>
+    {onRequestAnalysis && <AnalysisAction chosen={chosen} filters={filters} weights={weights}
+      onRequestAnalysis={onRequestAnalysis} />}
 
     <Dialog title={current?.name ?? '房源预览'} closeLabel="关闭预览" closeOnOutside size="lg"
       open={!!current} onOpenChange={open => { if (!open) preview(null); }}>

@@ -13,10 +13,14 @@ export function defaultFilters(homes: readonly Home[]): Filters {
   };
 }
 
+export function effectiveWeights(weights: Weights) {
+  return weights.price + weights.transit + weights.environment ? weights : { price: 1, transit: 1, environment: 1 };
+}
+
 export function rankHomes(homes: readonly Home[], filters = defaultFilters(homes), weights = defaultWeights) {
   const lowest = Math.min(...homes.map(home => home.price));
-  const total = weights.price + weights.transit + weights.environment;
-  const factors = total ? weights : { price: 1, transit: 1, environment: 1 };
+  const factors = effectiveWeights(weights);
+  const total = factors.price + factors.transit + factors.environment;
 
   return homes.filter(home =>
     home.price <= filters.budget && home.area >= filters.area && home.commute <= filters.commute
@@ -24,7 +28,7 @@ export function rankHomes(homes: readonly Home[], filters = defaultFilters(homes
     const priceScore = home.price === lowest ? 100 : 100 * lowest / home.price;
     const transitScore = Math.max(0, 100 - home.commute);
     const average = (priceScore * factors.price + transitScore * factors.transit
-      + home.environment * factors.environment) / (total || 3);
+      + home.environment * factors.environment) / total;
     return {
       ...home, priceScore, transitScore, score: Math.round(average * 10) / 10,
       summary: `${home.rooms} · ${home.area} ㎡ · 通勤 ${home.commute} 分钟`,
