@@ -15,9 +15,10 @@ test('输入类焦点使用单线与浅晕，错误和系统颜色可辨认',asy
 test('分页指针提交结束聚焦，键盘来源的提交保留焦点',async({page})=>{
   await page.goto('/pagination');await page.getByRole('button',{name:'减少到5条'}).click();
   const nav=page.getByRole('navigation',{name:'可调分页'}),select=nav.getByRole('combobox',{name:'每页条数'});
-  // 原生弹出菜单交给selectOption提交；真实键盘事件仍走组件的来源判断。
-  await select.click();await select.press('ArrowDown');await select.selectOption('50');await expect(select).toHaveValue('50');await expect(select).toBeFocused();
-  await select.press('ArrowUp');await select.selectOption('20');await expect(select).toHaveValue('20');await expect(select).toBeFocused();
+  // 展开的原生菜单会接管方向键，先关闭菜单，再让 select 收到真实键盘事件。
+  await select.click();await select.press('Escape');await expect(select).toBeFocused();
+  await select.press('ArrowDown');await expect(select).toHaveValue('50');await expect(select).toBeFocused();
+  await select.press('ArrowUp');await expect(select).toHaveValue('20');await expect(select).toBeFocused();
   await expect(select).toHaveCSS('outline-style','none');await expect(select).toHaveCSS('border-top-color','rgb(71, 121, 181)');
   await select.click();await select.selectOption('10');await expect(select).toHaveValue('10');await expect(select).not.toBeFocused();
   await expect(page.getByTestId('pagination-intents')).toHaveText('翻页意图：0，当前：4');

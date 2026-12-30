@@ -2,9 +2,11 @@
 
 - 创建时间：2026-11-15 21:50（Asia/Shanghai）。
 - 模型：Codex，基于 GPT-6，具体模型 ID 未知。
-- 当前包版本为 v0.0.81，更新于 2026-12-30 08:02（Asia/Shanghai）。多视图示例覆盖 PC、移动端和 PAD。
+- 当前包版本为 v0.0.82，更新于 2026-12-30 10:13（Asia/Shanghai）。多视图示例覆盖 PC、移动端和 PAD。
 
-当前保留六十七个目录组件的例子和多项综合流程；不为每种颜色或尺寸复制文件。每页先提供常用交互，再按外观、尺寸、状态、主题等分组比较样式。每组宽屏左侧关键 JSX、右侧实际 UI，窄屏先代码后 UI；长代码可聚焦并在区内横向滚动。代码片段省略页面样式和重复导入，完整可独立运行的入口就是对应 TSX。每个入口都能独立运行，只通过公开导出使用本库。部分入口复用 shared 目录的样式和数据。首页只提供组件链接，页面顶部“全部组件”可返回目录。
+当前保留六十七个目录组件的例子和多项综合流程。每页先提供常用交互，再按外观、尺寸、状态、主题等分组比较样式。宽屏左侧展示关键 JSX，右侧可直接操作。窄屏先代码后预览，代码区可聚焦滚动。代码片段省略页面样式和重复导入，完整入口是对应 TSX。每个入口只通过公开导出使用本库。部分入口复用 shared 目录的样式和数据。点击页面顶部的「全部组件」可返回目录。
+
+001–004 四份 TSX 各自包含页面样式，长代码在区内自动换行。打开 `/button` 刷新报告，或在 `/input` 测试名称、邮箱和表单重置。在 `/card` 点击「收藏报告」可查看持续选中效果。在 `/search-field` 输入关键词后，清空按钮出现在输入框内。清空后焦点回到输入框，按 Enter 或点击「搜索」可重新查询。容器宽度不超过 15rem 时，搜索按钮移到下一行。
 
 本次新增的独立入口（先在仓库根执行 `pnpm examples:build`）：
 
@@ -247,7 +249,7 @@ export function Photos() {
 
 ## 将房源比较应用嵌入一条聊天消息
 
-在已安装 React 19 和 block-ui 的应用中，复制 `shared/` 下的四个文件。入口是 [HouseComparison.tsx](shared/HouseComparison.tsx)，它会引用 [house-model.ts](shared/house-model.ts)、[house-types.ts](shared/house-types.ts) 和 [house-comparison.css](shared/house-comparison.css)。打包器需要能处理 CSS 导入。无需复制演示页面、照片、聊天外框或 `createRoot`。本库尚未发布，可在仓库运行 `pnpm examples:build`，再将生成的 `.artifacts/block-ui-0.0.81.tgz` 装入消费项目。
+在已安装 React 19 和 block-ui 的应用中，复制 `shared/` 下的四个文件。入口是 [HouseComparison.tsx](shared/HouseComparison.tsx)，它会引用 [house-model.ts](shared/house-model.ts)、[house-types.ts](shared/house-types.ts) 和 [house-comparison.css](shared/house-comparison.css)。打包器需要能处理 CSS 导入。无需复制演示页面、照片、聊天外框或 `createRoot`。本库尚未发布，可在仓库运行 `pnpm examples:build`，再将生成的 `.artifacts/block-ui-0.0.82.tgz` 装入消费项目。
 
 ```tsx
 import { HouseComparison } from './shared/HouseComparison.js';

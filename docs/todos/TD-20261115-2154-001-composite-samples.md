@@ -43,3 +43,8 @@
 - 模型：Codex，基于 GPT-6，完整模型 ID 未提供；状态保持进行中，原因仍为真实平台 IME 验收未完成。
 - SearchField 实现/修复/34 项浏览器验证及阶段 015 结果的实际提交为 `a531ae6110074ac5f1e171d5e444fae8e5286ebc`，补全前次 WORKTREE 记录。Card 提交仍为 `d33c3ba30fe1e577b5454718a435cd6aa4185681`。
 - 原计划 001 的 P0 自动化范围已逐项复核并形成 `docs/plans/PLAN-20261115-001-model-unknown-minimal-components-OUTCOME.md`；这不代表本条目额外要求的真实操作系统 IME 全过程已验收。
+
+## 2026-12-30 10:14（Asia/Shanghai）组合控件视觉回归
+
+- Codex，基于 GPT-6，完整模型 ID 未提供。WORKTREE 基准 `b6de2e5cf27da34dfbb851d5ecb4a7972ff9f5f4`，涉及 `packages/core/src/content/card/`、`packages/core/src/forms/search-field/`、其依赖的按钮和输入框、003 与 004 示例及对应的浏览器测试。见[第二批基础组件结果](../plans/PLAN-20261230-003-model-unknown-basic-controls-OUTCOME.md)。
+- 收藏前后位置、清空回焦和外层表单回归已检查。浏览器合成的 composition、isComposing 与 229 事件覆盖组合输入期间的回车。真实系统中文输入法全过程尚未验收，状态维持进行中。

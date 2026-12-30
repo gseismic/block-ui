@@ -1,6 +1,8 @@
 # block-ui
 
-文档更新于 2026-12-30 08:02（Asia/Shanghai）。模型为 Codex，基于 GPT-6，完整模型 ID 未提供。当前 **v0.0.81，67/92 目录组件**。运行 `pnpm demo` 后打开 `/house-comparison`，或用浏览器打开生成的 `examples/html/house-comparison.html`。
+文档更新于 2026-12-30 10:13（Asia/Shanghai）。模型为 Codex，基于 GPT-6，完整模型 ID 未提供。当前 **v0.0.82，67/92 目录组件**。运行 `pnpm demo` 后打开终端显示的地址，或用浏览器打开生成的 `examples/html/index.html`。
+
+v0.0.82 更新了四个基础组件及其[独立示例](examples/basic/README.md)。在 `/card` 收藏报告，观察按钮选中状态。在 `/search-field` 输入「月度」并按 Enter，点击「清空」后可以接着输入。也可打开 `/button` 比较主次操作，或在 `/input` 试用邮箱校验。
 
 v0.0.81 更新相册卡片、房源筛选和排名。点击「筛选与权重」分别调整条件和偏好，切到「排名」可逐项比较价格、交通和环境得分。
 

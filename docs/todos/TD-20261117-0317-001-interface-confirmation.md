@@ -70,3 +70,8 @@
 
 - Codex，基于 GPT-6，完整模型 ID 未提供。状态保持进行中。用户要求保留操作方式，明显改善排版、配色和选中反馈，首批组件由执行者选择。
 - WORKTREE 基准 `14f4a9739ceb94487a200a89c1f8eb316b76940c`。更新 `packages/core/src/data/data-table-gallery/style.css` 的相册布局、`examples/basic/shared/HouseComparison.tsx` 和 `house-comparison.css` 的房源卡片、筛选、排名。可在 `/house-comparison` 和 `/gallery-views` 查看。21 项相关浏览器验证已通过，尚待用户实际查看后确认视觉效果。见[本次结果](../plans/PLAN-20261230-002-model-unknown-house-ui-OUTCOME.md)。
+
+## 2026-12-30 10:14（Asia/Shanghai）基础组件第二批视觉调整
+
+- Codex，基于 GPT-6，完整模型 ID 未提供。首批房源调整已提交为 `b6de2e5cf27da34dfbb851d5ecb4a7972ff9f5f4`。用户要求继续优化其他基础组件，本轮 WORKTREE 以该提交为基准。
+- `packages/core/src/` 下的 Button、Input、Card、SearchField 和 `examples/basic/` 下的 001–004 已调整。可在 `/button`、`/input`、`/card`、`/search-field` 对照查看。已复核按下与收藏、表单聚焦、窄栏清空和三类屏幕截图。尚待用户查看视觉效果，状态维持进行中。见[本次结果](../plans/PLAN-20261230-003-model-unknown-basic-controls-OUTCOME.md)。

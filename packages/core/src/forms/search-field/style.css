@@ -4,13 +4,46 @@
 .bu-search-field {
   --bu-search-field-gap: initial;
   box-sizing: border-box;
-  display: inline-flex;
-  flex-wrap: wrap;
+  display: inline-grid;
+  container: bu-search / inline-size;
+  /* 行内模式采用可收缩的首选宽度，窄栏下同样可按容器宽度换行。 */
+  contain-intrinsic-inline-size: 20rem;
+  grid-template-columns: minmax(0, 1fr) fit-content(45%);
   align-items: center;
   gap: var(--bu-search-field-gap, 8px);
   max-width: 100%;
   min-width: 0;
 }
-.bu-search-field[data-full-width] { display: flex; width: 100%; }
-.bu-search-field__input { flex: 1 1 8rem; min-width: 0; }
-.bu-search-field__submit, .bu-search-field__clear { flex: 0 1 auto; max-width: 100%; }
+.bu-search-field[data-full-width] {
+  display: grid;
+  width: 100%;
+}
+/* 图标和清空按钮与输入框共用第一格，输入时提交按钮不移动。 */
+.bu-search-field__input, .bu-search-field__icon, .bu-search-field__clear { grid-area: 1 / 1; }
+input.bu-search-field__input { min-width: 0; width: 100%; padding-inline-start: 40px; }
+.bu-search-field__icon {
+  justify-self: start;
+  margin-inline-start: 12px;
+  color: var(--bu-muted, #475569);
+  pointer-events: none;
+}
+.bu-search-field__input:focus + .bu-search-field__icon { color: var(--bu-field-focus, #4779b5); }
+.bu-search-field[data-clearable] .bu-search-field__input::-webkit-search-cancel-button { display: none; }
+.bu-search-field:has(> .bu-search-field__clear) > .bu-search-field__input { padding-inline-end: 56px; }
+button.bu-search-field__clear {
+  justify-self: end;
+  padding-inline: 8px;
+  margin-inline-end: 2px;
+  min-width: 44px;
+  font-size: .875rem;
+  --bu-button-disabled-bg: transparent;
+}
+button.bu-search-field__submit { grid-area: 1 / 2; min-width: 0; max-width: 100%; }
+@container bu-search (max-width: 15rem) {
+  .bu-search-field__input, .bu-search-field__icon, .bu-search-field__clear { grid-column: 1/-1; }
+  button.bu-search-field__submit { grid-area: 2 / 1 / auto / -1; }
+}
+@container bu-search (max-width: 10rem) {
+  .bu-search-field__icon { display: none; }
+  input.bu-search-field__input { padding-inline-start: 12px; }
+}

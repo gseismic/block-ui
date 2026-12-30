@@ -48,8 +48,8 @@ export const SearchField = forwardRef<HTMLDivElement, SearchFieldProps>(function
     if (input.current && !input.current.reportValidity()) return;
     onSearch(query);
   }
-  return <div ref={ref} className={classNames('bu-search-field', className)} style={style}
-    data-full-width={fullWidth || undefined} aria-busy={loading || undefined}>
+  return <div ref={ref} dir={native.dir} className={classNames('bu-search-field', className)} style={style}
+    data-full-width={fullWidth || undefined} data-clearable={allowClear || undefined} aria-busy={loading || undefined}>
     <Input {...native} ref={input} type="search" value={query} onChange={event => change(event.currentTarget.value)}
       disabled={disabled} readOnly={readOnly} controlSize={controlSize} variant={variant} fullWidth={false}
       className={classNames('bu-search-field__input', partClassNames?.input)} style={partStyles?.input}
@@ -62,6 +62,10 @@ export const SearchField = forwardRef<HTMLDivElement, SearchFieldProps>(function
         event.preventDefault();
         if (!event.repeat && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) search();
       }} />
+    <svg className="bu-search-field__icon" width="18" height="18" viewBox="0 0 24 24"
+      fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <circle cx="10.5" cy="10.5" r="6.75" /><path d="m16 16 5 5" />
+    </svg>
     {allowClear && query.length > 0 && <Button type="button" variant="ghost" tone="neutral" size={controlSize}
       disabled={disabled || readOnly} aria-label={clearLabel}
       className={classNames('bu-search-field__clear', partClassNames?.clear)} style={partStyles?.clear}

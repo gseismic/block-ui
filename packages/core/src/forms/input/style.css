@@ -20,6 +20,7 @@
   min-height: var(--_height);
   padding: 0 var(--bu-control-padding, 16px);
   font: inherit;
+  caret-color: var(--bu-input-focus, var(--_focus));
   line-height: 1.25;
   color: var(--bu-input-fg, var(--_fg));
   background: var(--bu-input-bg, var(--_bg));
@@ -34,7 +35,9 @@
 .bu-input[data-control-size="md"] { --_height: 40px; }
 .bu-input[data-control-size="lg"] { --_height: 48px; }
 .bu-input[data-invalid] { --_border: var(--bu-danger-text, #b91c1c); --_focus: var(--bu-danger-text, #b91c1c); }
-.bu-input::placeholder { color: var(--bu-muted, #475569); opacity: 1; }
+.bu-input::placeholder { color: var(--bu-muted, #475569); opacity: .9; }
+.bu-input:hover:not([data-variant="unstyled"]) { --_border: var(--_focus); }
+.bu-input[readonly][data-variant="outlined"] { --_bg: var(--bu-filled, #f1f5f9); }
 .bu-input:hover:not(:disabled) {
   color: var(--bu-input-hover-fg, var(--bu-input-fg, var(--_fg)));
   background: var(--bu-input-hover-bg, var(--bu-input-bg, var(--_bg)));
@@ -62,7 +65,7 @@
   outline: none;
   outline-offset: 0;
   border-color: var(--bu-input-focus, var(--_focus));
-  box-shadow: 0 0 5px color-mix(in srgb, var(--bu-input-focus, var(--_focus)) 32%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--bu-input-focus, var(--_focus)) 16%, transparent);
 }
 @media (forced-colors: active) {
   .bu-input:focus:not(:disabled) { outline: 2px solid Highlight; outline-offset: 2px; border-color: Highlight; box-shadow: none; }

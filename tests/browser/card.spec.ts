@@ -93,3 +93,23 @@ test('Card 全部代码/UI 例子在宽窄屏可用，操作只由按钮触发',
   await expect(page.getByRole('navigation', { name: '使用例子' })).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('收藏后保留按下状态的可见反馈，卡片内容和底部位置不跳动', async ({ page }) => {
+  await page.goto('/card');
+  const card = page.getByRole('region', { name: '月度报告', exact: true });
+  const save = card.getByRole('button');
+  const footer = card.locator('.bu-card__footer');
+  const before = await footer.boundingBox();
+  const background = await save.evaluate(node => getComputedStyle(node).backgroundColor);
+  await save.press('Space');
+  await expect(save).toHaveAttribute('aria-pressed', 'true');
+  await expect(save).not.toHaveCSS('background-color', background);
+  expect(await footer.boundingBox()).toEqual(before);
+  await save.press('Space');
+  await expect(save).toHaveCSS('background-color', background);
+  await save.hover();
+  const hover = await save.evaluate(node => getComputedStyle(node).backgroundColor);
+  await save.click();
+  await expect(save).toHaveAttribute('aria-pressed', 'true');
+  await expect(save).not.toHaveCSS('background-color', hover);
+});

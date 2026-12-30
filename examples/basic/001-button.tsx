@@ -11,34 +11,58 @@ import 'block-ui/theme.css';
 
 // 页面样式留在本文件，使本例无需读取其他例子或共享展示框架。
 const pageStyles = `
-  body { margin: 0; background: #f8fafc; }
-  .example-page { box-sizing: border-box; max-width: 1120px; margin: auto; padding: 40px 24px 64px; font: 16px/1.5 system-ui, sans-serif; background: transparent; }
-  .example-back { display: inline-flex; align-items: center; min-height: 44px; color: #475569; font-size: 14px; text-underline-offset: 4px; }
-  .example-header { margin: 24px 0 32px; }
-  .example-header h1 { margin: 8px 0; font-size: 32px; line-height: 1.25; }
-  .example-kicker { margin: 0; color: #475569; font-size: 12px; }
-  .example-description { margin: 8px 0 24px; color: #475569; font-size: 14px; }
-  .example-keycap-link { color: #1d4ed8; font-size: 14px; text-underline-offset: 4px; }
-  .example-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
-  .example-panel { min-width: 0; padding: 24px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; }
-  .example-panel h2 { margin: 0; font-size: 24px; }
-  .example-feature { margin-bottom: 24px; border-color: #cbd5e1; }
+  body { margin: 0; }
+  .example-page {
+    box-sizing: border-box; max-width: 1160px; margin: auto; padding: 20px clamp(16px, 4vw, 48px) 64px;
+    font: 15px/1.55 "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    counter-reset: section;
+  }
+  .example-back { display: inline-flex; align-items: center; min-height: 44px; color: #475569; font-size: 14px; text-decoration: none; }
+  .example-back:hover { color: #1d4ed8; text-decoration: underline; }
+  .example-header { position: relative; margin: 16px 0 28px; border-bottom: 1px solid #dde4ef; padding-bottom: 24px; }
+  .example-header h1 { margin: 4px 0; font-size: clamp(26px, 4vw, 36px); line-height: 1.4; letter-spacing: -.025em; }
+  .example-kicker { margin: 0; color: #1d4ed8; font: 600 14px/1.5 ui-monospace, monospace; }
+  .example-description { margin: 4px 0 16px; color: #536079; font-size: 14px; }
+  .example-header .example-description { margin: 8px 0 0; }
+  .example-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .example-panel { min-width: 0; counter-increment: section; }
+  .example-panel h2 { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 20px; }
+  .example-panel h2::before { content: counter(section, decimal-leading-zero); color: #315aba; font: 600 14px ui-monospace, monospace; }
+  .example-comparison {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid #dbe3ef;
+    border-radius: 16px; box-shadow: 0 4px 12px #18376a06; background: linear-gradient(to right, #f5f8fd 50%, white 50%);
+  }
+  .example-source, .example-preview { box-sizing: border-box; min-width: 0; padding: 20px 24px 24px; }
+  .example-source {
+    margin: 0; max-height: 24rem; overflow: auto; scrollbar-width: thin; border-inline-end: 1px solid #dde4ef;
+    color: #26456e; font: 13px/1.7 ui-monospace, monospace; tab-size: 2; white-space: pre-wrap; overflow-wrap: anywhere; border-radius: 16px 0 0 16px;
+  }
+  .example-source:focus-visible { outline: 2px solid #2563eb; outline-offset: -2px; }
+  .example-preview { overflow-wrap: anywhere; }
+  .example-source::before, .example-preview::before {
+    display: block; margin-bottom: 16px; font: 600 12px/20px sans-serif; letter-spacing: .06em; color: #526582;
+  }
+  .example-source::before { content: "JSX"; }
+  .example-preview::before { content: "交互预览"; color: #1d4ed8; }
+  .example-result { margin: 16px 0 0; padding: 10px 12px; border-radius: 8px; color: #36537a; background: #eff5ff; font-size: 14px; }
+  .example-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .example-theme { padding: 16px; border: 1px solid #dae2ec; border-radius: 12px; }
   .example-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
   .example-samples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
   .example-label { display: block; margin-bottom: 8px; color: var(--bu-muted, #475569); font-size: 14px; }
-  .example-result { margin: 16px 0 0; padding: 12px 16px; color: #334155; background: #f1f5f9; border-radius: 8px; font-size: 14px; }
   .example-toggle { display: flex; align-items: center; gap: 8px; width: fit-content; min-height: 44px; margin-top: 16px; font-size: 14px; }
-  .example-stack { display: grid; gap: 24px; }
-  .example-theme { padding: 16px; border: 1px solid #cbd5e1; border-radius: 8px; }
-
-  .example-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
-  .example-source { box-sizing: border-box; min-width: 0; max-width: 100%; margin: 0; padding: 16px; overflow: auto; border: 1px solid #e2e8f0; border-radius: 8px; color: #e2e8f0; background: #0f172a; font: 14px/1.6 ui-monospace, monospace; tab-size: 2; }
-  .example-source:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
-  .example-preview { min-width: 0; }
+  .example-feature { margin-bottom: 36px; }
+  .example-keycap-link { display: inline-flex; align-items: center; min-height: 44px; color: #1d4ed8; font-size: 14px; text-underline-offset: 4px; }
+  @media (min-width: 761px) { .example-keycap-link { position: absolute; right: 0; top: 24px; } }
+  @media (max-width: 380px) { .example-samples { grid-template-columns: 1fr; } }
   @media (max-width: 760px) {
-    .example-comparison { grid-template-columns: minmax(0, 1fr); }
-    .example-page { padding: 24px 16px 40px; }
-    .example-grid { grid-template-columns: minmax(0, 1fr); }
+    .example-page { padding: 8px 16px 40px; }
+    .example-header { margin: 8px 0 20px; padding-bottom: 16px; }
+    .example-grid { gap: 28px; }
+    .example-comparison { grid-template-columns: minmax(0, 1fr); background: white; }
+    .example-source, .example-preview { padding: 16px; }
+    .example-source { background: #f5f8fd; max-height: 140px; border-radius: 16px 16px 0 0; border: 0; border-bottom: 1px solid #dde4ef; }
+    .example-source::before, .example-preview::before { margin-bottom: 8px; }
   }
 `;
 
@@ -68,13 +92,13 @@ function Example() {
     <header className="example-header">
       <p className="example-kicker">Button · 操作</p>
       <h1>按钮与局部外观</h1>
-      <p className="example-description">左侧阅读关键 JSX，右侧实际操作；各组按钮共用快速试用中的刷新计数。</p>
+      <p className="example-description">刷新报告，试用不同样式、尺寸和状态的按钮。</p>
       <a className="example-keycap-link" href={location.protocol === 'file:' ? './button-keycaps.html' : './button-keycaps'}>查看机械键帽按钮</a>
     </header>
 
     <section className="example-panel example-feature" aria-labelledby="button-try">
       <h2 id="button-try">快速试用</h2>
-      <p className="example-description">点击“刷新报告”或下方可用的样式按钮，查看计数变化。</p>
+      <p className="example-description">各组共用刷新计数，点击「清零计数」可重新开始。</p>
       <Preview code={`const [count, setCount] = useState(0);
 const refreshReport = () => setCount(n => n + 1);
 

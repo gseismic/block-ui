@@ -132,3 +132,5 @@
 | 2026-12-30 07:36 | [房源分析回传](PLAN-20261230-001-model-unknown-house-analysis.md) · [结果](PLAN-20261230-001-model-unknown-house-analysis-OUTCOME.md) · [设计](../design/house-analysis-20261230-overview.md) | 已完成 | v0.0.80，所选房源与偏好交给本地模拟 Agent，支持多轮分析。46 项工具与单元测试、真实包消费和 76 项浏览器验证通过 |
 | 2026-12-30 07:56 | [房源组件视觉优化](PLAN-20261230-002-model-unknown-house-ui.md) | 进行中 | 首批优化图文卡片、筛选和排名，保留原操作路径 |
 | 2026-12-30 08:02 | [房源组件视觉优化](PLAN-20261230-002-model-unknown-house-ui.md) · [结果](PLAN-20261230-002-model-unknown-house-ui-OUTCOME.md) · [设计](../design/house-ui-20261230-overview.md) | 已完成，视觉待确认 | v0.0.81，相册、条件与权重、分项排名。46 项工具和单元测试、真实包消费及 21 项浏览器测试通过 |
+| 2026-12-30 08:05 | [第二批基础组件](PLAN-20261230-003-model-unknown-basic-controls.md) | 进行中 | 优化 Button、Input、Card、SearchField 的默认样式和独立预览 |
+| 2026-12-30 10:15 | [第二批基础组件](PLAN-20261230-003-model-unknown-basic-controls.md) · [结果](PLAN-20261230-003-model-unknown-basic-controls-OUTCOME.md) · [设计](../design/basic-controls-20261230-overview.md) | 已完成，视觉待确认 | v0.0.82，按钮、输入框、卡片与搜索框及 001–004 示例。46 项工具和单元测试、真实包消费及 158 项相关浏览器测试通过 |

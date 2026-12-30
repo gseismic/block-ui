@@ -203,3 +203,37 @@ test('SearchField 六组代码/UI、组合 CSS、清空/状态/表单与主题�
   await expect(page.getByRole('navigation', { name: '使用例子' })).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('清空操作位于输入框内，窄栏和反向布局输入时不推移搜索按钮', async ({ page }) => {
+  await page.goto('/search-field');
+  const field = page.getByRole('searchbox', { name: '搜索报告', exact: true });
+  const root = field.locator('..');
+  const submit = root.getByRole('button', { name: '搜索', exact: true });
+  const clear = root.getByRole('button', { name: '清空搜索', exact: true });
+  for (const width of [360, 200, 140]) {
+    for (const dir of ['ltr', 'rtl']) {
+      await root.evaluate((node, props) => {
+        node.toggleAttribute('data-full-width', props.width !== 140);
+        node.style.maxWidth = props.width + 'px';
+        node.dir = props.dir;
+      }, { width, dir });
+      await field.scrollIntoViewIfNeeded();
+      const before = await submit.boundingBox();
+      await field.fill('年度报告'.repeat(12));
+      expect(await submit.boundingBox()).toEqual(before);
+      const input = (await field.boundingBox())!, action = (await clear.boundingBox())!;
+      expect(action.x).toBeGreaterThanOrEqual(input.x);
+      expect(action.x + action.width).toBeLessThanOrEqual(input.x + input.width);
+      expect(dir === 'rtl' ? action.x - input.x : input.x + input.width - action.x - action.width).toBeLessThan(4);
+      if (width <= 200) expect(before!.y).toBeGreaterThanOrEqual(input.y + input.height);
+      const textWidth = await field.evaluate(node => {
+        const style = getComputedStyle(node);
+        return node.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      });
+      expect(textWidth).toBeGreaterThan(48);
+      await clear.click();
+      await expect(field).toBeFocused();
+      await expect(field).toHaveValue('');
+    }
+  }
+});
