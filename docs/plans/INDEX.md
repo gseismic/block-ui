@@ -130,3 +130,5 @@
 | 2026-12-27 06:39 | [计划 · 聊天中的五套房源比较应用](PLAN-20261227-004-model-unknown-house-comparison.md) · [结果](PLAN-20261227-004-model-unknown-house-comparison-OUTCOME.md) | 已完成 | v0.0.79，独立 Agent 依公开资料交付可嵌入房源应用，44 项单元及工具测试和 86 项浏览器验证通过 |
 | 2026-12-30 07:27 | [房源分析回传](PLAN-20261230-001-model-unknown-house-analysis.md) | 进行中 | 主动提交所选房源和偏好，在本地模拟下一轮对话 |
 | 2026-12-30 07:36 | [房源分析回传](PLAN-20261230-001-model-unknown-house-analysis.md) · [结果](PLAN-20261230-001-model-unknown-house-analysis-OUTCOME.md) · [设计](../design/house-analysis-20261230-overview.md) | 已完成 | v0.0.80，所选房源与偏好交给本地模拟 Agent，支持多轮分析。46 项工具与单元测试、真实包消费和 76 项浏览器验证通过 |
+| 2026-12-30 07:56 | [房源组件视觉优化](PLAN-20261230-002-model-unknown-house-ui.md) | 进行中 | 首批优化图文卡片、筛选和排名，保留原操作路径 |
+| 2026-12-30 08:02 | [房源组件视觉优化](PLAN-20261230-002-model-unknown-house-ui.md) · [结果](PLAN-20261230-002-model-unknown-house-ui-OUTCOME.md) · [设计](../design/house-ui-20261230-overview.md) | 已完成，视觉待确认 | v0.0.81，相册、条件与权重、分项排名。46 项工具和单元测试、真实包消费及 21 项浏览器测试通过 |

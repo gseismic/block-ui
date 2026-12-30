@@ -65,3 +65,8 @@
 
 - 模型为 Codex，基于 GPT-6，完整模型 ID 未提供。用户确认表格原型方向并要求实施。表格范围已交付，整套组件界面确认仍为进行中。
 - 版本为 WORKTREE 的 0.0.71，基准提交 `2e089b5a67d80d783f19764763c1a53e41d36285`。两份示例和组件默认样式通过真实包消费和 41 项相关 Chrome 检查。[实施结果](../plans/PLAN-20261118-002-model-unknown-table-ui-implementation-OUTCOME.md)
+
+## 2026-12-30 08:02（Asia/Shanghai）房源应用首批视觉调整
+
+- Codex，基于 GPT-6，完整模型 ID 未提供。状态保持进行中。用户要求保留操作方式，明显改善排版、配色和选中反馈，首批组件由执行者选择。
+- WORKTREE 基准 `14f4a9739ceb94487a200a89c1f8eb316b76940c`。更新 `packages/core/src/data/data-table-gallery/style.css` 的相册布局、`examples/basic/shared/HouseComparison.tsx` 和 `house-comparison.css` 的房源卡片、筛选、排名。可在 `/house-comparison` 和 `/gallery-views` 查看。21 项相关浏览器验证已通过，尚待用户实际查看后确认视觉效果。见[本次结果](../plans/PLAN-20261230-002-model-unknown-house-ui-OUTCOME.md)。

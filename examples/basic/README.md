@@ -2,7 +2,7 @@
 
 - 创建时间：2026-11-15 21:50（Asia/Shanghai）。
 - 模型：Codex，基于 GPT-6，具体模型 ID 未知。
-- 当前包版本为 v0.0.80，更新于 2026-12-30 07:33（Asia/Shanghai）。多视图示例覆盖 PC、移动端和 PAD。
+- 当前包版本为 v0.0.81，更新于 2026-12-30 08:02（Asia/Shanghai）。多视图示例覆盖 PC、移动端和 PAD。
 
 当前保留六十七个目录组件的例子和多项综合流程；不为每种颜色或尺寸复制文件。每页先提供常用交互，再按外观、尺寸、状态、主题等分组比较样式。每组宽屏左侧关键 JSX、右侧实际 UI，窄屏先代码后 UI；长代码可聚焦并在区内横向滚动。代码片段省略页面样式和重复导入，完整可独立运行的入口就是对应 TSX。每个入口都能独立运行，只通过公开导出使用本库。部分入口复用 shared 目录的样式和数据。首页只提供组件链接，页面顶部“全部组件”可返回目录。
 
@@ -241,13 +241,13 @@ export function Photos() {
 }
 ```
 
-**相册在窄栏中的布局**　相册自动分列，每列至少 15rem，容器更窄时退为一列。瀑布流按原图比例排布，窄栏从两列减为一列。图文列表按行排列。每个页脚获得本条记录正文的可用宽度，给按钮组预留换行空间。传入 `className` 添加实例样式，可用 `--bu-text`、`--bu-muted`、`--bu-border`、`--bu-radius-md` 调整默认颜色和圆角。传入 `onPreview` 且图片地址非空时，图片成为名为“预览 小区名”的按钮，名称中的小区名取自 `titleField`。无地址时仅显示图片回退内容。
+**相册在窄栏中的布局**　相册以描边和留白区分每套图文，圆角可通过 `--bu-radius-lg` 调整。相册自动分列，每列至少 15rem，容器更窄时退为一列。瀑布流按原图比例排布，窄栏从两列减为一列。图文列表按行排列。每个页脚获得本条记录正文的可用宽度，给按钮组预留换行空间。传入 `className` 添加实例样式，可用 `--bu-text`、`--bu-muted`、`--bu-border`、`--bu-radius-md` 调整默认颜色和圆角。传入 `onPreview` 且图片地址非空时，图片成为名为“预览 小区名”的按钮，名称中的小区名取自 `titleField`。无地址时仅显示图片回退内容。
 
 嵌入聊天消息时，导出可直接渲染的 React 组件。保留已有宿主的 React 根节点，将 `createRoot` 限定在独立示例入口。把应用样式限定到自己的根元素，容器宽度可能远小于浏览器视口。组件收到新的数据或用户切换视图时，请按稳定 key 关联记录。
 
 ## 将房源比较应用嵌入一条聊天消息
 
-在已安装 React 19 和 block-ui 的应用中，复制 `shared/` 下的四个文件。入口是 [HouseComparison.tsx](shared/HouseComparison.tsx)，它会引用 [house-model.ts](shared/house-model.ts)、[house-types.ts](shared/house-types.ts) 和 [house-comparison.css](shared/house-comparison.css)。打包器需要能处理 CSS 导入。无需复制演示页面、照片、聊天外框或 `createRoot`。本库尚未发布，可在仓库运行 `pnpm examples:build`，再将生成的 `.artifacts/block-ui-0.0.80.tgz` 装入消费项目。
+在已安装 React 19 和 block-ui 的应用中，复制 `shared/` 下的四个文件。入口是 [HouseComparison.tsx](shared/HouseComparison.tsx)，它会引用 [house-model.ts](shared/house-model.ts)、[house-types.ts](shared/house-types.ts) 和 [house-comparison.css](shared/house-comparison.css)。打包器需要能处理 CSS 导入。无需复制演示页面、照片、聊天外框或 `createRoot`。本库尚未发布，可在仓库运行 `pnpm examples:build`，再将生成的 `.artifacts/block-ui-0.0.81.tgz` 装入消费项目。
 
 ```tsx
 import { HouseComparison } from './shared/HouseComparison.js';
@@ -269,7 +269,7 @@ export function HousingMessage({ messageId, homes }: { messageId: string; homes:
 
 ### 将选择交给聊天宿主
 
-浏览和本地对比沿用上面的写法。需要继续对话时，给组件传入 [`onRequestAnalysis`](shared/HouseComparison.tsx#L178)。宿主可通过闭包关联原始消息，在回调中追加对话或调用已有的会话接口。下面的 `ask` 由宿主提供。
+浏览和本地对比沿用上面的写法。需要继续对话时，给组件传入 [`onRequestAnalysis`](shared/HouseComparison.tsx#L196)。宿主可通过闭包关联原始消息，在回调中追加对话或调用已有的会话接口。下面的 `ask` 由宿主提供。
 
 ```tsx
 import { HouseComparison, type HouseAnalysisRequest } from './shared/HouseComparison.js';
@@ -287,7 +287,7 @@ export function InteractiveHousingMessage({ messageId, homes, ask }: Props) {
 }
 ```
 
-勾选「滨河公馆」和「松庭里」，保留默认设置，点击「让 Agent 进一步分析」。[组件传给宿主的快照](shared/HouseComparison.tsx#L203)如下。
+勾选「滨河公馆」和「松庭里」，保留默认设置，点击「让 Agent 进一步分析」。[组件传给宿主的快照](shared/HouseComparison.tsx#L220)如下。
 
 ```json
 {

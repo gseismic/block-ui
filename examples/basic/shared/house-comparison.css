@@ -3,17 +3,17 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   min-width: 0;
-  gap: 12px;
-  --bu-text: #1b3532;
-  --bu-muted: #57706b;
-  --bu-primary-solid: #086c60;
-  --bu-primary-text: #086459;
-  --bu-primary-soft: #def4ed;
-  --bu-filled: #edf5f2;
+  gap: 16px;
+  --bu-text: #182d2a;
+  --bu-muted: #596c68;
+  --bu-primary-solid: #08685b;
+  --bu-primary-text: #075f53;
+  --bu-primary-soft: #e4f5ee;
+  --bu-filled: #f1f5f3;
   --bu-focus: #078779;
-  --bu-border: #dce8e4;
+  --bu-border: #dce5e1;
   color: var(--bu-text);
-  font: 14px/1.5 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font: 14px/1.5 "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
   accent-color: var(--bu-primary-solid);
@@ -21,7 +21,7 @@
 
 .house-comparison > [hidden] { display: none; }
 .house-comparison :focus-visible { outline: 2px solid var(--bu-focus); outline-offset: 2px; }
-.house-comparison .hc-title { margin: 0; font: 700 clamp(19px, 3cqi, 24px)/1.25 system-ui, sans-serif; }
+.house-comparison .hc-title { margin: 0; font-size: clamp(20px, 3cqi, 24px); line-height: 1.25; }
 .house-comparison .hc-line,
 .house-comparison .hc-actions,
 .house-comparison .hc-tools,
@@ -32,23 +32,31 @@
   gap: 8px;
 }
 .house-comparison .hc-line { justify-content: space-between; }
-.house-comparison .hc-tools { gap: 2px; }
+.house-comparison .hc-tools { gap: 4px; }
 .house-comparison .hc-tools button,
 .house-comparison .hc-toolbar button {
-  border-radius: 9px;
-  padding-inline: clamp(8px, 1.8cqi, 15px);
-  font-size: 13px;
+  border-radius: 8px;
+  padding-inline: clamp(8px, 1.8cqi, 16px);
+  font-size: 14px;
   min-height: 36px;
-  color: var(--bu-primary-text);
+  font-weight: 500;
 }
-.house-comparison .hc-tools button[aria-expanded="true"],
-.house-comparison .hc-actions button { background: var(--bu-primary-soft); }
-.house-comparison .hc-views { background: var(--bu-filled); gap: 2px; padding: 3px; border-radius: 11px; }
-.house-comparison .hc-views button { padding-inline: clamp(6px, 1.6cqi, 14px); color: #506764; }
+.house-comparison .hc-tools button { color: var(--bu-muted); }
+.house-comparison .hc-tools [aria-expanded] { color: var(--bu-text); border-color: #cbd8d3; }
+.house-comparison .hc-tools button[aria-expanded="true"] {
+  background: var(--bu-primary-soft);
+  color: var(--bu-primary-text);
+  border-color: var(--bu-primary-solid);
+}
+.house-comparison .hc-actions { gap: 16px; }
+.house-comparison .hc-actions button:disabled { color: var(--bu-muted); background: var(--bu-filled); }
+.house-comparison .hc-views { background: var(--bu-filled); gap: 4px; padding: 4px; border-radius: 12px; }
+.house-comparison .hc-views button { color: var(--bu-muted); }
 .house-comparison .hc-views button[aria-pressed="true"] {
-  background: var(--bu-primary-solid);
-  color: white;
-  box-shadow: 0 2px 4px #24413a24;
+  color: var(--bu-primary-text);
+  font-weight: 700;
+  background: white;
+  box-shadow: 0 1px 4px #233e3626, 0 0 0 1px #233e360d;
 }
 .house-comparison .hc-help,
 .house-comparison .hc-note { color: var(--bu-muted); font-size: 13px; }
@@ -60,23 +68,119 @@
 @container homes (max-width: 480px) {
   .house-comparison .hc-analysis button { width: 100%; }
 }
+/* 条件与偏好共用刻度和读数位置。滑杆的可操作区域独立于轨道粗细。 */
 .house-comparison .hc-preferences {
   display: grid;
-  gap: 10px;
-  padding: 14px;
-  border: 1px solid var(--bu-border);
-  border-radius: 12px;
-  background: #f8fbfa;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  background: #f7f9f8;
+  border-radius: 16px;
+  padding: 16px 0 0;
 }
-.house-comparison .hc-ranges { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
-.house-comparison .hc-ranges + .hc-ranges { padding-top: 10px; border-top: 1px solid var(--bu-border); }
-.house-comparison .hc-range { display: grid; min-width: 0; align-items: center; font-size: 13px; }
-.house-comparison .hc-range span { display: flex; justify-content: space-between; }
-.house-comparison .hc-range b { color: var(--bu-primary-text); }
-.house-comparison .hc-range input { margin: 0; width: 100%; min-width: 0; height: 32px; cursor: pointer; }
-.house-comparison .hc-foot { width: 100%; display: grid; gap: 5px; }
-.house-comparison .hc-foot .hc-line { gap: 4px; }
-.house-comparison .hc-foot .hc-help { font-size: 12px; }
+.house-comparison .hc-ranges { padding: 0 clamp(12px, 2.4cqi, 24px); }
+.house-comparison .hc-ranges + .hc-ranges { border-inline-start: 1px solid var(--bu-border); }
+.house-comparison .hc-ranges strong { display: block; margin-bottom: 4px; }
+.house-comparison .hc-range {
+  display: grid;
+  grid-template-columns: 4em minmax(0,1fr) 5em;
+  align-items: center;
+  gap: clamp(8px, 2cqi, 20px);
+  font-size: 13px;
+  color: var(--bu-muted);
+}
+.house-comparison .hc-range b { text-align: right; color: var(--bu-primary-text); font-size: 14px; }
+.house-comparison .hc-range input {
+  appearance: none;
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  background: linear-gradient(currentColor, currentColor) left center no-repeat,
+    linear-gradient(#dce6e1, #dce6e1) left center no-repeat;
+  color: var(--bu-primary-solid);
+  cursor: pointer;
+}
+.house-comparison .hc-range input::-webkit-slider-thumb {
+  appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid var(--bu-primary-solid);
+  box-shadow: 0 1px 4px #163d3533;
+}
+.house-comparison .hc-range input::-moz-range-thumb {
+  height: 12px;
+  width: 12px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid var(--bu-primary-solid);
+  box-shadow: 0 1px 4px #163d3533;
+}
+@media (forced-colors: active) {
+  .house-comparison .hc-range input { appearance: auto; }
+}
+.house-comparison .hc-scoring {
+  grid-column: 1/-1;
+  border-top: 1px solid var(--bu-border);
+  margin: 12px clamp(12px, 2.4cqi, 24px) 0;
+}
+.house-comparison .hc-scoring[open] { padding-bottom: 16px; }
+.house-comparison .hc-scoring summary { width: fit-content; cursor: pointer; line-height: 44px; }
+
+/* 相册复用图文组件。价格紧贴名称，评分固定在图片左上角。 */
+.house-comparison .hc-album .bu-gallery__item {
+  position: relative;
+  background: white;
+  box-shadow: 0 2px 4px #18372f08;
+}
+.house-comparison .hc-album .bu-gallery__image { aspect-ratio: 16/10; }
+.house-comparison .hc-album .bu-gallery__text {
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: baseline;
+  gap: 4px 8px;
+  padding: 12px 16px 8px;
+}
+.house-comparison .hc-album .bu-gallery__text > p { grid-column: 1/-1; font-size: 13px; }
+.house-comparison .hc-album .hc-price { grid-column: 2; grid-row: 1; font-size: 21px; line-height: 1.25; }
+.house-comparison .hc-price small { font-size: 13px; }
+.house-comparison .hc-foot {
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  border-top: 1px solid var(--bu-border);
+  margin-top: 8px;
+  padding-top: 8px;
+}
+.house-comparison .hc-foot .hc-help { display: flex; align-items: center; gap: 4px; font-size: 12px; }
+.house-comparison .hc-foot svg { flex: none; }
+.house-comparison .hc-choice {
+  flex: none;
+  border: 1px solid var(--bu-border);
+  border-radius: 8px;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  background: white;
+  color: var(--bu-text);
+}
+.house-comparison .hc-choice input { margin: 0; }
+.house-comparison .hc-choice:has(:checked) {
+  color: var(--bu-primary-text);
+  background: var(--bu-primary-soft);
+  border-color: var(--bu-primary-solid);
+}
+.house-comparison .hc-album .bu-gallery__item:has(.hc-choice :checked),
+.house-comparison .hc-ranking li:has(.hc-choice :checked) {
+  border-color: var(--bu-primary-solid);
+  background: #f6fcf9;
+  box-shadow: 0 0 0 1px var(--bu-primary-solid);
+}
 .house-comparison .hc-price { color: var(--bu-primary-text); font-size: 19px; font-weight: 700; }
 .house-comparison .hc-score {
   border-radius: 6px;
@@ -88,6 +192,23 @@
 }
 .house-comparison .hc-score strong { font-size: 14px; margin-inline-start: 4px; }
 .house-comparison .hc-score[data-first="true"] { background: var(--bu-primary-solid); color: white; }
+.house-comparison .hc-album .hc-score {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  pointer-events: none;
+  background: #102523df;
+  color: white;
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+.house-comparison .hc-album .hc-score[data-first="true"] { background: #ffe5ad; color: #56360c; }
+.house-comparison .hc-album .hc-score > span {
+  padding-right: 8px;
+  margin-right: 2px;
+  border-right: 1px solid #ffffff66;
+}
+.house-comparison .hc-album .hc-score[data-first="true"] > span { border-color: #92651966; }
 .house-comparison .hc-preview { display: grid; gap: 12px; }
 
 .house-comparison .hc-scroll-tip { display: none; }
@@ -113,24 +234,57 @@
 .house-comparison .hc-name small { display: block; color: var(--bu-muted); font-weight: 400; }
 .house-comparison .hc-thumb { display: grid; border-radius: 10px; overflow: hidden; }
 .house-comparison .hc-name:hover { text-decoration: underline; }
-.house-comparison .hc-ranking { list-style: none; margin: 0; padding: 0; }
+.house-comparison .hc-ranking { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .house-comparison .hc-ranking li {
   display: grid;
-  grid-template-columns: 70px minmax(0,1fr) auto;
+  grid-template-columns: 28px 64px minmax(100px,1fr) minmax(256px,2fr) 80px auto;
+  grid-template-areas: "position photo info metrics score select";
   align-items: center;
-  gap: 16px;
-  padding-block: 12px;
-  border-bottom: 1px solid var(--bu-border);
+  gap: clamp(12px, 2cqi, 24px);
+  padding: 12px 16px;
+  border: 1px solid var(--bu-border);
+  border-radius: 14px;
 }
-.house-comparison .hc-meter {
-  height: 6px;
-  border-radius: 8px;
+.house-comparison .hc-position {
+  grid-area: position;
+  text-align: center;
+  color: var(--bu-muted);
+  font-weight: 700;
   background: var(--bu-filled);
-  margin: 8px 0;
+  border-radius: 50%;
+  line-height: 28px;
+}
+.house-comparison [data-first="true"] .hc-position { background: #ffe5ad; color: #56360c; }
+.house-comparison .hc-ranking .hc-thumb { grid-area: photo; }
+.house-comparison .hc-rank-info { grid-area: info; }
+.house-comparison .hc-rank-info strong { font-size: 16px; }
+.house-comparison .hc-ranking .hc-choice { grid-area: select; justify-self: end; white-space: nowrap; }
+.house-comparison .hc-total { grid-area: score; color: var(--bu-primary-text); text-align: right; font-size: 12px; }
+.house-comparison .hc-total strong { font-size: 22px; }
+.house-comparison .hc-metrics {
+  grid-area: metrics;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: clamp(8px, 2cqi, 24px);
+}
+.house-comparison .hc-metric {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 12px;
+  color: var(--bu-muted);
+}
+.house-comparison .hc-metric b { color: var(--bu-text); font-size: 14px; font-weight: 600; }
+.house-comparison .hc-meter {
+  grid-column: 1/-1;
+  height: 4px;
+  border-radius: 8px;
+  background: #e3ece8;
+  margin-top: 8px;
   overflow: hidden;
 }
-.house-comparison .hc-meter span { display: block; height: 100%; border-radius: inherit; background: #69b6a6; }
-.house-comparison .hc-ranking li:first-child .hc-meter span { background: var(--bu-primary-solid); }
+.house-comparison .hc-meter span { display: block; height: 100%; border-radius: inherit; background: #33927e; }
 
 .house-comparison .hc-neighborhood { display: grid; gap: 12px; }
 .house-comparison .hc-map {
@@ -202,6 +356,13 @@
 .house-comparison .hc-place > .hc-line { display: grid; }
 .house-comparison .hc-place .hc-help { margin-block: 4px; }
 
+@container homes (max-width: 740px) {
+  .house-comparison .hc-ranking li {
+    grid-template-columns: 28px 56px minmax(0, 1fr) auto auto;
+    grid-template-areas: "position photo info score select" "metrics metrics metrics metrics metrics";
+    gap: 12px;
+  }
+}
 @container homes (max-width: 720px) {
   .house-comparison .hc-scroll-tip { display: block; }
   .house-comparison .hc-table .hc-grid .hc-name-head,
@@ -223,18 +384,41 @@
   .house-comparison .hc-actions { width: 100%; justify-content: space-between; }
   .house-comparison .hc-views { flex: auto; flex-wrap: nowrap; }
   .house-comparison .hc-views button { flex: 1; padding-inline: 3px; }
-  .house-comparison .hc-ranges { grid-template-columns: 1fr; gap: 4px; }
-  .house-comparison .hc-range { grid-template-columns: 123px minmax(0,1fr); gap: 14px; }
+  .house-comparison .hc-preferences { grid-template-columns: minmax(0, 1fr); }
+  .house-comparison .hc-ranges + .hc-ranges { border: none; padding-top: 12px; }
+  .house-comparison .hc-toolbar { gap: 4px; }
+  .house-comparison .hc-views { gap: 0; }
   .house-comparison .hc-place { grid-template-columns: 78px minmax(0,1fr); }
   .house-comparison .hc-place > .hc-line { grid-column: 1/-1; display: flex; }
 }
 
-@container homes (max-width: 425px) {
-  .house-comparison .hc-ranking li { grid-template-columns: max-content minmax(0,1fr); gap: 4px 10px; }
-  .house-comparison .hc-ranking .hc-thumb { width: 64px; justify-self: center; }
-  .house-comparison .hc-ranking label { width: max-content; justify-self: center; white-space: nowrap; }
-  .house-comparison .hc-rank-info { grid-column: 2; grid-row: 1/3; }
+@container homes (max-width: 480px) {
+  .house-comparison .hc-ranking li {
+    grid-template-columns: 68px minmax(0,1fr) auto;
+    grid-template-areas: "photo info score" "select metrics metrics";
+    gap: 8px 12px;
+    padding: 12px;
+    position: relative;
+  }
+  .house-comparison .hc-position {
+    position: absolute;
+    grid-area: auto;
+    width: 24px;
+    line-height: 24px;
+    top: 6px;
+    left: 6px;
+    z-index: 1;
+    border: 2px solid white;
+    background: #203c37;
+    color: white;
+    pointer-events: none;
+  }
+  .house-comparison .hc-metric { grid-template-columns: 1fr; text-align: center; }
+  .house-comparison .hc-meter { margin-top: 4px; }
   .house-comparison .hc-ranking .hc-help { font-size: 12px; }
+  .house-comparison .hc-ranking .hc-choice { width: 100%; }
+  .house-comparison .hc-total strong { font-size: 20px; }
+  .house-comparison .hc-tools button { padding-inline: 8px; font-size: 13px; }
   .house-comparison .hc-views button { min-height: 40px; font-size: 12px; }
   .house-comparison .hc-place .hc-line { gap: 4px; }
 }

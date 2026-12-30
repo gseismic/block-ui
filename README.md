@@ -1,6 +1,8 @@
 # block-ui
 
-文档更新于 2026-12-30 07:33（Asia/Shanghai）。模型为 Codex，基于 GPT-6，完整模型 ID 未提供。当前 **v0.0.80，67/92 目录组件**。运行 `pnpm demo` 后打开 `/house-comparison`，或用浏览器打开生成的 `examples/html/house-comparison.html`。
+文档更新于 2026-12-30 08:02（Asia/Shanghai）。模型为 Codex，基于 GPT-6，完整模型 ID 未提供。当前 **v0.0.81，67/92 目录组件**。运行 `pnpm demo` 后打开 `/house-comparison`，或用浏览器打开生成的 `examples/html/house-comparison.html`。
+
+v0.0.81 更新相册卡片、房源筛选和排名。点击「筛选与权重」分别调整条件和偏好，切到「排名」可逐项比较价格、交通和环境得分。
 
 在[聊天房源应用](examples/basic/075-house-comparison.tsx)中勾选「松庭里」和「滨河公馆」，点击「让 Agent 进一步分析」。默认权重下松庭里领先。将价格和环境权重调到 0，保留交通权重，再次提交，查看两轮结论为何不同。每轮都能展开查看提交数据。五套房源为虚构记录，分析在本地完成，断网可用。见[接入说明](examples/basic/README.md#将房源比较应用嵌入一条聊天消息)和[回调示例](examples/basic/README.md#将选择交给聊天宿主)。
 

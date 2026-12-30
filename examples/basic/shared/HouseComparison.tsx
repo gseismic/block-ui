@@ -35,9 +35,10 @@ function Range({ label, value, max, unit = '', onChange }: {
   label: string; value: number; max: number; unit?: string; onChange: (value: number) => void;
 }) {
   return <label className="hc-range">
-    <span>{label} <b>{value}{unit}</b></span>
-    <input type="range" aria-label={label} min={0} max={max} step={1} value={value}
+    <span>{label}</span>
+    <input type="range" style={{ backgroundSize: value / max * 100 + '% 4px, 100% 4px' }} aria-label={label} min={0} max={max} step={1} value={value}
       aria-valuetext={value + unit} onChange={event => onChange(event.currentTarget.valueAsNumber)} />
+    <b>{value}{unit}</b>
   </label>;
 }
 
@@ -47,7 +48,8 @@ function Preferences({ homes, filters, weights, changeFilters, changeWeights }: 
 }) {
   const limits = defaultFilters(homes);
   return <div className="hc-preferences">
-    <div className="hc-ranges">
+    <div className="hc-ranges" role="group" aria-label="筛选条件">
+      <strong>筛选条件</strong>
       <Range label="预算上限" value={filters.budget} unit=" 万" max={Math.max(limits.budget, filters.budget)}
         onChange={budget => changeFilters({ budget })} />
       <Range label="最小面积" value={filters.area} unit=" ㎡"
@@ -56,21 +58,23 @@ function Preferences({ homes, filters, weights, changeFilters, changeWeights }: 
       <Range label="最长通勤" value={filters.commute} unit=" 分钟" max={Math.max(limits.commute, filters.commute)}
         onChange={commute => changeFilters({ commute })} />
     </div>
-    <div className="hc-ranges">
+    <div className="hc-ranges" role="group" aria-label="评分权重">
+      <strong>评分权重</strong>
       <Range label="价格权重" value={weights.price} max={100} onChange={price => changeWeights({ ...weights, price })} />
       <Range label="交通权重" value={weights.transit} max={100} onChange={transit => changeWeights({ ...weights, transit })} />
       <Range label="环境权重" value={weights.environment} max={100}
         onChange={environment => changeWeights({ ...weights, environment })} />
     </div>
-    <div className="hc-help">
+    <details className="hc-help hc-scoring">
+      <summary>综合分如何计算？</summary>
       综合分为三项的加权平均分，权重合计不限。价格分为全部房源最低价 ÷ 总价 × 100，交通分从 100 分起每分钟减 1 分，最低 0 分。环境分取自房源资料。同分时低价优先。
-    </div>
+    </details>
   </div>;
 }
 
 function Score({ row }: { row: RankedHome }) {
   return <span className="hc-score" data-first={row.rank === 1}>
-    第 {row.rank} 名 <strong>{row.score.toFixed(1)}</strong> 分
+    <span>第 {row.rank} 名</span> <strong>{row.score.toFixed(1)}</strong> 分
   </span>;
 }
 
@@ -95,17 +99,30 @@ type BrowserProps = {
   choice: (row: RankedHome) => ReactNode;
 };
 
+function RankMetric({ label, value }: { label: string; value: number }) {
+  return <span className="hc-metric">
+    <span>{label}</span> <b>{value.toFixed(1)}</b>
+    <span className="hc-meter" aria-hidden="true"><span style={{ width: value + '%' }} /></span>
+  </span>;
+}
+
 function Ranking({ rows, preview, choice }: BrowserProps) {
   return <ol className="hc-ranking" aria-label="综合排名">
-    {rows.map(row => <li key={row.key}>
+    {rows.map(row => <li key={row.key} data-first={row.rank === 1}>
+      <span className="hc-position" aria-label={'第 ' + row.rank + ' 名'}>{row.rank}</span>
       <button className="hc-thumb" type="button" aria-label={'预览 ' + row.name} onClick={() => preview(row.key)}>
         <Image alt={row.alt} src={row.photo} aspectRatio={1} fit="cover" style={{ width: '100%' }} />
       </button>
       <div className="hc-rank-info">
-        <div className="hc-line"><b>{row.name}</b><Score row={row} /></div>
-        <div className="hc-meter" aria-hidden="true"><span style={{ width: row.score + '%' }} /></div>
-        <div className="hc-help">价格 {row.priceScore.toFixed(1)} · 交通 {row.transitScore} · 环境 {row.environment}</div>
+        <strong>{row.name}</strong>
+        <div className="hc-help">{row.price} 万 · {row.area} ㎡</div>
       </div>
+      <div className="hc-metrics">
+        <RankMetric label="价格" value={row.priceScore} />
+        <RankMetric label="交通" value={row.transitScore} />
+        <RankMetric label="环境" value={row.environment} />
+      </div>
+      <span className="hc-total"><strong>{row.score.toFixed(1)}</strong> 分</span>
       {choice(row)}
     </li>)}
   </ol>;
@@ -268,7 +285,7 @@ export function HouseComparison({ homes, onRequestAnalysis }: HouseComparisonPro
   }
 
   function choice(row: RankedHome) {
-    return <Checkbox label="对比" aria-label={'对比 ' + row.name} style={{ '--bu-checkbox-accent': '#086c60' }}
+    return <Checkbox label="对比" className="hc-choice" controlSize="sm" aria-label={'对比 ' + row.name}
       checked={selected.includes(row.key)} onChange={event => {
         const checked = event.currentTarget.checked;
         select(keys => checked ? [...keys, row.key] : keys.filter(key => key !== row.key));
@@ -316,13 +333,17 @@ export function HouseComparison({ homes, onRequestAnalysis }: HouseComparisonPro
       ? <EmptyState title="暂无房源" description="收到房源资料后即可开始对比。" />
       : <EmptyState title="没有符合条件的房源" description="试试提高预算或放宽面积、通勤要求。"
           action={{ key: 'clear', label: '清除筛选' }} onAction={() => changeLimits({})} />
-      : view === 'album' ? <DataTableGallery columns={galleryColumns} rows={rows}
+      : view === 'album' ? <DataTableGallery className="hc-album" columns={galleryColumns} rows={rows}
           layout="album" imageField="photo" titleField="name" descriptionField="summary" altField="alt"
           onPreview={row => preview(row.key)}
-          renderFooter={row => <div className="hc-foot">
-            <div className="hc-line"><strong className="hc-price">{row.price} 万</strong><Score row={row} /></div>
-            <div className="hc-line"><span className="hc-help">{row.nearby}</span>{choice(row)}</div>
-          </div>} />
+          renderFooter={row => <>
+            <Score row={row} />
+            <span className="hc-price">{row.price} <small>万</small></span>
+            <div className="hc-foot">
+              <span className="hc-help">{symbol('M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0z M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0z')}{row.nearby}</span>
+              {choice(row)}
+            </div>
+          </>} />
       : view === 'table' ? <>
           <div className="hc-help hc-scroll-tip">左右滑动表格，查看更多指标 ↔</div>
           <div className="hc-table" tabIndex={0} role="region" aria-label="横向滚动查看各项指标">

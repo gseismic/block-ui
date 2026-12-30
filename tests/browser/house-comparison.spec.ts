@@ -97,6 +97,28 @@ for (const { name, width, height, touch } of formDevices) {
   });
 }
 
+test('键盘勾选后图文和排名同步高亮，选择不推移相邻卡片', async ({ page }) => {
+  await page.goto('/house-comparison');
+  const checkbox = page.getByRole('checkbox', { name: '对比 松庭里' });
+  const item = page.getByRole('listitem').filter({ has: checkbox });
+  const border = () => item.evaluate(el => getComputedStyle(el).borderColor);
+  const initial = await border();
+  const next = button(page, '预览 青禾里');
+  const before = await next.boundingBox();
+  await checkbox.press('Space');
+  await expect(checkbox).toBeChecked();
+  expect(await border()).not.toBe(initial);
+  expect(await next.boundingBox()).toEqual(before);
+  await button(page, '排名').click();
+  await expect(checkbox).toBeChecked();
+  const selected = await border();
+  await checkbox.press('Space');
+  expect(await border()).not.toBe(selected);
+  await button(page, '筛选与权重').click();
+  await page.getByText('综合分如何计算？').press('Enter');
+  await expect(page.getByText(/价格分为全部房源最低价/)).toBeVisible();
+});
+
 test('真实过滤组合、权重、零权重和重置', async ({ page }) => {
   await page.goto('/house-comparison');
   await button(page, '筛选与权重').click();
